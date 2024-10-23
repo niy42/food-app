@@ -10,8 +10,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        textColor: "#2e0352",
         background: "var(--background)",
         foreground: "var(--foreground)",
+        otpBorder: "#d0d5dd"
       },
     },
   },
