@@ -1,10 +1,14 @@
 import { PFButton } from "@/components/PFButton";
+import { PFCountDown } from "@/components/PFCountDown";
+import { PFOtpInput } from "@/components/PFOtpInput";
 
 
 export default function Home() {
   return (
     <div>
       <PFButton>Test Button</PFButton>
+      <PFOtpInput />
+      <PFCountDown duration={600}/>
     </div>
   );
 }

@@ -1,21 +1,19 @@
-import { ReactNode } from 'react';
+import { ReactNode } from "react";
 
-import MUIButton, { ButtonProps } from '@mui/material/Button';
-import CircularProgress from '@mui/material/CircularProgress';
+import MUIButton, { ButtonProps } from "@mui/material/Button";
+import CircularProgress from "@mui/material/CircularProgress";
 
-import classNames from 'classnames';
-
-import styles from "./pfButton.module.css";
+import classNames from "classnames";
 
 interface MUIButtonProps extends ButtonProps {
   className?: string;
-  variant?: 'text' | 'contained' | 'outlined';
+  variant?: "text" | "contained" | "outlined";
   children?: ReactNode;
   loading?: boolean;
   isRounded?: boolean;
   loadingIndicator?: ReactNode;
   loaderClassName?: string;
-  defaultLoaderSize?: 'small' | 'large' | 'default';
+  defaultLoaderSize?: "small" | "large" | "default";
   disableElevation?: boolean;
 }
 
@@ -50,7 +48,6 @@ export function PFButton({
       variant={variant}
       disabled={disabled || loading}
       className={classNames(
-        styles.button,
         "custom-button !normal-case",
         variantClasses,
         className

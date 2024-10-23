@@ -1,0 +1,26 @@
+export interface DateProps {
+  startDate?: string;
+  endDate?: string;
+}
+
+export type GetModalHeightParam = {
+  count: number;
+  offset: number;
+  itemHeight: number;
+  maxHeight?: `${number}${"px" | "vh"}`;
+};
+export type DropdownValue = object | string | number | boolean | null;
+
+export interface DropdownOption<T extends DropdownValue = DropdownValue> {
+  value: T;
+  name: Exclude<DropdownValue, object>;
+  component?: React.ReactNode;
+  endIcon?: React.ReactNode;
+  preventSelect?: boolean;
+}
+
+export type DropdownOptionProps<T extends DropdownValue = DropdownValue> =
+  | string[]
+  | number[]
+  | DropdownOption<T>[];
+  
