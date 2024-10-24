@@ -2,13 +2,14 @@ import * as React from 'react';
 import IconButton from '@mui/material/IconButton';
 import InputLabel from '@mui/material/InputLabel';
 import InputAdornment from '@mui/material/InputAdornment';
-import FormControl from '@mui/material/FormControl';
-import TextField from '@mui/material/TextField';
+import FormControl, { FormControlProps } from '@mui/material/FormControl';
+import TextField, { FilledTextFieldProps, TextFieldProps } from '@mui/material/TextField';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { PFDynamicInput } from './pfDynamicInput';
+import { PFDynamicInput, PFDynamicInputProps, PFDynamicTextFieldProps } from './pfDynamicInput';
+import classNames from "classnames";
 
-interface PFTextFieldProps {
+export type PFTextFieldProps = PFDynamicTextFieldProps & {
     textFieldSelectedType?: "textField" | "formControl";
     useInputAdorment?: boolean;
     positionAdorment?: "end" | "start";
@@ -17,6 +18,7 @@ interface PFTextFieldProps {
     variant?: 'outlined' | 'standard' | 'filled';
     w?: string;
     m?: number;
+    svg?: React.ElementType;
 
 }
 export function PFTextField (
@@ -29,12 +31,14 @@ export function PFTextField (
         variant = "outlined",
         w = "25",
         m = 1,
+        svg: SvgIcon,
+        ...props
     }: PFTextFieldProps
 ) {
     const textFieldType: "textField" | "formControl" = textFieldSelectedType as "textField" | "formControl";
     const inputAdormentPosition: "end" | "start" = positionAdorment as "start" | "end";
    
-const [showPassword, setShowPassword] = React.useState(false);
+    const [showPassword, setShowPassword] = React.useState(false);
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 
@@ -58,15 +62,16 @@ const [showPassword, setShowPassword] = React.useState(false);
                             slotProps: {
                                 input: inputAdormentPosition === "start" ?  {
                                     startAdornment: (
-                                        <InputAdornment position="start"></InputAdornment>
+                                        <InputAdornment position="start">{SvgIcon && <SvgIcon/>}</InputAdornment>
                                       ), 
                                   } : inputAdormentPosition === "end" ? {
                                     endAdornment: (
-                                        <InputAdornment position="end"></InputAdornment>
+                                        <InputAdornment position="end">{SvgIcon && <SvgIcon/>}</InputAdornment>
                                       ),
                                   } : {},
                             },
                           }: {})}
+                        {...props}
                     />
            
         case "formControl":
@@ -80,7 +85,8 @@ const [showPassword, setShowPassword] = React.useState(false);
                   {...(useInputAdorment ? inputAdormentPosition === "start" ? {
                     startAdornment: (
                         <InputAdornment position="start">
-                        <IconButton
+                          {inputType === "password" ? (
+                            <IconButton
                             aria-label={
                               showPassword ? 'hide the password' : 'display the password'
                             }
@@ -91,12 +97,15 @@ const [showPassword, setShowPassword] = React.useState(false);
                           >
                             {showPassword ? <VisibilityOff /> : <Visibility />}
                           </IconButton>
+                          ) : SvgIcon && <SvgIcon/>}
+                        
                         </InputAdornment>
                       )
                   } : inputAdormentPosition === "end" ? {
                     endAdornment: (
                         <InputAdornment position="end">
-                        <IconButton
+                          {inputType === "password" ? (
+                            <IconButton
                             aria-label={
                               showPassword ? 'hide the password' : 'display the password'
                             }
@@ -107,10 +116,13 @@ const [showPassword, setShowPassword] = React.useState(false);
                           >
                             {showPassword ? <VisibilityOff /> : <Visibility />}
                           </IconButton>
+                          ) : SvgIcon && <SvgIcon/>}
+                        
                         </InputAdornment>
                       )
                   } : {} : {}) }
                   label={label}
+                  {...props}
                 />
               </FormControl>
         default:

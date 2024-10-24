@@ -11,6 +11,8 @@ const config: Config = {
     extend: {
       colors: {
         textColor: "#2e0352",
+        textColorGray500: "#667085",
+        trashRed: "#D92D20",
         background: "var(--background)",
         foreground: "var(--foreground)",
         otpBorder: "#d0d5dd",

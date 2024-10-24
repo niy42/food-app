@@ -1,10 +1,14 @@
 import FilledInput from '@mui/material/FilledInput';
 import OutlinedInput, { OutlinedInputProps } from '@mui/material/OutlinedInput';
 import Input from '@mui/material/Input';
+import { TextFieldProps } from '@mui/material';
+import { Variant } from '@mui/material/styles/createTypography';
 
-interface PFDynamicInputProps extends OutlinedInputProps {
+export interface PFDynamicInputProps extends OutlinedInputProps {
     variant?: 'outlined' | 'standard' | 'filled';
 }
+export type PFDynamicTextFieldProps = TextFieldProps & PFDynamicInputProps;
+
 export function PFDynamicInput ({variant, ...props}: PFDynamicInputProps ) {
 
 switch (variant) {
