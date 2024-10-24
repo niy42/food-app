@@ -13,7 +13,8 @@ const config: Config = {
         textColor: "#2e0352",
         background: "var(--background)",
         foreground: "var(--foreground)",
-        otpBorder: "#d0d5dd"
+        otpBorder: "#d0d5dd",
+        orange: "#F18313",
       },
     },
   },

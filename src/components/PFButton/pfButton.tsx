@@ -35,7 +35,7 @@ export function PFButton({
     "!opacity-50": loading || disabled,
     "!rounded-full": isRounded,
     loader: loading,
-    "!bg-primary-main": !className?.includes("bg"),
+    "!bg-orange": !className?.includes("bg"),
     "!text-primary-white disabled:!text-white": !className?.includes("bg"),
   });
   const spinnerSizeClass = {
