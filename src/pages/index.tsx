@@ -8,10 +8,9 @@ import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsC
 import { PFMenuItem, PFMenuItemTwo } from "@/components/PFMenuItem/pfMenuItem";
 import { PFOptionPicker } from "@/components/PFOptionPicker/pfOptionPicker";
 import { PFOtpInput } from "@/components/PFOtpInput";
+import { PFTable } from "@/components/PFTable";
 import { PFTextArea } from "@/components/PFTextArea/pfTextArea";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import EmailIcon from "@mui/icons-material/Email";
 
 export default function Home() {
   const dropdownOptions = [
@@ -28,30 +27,6 @@ export default function Home() {
       <PFIconButton>x</PFIconButton>
       <div className="bg-white">
         <PFTextField
-          svg={AccountCircleIcon}
-          variant="filled"
-          placeholder="Username"
-          textFieldSelectedType="textField"
-          label="Username"
-          w="45"
-          useInputAdorment={false}
-        ></PFTextField>
-        <PFTextField
-          svg={EmailIcon}
-          placeholder="input your email"
-          inputType="email"
-          textFieldSelectedType="formControl"
-          label="Email"
-          w="45"
-          useInputAdorment={true}
-        ></PFTextField>
-        <PFTextField
-          placeholder="input your password"
-          inputType="password"
-          textFieldSelectedType="formControl"
-          label="Password"
-          w="45"
-          useInputAdorment={true}
         ></PFTextField>
       </div>
       <PFBadge isActive={true} defaultClass={true}>
@@ -68,6 +43,7 @@ export default function Home() {
         <PFCheckBox />
         <PFMealDetailsCard />
         <PFOptionPicker />
+        <PFTable/>
         <div className="m-4 ml-8">
           <PFDropdown options={dropdownOptions} />
         </div>
