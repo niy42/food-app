@@ -2,6 +2,7 @@ import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFButton } from "@/components/PFButton";
 import { PFCheckBox } from "@/components/PFCheckBox/pfCheckBox";
 import { PFCountDown } from "@/components/PFCountDown";
+import { PFDropdown } from "@/components/PFDropdown";
 import { PFIconButton } from "@/components/PFIconButton";
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 import { PFMenuItem, PFMenuItemTwo } from "@/components/PFMenuItem/pfMenuItem";
@@ -14,6 +15,12 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import EmailIcon from "@mui/icons-material/Email";
 
 export default function Home() {
+  const dropdownOptions = [
+    {
+      name: "Hi",
+      value: "Hi",
+    },
+  ];
   return (
     <div>
       <PFButton>Test Button</PFButton>
@@ -38,7 +45,13 @@ export default function Home() {
         <PFCheckBox />
         <PFMealDetailsCard />
         <PFOptionPicker />
+<<<<<<< HEAD
         <PFTable/>
+=======
+        <div className="m-4 ml-8">
+          <PFDropdown options={dropdownOptions} />
+        </div>
+>>>>>>> dev
       </div>
     </div>
   );

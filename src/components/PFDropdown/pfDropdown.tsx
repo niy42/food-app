@@ -1,0 +1,320 @@
+/* eslint-disable max-lines */
+
+import React, { ChangeEvent } from "react";
+
+import { RadioButtonCheckedRounded as RadioIcon } from "@mui/icons-material";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import Box from "@mui/material/Box";
+import CircularProgress from "@mui/material/CircularProgress";
+import Dialog from "@mui/material/Dialog";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
+import IconButton from "@mui/material/IconButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import MenuItem from "@mui/material/MenuItem";
+import MenuList from "@mui/material/MenuList";
+import Typography from "@mui/material/Typography";
+
+import classNames from "classnames";
+
+import { PFInfiniteScroll } from "../PFInfiniteScroll";
+import { PFTextField, PFTextFieldProps } from "../PFTextField/pfTextField";
+import { useDropdown } from "./hooks/useDropdown";
+
+import styles from "./pfDropdown.module.css";
+
+export type DropdownValue = object | string | number | boolean | null;
+
+export type DropdownOptionProps<T extends DropdownValue = DropdownValue> =
+  | string[]
+  | number[]
+  | DropdownOption<T>[];
+export interface DropdownOption<T extends DropdownValue = DropdownValue> {
+  value: T;
+  name: Exclude<DropdownValue, object>;
+  component?: React.ReactNode;
+  endIcon?: React.ReactNode;
+  preventSelect?: boolean;
+}
+
+export interface DropdownProps<T extends DropdownValue = DropdownValue> {
+  isOpen?: boolean;
+  isForm?: boolean;
+  keepOpen?: boolean;
+  hasCheck?: boolean;
+  hasSearch?: boolean;
+  isLoading?: boolean;
+  readOnly?: boolean;
+  isMultipleSelect?: boolean;
+  disabled?: boolean;
+
+  itemClassName?: string;
+  itemTextClassName?: string;
+  titleClassName?: string;
+  dialogClassName?: string;
+  dialogTitleClasses?: string;
+  dialogBodyClassName?: string;
+  textFieldClassName?: string;
+  searchInputClassName?: string;
+  searchContainerClassName?: string;
+  errorText?: string;
+  isError?: boolean;
+
+  textFieldProps?: PFTextFieldProps;
+  searchPlaceholder?: string;
+  maxHeight?: number;
+  minWidth?: number;
+  dialogWidth?: number;
+  maxDialogWidth?: number;
+  title?: string;
+
+  value?: T | DropdownOption<T>;
+  options: DropdownOptionProps<T>;
+  triggerIcon?: React.ReactNode;
+  endIcon?: React.ReactNode;
+  triggerComponent?: React.ReactNode;
+  selectedValues?: T[] | DropdownOption<T>[];
+
+  onSelectedValues?: (values: T[]) => void;
+  onClose?: () => void;
+  handleClickOpen?: React.MouseEventHandler<HTMLButtonElement>;
+  handleSearch?: (value: string) => void;
+  onSelect?: (value: T, option: DropdownOption<T>) => void;
+  onChangeValue?: (value: T, option: DropdownOption<T>) => void;
+  onDisableClick?: () => void;
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  onLoadMore?: () => Promise<any>;
+  hasMore?: boolean;
+  alignDialog?: {
+    vertical?: "top" | "bottom" | "center" | "screen";
+    horizontal?: "left" | "right" | "center" | "screen";
+  };
+  offset?: {
+    vertical?: number;
+    horizontal?: number;
+  };
+}
+
+export const PFDropdown = <T extends DropdownValue = DropdownValue>(
+  props: DropdownProps<T>
+) => {
+  const {
+    title,
+    isForm,
+    endIcon,
+    isLoading,
+    hasSearch,
+    triggerIcon,
+    textFieldProps,
+    isMultipleSelect,
+    triggerComponent,
+    dialogTitleClasses,
+    searchContainerClassName,
+    searchInputClassName,
+    searchPlaceholder,
+    titleClassName,
+    dialogClassName,
+    dialogBodyClassName,
+    itemTextClassName,
+    itemClassName,
+    hasCheck = true,
+    errorText,
+  } = props;
+
+  const {
+    open,
+    search,
+    selected,
+    handleClose,
+    handleSelect,
+    triggerWidth,
+    handleSearch,
+    displayValue,
+    anchorPosition,
+    handleClickOpen,
+    dropdownOptions,
+    onClickTextField,
+    multipleSelection,
+    loadMoreOptions,
+    hasMoreOptions,
+    dialogWidth,
+    dialogHeight,
+  } = useDropdown<T>(props);
+
+  const dropdownButton = () => {
+    return (
+      triggerIcon || (
+        <IconButton
+          size="small"
+          onClick={handleClickOpen}
+          className="!bg-skyblue-shade w-5 h-5 rounded-full p-0 flex items-center justify-center"
+        >
+          {open ? (
+            <ExpandLessIcon className="" style={{ transform: "scale(0.8)" }} />
+          ) : (
+            <ExpandMoreIcon className="" style={{ transform: "scale(0.8)" }} />
+          )}
+        </IconButton>
+      )
+    );
+  };
+
+  return (
+    <>
+      {isForm ? (
+        <PFTextField
+          readOnly
+          value={displayValue}
+          endIcon={dropdownButton()}
+          onClick={onClickTextField}
+          // errorText={errorText}
+          {...textFieldProps}
+        />
+      ) : triggerComponent ? (
+        <div className="cursor-pointer" onClick={handleClickOpen}>
+          {triggerComponent}
+        </div>
+      ) : (
+        dropdownButton()
+      )}
+      <Dialog
+        open={open}
+        onClick={(event) => event.stopPropagation()}
+        onClose={handleClose}
+        className={classNames(styles.dropdownSelectDialog, dialogClassName)}
+        PaperProps={{
+          className: classNames("!rounded-lg", dialogClassName),
+          sx: {
+            width: dialogWidth,
+            position: "absolute",
+            top: anchorPosition.top,
+            left: anchorPosition.left,
+            right: anchorPosition.right,
+            bottom: anchorPosition.bottom,
+            minWidth: dialogWidth,
+            maxWidth: triggerWidth,
+            maxHeight: dialogHeight,
+            margin: 0,
+          },
+        }}
+      >
+        {(title || hasSearch) && (
+          <DialogTitle className={classNames("!p-0", dialogTitleClasses)}>
+            <Typography
+              className={classNames(
+                "bd-dropdown-title pt-5 pb-4 pl-6 !text-xl !font-means",
+                titleClassName
+              )}
+            >
+              {title}
+            </Typography>
+            {hasSearch && (
+              <DropdownSearch
+                value={search}
+                handleSearch={handleSearch}
+                inputClassName={searchInputClassName}
+                containerClassName={searchContainerClassName}
+                placeholder={
+                  searchPlaceholder || title ? `Search ${title}` : "Search"
+                }
+              />
+            )}
+          </DialogTitle>
+        )}
+        <DialogContent
+          className={classNames("!px-3 !py-0", dialogBodyClassName)}
+        >
+          {isLoading ? (
+            <Box
+              component="div"
+              className="flex h-32 flex-col justify-center items-center"
+            >
+              <CircularProgress thickness={4} />
+            </Box>
+          ) : (
+            <MenuList>
+              <PFInfiniteScroll
+                onLoadMore={loadMoreOptions}
+                hasMore={hasMoreOptions}
+              >
+                {dropdownOptions?.map((option, index) => (
+                  <MenuItem
+                    key={index}
+                    onClick={(event) => handleSelect(option, event)}
+                    className={classNames("!p-3", itemClassName)}
+                  >
+                    <div
+                      className={classNames(
+                        "!text-wrap flex-1 !font-[350]",
+                        itemTextClassName
+                      )}
+                    >
+                      {option.component || <span>{option.name}</span>}
+                    </div>
+                    {(hasCheck || endIcon || option.endIcon) && (
+                      <ListItemIcon>
+                        {endIcon || option.endIcon || (
+                          <RadioIcon
+                            fontSize="small"
+                            className={classNames(
+                              "text-primary-main min-w-[20px] ml-[36px] opacity-100",
+                              {
+                                "!opacity-30": !(isMultipleSelect
+                                  ? multipleSelection.includes(
+                                      JSON.stringify(option.value)
+                                    )
+                                  : JSON.stringify(selected) ===
+                                    JSON.stringify(option.value)),
+                              }
+                            )}
+                          />
+                        )}
+                      </ListItemIcon>
+                    )}
+                  </MenuItem>
+                ))}
+              </PFInfiniteScroll>
+            </MenuList>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+
+interface SelectSearchProps {
+  handleSearch?: (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => void;
+  value?: string;
+  placeholder?: string;
+  inputClassName?: string;
+  containerClassName?: string;
+}
+
+const DropdownSearch: React.FC<SelectSearchProps> = ({
+  handleSearch,
+  value,
+  placeholder,
+  inputClassName,
+  containerClassName,
+}) => {
+  return (
+    <Box
+      className={classNames(
+        "bg-mistGray h-20 px-5 pt-[17.5px]",
+        containerClassName
+      )}
+    >
+      <PFTextField
+        // isSearch
+        value={value}
+        placeholder={placeholder}
+        onChange={handleSearch}
+        className={inputClassName}
+      />
+    </Box>
+  );
+};
