@@ -11,8 +11,6 @@ import { PFOtpInput } from "@/components/PFOtpInput";
 import { PFTable } from "@/components/PFTable";
 import { PFTextArea } from "@/components/PFTextArea/pfTextArea";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import EmailIcon from "@mui/icons-material/Email";
 
 export default function Home() {
   const dropdownOptions = [
@@ -45,13 +43,10 @@ export default function Home() {
         <PFCheckBox />
         <PFMealDetailsCard />
         <PFOptionPicker />
-<<<<<<< HEAD
         <PFTable/>
-=======
         <div className="m-4 ml-8">
           <PFDropdown options={dropdownOptions} />
         </div>
->>>>>>> dev
       </div>
     </div>
   );
