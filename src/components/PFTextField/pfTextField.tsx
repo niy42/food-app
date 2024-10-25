@@ -1,12 +1,18 @@
+'use client';
 import * as React from 'react';
-import IconButton from '@mui/material/IconButton';
 import InputLabel from '@mui/material/InputLabel';
-import InputAdornment from '@mui/material/InputAdornment';
-import FormControl, { FormControlProps } from '@mui/material/FormControl';
-import TextField, { FilledTextFieldProps, TextFieldProps } from '@mui/material/TextField';
+import {
+  BaseTextFieldProps,
+  CircularProgress,
+  FormControl,
+  FormHelperText,
+  IconButton,
+  InputAdornment,
+  TextField as MUITextField,
+} from '@mui/material';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { PFDynamicInput, PFDynamicInputProps, PFDynamicTextFieldProps } from './pfDynamicInput';
+import { PFDynamicInput, PFDynamicTextFieldProps } from './pfDynamicInput';
 import classNames from "classnames";
 
 export type PFTextFieldProps = PFDynamicTextFieldProps & {
@@ -53,7 +59,7 @@ export function PFTextField (
       switch (textFieldType) {       
         case "textField":
 
-            return  <TextField
+            return  <MUITextField
                         label={label}
                         variant={variant} 
                         id={`${variant}-basic`}
@@ -126,7 +132,7 @@ export function PFTextField (
                 />
               </FormControl>
         default:
-            return <TextField sx={{ m: m, width: `${w}ch` }} id={`${variant}-basic`} label={variant} variant={variant} />
+            return <MUITextField sx={{ m: m, width: `${w}ch` }} id={`${variant}-basic`} label={variant} variant={variant} />
 
       } 
 };
