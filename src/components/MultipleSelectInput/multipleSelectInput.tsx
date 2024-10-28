@@ -12,7 +12,6 @@ export interface MultipleSelectInputProps {
   onAdd?: (value: string) => void;
   onRemove?: (value: string) => void;
   onChange?: (items: string[]) => void;
-
 }
 
 export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
@@ -74,8 +73,8 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
   };
 
   return (
-    <Box className="multiple-select-input">
-      <Typography className="!text-dark pb-1">{label}</Typography>
+    <Box className="multiple-select-input text-textColor">
+      <Typography className="pb-1">{label}</Typography>
       <Box
         ref={scrollableContainerRef}
         className="border border-primary border-solid rounded h-[52px] min-w-full flex overflow-x-auto items-center px-3 bd-scrollbar"
@@ -84,11 +83,11 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
           items?.map((item, index) => (
             <Box key={index}>
               <Box className="flex gap-2 bg-badgeBg items-center h-8 mr-3 px-3 py-2 rounded-full">
-                <Typography className="font-medium !whitespace-nowrap">
+                <Typography className="font-medium !whitespace-nowrap text-textColor">
                   {item}
                 </Typography>
                 <CloseIcon
-                  className="!w-4 !h-4 cursor-pointer"
+                  className="!w-4 !h-4 cursor-pointer text-textColor"
                   onClick={() => removeItem(index)}
                 />
               </Box>
