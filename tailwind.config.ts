@@ -18,6 +18,8 @@ const config: Config = {
         otpBorder: "#d0d5dd",
         orange: "#F18313",
         badgeBg: "#EAECF0",
+        pfOrange: "#f8c189",
+        tabBadge: "#eaecf0bc",
       },
     },
   },

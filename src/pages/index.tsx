@@ -12,6 +12,7 @@ import { PFOtpInput } from "@/components/PFOtpInput";
 import { PFTable } from "@/components/PFTable";
 import { PFTextArea } from "@/components/PFTextArea/pfTextArea";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
+import { TabBar } from "@/components/TabBar";
 
 export default function Home() {
   const dropdownOptions = [
@@ -49,6 +50,7 @@ export default function Home() {
           <PFDropdown options={dropdownOptions} />
         </div>
         <MultipleSelectInput />
+        <TabBar />
       </div>
     </div>
   );
