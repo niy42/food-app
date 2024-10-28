@@ -17,6 +17,7 @@ const config: Config = {
         foreground: "var(--foreground)",
         otpBorder: "#d0d5dd",
         orange: "#F18313",
+        badgeBg: "#EAECF0",
       },
     },
   },

@@ -1,3 +1,4 @@
+import { MultipleSelectInput } from "@/components/MultipleSelectInput";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFButton } from "@/components/PFButton";
 import { PFCheckBox } from "@/components/PFCheckBox/pfCheckBox";
@@ -47,6 +48,7 @@ export default function Home() {
         <div className="m-4 ml-8">
           <PFDropdown options={dropdownOptions} />
         </div>
+        <MultipleSelectInput />
       </div>
     </div>
   );
