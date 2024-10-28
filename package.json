@@ -18,13 +18,16 @@
     "@tanstack/react-query": "^5.59.16",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.13",
+    "md5": "^2.3.0",
     "next": "14.2.16",
     "react": "^18",
+    "react-calendar": "^5.1.0",
     "react-dom": "^18",
     "react-pin-field": "^3.1.5",
     "react-query": "^3.39.3"
   },
   "devDependencies": {
+    "@types/md5": "^2.3.5",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",

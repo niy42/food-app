@@ -1,7 +1,9 @@
+import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFButton } from "@/components/PFButton";
 import { PFCheckBox } from "@/components/PFCheckBox/pfCheckBox";
 import { PFCountDown } from "@/components/PFCountDown";
+import { PFDateRangePicker } from "@/components/PFDateRangePicker";
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFIconButton } from "@/components/PFIconButton";
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
@@ -47,6 +49,8 @@ export default function Home() {
         <div className="m-4 ml-8">
           <PFDropdown options={dropdownOptions} />
         </div>
+      <PFDateRangePicker/>
+      <PFAvatarVisual/>
       </div>
     </div>
   );
