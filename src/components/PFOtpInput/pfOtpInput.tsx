@@ -52,7 +52,7 @@ export const PFOtpInput: FC<OtpInputProps> = ({
       )}
       <div
         className={classNames(
-          "relative flex w-full flex-row justify-start gap-x-2",
+          "relative flex w-full flex-row justify-center gap-x-2",
           contentClassName
         )}
       >
@@ -60,7 +60,7 @@ export const PFOtpInput: FC<OtpInputProps> = ({
           ref={initialValue ? pinRef : ref}
           length={length}
           className={classNames(
-            "min-h-20 max-w-20 min-w-5 flex-1 rounded border bg-transparent text-center text-lg text-dark hover:scale-105 focus:scale-105 transition border-primary-main border-1 border-otpBorder",
+            "min-h-20 max-w-20 min-w-5 flex-1 rounded border bg-transparent text-center text-5xl text-textColor hover:scale-105 focus:scale-105 transition border-primary-main border-1 border-otpBorder",
             className
           )}
           style={{ width: inputWidth, height: inputHeight }}

@@ -84,11 +84,11 @@ export function formatCountdownText(seconds = 0, text = ""): string {
     const min = Math.floor(seconds / 60);
     const sec = seconds % 60;
 
-    return `${text} ${min} minute${min !== 1 ? "s" : ""} and ${sec} second${
+    return ` ${min} minute${min !== 1 ? "s" : ""} and ${sec}sec${
       sec > 0 ? "s" : ""
-    }`;
+    } ${text}`;
   } else {
-    return `${text} ${seconds} second${seconds !== 1 ? "s" : ""}`;
+    return `${seconds}sec${seconds !== 1 ? "s" : ""} ${text}`;
   }
 }
 
