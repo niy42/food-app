@@ -1,3 +1,5 @@
+"use client"
+
 import { FC, useState } from 'react';
 
 import { RadioButtonCheckedRounded as RadioIcon } from '@mui/icons-material';

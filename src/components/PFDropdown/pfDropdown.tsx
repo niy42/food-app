@@ -1,4 +1,5 @@
 /* eslint-disable max-lines */
+"use client";
 
 import React, { ChangeEvent } from "react";
 

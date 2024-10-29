@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -6,7 +8,6 @@ import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
-import styles from "./tabBar.module.css";
 import { styled } from "@mui/material/styles";
 import { PFBadge } from "../PFBadge/pfBadge";
 import { Typography } from "@mui/material";
@@ -19,9 +20,9 @@ interface TabPanelProps {
 
 export interface TabValueProps {
   name: string;
-  value: ReactNode;
-  icon: ReactNode;
-  component: ReactNode;
+  value: React.ReactNode;
+  icon: React.ReactNode;
+  component: React.ReactNode;
 }
 
 function CustomTabPanel(props: TabPanelProps) {
@@ -48,7 +49,7 @@ function a11yProps(index: number) {
 }
 
 export interface TabBarProps {
-  tabOptions: TabValueProps[];
+  tabOptions?: TabValueProps[];
 }
 
 export const TabBar: React.FC<TabBarProps> = ({ tabOptions }) => {

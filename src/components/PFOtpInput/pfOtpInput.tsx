@@ -1,3 +1,5 @@
+"use client";
+
 import { FC, ReactNode, useEffect, useRef } from "react";
 import ReactInputCode, { PinFieldProps } from "react-pin-field";
 

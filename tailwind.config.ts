@@ -9,6 +9,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        cormorant: ["var(--cormorant-garamond)"],
+        jost: ["var(--jost-variable-mono)"],
+      },
       colors: {
         textColor: "#2e0352",
         textColorGray500: "#667085",
@@ -20,6 +24,7 @@ const config: Config = {
         badgeBg: "#EAECF0",
         pfOrange: "#f8c189",
         tabBadge: "#eaecf0bc",
+        warning: "#DC6803",
       },
     },
   },

@@ -1,3 +1,5 @@
+"use client";
+
 import { ChangeEvent, useEffect, useMemo, useState } from "react";
 
 import { DropdownOption, DropdownProps, DropdownValue } from "../pfDropdown";

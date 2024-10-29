@@ -5,6 +5,8 @@ export interface LayoutProps {
   children: ReactNode;
 }
 
-export const Layout: FC<LayoutProps> = ({ children }) => {
+const Layout: FC<LayoutProps> = ({ children }) => {
   return <AuthLayout>{children}</AuthLayout>;
 };
+
+export default Layout;
