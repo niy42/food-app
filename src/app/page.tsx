@@ -8,7 +8,7 @@ import { PFDateRangePicker } from "@/components/PFDateRangePicker";
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFIconButton } from "@/components/PFIconButton";
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
-import { PFMenuItem, PFMenuItemTwo } from "@/components/PFMenuItem/pfMenuItem";
+// import { PFMenuItem, PFMenuItemTwo } from "@/components/PFMenuItem/pfMenuItem";
 import { PFOptionPicker } from "@/components/PFOptionPicker/pfOptionPicker";
 import { PFOtpInput } from "@/components/PFOtpInput";
 import { PFTable } from "@/components/PFTable";
@@ -42,8 +42,8 @@ export default function Home() {
       </PFBadge>
       <PFTextArea placeholder="Type in here…" minRows={4} />
       <div>
-        <PFMenuItem />
-        <PFMenuItemTwo />
+        {/* <PFMenuItem />
+        <PFMenuItemTwo /> */}
         <PFCheckBox />
         <PFMealDetailsCard />
         <PFOptionPicker />
