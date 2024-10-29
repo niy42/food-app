@@ -1,7 +1,6 @@
 'use client';
 
 import { ChangeEvent, forwardRef, ReactNode, useState } from 'react';
-
 import CancelIcon from '@mui/icons-material/Cancel';
 import {
   BaseTextFieldProps,
@@ -19,7 +18,6 @@ import SearchIcon from '../../assets/svg/searchIcon.svg';
 import CheckCircleIcon from '../../assets/svg/successCheckIcon.svg';
 
 import classNames from 'classnames';
-
 
 export interface PFTextFieldProps extends BaseTextFieldProps {
   onChange?: (
@@ -41,6 +39,7 @@ export interface PFTextFieldProps extends BaseTextFieldProps {
   inputClasses?: string;
   min?: number;
   max?: number;
+  startAdornmentComponent?: ReactNode; 
 }
 
 export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
@@ -66,6 +65,7 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
       min,
       max,
       variant = 'outlined',
+      startAdornmentComponent, 
       ...props
     },
     ref,
@@ -126,10 +126,16 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
           type={showPassword ? 'text' : type}
           InputLabelProps={{ ...props.InputLabelProps }}
           InputProps={{
-            startAdornment: (startIcon || isSearch) && (
+            startAdornment: startAdornmentComponent ? (
               <InputAdornment position="start">
-                {startIcon || (isSearch && <SearchIcon />)}
+                {startAdornmentComponent}
               </InputAdornment>
+            ) : (
+              (startIcon || isSearch) && (
+                <InputAdornment position="start">
+                  {startIcon || (isSearch && <SearchIcon />)}
+                </InputAdornment>
+              )
             ),
             endAdornment: (
               <InputAdornment position="end">{endItem()}</InputAdornment>
