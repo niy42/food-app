@@ -76,7 +76,7 @@ export const PFDateRangePicker: React.FC<PFDateRangePickerProps> = ({
   const handleClickInside = (event: React.MouseEvent) => {
     event.stopPropagation();
   };
-
+console.log(CalendarRangeStopIcon)
   const handleSelectDate = (value: Date, type: string) => {
     const prevDate = date ? date : {};
     const newDate = { ...prevDate, [type]: value };
@@ -103,9 +103,9 @@ export const PFDateRangePicker: React.FC<PFDateRangePickerProps> = ({
               leftButtonClassNames
             )}
           >
-            {/* <CalendarRangeStartIcon
+            <CalendarRangeStartIcon
               className={classNames(`currentColor`, iconColor)}
-            /> */}
+            />
           </button>
           <input
             type="text"
@@ -139,9 +139,9 @@ export const PFDateRangePicker: React.FC<PFDateRangePickerProps> = ({
               rightButtonClassNames
             )}
           >
-            {/* <CalendarRangeStopIcon
+            <CalendarRangeStopIcon
               className={classNames(`currentColor`, iconColor)}
-            /> */}
+            />
           </button>
         </Box>
       </Box>
