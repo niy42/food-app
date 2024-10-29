@@ -1,0 +1,112 @@
+'use client'
+
+import React, { useEffect, useRef, useState } from "react";
+
+import CloseIcon from "@mui/icons-material/Close";
+import { Box, Typography } from "@mui/material";
+
+export interface MultipleSelectInputProps {
+  label?: string;
+  items?: string[];
+  placeholder?: string;
+  helperText?: string;
+  errorText?: string;
+  onAdd?: (value: string) => void;
+  onRemove?: (value: string) => void;
+  onChange?: (items: string[]) => void;
+}
+
+export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
+  label,
+  onAdd,
+  onChange,
+  onRemove,
+  placeholder,
+  helperText,
+  errorText,
+  items: initialItems = [],
+  ...props
+}) => {
+  const [items, setItems] = useState<string[]>(initialItems || []);
+  const [value, setValue] = useState<string>("");
+  const scrollableContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (initialItems[0]?.length > 0) {
+      setItems(initialItems);
+    }
+  }, [initialItems]);
+
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && e.currentTarget.value.trim()) {
+      addItem();
+    }
+
+    if (e.key === "Enter") e.preventDefault();
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement, Element>) => {
+    if (e.currentTarget.value.trim()) addItem();
+  };
+
+  function addItem() {
+    const newItems = [...items, value];
+    setItems(newItems);
+    onChange?.(newItems);
+    setValue("");
+    scrollToEnd();
+    onAdd?.(value);
+  }
+
+  function removeItem(index: number) {
+    const newItems = items.filter((_, i) => i !== index);
+    onChange?.(newItems);
+    setItems(newItems);
+    onRemove?.(items[index]);
+  }
+
+  const scrollToEnd = () => {
+    if (scrollableContainerRef.current) {
+      scrollableContainerRef.current.scrollTo({
+        left: scrollableContainerRef.current.scrollWidth,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  return (
+    <Box className="multiple-select-input text-textColor">
+      <Typography className="pb-1">{label}</Typography>
+      <Box
+        ref={scrollableContainerRef}
+        className="border border-primary border-solid rounded h-[52px] min-w-full flex overflow-x-auto items-center px-3 bd-scrollbar"
+      >
+        {!!items[0]?.length &&
+          items?.map((item, index) => (
+            <Box key={index}>
+              <Box className="flex gap-2 bg-badgeBg items-center h-8 mr-3 px-3 py-2 rounded-full">
+                <Typography className="font-medium !whitespace-nowrap text-textColor">
+                  {item}
+                </Typography>
+                <CloseIcon
+                  className="!w-4 !h-4 cursor-pointer text-textColor"
+                  onClick={() => removeItem(index)}
+                />
+              </Box>
+            </Box>
+          ))}
+        <input
+          placeholder={placeholder || "Type..."}
+          value={value}
+          className="!border-none !outline-none flex-1 bg-transparent"
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={handleInputKeyDown}
+          onBlur={handleBlur}
+          {...props}
+        />
+      </Box>
+      <Typography className="pt-1">{helperText}</Typography>
+      <Typography className="pt-1 !text-sm text-danger">{errorText}</Typography>
+    </Box>
+  );
+};

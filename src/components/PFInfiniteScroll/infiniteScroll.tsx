@@ -1,8 +1,10 @@
-import classNames from 'classnames';
-import React, { useEffect, useCallback, useRef, useState } from 'react';
+"use client";
 
-import Box from '@mui/material/Box';
-import CircularProgress from '@mui/material/CircularProgress';
+import classNames from "classnames";
+import React, { useEffect, useCallback, useRef, useState } from "react";
+
+import Box from "@mui/material/Box";
+import CircularProgress from "@mui/material/CircularProgress";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface InfiniteScrollProps<T = any> {
@@ -16,7 +18,7 @@ export interface InfiniteScrollProps<T = any> {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const PFInfiniteScroll = <T = any>({
+export const PFInfiniteScroll = <T = any,>({
   loadingIcon,
   hideLoading,
   onLoadMore,
@@ -42,7 +44,7 @@ export const PFInfiniteScroll = <T = any>({
       (entries) => {
         if (entries[0].isIntersecting) loadMore();
       },
-      { threshold: 0.9 },
+      { threshold: 0.9 }
     );
 
     if (spinnerRef.current) observer.observe(spinnerRef.current);
@@ -58,15 +60,12 @@ export const PFInfiniteScroll = <T = any>({
       {children}
       {hasMore && (
         <Box
-          className={classNames('flex justify-center p-4', loaderBoxClassName)}
+          className={classNames("flex justify-center p-4", loaderBoxClassName)}
           ref={spinnerRef}
         >
           {!hideLoading &&
             (loadingIcon || (
-              <CircularProgress
-                size={24}
-                className={loadingIconClassName}
-              />
+              <CircularProgress size={24} className={loadingIconClassName} />
             ))}
         </Box>
       )}

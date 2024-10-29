@@ -64,7 +64,7 @@ interface TableProps {
   onRowSelect?: (row: TableData, selected: boolean, rowIndex: number) => void;
   onLoadMore?: () => Promise<
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    InfiniteQueryObserverResult<InfiniteData<any, PageParams>, Error>
+    InfiniteQueryObserverResult<InfiniteData<any, any>, Error>
   >;
   className?: string;
 }

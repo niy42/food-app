@@ -1,4 +1,5 @@
 /* eslint-disable max-lines */
+"use client";
 
 import React, { ChangeEvent } from "react";
 
@@ -169,7 +170,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
           value={displayValue}
           endIcon={dropdownButton()}
           onClick={onClickTextField}
-          // errorText={errorText}
+          errorText={errorText}
           {...textFieldProps}
         />
       ) : triggerComponent ? (
