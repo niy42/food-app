@@ -2,7 +2,7 @@
 
 import React, { FC, ReactNode } from "react";
 import LayoutImage from "@/assets/image/layoutImage.jpg";
-import Logo from "@/assets/svg/pf-logo.svg";
+import LogoIcon from "@/assets/svg/pf-logo.svg";
 import Image from "next/image";
 
 export interface AuthLayoutProps {
@@ -13,7 +13,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
   return (
     <div className="flex flex-row gap-x-[20px] p-5 h-screen">
       <div className="basis-[45%] h-full rounded-3xl bg-white p-[40px] flex flex-col gap-y-[30px] min-w-[370px]">
-        <Image src={Logo} alt="layout-logo" />
+        <LogoIcon className="w-[169px] h-[56px]" />
         {children}
       </div>
       <div className="basis-[55%]">
