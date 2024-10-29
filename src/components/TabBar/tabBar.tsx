@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import * as React from "react";
@@ -22,7 +23,7 @@ export interface TabValueProps {
   name: string;
   value: React.ReactNode;
   icon: React.ReactNode;
-  component: React.ReactNode;
+  component?: React.ReactNode;
 }
 
 function CustomTabPanel(props: TabPanelProps) {
@@ -93,7 +94,7 @@ export const TabBar: React.FC<TabBarProps> = ({ tabOptions }) => {
     })
   );
 
-  const defaultTabOptions = [
+  const defaultTabOptions: TabValueProps[] = [
     {
       name: "menu",
       value: (

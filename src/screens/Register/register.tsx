@@ -1,12 +1,11 @@
+import React from "react";
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";
 import Link from "next/link";
-import React, { FC } from "react";
 
-export interface RegisterProps {}
 
-export const Register: FC<RegisterProps> = () => {
+export const Register= () => {
   return (
     <div>
       <Typography className="font-cormorant text-4xl font-bold">

@@ -1,11 +1,10 @@
 /* eslint-disable max-lines */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AxisValueFormatterContext } from "@mui/x-charts/internals";
+// import { AxisValueFormatterContext } from "@mui/x-charts/internals";
 
 import dayjs from "dayjs";
 import { formatAmount } from "./formatNumber";
-import { DateProps, DropdownOption, GetModalHeightParam } from "./interfaces";
-
+import { DateProps, GetModalHeightParam } from "./interfaces";
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
