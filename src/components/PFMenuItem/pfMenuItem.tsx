@@ -1,6 +1,5 @@
-// eslint-disable-next-line simple-import-sort/imports
-import classNames from 'classnames';
 import React from 'react';
+import classNames from 'classnames';
 
 import { ListItem, ListItemButton, ListItemProps } from '@mui/material';
 
