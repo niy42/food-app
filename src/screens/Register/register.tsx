@@ -3,6 +3,7 @@ import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";
 import Link from "next/link";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 export const Register = () => {
   return (
@@ -18,8 +19,16 @@ export const Register = () => {
           className="rounded-full"
           placeholder="Company email address"
         />
-        <PFTextField className="rounded-full" placeholder="Enter password" />
-        <PFTextField className="rounded-full" placeholder="confirm password" />
+        <PFTextField
+          className="rounded-full"
+          placeholder="Enter password"
+          type="password"
+        />
+        <PFTextField
+          className="rounded-full"
+          placeholder="Confirm password"
+          type="password"
+        />
         <PFButton className="mt-2 w-full">Create account</PFButton>
       </form>
       <div className="flex flex-row gap-x-2 w-full mt-5">
@@ -29,7 +38,7 @@ export const Register = () => {
       </div>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         Already have an account?{" "}
-        <Link href="#" className="font-bold text-warning">
+        <Link href={AuthRoutes.login} className="font-bold text-warning">
           Login
         </Link>
       </Typography>

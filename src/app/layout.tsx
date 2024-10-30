@@ -5,12 +5,12 @@ import "../styles/globals.css";
 const cormorantGaramond = localFont({
   src: "./fonts/CormorantGaramond-Regular.ttf",
   variable: "--cormorant-garamond",
-  weight: "100 900",
+  weight: "400",
 });
 const jostVariable = localFont({
   src: "./fonts/Jost-VariableFont_wght.ttf",
   variable: "--jost-variable-mono",
-  weight: "100 900",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
