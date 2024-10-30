@@ -15,8 +15,8 @@ export function getDialogRenderPosition({
     horizontal?: number;
   };
   alignDialog?: {
-    vertical?: 'top' | 'bottom' | 'center' | 'screen';
-    horizontal?: 'left' | 'right' | 'center' | 'screen';
+    vertical?: "top" | "bottom" | "center" | "screen";
+    horizontal?: "left" | "right" | "center" | "screen";
   };
   event:
     | React.MouseEvent<HTMLButtonElement, MouseEvent>
@@ -25,8 +25,8 @@ export function getDialogRenderPosition({
   const { vertical: offsetVertical = 8, horizontal: offsetHorizontal = 4.1 } =
     dialogOffset;
   const {
-    vertical: alignVertical = 'bottom',
-    horizontal: alignHorizontal = 'center',
+    vertical: alignVertical = "bottom",
+    horizontal: alignHorizontal = "center",
   } = alignDialog;
 
   const rect = event.currentTarget.getBoundingClientRect();
@@ -79,7 +79,7 @@ export function getDropdownHeight<T extends DropdownValue>(
   options: DropdownOptionProps<T>,
   hasSearch?: boolean,
   maxHeight?: number,
-  title?: string,
+  title?: string
 ) {
   if (maxHeight) return maxHeight;
 

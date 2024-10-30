@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { ChangeEvent, forwardRef, ReactNode, useState } from 'react';
-import CancelIcon from '@mui/icons-material/Cancel';
+import { ChangeEvent, forwardRef, ReactNode, useState } from "react";
+import CancelIcon from "@mui/icons-material/Cancel";
 import {
   BaseTextFieldProps,
   CircularProgress,
@@ -10,18 +10,18 @@ import {
   IconButton,
   InputAdornment,
   TextField as MUITextField,
-} from '@mui/material';
+} from "@mui/material";
 
-import EyeHideIcon from '../../assets/svg/eyeHide.svg';
-import EyeShowIcon from '../../assets/svg/eyeShow.svg';
-import SearchIcon from '../../assets/svg/searchIcon.svg';
-import CheckCircleIcon from '../../assets/svg/successCheckIcon.svg';
+import EyeHideIcon from "../../assets/svg/eyeHide.svg";
+import EyeShowIcon from "../../assets/svg/eyeShow.svg";
+import SearchIcon from "../../assets/svg/searchIcon.svg";
+import CheckCircleIcon from "../../assets/svg/successCheckIcon.svg";
 
-import classNames from 'classnames';
+import classNames from "classnames";
 
 export interface PFTextFieldProps extends BaseTextFieldProps {
   onChange?: (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => void;
   errorText?: string;
   startIcon?: ReactNode;
@@ -39,7 +39,7 @@ export interface PFTextFieldProps extends BaseTextFieldProps {
   inputClasses?: string;
   min?: number;
   max?: number;
-  startAdornmentComponent?: ReactNode; 
+  startAdornmentComponent?: ReactNode;
 }
 
 export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
@@ -64,18 +64,18 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
       errorTextClassName,
       min,
       max,
-      variant = 'outlined',
-      startAdornmentComponent, 
+      variant = "outlined",
+      startAdornmentComponent,
       ...props
     },
-    ref,
+    ref
   ) => {
     const [showPassword, setShowPassword] = useState(false);
 
     const handleClickShowPassword = () => setShowPassword((show) => !show);
 
     function endItem() {
-      if (type === 'password')
+      if (type === "password")
         return (
           <IconButton
             aria-label="toggle password visibility"
@@ -85,17 +85,11 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
           </IconButton>
         );
       if (isLoading)
-        return (
-          <CircularProgress
-            size={18}
-            thickness={8}
-            disableShrink
-          />
-        );
+        return <CircularProgress size={18} thickness={8} disableShrink />;
       if (isSuccess) return <CheckCircleIcon className="successIcon" />;
       if (isError) return <CancelIcon className="dangerIcon" />;
 
-      return endIcon || '';
+      return endIcon || "";
     }
 
     return (
@@ -106,8 +100,8 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
         {labelOnTop && (
           <label
             className={classNames(
-              'bd-text-field-label !font-[350]',
-              labelClassName,
+              "bd-text-field-label !font-[350]",
+              labelClassName
             )}
           >
             {label}
@@ -117,13 +111,13 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
           ref={ref}
           placeholder={placeholder}
           className={classNames(
-            '!text-dark',
-            { 'bd-text-field': !isSearch },
-            className,
+            "!text-dark",
+            { "bd-text-field": !isSearch },
+            className
           )}
           label={!labelOnTop ? label : undefined}
           variant={variant}
-          type={showPassword ? 'text' : type}
+          type={showPassword ? "text" : type}
           InputLabelProps={{ ...props.InputLabelProps }}
           InputProps={{
             startAdornment: startAdornmentComponent ? (
@@ -142,22 +136,22 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
             ),
             classes: {
               notchedOutline: classNames({
-                '!border-none': isSearch,
+                "!border-none": isSearch,
               }),
             },
             className: classNames(
-              ' !text-dark',
+              " !text-dark",
               {
-                '!rounded-full': isRounded,
-                '!h-[52px]': !isSearch,
-                'bg-white !rounded-full !h-[46px]': isSearch,
+                "!rounded-full": isRounded,
+                "!h-[52px]": !isSearch,
+                "bg-white !rounded-full !h-[46px]": isSearch,
               },
-              inputClasses,
+              inputClasses
             ),
             inputProps: {
               className: isSearch
-                ? '!placeholder-dark !placeholder:font-light'
-                : '',
+                ? "!placeholder-dark !placeholder:font-light"
+                : "",
               ...props.inputProps,
               min,
               max,
@@ -168,14 +162,14 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
         />
         {errorText && (
           <FormHelperText
-            className={classNames('relative -left-3', errorTextClassName)}
+            className={classNames("relative -left-3", errorTextClassName)}
           >
             {errorText}
           </FormHelperText>
         )}
       </FormControl>
     );
-  },
+  }
 );
 
-PFTextField.displayName = 'TextField';
+PFTextField.displayName = "TextField";
