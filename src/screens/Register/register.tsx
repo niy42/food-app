@@ -1,11 +1,15 @@
+'use client'
+
 import React from "react";
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";
 import Link from "next/link";
 import { AuthRoutes } from "@/routes/auth.routes";
+import usePush from "@/utils/usePush";
 
 export const Register = () => {
+  const {handleNavigation} = usePush()
   return (
     <div>
       <Typography className="font-cormorant text-4xl font-bold">
@@ -29,12 +33,14 @@ export const Register = () => {
           placeholder="Confirm password"
           type="password"
         />
-        <PFButton className="mt-2 w-full">Create account</PFButton>
+        <PFButton className="mt-2 w-full" onClick={() => handleNavigation(AuthRoutes.verifyEmail)}>
+          Create account
+        </PFButton>
       </form>
       <div className="flex flex-row gap-x-2 w-full mt-5">
-        <span className="border-t border-solid border-badgeBg flex-1 mt-[4%]"></span>
+        <span className="border-t border-solid border-badgeBg flex-1 mt-[2%]"></span>
         <Typography className="text-textColorGray500">OR</Typography>
-        <span className="border-t border-solid border-badgeBg flex-1 mt-[4%]"></span>
+        <span className="border-t border-solid border-badgeBg flex-1 mt-[2%]"></span>
       </div>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         Already have an account?{" "}

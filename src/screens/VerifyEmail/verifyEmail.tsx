@@ -2,13 +2,16 @@ import { PFButton } from "@/components/PFButton";
 import { PFCountDown } from "@/components/PFCountDown";
 import { PFOtpInput } from "@/components/PFOtpInput";
 import { Typography } from "@mui/material";
-import KeyboardBackspaceIcon from '@mui/icons-material/KeyboardBackspace';
+import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import React from "react";
 import { AuthRoutes } from "@/routes/auth.routes";
+import usePush from "@/utils/usePush";
 
 export const VerifyEmail = () => {
+  const { handleNavigation } = usePush();
   const userEmail = "drew@mail.com";
+
   return (
     <div>
       <Typography className="font-cormorant text-4xl font-bold">
@@ -26,7 +29,12 @@ export const VerifyEmail = () => {
           resendClassName="text-right text-orange  font-jost"
           countdownText="left"
         />
-        <PFButton className="mt-2 w-full">Continue</PFButton>
+        <PFButton
+          className="mt-2 w-full"
+          onClick={() => handleNavigation(AuthRoutes.profileSetup)}
+        >
+          Continue
+        </PFButton>
       </form>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link
