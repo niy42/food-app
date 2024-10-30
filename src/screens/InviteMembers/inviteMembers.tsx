@@ -17,7 +17,7 @@ export const InviteMembers = () => {
       <Box className="mt-14">
         <form className="mt-8 flex flex-col gap-y-4">
           <PFTextArea className="mb-10"  placeholder={`Enter team member emails and separate by pressing ‘Enter key’`} minRows={4} />
-          <PFButton className="mt-2 w-full">Continue</PFButton>
+          <PFButton className="mt-2 w-full text-base font-jost font-semibold">Continue</PFButton>
         </form>
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-5">

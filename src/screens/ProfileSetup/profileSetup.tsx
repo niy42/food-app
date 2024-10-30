@@ -56,7 +56,7 @@ export const ProfileSetup = () => {
           placeholder="Company phone number"
           startAdornmentComponent={<CustomCountryCodeDropdown />}
         />
-        <PFButton className="mt-2 w-full">Continue</PFButton>
+        <PFButton className="mt-2 w-full text-base font-jost font-semibold">Continue</PFButton>
       </form>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link

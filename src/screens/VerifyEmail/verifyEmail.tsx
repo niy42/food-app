@@ -10,7 +10,7 @@ export const VerifyEmail = () => {
   const userEmail = "drew@mail.com";
   return (
     <div>
-      <Typography className="font-cormorant text-4xl font-bold">
+      <Typography className="font-cormorant text-4xl font-bold mb-4">
         Verify Email
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">
@@ -20,7 +20,7 @@ export const VerifyEmail = () => {
       <form className="mt-8 flex flex-col gap-y-4">
         <PFOtpInput/>
         <PFCountDown duration={60} countDownClassName="text-left" resendClassName="text-right text-orange  font-jost" countdownText="left"/>
-        <PFButton className="mt-2 w-full">Continue</PFButton>
+        <PFButton className="mt-2 w-full text-base font-jost font-semibold">Continue</PFButton>
       </form>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link href="#" className="font-bold text-textColor flex gap-2 items-center">
