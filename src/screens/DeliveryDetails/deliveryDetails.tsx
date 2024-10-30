@@ -1,0 +1,109 @@
+import { PFDropdown } from "@/components/PFDropdown";
+import {
+  PFTextField,
+  PFTextFieldProps,
+} from "@/components/PFTextField/pfTextField";
+import { FormControlLabel, FormGroup, Typography } from "@mui/material";
+import React from "react";
+import Checkbox from "@mui/material/Checkbox";
+import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
+import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
+import Link from "next/link";
+import { PFButton } from "@/components/PFButton";
+import { AuthRoutes } from "@/routes/auth.routes";
+
+const DeliveryDetails = () => {
+  const stateOptions = [
+    {
+      name: "Kaduna",
+      value: "Kaduna",
+    },
+  ];
+
+  const countryOptions = [
+    {
+      name: "Nigeria",
+      value: "Nigeria",
+    },
+  ];
+
+  const textFieldProps: PFTextFieldProps = {
+    inputClasses: "!h-11",
+  };
+
+  return (
+    <div className="flex flex-col gap-y-3 h-[calc(100vh-160px)] overflow-y-auto">
+      <div className="flex flex-col gap-y-2">
+        <Typography className="text-4xl font-bold font-cormorant">
+          Delivery details
+        </Typography>
+        <Typography className="text-sm font-medium text-textColorGray500">
+          Setup your delivery details
+        </Typography>
+      </div>
+      <div className="flex flex-col gap-y-3">
+        <PFTextField />
+        <div className="flex flex-row gap-x-4">
+          <PFDropdown
+            options={stateOptions}
+            isForm
+            textFieldProps={textFieldProps}
+          />
+          <PFDropdown
+            options={countryOptions}
+            isForm
+            textFieldProps={textFieldProps}
+          />
+        </div>
+      </div>
+      <div className="flex flex-col gap-y-3">
+        <div>
+          <Typography className="font-semibold">Delivery frequency</Typography>
+          <FormGroup className="flex flex-col !h-[150px] flex-wrap">
+            {DAYS_OF_WEEK.map((item, index) => (
+              <FormControlLabel
+                key={item}
+                className="width-[47%]"
+                control={<Checkbox defaultChecked={index === 0} size="small" />}
+                label={item}
+                sx={{
+                  height: "30px",
+                  "& .MuiSvgIcon-root": { fontSize: 14 },
+                }}
+              />
+            ))}
+          </FormGroup>
+        </div>
+        <div>
+          <Typography className="font-semibold">Delivery window</Typography>
+          <FormGroup className="flex flex-col !h-[100px] flex-wrap">
+            {TIME_PERIODS.map((item, index) => (
+              <FormControlLabel
+                key={item}
+                className="width-[47%]"
+                control={<Checkbox defaultChecked={index === 0} size="small" />}
+                label={item}
+                sx={{
+                  height: "30px",
+                  "& .MuiSvgIcon-root": { fontSize: 14 },
+                }}
+              />
+            ))}
+          </FormGroup>
+        </div>
+      </div>
+      <PFButton className="mt-4">Proceed to Dashboard</PFButton>
+      <div className="flex flex-row items-center justify-between text-sm mt-4">
+        <Link
+          href={AuthRoutes.createPantry}
+          className="flex flex-row items-center justify-center"
+        >
+          <KeyboardBackspaceIcon className="mr-2" />
+          Back
+        </Link>
+      </div>
+    </div>
+  );
+};
+
+export default DeliveryDetails;
