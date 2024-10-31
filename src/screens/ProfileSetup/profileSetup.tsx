@@ -1,3 +1,5 @@
+"use client";
+
 import { PFButton } from "@/components/PFButton";
 import CompanyLogoIcon from "@/assets/svg/companyLogo.svg";
 import { Box, Typography } from "@mui/material";
@@ -6,6 +8,8 @@ import Link from "next/link";
 import React from "react";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Select, MenuItem } from "@mui/material";
+import { usePush } from "@/utils/usePush";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 const CustomCountryCodeDropdown = () => (
   <Select
@@ -21,9 +25,11 @@ const CustomCountryCodeDropdown = () => (
 );
 
 export const ProfileSetup = () => {
+  const { handleNavigation } = usePush();
+
   return (
     <div>
-      <Typography className="font-cormorant text-4xl font-bold">
+      <Typography className="!font-cormorant text-4xl font-bold">
         Profile setup
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">
@@ -56,7 +62,12 @@ export const ProfileSetup = () => {
           placeholder="Company phone number"
           startAdornmentComponent={<CustomCountryCodeDropdown />}
         />
-        <PFButton className="mt-2 w-full">Continue</PFButton>
+        <PFButton
+          className="mt-2 w-full"
+          onClick={() => handleNavigation(AuthRoutes.inviteMembers)}
+        >
+          Continue
+        </PFButton>
       </form>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link

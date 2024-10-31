@@ -10,7 +10,7 @@ const PaymentMethod = () => {
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-col gap-y-2">
-        <Typography className="text-4xl font-bold font-cormorant">
+        <Typography className="text-4xl font-bold !font-cormorant">
           Payment method
         </Typography>
         <Typography className="text-sm text-textColorGray500 font-medium">
@@ -23,7 +23,7 @@ const PaymentMethod = () => {
           menuItemClassName="flex flex-row items-start gap-x-4 h-full border border-solid border-otpBorder rounded-lg"
           startItem={
             <div className="flex flex-col gap-y-2">
-              <Typography className="text-2xl font-bold font-cormorant">
+              <Typography className="text-2xl font-bold !font-cormorant">
                 Pay now
               </Typography>
               <Typography className="text-sm text-textColorGray500 font-medium">
@@ -42,7 +42,7 @@ const PaymentMethod = () => {
           menuItemClassName="flex flex-row items-start gap-x-4 h-full border border-solid border-otpBorder rounded-lg"
           startItem={
             <div className="flex flex-col gap-y-2">
-              <Typography className="text-2xl font-bold font-cormorant">
+              <Typography className="text-2xl font-bold !font-cormorant">
                 Buy now, Pay Later
               </Typography>
               <Typography className="text-sm text-textColorGray500 font-medium">

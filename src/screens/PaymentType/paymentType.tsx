@@ -1,3 +1,5 @@
+"use client";
+
 import { PFButton } from "@/components/PFButton";
 import { Box, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
@@ -5,11 +7,15 @@ import Link from "next/link";
 import React from "react";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import Radio from "@mui/material/Radio";
+import { usePush } from "@/utils/usePush";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 export const PaymentType = () => {
+  const { handleNavigation } = usePush();
+
   return (
     <div>
-      <Typography className="font-cormorant text-4xl font-bold mb-4">
+      <Typography className="!font-cormorant text-4xl font-bold mb-4">
         Payment type
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">
@@ -51,7 +57,12 @@ export const PaymentType = () => {
               endClassName="self-start"
             />
           </Box>
-          <PFButton className="mt-2 w-full">Continue</PFButton>
+          <PFButton
+            className="mt-2 w-full"
+            onClick={() => handleNavigation(AuthRoutes.createPantry)}
+          >
+            Continue
+          </PFButton>
         </form>
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-5">

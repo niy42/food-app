@@ -34,7 +34,7 @@ const CreatePantry = () => {
     <div className="flex flex-col gap-y-4">
       <div className="flex flex-row items-start justify-between">
         <div className="flex flex-col items-start basis-[55%] gap-y-2">
-          <Typography className="font-cormorant font-bold text-4xl">
+          <Typography className="!font-cormorant font-bold text-4xl">
             Create pantry
           </Typography>
           <Typography className="text-textColorGray500 text-sm font-medium">

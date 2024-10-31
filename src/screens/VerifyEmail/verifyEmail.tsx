@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { PFButton } from "@/components/PFButton";
 import { PFCountDown } from "@/components/PFCountDown";
@@ -16,7 +16,7 @@ export const VerifyEmail = () => {
 
   return (
     <div>
-      <Typography className="font-cormorant text-4xl font-bold">
+      <Typography className="!font-cormorant text-4xl font-bold">
         Verify Email
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">
