@@ -1,3 +1,5 @@
+"use client"
+
 import { PFButton } from "@/components/PFButton";
 import { PFCountDown } from "@/components/PFCountDown";
 import { PFOtpInput } from "@/components/PFOtpInput";
@@ -6,7 +8,7 @@ import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import React from "react";
 import { AuthRoutes } from "@/routes/auth.routes";
-import usePush from "@/utils/usePush";
+import { usePush } from "@/utils/usePush";
 
 export const VerifyEmail = () => {
   const { handleNavigation } = usePush();

@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import React from "react";
 import { PFButton } from "@/components/PFButton";
@@ -6,10 +6,10 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";
 import Link from "next/link";
 import { AuthRoutes } from "@/routes/auth.routes";
-import usePush from "@/utils/usePush";
+import { usePush } from "@/utils/usePush";
 
 export const Register = () => {
-  const {handleNavigation} = usePush()
+  const { handleNavigation } = usePush();
   return (
     <div>
       <Typography className="font-cormorant text-4xl font-bold">
@@ -33,7 +33,10 @@ export const Register = () => {
           placeholder="Confirm password"
           type="password"
         />
-        <PFButton className="mt-2 w-full" onClick={() => handleNavigation(AuthRoutes.verifyEmail)}>
+        <PFButton
+          className="mt-2 w-full"
+          onClick={() => handleNavigation(AuthRoutes.verifyEmail)}
+        >
           Create account
         </PFButton>
       </form>
