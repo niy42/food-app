@@ -1,3 +1,5 @@
+"use client"
+
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";

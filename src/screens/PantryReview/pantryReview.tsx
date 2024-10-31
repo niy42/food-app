@@ -1,3 +1,5 @@
+"use client"
+
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
 import React from "react";
