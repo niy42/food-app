@@ -1,13 +1,22 @@
+"use client";
+
+import { FC } from "react";
 import { Box, CardActionArea, Typography } from "@mui/material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import styles from "./pfMediaDetailsCard.module.css";
 import AddIcon from "@mui/icons-material/Add";
 
-export const PFMealDetailsCard = () => {
+export interface PFMealDetailsCardProps {
+  containerClassName?: string;
+}
+
+export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
+  containerClassName,
+}) => {
   return (
     <Card
-      className={`rounded-2xl relative text-white ${styles.bg_IMG} `}
+      className={`rounded-2xl relative text-white ${styles.bg_IMG} ${containerClassName}`}
       sx={{ maxWidth: 360, height: 400 }}
     >
       <CardContent className="absolute h-full w-full">
