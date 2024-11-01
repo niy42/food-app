@@ -1,7 +1,8 @@
-"use client";
+"use client"
+
 import { useRouter } from "next/navigation";
 
-const usePush = () => {
+export const usePush = () => {
   const router = useRouter();
 
   const handleNavigation = (data: string) => {
@@ -12,5 +13,3 @@ const usePush = () => {
     handleNavigation,
   };
 };
-
-export default usePush;

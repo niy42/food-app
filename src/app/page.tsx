@@ -14,7 +14,6 @@ import { PFOtpInput } from "@/components/PFOtpInput";
 import { PFTable } from "@/components/PFTable";
 import { PFTextArea } from "@/components/PFTextArea/pfTextArea";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { TabBar } from "@/components/TabBar";
 
 export default function Home() {
   const dropdownOptions = [
@@ -54,7 +53,6 @@ export default function Home() {
       <PFDateRangePicker/>
       <PFAvatarVisual imageLink="https://s3-alpha-sig.figma.com/img/a8a0/e911/b0cba334ad370adc3ee52eb96cd08d84?Expires=1730678400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=pp50KtUilrjQy8LzscyFg57mjWyS4GwnU4ez9SPiwxAAvzsIJd1lSLssCsjK2wl8EIgEZLMLC7eBKEUC0NgPDk1wkWzXI8CCk2rdRPtSM1qIyftX5MzPwM4NVtyqXg9ZXyxqJi6BWo8Sl~3PzMLlzcH6~Y-ndx7UBuxseQjzhZicxnbzciKJ7leBwMhmhe8Ilr5CMUhF6NhbvQncwZPcfm62ZPi1UW52mESO7HGPBF52rl6s3ANDspw16X3iZ9p9jjsbN~NHeRJ5N2R6wCzl1GtXosMC6RkScw3p8iVX5LqMf0JIC3ubQg2Cc2qTQZGYJ6nbHjCLyvSILH4VSuYdKA__" size={60} className="rounded-full"/>
         <MultipleSelectInput />
-        <TabBar />
       </div>
     </div>
   );

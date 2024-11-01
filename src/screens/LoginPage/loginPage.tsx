@@ -1,3 +1,5 @@
+"use client";
+
 import { Typography } from "@mui/material";
 import Link from "next/link";
 import { PFButton } from "@/components/PFButton";
@@ -8,7 +10,7 @@ const LoginPage = () => {
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-col gap-y-2">
-        <Typography className="font-bold text-4xl font-cormorant">
+        <Typography className="font-bold text-4xl !font-cormorant">
           Welcome back!
         </Typography>
         <Typography className="font-medium text-sm text-textColorGray500">
@@ -18,7 +20,10 @@ const LoginPage = () => {
       <div className="flex flex-col gap-y-2 mt-3">
         <PFTextField placeholder="Company email address" />
         <PFTextField placeholder="Enter password" type="password" />
-        <Link href="#" className="w-full text-right text-warning font-bold">
+        <Link
+          href={AuthRoutes.resetPassword}
+          className="w-full text-right text-warning font-bold"
+        >
           Forgot password?
         </Link>
         <PFButton className="w-full font-semibold">Login</PFButton>

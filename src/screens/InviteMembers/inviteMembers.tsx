@@ -1,14 +1,20 @@
+"use client";
+
 import { PFButton } from "@/components/PFButton";
 import { Box, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import React from "react";
 import { PFTextArea } from "@/components/PFTextArea/pfTextArea";
+import { usePush } from "@/utils/usePush";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 export const InviteMembers = () => {
+  const { handleNavigation } = usePush();
+
   return (
     <div>
-      <Typography className="font-cormorant text-4xl font-bold">
+      <Typography className="!font-cormorant text-4xl font-bold">
         Invite team members
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">
@@ -16,8 +22,17 @@ export const InviteMembers = () => {
       </Typography>
       <Box className="mt-14">
         <form className="mt-8 flex flex-col gap-y-4">
-          <PFTextArea className="mb-10"  placeholder={`Enter team member emails and separate by pressing ‘Enter key’`} minRows={4} />
-          <PFButton className="mt-2 w-full text-base font-jost font-semibold">Continue</PFButton>
+          <PFTextArea
+            className="mb-10"
+            placeholder={`Enter team member emails and separate by pressing ‘Enter key’`}
+            minRows={4}
+          />
+          <PFButton
+            className="mt-2 w-full"
+            onClick={() => handleNavigation(AuthRoutes.paymentType)}
+          >
+            Continue
+          </PFButton>
         </form>
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-5">

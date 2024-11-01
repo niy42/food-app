@@ -9,8 +9,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #F2EBFF;
+    --background: #f2ebff;
     --foreground: #2e0352;
+    font-family: var(--jost-variable-mono);
   }
 }
 
@@ -20,8 +21,21 @@ body {
   font-family: var(--jost-variable-mono);
 }
 
+.MuiTypography-root {
+  font-family: inherit;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }

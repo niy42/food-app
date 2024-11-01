@@ -67,7 +67,7 @@ export const PaymentType = () => {
 
   return (
     <div>
-      <Typography className="font-cormorant text-4xl font-bold mb-4">
+      <Typography className="!font-cormorant text-4xl font-bold mb-4">
         Payment type
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">

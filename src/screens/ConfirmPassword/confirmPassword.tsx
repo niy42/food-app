@@ -10,7 +10,7 @@ const ConfirmPassword = () => {
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-col gap-y-3">
-        <Typography className="text-4xl font-cormorant font-bold">
+        <Typography className="text-4xl !font-cormorant font-bold">
           Confirm password
         </Typography>
         <Typography className="text-sm font-medium text-textColorGray500">

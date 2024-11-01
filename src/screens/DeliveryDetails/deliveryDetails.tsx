@@ -34,7 +34,7 @@ const DeliveryDetails = () => {
   return (
     <div className="flex flex-col gap-y-3 h-[calc(100vh-160px)] overflow-y-auto">
       <div className="flex flex-col gap-y-2">
-        <Typography className="text-4xl font-bold font-cormorant">
+        <Typography className="text-4xl font-bold !font-cormorant">
           Delivery details
         </Typography>
         <Typography className="text-sm font-medium text-textColorGray500">

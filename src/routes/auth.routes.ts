@@ -8,4 +8,7 @@ export enum AuthRoutes {
   resetPassword = `${AuthRoutes.root}/reset-password`,
   confirmPassword = `${AuthRoutes.root}/confirm-password`,
   profileSetup = `${AuthRoutes.root}/profile-setup`,
+  inviteMembers = `${AuthRoutes.root}/invite-members`,
+  paymentType = `${AuthRoutes.root}/payment-type`,
+  deliveryDetails = `${AuthRoutes.root}/delivery-details`,
 }
