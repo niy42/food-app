@@ -1,9 +1,6 @@
-import ResetPassword from "@/screens/ResetPassword/resetPassword";
+import { ResetPassword } from "@/screens/ResetPassword";
+import React from "react";
 
-const Page = () => {
-  return (
-    <ResetPassword />
-  )
+export default function ResetPasswordPage() {
+  return <ResetPassword />;
 }
-
-export default Page;

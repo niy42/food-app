@@ -1,9 +1,9 @@
 "use client"
 
 import { PFButton } from "@/components/PFButton";
-import { PFTextField } from "@/components/PFTextField/pfTextField";
+import { PFCountDown } from "@/components/PFCountDown";
+import { PFOtpInput } from "@/components/PFOtpInput";
 import { Typography } from "@mui/material";
-import React from "react";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { AuthRoutes } from "@/routes/auth.routes";
@@ -43,5 +43,3 @@ const ResetPassword = () => {
     </div>
   );
 };
-
-export default ResetPassword;

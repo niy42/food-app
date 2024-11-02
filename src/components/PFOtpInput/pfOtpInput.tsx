@@ -52,7 +52,7 @@ export const PFOtpInput: FC<OtpInputProps> = ({
       )}
       <div
         className={classNames(
-          "relative flex w-full flex-row justify-center gap-x-2",
+          "relative flex w-full flex-row justify-start gap-x-2",
           contentClassName
         )}
       >
