@@ -5,7 +5,7 @@
 :root {
   --background: #f2ebff;
   --foreground: #2e0352;
-  font-family: "Jost" !important;
+  font-family: "Jost";
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,7 +25,7 @@ body {
 *,
 p,
 .MuiTypography-root {
-  font-family: "Jost" !important;
+  font-family: "Jost";
 }
 
 .MuiTypography-root{
