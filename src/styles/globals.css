@@ -52,18 +52,21 @@ p,
   scrollbar-width: none; /* Firefox */
 }
 
-@font-face {
-  font-family: "Jost";
-  font-weight: normal;
-  font-style: normal;
-  src: url("../assets/fonts/Jost/Jost-Regular.ttf");
-}
+@layer base {
+  @font-face {
+    font-family: "Jost";
+    font-weight: normal;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-Regular.ttf");
+  }
+  
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: normal;
+    font-style: normal;
+    src: url("../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf");
+  }
 
-@font-face {
-  font-family: "Cormorant";
-  font-weight: normal;
-  font-style: normal;
-  src: url("../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf");
 }
 
 /* @font-face {
