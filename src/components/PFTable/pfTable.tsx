@@ -1,9 +1,9 @@
 /* eslint-disable max-lines */
-'use client';
+"use client";
 
-import React, { ReactNode, useCallback, useState } from 'react';
+import React, { ReactNode, useCallback, useState } from "react";
 
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
   Box,
   CircularProgress,
@@ -22,16 +22,15 @@ import {
   TableRow,
   ThemeProvider,
   Typography,
-} from '@mui/material';
+} from "@mui/material";
 import {
   InfiniteData,
   InfiniteQueryObserverResult,
-} from '@tanstack/react-query';
+} from "@tanstack/react-query";
 
-import classNames from 'classnames';
+import classNames from "classnames";
 
-import { ITEMS_PER_PAGE } from '../../constants';
-
+import { ITEMS_PER_PAGE } from "../../constants";
 
 type TableData = ReactNode | Record<string, ReactNode>;
 interface TableProps {
@@ -70,7 +69,7 @@ interface TableProps {
 }
 
 const tableTheme = createTheme({
-  palette: { primary: { main: '#003df6' } },
+  palette: { primary: { main: "#003df6" } },
 });
 
 export const PFTable: React.FC<TableProps> = ({
@@ -106,7 +105,7 @@ export const PFTable: React.FC<TableProps> = ({
   const [currentPage, setPage] = React.useState(initPage);
   const [selectedRow, setSelectedRow] = useState<number>(-1);
   const [rowsPerPage, setRowsPerPage] = useState(
-    initRowsPagePage || rowsPerPageList?.[0],
+    initRowsPagePage || rowsPerPageList?.[0]
   );
 
   const handlePageChange = useCallback(
@@ -119,7 +118,7 @@ export const PFTable: React.FC<TableProps> = ({
       setPage(page - 1);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [currentPage, hasMore, onLoadMore],
+    [currentPage, hasMore, onLoadMore]
   );
 
   const handlerRowClick = (row: TableData, index: number) => {
@@ -143,16 +142,16 @@ export const PFTable: React.FC<TableProps> = ({
   const renderPaginationItem = (item: PaginationRenderItemParams) => (
     <PaginationItem
       slots={{
-        previous: () => 'Previous',
-        next: () => 'Next',
+        previous: () => "Previous",
+        next: () => "Next",
       }}
       {...item}
-      className={classNames('!rounded-0 !border-0 !border-none !h-10', {
-        '!bg-skyblue text-dark !rounded-l-lg !w-20': item.type === 'previous',
-        '!bg-skyblue !text-dark rounded-r-lg !w-16': item.type === 'next',
-        '!bg-primary-main !text-white  !w-10': item.selected,
-        '!bg-skyblue text-dark  !w-10':
-          item.type !== 'previous' && item.type !== 'next' && !item.selected,
+      className={classNames("!rounded-0 !border-0 !border-none !h-10", {
+        "!bg-skyblue text-dark !rounded-l-lg !w-20": item.type === "previous",
+        "!bg-skyblue !text-dark rounded-r-lg !w-16": item.type === "next",
+        "!bg-primary-main !text-white  !w-10": item.selected,
+        "!bg-skyblue text-dark  !w-10":
+          item.type !== "previous" && item.type !== "next" && !item.selected,
       })}
     />
   );
@@ -171,26 +170,26 @@ export const PFTable: React.FC<TableProps> = ({
         <TableRow
           onClick={() => handlerRowClick(cellsMap, rowIndex)}
           className={classNames(
-            'bg-white rounded-lg hover:bg-white-offset01 cursor-pointer',
+            "bg-white rounded-lg hover:bg-white-offset01 cursor-pointer",
             {
-              'h-20': !isCondense,
-              '!border-2 border-black':
+              "h-20": !isCondense,
+              "!border-2 border-black":
                 selectableRows && selectedRow === rowIndex,
             },
-            bodyRowClassName,
+            bodyRowClassName
           )}
         >
           {cells.map((value, i) => (
             <TableCell
               key={i}
               className={classNames(
-                '!border-0 !text-base  !text-dark !font-[350] !py-0',
+                "!border-0 !text-base  !text-dark !font-[350] !py-0",
                 {
-                  'rounded-l-2xl ': i === 0 && !isCondense && !isCollapse,
-                  'rounded-r-2xl':
+                  "rounded-l-2xl ": i === 0 && !isCondense && !isCollapse,
+                  "rounded-r-2xl":
                     i === headers.length - 1 && !isCondense && !isCollapse,
                 },
-                bodyCellClassName,
+                bodyCellClassName
               )}
             >
               {value}
@@ -214,49 +213,46 @@ export const PFTable: React.FC<TableProps> = ({
     <ThemeProvider theme={tableTheme}>
       <Box
         className={classNames(
-          'table-wrapper relative items-center flex flex-col',
-          className,
+          "table-wrapper relative items-center flex flex-col",
+          className
         )}
       >
         {isFetching && !!rows.length && (
           <Box className="absolute flex items-center justify-center rounded-full border-grey-lighten border-4 border-solid top-14 box-border bg-grey-lighten">
-            <CircularProgress
-              thickness={4}
-              size={30}
-            />
+            <CircularProgress thickness={4} size={30} />
           </Box>
         )}
         <TableContainer
           component={Box}
-          className={classNames('shadow-none w-full', tableContainerClassName)}
+          className={classNames("shadow-none w-full", tableContainerClassName)}
         >
           <MUITable
-            className={classNames('min-w-full bg-transparent ', tableClassName)}
-            aria-label={arialLabel || 'Table'}
+            className={classNames("min-w-full bg-transparent ", tableClassName)}
+            aria-label={arialLabel || "Table"}
           >
             {!!headers.length && (
               <TableHead className="">
                 <TableRow
                   className={classNames(
-                    '!border-0 !bg-skyblue ',
-                    { 'h-20': !isCondense },
-                    headerRowClassName,
+                    "!border-0 !bg-skyblue ",
+                    { "h-20": !isCondense },
+                    headerRowClassName
                   )}
                 >
                   {headers.map((value, i) => (
                     <TableCell
                       key={i}
                       className={classNames(
-                        '!font-medium !text-dark !text-base',
+                        "!font-medium !text-dark !text-base",
                         {
-                          'rounded-tl-2xl ':
+                          "rounded-tl-2xl ":
                             i === 0 && !isCondense && !isCollapse,
-                          'rounded-tr-2xl':
+                          "rounded-tr-2xl":
                             i === headers.length - 1 &&
                             !isCondense &&
                             !isCollapse,
                         },
-                        headerCellClassName,
+                        headerCellClassName
                       )}
                     >
                       {value}
@@ -279,16 +275,16 @@ export const PFTable: React.FC<TableProps> = ({
                 <TableRow
                   key={-1}
                   className={classNames(
-                    'bg-white rounded-lg h-96',
-                    bodyRowClassName,
+                    "bg-white rounded-lg h-96",
+                    bodyRowClassName
                   )}
                 >
                   <TableCell
                     colSpan={headers.length}
                     className={classNames(
-                      '!border-0 !text-base  !text-dark !font-light !text-center',
-                      { 'rounded-2xl ': !isCondense && !isCollapse },
-                      bodyCellClassName,
+                      "!border-0 !text-base  !text-dark !font-light !text-center",
+                      { "rounded-2xl ": !isCondense && !isCollapse },
+                      bodyCellClassName
                     )}
                   >
                     No data to display
@@ -299,22 +295,19 @@ export const PFTable: React.FC<TableProps> = ({
                 <TableRow
                   key={-1}
                   className={classNames(
-                    'bg-white rounded-lg h-96',
-                    bodyRowClassName,
+                    "bg-white rounded-lg h-96",
+                    bodyRowClassName
                   )}
                 >
                   <TableCell
                     colSpan={headers.length}
                     className={classNames(
-                      '!border-0 !text-base  !text-dark !font-light !text-center',
-                      { 'rounded-2xl ': !isCondense && !isCollapse },
-                      bodyCellClassName,
+                      "!border-0 !text-base  !text-dark !font-light !text-center",
+                      { "rounded-2xl ": !isCondense && !isCollapse },
+                      bodyCellClassName
                     )}
                   >
-                    <CircularProgress
-                      thickness={4}
-                      size={30}
-                    />
+                    <CircularProgress thickness={4} size={30} />
                     <p>Getting data ...</p>
                   </TableCell>
                 </TableRow>
@@ -335,16 +328,16 @@ export const PFTable: React.FC<TableProps> = ({
               <TableFooter>
                 <TableRow
                   className={classNames(
-                    'bg-white rounded-lg !border-0',
+                    "bg-white rounded-lg !border-0",
                     {
-                      'h-20': !isCondense,
+                      "h-20": !isCondense,
                     },
-                    paginationRowClassName,
+                    paginationRowClassName
                   )}
                 >
                   <TableCell
-                    className={classNames('!border-0 !text-dark !font-[350]', {
-                      'rounded-l-2xl': !isCondense && !isCollapse,
+                    className={classNames("!border-0 !text-dark !font-[350]", {
+                      "rounded-l-2xl": !isCondense && !isCollapse,
                     })}
                   >
                     <Box className="flex items-center space-x-3">
@@ -358,7 +351,7 @@ export const PFTable: React.FC<TableProps> = ({
                         value={rowsPerPage}
                         onChange={(event) => {
                           const selectedRowsCount = Number(
-                            event.target.value || ITEMS_PER_PAGE,
+                            event.target.value || ITEMS_PER_PAGE
                           );
 
                           setRowsPerPage(selectedRowsCount);
@@ -393,8 +386,8 @@ export const PFTable: React.FC<TableProps> = ({
                     {getShowingInfo()}
                   </TableCell>
                   <TableCell
-                    className={classNames('!border-0 !text-dark !font-[350]', {
-                      'rounded-r-2xl': !isCondense && !isCollapse,
+                    className={classNames("!border-0 !text-dark !font-[350]", {
+                      "rounded-r-2xl": !isCondense && !isCollapse,
                     })}
                   >
                     <div className="flex justify-end">
@@ -403,9 +396,9 @@ export const PFTable: React.FC<TableProps> = ({
                         variant="outlined"
                         shape="rounded"
                         onChange={handlePageChange}
-                        classes={{ ul: 'space-x-1 ' }}
+                        classes={{ ul: "space-x-1 " }}
                         count={Math.ceil(
-                          (totalItems || tableData.length) / rowsPerPage,
+                          (totalItems || tableData.length) / rowsPerPage
                         )}
                         renderItem={renderPaginationItem}
                       />

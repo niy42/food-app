@@ -48,7 +48,7 @@ const OrderPage = () => {
         </button>
       </div>
       <div>
-        <PFTable tableData={tableData} />
+        <PFTable tableData={tableData} isCondense/>
       </div>
     </div>
   );
