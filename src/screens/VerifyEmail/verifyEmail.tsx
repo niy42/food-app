@@ -6,7 +6,7 @@ import { PFOtpInput } from "@/components/PFOtpInput";
 import { Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
-import React from "react";
+import React, { Suspense } from "react";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
 import { useVerifyEmail } from "./hooks/useVerifyEmail";
@@ -17,6 +17,8 @@ export const VerifyEmail = () => {
   const userEmail = "drew@mail.com";
 
   return (
+    <Suspense fallback={<div />}>
+
     <div>
       <Typography className="!font-cormorant text-4xl font-bold">
         {login && login === "true" ? "Reset Password" : "Verify Email"}
@@ -62,5 +64,6 @@ export const VerifyEmail = () => {
         </Link>
       </Typography>
     </div>
+    </Suspense>
   );
 };
