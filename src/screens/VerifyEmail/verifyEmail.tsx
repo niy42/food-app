@@ -9,19 +9,24 @@ import Link from "next/link";
 import React from "react";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
+import { useVerifyEmail } from "./hooks/useVerifyEmail";
 
 export const VerifyEmail = () => {
   const { handleNavigation } = usePush();
+  const { login } = useVerifyEmail();
+  console.log(login);
   const userEmail = "drew@mail.com";
 
   return (
     <div>
       <Typography className="!font-cormorant text-4xl font-bold">
-        Verify Email
+        {login && login === "true" ? "Reset Password" : "Verify Email"}
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">
-        We just sent a 6-digit OTP code to the email <br />
-        {userEmail}, enter OTP to continue{" "}
+        {login && login === "true"
+          ? "An OTP has been sent to the email you provided to reset your password. Enter OTP here"
+          : `We just sent a 6-digit OTP code to the email
+        ${userEmail}, enter OTP to continue`}
       </Typography>
       <form className="mt-8 flex flex-col gap-y-4">
         <PFOtpInput />
@@ -33,18 +38,28 @@ export const VerifyEmail = () => {
         />
         <PFButton
           className="mt-2 w-full"
-          onClick={() => handleNavigation(AuthRoutes.profileSetup)}
+          onClick={() =>
+            handleNavigation(
+              login && login === "true"
+                ? AuthRoutes.confirmPassword
+                : AuthRoutes.profileSetup
+            )
+          }
         >
-          Continue
+          {login && login === "true" ? "Proceed" : "Confirm"}
         </PFButton>
       </form>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link
-          href={AuthRoutes.signup}
+          href={
+            login && login === "true"
+              ? AuthRoutes.resetPassword
+              : AuthRoutes.signup
+          }
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-3xl" />
-          <span>Back to signup</span>
+          <span>Back {login && login === "true" ? "" : "to signup"}</span>
         </Link>
       </Typography>
     </div>

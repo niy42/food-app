@@ -1,6 +1,12 @@
 "use client"
 
-
+import { PFButton } from "@/components/PFButton";
+import { PFTextField } from "@/components/PFTextField/pfTextField";
+import { AuthRoutes } from "@/routes/auth.routes";
+import { usePush } from "@/utils/usePush";
+import { Typography } from "@mui/material";
+import Link from "next/link";
+import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 
 const ResetPassword = () => {
   const { handleNavigation } = usePush();
@@ -19,7 +25,7 @@ const ResetPassword = () => {
         <PFTextField placeholder="Company email address" />
         <PFButton
           className="w-full font-semibold"
-          onClick={() => handleNavigation(AuthRoutes.verifyEmail)}
+          onClick={() => handleNavigation(`${AuthRoutes.verifyEmail}?login=true`)}
         >
           Proceed
         </PFButton>
@@ -36,3 +42,5 @@ const ResetPassword = () => {
     </div>
   );
 };
+
+export default ResetPassword;
