@@ -72,62 +72,23 @@ const CreatePantry = () => {
         </PFBadge>
       </div>
       <div className="w-full flex flex-wrap gap-3 overflow-y-auto h-[calc(100vh-360px)]">
-        <div className="flex flex-col gap-y-2 basis-[23%]">
-          <Image src={Pantry} alt="pantry-img" />
-          <Typography className="font-medium text-sm">
-            Grilled Salmon with Roasted vegetables
-          </Typography>
-          <Typography className="font-medium text-textColorGray500">
-            5400
-          </Typography>
-        </div>
-
-        <div className="flex flex-col gap-y-2 basis-[23%]">
-          <Image
-            src={Pantry}
-            alt="pantry-img"
-            objectFit="cover"
-            objectPosition="center"
-            className="w-full h-full object-cover rounded-3xl"
-          />
-          <Typography className="font-medium text-sm">
-            Grilled Salmon with Roasted vegetables
-          </Typography>
-          <Typography className="font-medium text-textColorGray500">
-            5400
-          </Typography>
-        </div>
-        <div className="flex flex-col gap-y-2 basis-[23%]">
-          <Image src={Pantry} alt="pantry-img" />
-          <Typography className="font-medium text-sm">
-            Grilled Salmon with Roasted vegetables
-          </Typography>
-          <Typography className="font-medium text-textColorGray500">
-            5400
-          </Typography>
-        </div>
-        <div className="flex flex-col gap-y-2 basis-[23%]">
-          <Image src={Pantry} alt="pantry-img" />
-          <Typography className="font-medium text-sm">
-            Grilled Salmon with Roasted vegetables
-          </Typography>
-          <Typography className="font-medium text-textColorGray500">
-            5400
-          </Typography>
-        </div>
-        <div className="flex flex-col gap-y-2 basis-[23%]">
-          <Image src={Pantry} alt="pantry-img" />
-          <Typography className="font-medium text-sm">
-            Grilled Salmon with Roasted vegetables
-          </Typography>
-          <Typography className="font-medium text-textColorGray500">
-            5400
-          </Typography>
-        </div>
+        {Array(6)
+          .fill(null)
+          .map((_, index) => (
+            <div className="flex flex-col gap-y-2 basis-[23%]" key={index}>
+              <Image src={Pantry} alt="pantry-img" />
+              <Typography className="font-medium text-sm">
+                Grilled Salmon with Roasted vegetables
+              </Typography>
+              <Typography className="font-medium text-textColorGray500">
+                ₦ 5400
+              </Typography>
+            </div>
+          ))}
       </div>
       <div className="flex flex-row items-center justify-between text-sm">
         <Link
-          href={AuthRoutes.inviteMembers}
+          href={AuthRoutes.paymentType}
           className="flex flex-row items-center justify-center"
         >
           <KeyboardBackspaceIcon className="mr-2" />

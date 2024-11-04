@@ -98,10 +98,15 @@ const DeliveryDetails = () => {
           </FormGroup>
         </div>
       </div>
-      <PFButton className="mt-4" onClick={() => handleNavigation(DashboardRoutes.menu)}>Proceed to Dashboard</PFButton>
+      <PFButton
+        className="mt-4"
+        onClick={() => handleNavigation(DashboardRoutes.menu)}
+      >
+        Proceed to Dashboard
+      </PFButton>
       <div className="flex flex-row items-center justify-between text-sm mt-4">
         <Link
-          href={AuthRoutes.subscription}
+          href={AuthRoutes.reviewPantry}
           className="flex flex-row items-center justify-center"
         >
           <KeyboardBackspaceIcon className="mr-2" />

@@ -1,6 +1,7 @@
-import React from 'react';
+import React from "react";
 
-import { avatarGenerator } from '../../utils/avatarGenerator';
+import { avatarGenerator } from "../../utils/avatarGenerator";
+import Image from "next/image";
 
 interface PFAvatarVisualProps {
   identityString?: string;
@@ -21,11 +22,11 @@ export const PFAvatarVisual: React.FC<PFAvatarVisualProps> = ({
     imageLink ||
     imageData ||
     (identityString &&
-      avatarGenerator({ identityString: identityString || '1', size }));
+      avatarGenerator({ identityString: identityString || "1", size }));
 
   return (
     src && (
-      <img
+      <Image
         src={src}
         alt="User Avatar"
         style={{ width: size, height: size }}

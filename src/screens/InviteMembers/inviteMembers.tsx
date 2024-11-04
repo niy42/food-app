@@ -29,7 +29,7 @@ export const InviteMembers = () => {
           />
           <PFButton
             className="mt-2 w-full"
-            onClick={() => handleNavigation(AuthRoutes.createPantry)}
+            onClick={() => handleNavigation(AuthRoutes.subscription)}
           >
             Continue
           </PFButton>

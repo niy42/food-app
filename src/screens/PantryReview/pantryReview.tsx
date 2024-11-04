@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
@@ -25,138 +25,33 @@ const PantryReview = () => {
         </Typography>
       </div>
       <div className="flex flex-col gap-y-3 h-[calc(100vh-300px)] overflow-y-auto">
-        <PFMenuItem
-          menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg"
-          startItem={
-            <Image
-              src={Review}
-              alt="review-img"
-              className="w-[60px] h-[60px] object-cover rounded-sm"
+        {Array(6)
+          .fill(null)
+          .map((_, index) => (
+            <PFMenuItem
+              key={index}
+              menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg"
+              startItem={
+                <Image
+                  src={Review}
+                  alt="review-img"
+                  className="w-[60px] h-[60px] object-cover rounded-sm"
+                />
+              }
+              centerItem={
+                <div className="flex flex-col gap-y-2 flex-1">
+                  <Typography className="text-2xl font-semibold !font-cormorant">
+                    Party Jollof with Chicken
+                  </Typography>
+                  <Typography className="font-medium text-textColorGray500">
+                    ₦ 4000
+                  </Typography>
+                </div>
+              }
+              endItem={<Delete className="text-trashRed" />}
+              centerClassName="flex-1"
             />
-          }
-          centerItem={
-            <div className="flex flex-col gap-y-2 flex-1">
-              <Typography className="text-2xl font-semibold !font-cormorant">
-                Party Jollof with Chicken
-              </Typography>
-              <Typography className="font-medium text-textColorGray500">
-                4000
-              </Typography>
-            </div>
-          }
-          endItem={<Delete className="text-trashRed" />}
-          centerClassName="flex-1"
-        />
-        <PFMenuItem
-          menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg"
-          startItem={
-            <Image
-              src={Review}
-              alt="review-img"
-              className="w-[60px] h-[60px] object-cover rounded-sm"
-            />
-          }
-          centerItem={
-            <div className="flex flex-col gap-y-2 flex-1">
-              <Typography className="text-2xl font-semibold !font-cormorant">
-                Party Jollof with Chicken
-              </Typography>
-              <Typography className="font-medium text-textColorGray500">
-                4000
-              </Typography>
-            </div>
-          }
-          endItem={<Delete className="text-trashRed" />}
-          centerClassName="flex-1"
-        />
-        <PFMenuItem
-          menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg"
-          startItem={
-            <Image
-              src={Review}
-              alt="review-img"
-              className="w-[60px] h-[60px] object-cover rounded-sm"
-            />
-          }
-          centerItem={
-            <div className="flex flex-col gap-y-2 flex-1">
-              <Typography className="text-2xl font-semibold !font-cormorant">
-                Party Jollof with Chicken
-              </Typography>
-              <Typography className="font-medium text-textColorGray500">
-                4000
-              </Typography>
-            </div>
-          }
-          endItem={<Delete className="text-trashRed" />}
-          centerClassName="flex-1"
-        />
-        <PFMenuItem
-          menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg"
-          startItem={
-            <Image
-              src={Review}
-              alt="review-img"
-              className="w-[60px] h-[60px] object-cover rounded-sm"
-            />
-          }
-          centerItem={
-            <div className="flex flex-col gap-y-2 flex-1">
-              <Typography className="text-2xl font-semibold !font-cormorant">
-                Party Jollof with Chicken
-              </Typography>
-              <Typography className="font-medium text-textColorGray500">
-                4000
-              </Typography>
-            </div>
-          }
-          endItem={<Delete className="text-trashRed" />}
-          centerClassName="flex-1"
-        />
-        <PFMenuItem
-          menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg"
-          startItem={
-            <Image
-              src={Review}
-              alt="review-img"
-              className="w-[60px] h-[60px] object-cover rounded-sm"
-            />
-          }
-          centerItem={
-            <div className="flex flex-col gap-y-2 flex-1">
-              <Typography className="text-2xl font-semibold !font-cormorant">
-                Party Jollof with Chicken
-              </Typography>
-              <Typography className="font-medium text-textColorGray500">
-                4000
-              </Typography>
-            </div>
-          }
-          endItem={<Delete className="text-trashRed" />}
-          centerClassName="flex-1"
-        />
-        <PFMenuItem
-          menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg"
-          startItem={
-            <Image
-              src={Review}
-              alt="review-img"
-              className="w-[60px] h-[60px] object-cover rounded-sm"
-            />
-          }
-          centerItem={
-            <div className="flex flex-col gap-y-2 flex-1">
-              <Typography className="text-2xl font-semibold !font-cormorant">
-                Party Jollof with Chicken
-              </Typography>
-              <Typography className="font-medium text-textColorGray500">
-                4000
-              </Typography>
-            </div>
-          }
-          endItem={<Delete className="text-trashRed" />}
-          centerClassName="flex-1"
-        />
+          ))}
       </div>
       <div className="flex flex-row items-center justify-between text-sm">
         <Link
@@ -166,7 +61,7 @@ const PantryReview = () => {
           <KeyboardBackspaceIcon className="mr-2" />
           Back
         </Link>
-        <PFButton onClick={() => handleNavigation(AuthRoutes.paymentMethod)}>
+        <PFButton onClick={() => handleNavigation(AuthRoutes.deliveryDetails)}>
           Continue
         </PFButton>
       </div>

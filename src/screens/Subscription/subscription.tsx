@@ -78,7 +78,7 @@ export const Subscription = () => {
           </RadioGroup>
           <PFButton
             className="mt-2 w-full text-base font-jost font-semibold"
-            onClick={() => handleNavigation(AuthRoutes.deliveryDetails)}
+            onClick={() => handleNavigation(AuthRoutes.paymentType)}
           >
             Continue
           </PFButton>
@@ -86,7 +86,7 @@ export const Subscription = () => {
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link
-          href={AuthRoutes.welcome}
+          href={AuthRoutes.inviteMembers}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-3xl" />

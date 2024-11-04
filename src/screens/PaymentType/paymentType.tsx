@@ -77,8 +77,8 @@ export const PaymentType = () => {
       <Typography className="font-medium text-sm text-textColorGray500">
         Who is paying and how is payment handled
       </Typography>
-      <Box className="mt-14 overflow-y-auto h-[calc(100vh-370px)]">
-        <form className="mt-8 flex flex-col gap-y-4">
+      <Box className="mt-7 overflow-y-auto h-[calc(100vh-300px)]">
+        <form className="flex flex-col gap-y-4">
           <RadioGroup value={selectedValue}>
             {menuItemSubData.map((item) => (
               <PFMenuItem
@@ -172,7 +172,7 @@ export const PaymentType = () => {
           </RadioGroup>
           <PFButton
             className="mt-2 w-full text-base font-jost font-semibold"
-            onClick={() => handleNavigation(AuthRoutes.welcome)}
+            onClick={() => handleNavigation(AuthRoutes.createPantry)}
           >
             Continue
           </PFButton>
@@ -180,7 +180,7 @@ export const PaymentType = () => {
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link
-          href={AuthRoutes.paymentMethod}
+          href={AuthRoutes.subscription}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-3xl" />
