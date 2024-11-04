@@ -5,8 +5,12 @@ import Link from "next/link";
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { usePush } from "@/utils/usePush";
 
 const LoginPage = () => {
+  const { handleNavigation } = usePush();
+
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-col gap-y-2">
@@ -26,7 +30,12 @@ const LoginPage = () => {
         >
           Forgot password?
         </Link>
-        <PFButton className="w-full font-semibold">Login</PFButton>
+        <PFButton
+          className="w-full font-semibold"
+          onClick={() => handleNavigation(DashboardRoutes.menu)}
+        >
+          Login
+        </PFButton>
       </div>
       <div>
         <div className="flex flex-row gap-x-3 mt-3">
