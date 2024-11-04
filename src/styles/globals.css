@@ -35,7 +35,7 @@ p,
   font-weight: none;
   line-height: none;
   letter-spacing: none;
-    font-family: "Jost";
+    font-family: "Jost" !important;
 }
 
 @layer utilities {
