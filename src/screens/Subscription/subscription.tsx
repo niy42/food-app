@@ -38,7 +38,7 @@ export const Subscription = () => {
 
   return (
     <div>
-      <Typography className="font-cormorant text-4xl font-bold text-textColor">
+      <Typography className="!font-cormorant text-4xl font-bold text-textColor">
         Preferred budget
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500 mb-4">
