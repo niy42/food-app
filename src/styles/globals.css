@@ -24,9 +24,16 @@ body {
 
 *,
 p,
-.MuiTypography-root,
-.MuiInputBase-root {
+.MuiTypography-root {
   font-family: "Jost";
+}
+
+.MuiTypography-root{
+  font-family: "Jost";
+  font-size: none;
+  font-weight: none;
+  line-height: none;
+
 }
 
 @layer utilities {

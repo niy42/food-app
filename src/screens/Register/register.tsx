@@ -12,7 +12,7 @@ export const Register = () => {
   const { handleNavigation } = usePush();
   return (
     <div>
-      <Typography className="!font-cormorant text-4xl font-bold">
+      <Typography className="!font-cormorant !text-4xl !font-bold">
         Create an account
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">
