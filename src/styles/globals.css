@@ -5,6 +5,7 @@
 :root {
   --background: #f2ebff;
   --foreground: #2e0352;
+  font-family: "Jost" !important;
 }
 
 @media (prefers-color-scheme: dark) {
