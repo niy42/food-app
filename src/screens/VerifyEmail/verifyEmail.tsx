@@ -14,7 +14,6 @@ import { useVerifyEmail } from "./hooks/useVerifyEmail";
 export const VerifyEmail = () => {
   const { handleNavigation } = usePush();
   const { login } = useVerifyEmail();
-  console.log(login);
   const userEmail = "drew@mail.com";
 
   return (
