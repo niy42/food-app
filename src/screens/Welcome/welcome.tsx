@@ -5,11 +5,10 @@ import Link from "next/link";
 import React from "react";
 
 export const Welcome = () => {
-  const userEmail = "drew@mail.com";
   return (
     <div className="flex items-center h-full w-full">
      <Box className="w-full">
-     <Typography className="font-cormorant text-4xl font-bold mb-4">
+     <Typography className="!font-cormorant text-4xl font-bold mb-4">
         You are all set!
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">

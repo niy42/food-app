@@ -19,7 +19,7 @@ const ResetPassword = () => {
         </Typography>
         <Typography className="text-sm font-medium text-textColorGray500">
           Forgot your password? No worries we can help you recover it Provide
-          the email you used to create the account
+          the email you used to create the account.
         </Typography>
       </div>
       <div className="flex flex-col gap-y-8 mt-6">
