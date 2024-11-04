@@ -1,3 +1,5 @@
+"use client";
+
 import { PFButton } from "@/components/PFButton";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
@@ -5,8 +7,11 @@ import React from "react";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { usePush } from "@/utils/usePush";
 
 const PaymentMethod = () => {
+  const { handleNavigation } = usePush();
+
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-col gap-y-2">
@@ -55,7 +60,12 @@ const PaymentMethod = () => {
             <Typography className="w-5 h-5 rounded-full border border-solid border-otpBorder" />
           }
         />
-        <PFButton className="mt-5 w-full">Continue</PFButton>
+        <PFButton
+          className="mt-5 w-full"
+          onClick={() => handleNavigation(AuthRoutes.paymentType)}
+        >
+          Continue
+        </PFButton>
       </div>
       <div className="flex flex-row items-center justify-between text-sm mt-4">
         <Link

@@ -166,7 +166,7 @@ const PantryReview = () => {
           <KeyboardBackspaceIcon className="mr-2" />
           Back
         </Link>
-        <PFButton onClick={() => handleNavigation(AuthRoutes.deliveryDetails)}>
+        <PFButton onClick={() => handleNavigation(AuthRoutes.paymentMethod)}>
           Continue
         </PFButton>
       </div>

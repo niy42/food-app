@@ -5,9 +5,13 @@ import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import React, { useState } from "react";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
+import { AuthRoutes } from "@/routes/auth.routes";
+import { usePush } from "@/utils/usePush";
 
 export const Subscription = () => {
   const [selectedValue, setSelectedValue] = useState(1);
+    const { handleNavigation } = usePush();
+
 
   const handleRadioChange = (id: number) => {
     setSelectedValue(id);
@@ -44,7 +48,7 @@ export const Subscription = () => {
       <Typography className="font-medium text-sm text-textColorGray500 mb-4">
         Let us know your preferred budget package
       </Typography>
-      <Box className="">
+      <Box className="h-[calc(100vh-280px)] overflow-y-auto">
         <form className=" flex flex-col ">
           <RadioGroup value={selectedValue}>
             {menuItemSubData.map((item) => (
@@ -72,12 +76,17 @@ export const Subscription = () => {
               />
             ))}
           </RadioGroup>
-          <PFButton className="mt-2 w-full text-base font-jost font-semibold">Continue</PFButton>
+          <PFButton
+            className="mt-2 w-full text-base font-jost font-semibold"
+            onClick={() => handleNavigation(AuthRoutes.deliveryDetails)}
+          >
+            Continue
+          </PFButton>
         </form>
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link
-          href="#"
+          href={AuthRoutes.welcome}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-3xl" />

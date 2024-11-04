@@ -1,3 +1,5 @@
+"use client";
+
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { Typography } from "@mui/material";
 import Image from "next/image";
@@ -8,8 +10,12 @@ import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
+import { usePush } from "@/utils/usePush";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 const CreatePantry = () => {
+  const { handleNavigation } = usePush();
+
   const options = [
     {
       name: "Standard",
@@ -120,11 +126,16 @@ const CreatePantry = () => {
         </div>
       </div>
       <div className="flex flex-row items-center justify-between text-sm">
-        <Link href="#" className="flex flex-row items-center justify-center">
+        <Link
+          href={AuthRoutes.inviteMembers}
+          className="flex flex-row items-center justify-center"
+        >
           <KeyboardBackspaceIcon className="mr-2" />
           Back
         </Link>
-        <PFButton>Review pantry (0)</PFButton>
+        <PFButton onClick={() => handleNavigation(AuthRoutes.reviewPantry)}>
+          Review pantry (0)
+        </PFButton>
       </div>
     </div>
   );
