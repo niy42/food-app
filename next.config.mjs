@@ -18,6 +18,9 @@ const nextConfig = {
     });
     return config;
   },
+  experimental: {
+    missingSuspenseWithCSRBailout: false,
+  },
   
   async redirects() {
     return [
