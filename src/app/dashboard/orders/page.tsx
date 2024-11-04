@@ -1,9 +1,8 @@
-import React from 'react'
+import OrderPage from "@/screens/OrderPage/orderPage";
+import React from "react";
 
 const Page = () => {
-  return (
-    <div>Orders</div>
-  )
-}
+  return <OrderPage />;
+};
 
 export default Page;

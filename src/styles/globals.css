@@ -28,12 +28,13 @@ p,
   font-family: "Jost";
 }
 
-.MuiTypography-root{
+.MuiTypography-root,
+.MuiFormControlLabel-label,
+.MuiTypography-body1 {
   font-size: none;
   font-weight: none;
   line-height: none;
   letter-spacing: none;
-
 }
 
 @layer utilities {
@@ -58,14 +59,13 @@ p,
     font-style: normal;
     src: url("../assets/fonts/Jost/Jost-Regular.ttf");
   }
-  
+
   @font-face {
     font-family: "Cormorant";
     font-weight: normal;
     font-style: normal;
     src: url("../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf");
   }
-
 }
 
 /* @font-face {

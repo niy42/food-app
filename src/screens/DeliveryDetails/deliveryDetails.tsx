@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { PFDropdown } from "@/components/PFDropdown";
 import {
@@ -17,7 +17,7 @@ import { usePush } from "@/utils/usePush";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 const DeliveryDetails = () => {
-      const { handleNavigation } = usePush();
+  const { handleNavigation } = usePush();
 
   const stateOptions = [
     {
@@ -33,8 +33,14 @@ const DeliveryDetails = () => {
     },
   ];
 
-  const textFieldProps: PFTextFieldProps = {
+  const stateTextFieldProps: PFTextFieldProps = {
     inputClasses: "!h-11",
+    placeholder: "State",
+  };
+
+  const countryTextFieldProps: PFTextFieldProps = {
+    inputClasses: "!h-11",
+    placeholder: "Nigeria",
   };
 
   return (
@@ -48,17 +54,17 @@ const DeliveryDetails = () => {
         </Typography>
       </div>
       <div className="flex flex-col gap-y-3">
-        <PFTextField />
+        <PFTextField placeholder="Delivery address" />
         <div className="flex flex-row gap-x-4">
           <PFDropdown
             options={stateOptions}
             isForm
-            textFieldProps={textFieldProps}
+            textFieldProps={stateTextFieldProps}
           />
           <PFDropdown
             options={countryOptions}
             isForm
-            textFieldProps={textFieldProps}
+            textFieldProps={countryTextFieldProps}
           />
         </div>
       </div>
