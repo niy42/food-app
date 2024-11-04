@@ -25,11 +25,11 @@ body {
 *,
 p,
 .MuiTypography-root {
-  font-family: "Jost";
+  font-family: "Jost" !important;
 }
 
 .MuiTypography-root{
-  font-family: "Jost";
+  font-family: "Jost" !important;
   font-size: none;
   font-weight: none;
   line-height: none;
