@@ -1,14 +1,14 @@
+import "../styles/globals.css";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "../styles/globals.css";
 
 const cormorantGaramond = localFont({
-  src: "./fonts/CormorantGaramond-Regular.ttf",
+  src: "../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf",
   variable: "--cormorant-garamond",
   weight: "400",
 });
 const jostVariable = localFont({
-  src: "./fonts/Jost-VariableFont_wght.ttf",
+  src: "../assets/fonts/Jost/Jost-Regular.ttf",
   variable: "--jost-variable-mono",
   weight: "400",
 });
