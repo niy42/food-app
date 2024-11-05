@@ -3,18 +3,15 @@
 
 import React, { ReactNode, useCallback, useState } from "react";
 
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import {
   Box,
   CircularProgress,
   createTheme,
-  MenuItem,
   Pagination,
   PaginationItem,
   PaginationRenderItemParams,
-  Select,
   Table as MUITable,
   TableBody,
   TableCell,
@@ -23,7 +20,6 @@ import {
   TableHead,
   TableRow,
   ThemeProvider,
-  Typography,
 } from "@mui/material";
 import {
   InfiniteData,
@@ -106,6 +102,7 @@ export const PFTable: React.FC<TableProps> = ({
 }) => {
   const [currentPage, setPage] = React.useState(initPage);
   const [selectedRow, setSelectedRow] = useState<number>(-1);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [rowsPerPage, setRowsPerPage] = useState(
     initRowsPagePage || rowsPerPageList?.[0]
   );

@@ -31,6 +31,8 @@ export const PFAvatarVisual: React.FC<PFAvatarVisualProps> = ({
         alt="User Avatar"
         style={{ width: size, height: size }}
         className={className}
+        width={size}
+        height={size}
       />
     )
   );

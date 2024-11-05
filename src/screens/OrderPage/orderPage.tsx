@@ -14,10 +14,10 @@ const OrderPage = () => {
       1: "13th January, 2024",
       2: "12pm - 4pm",
       3: 4,
-      4: "$40, 000.00",
+      4: "₦40, 000.00",
       5: (
-        <PFBadge>
-          <span />
+        <PFBadge className="bg-warning50 text-warning700 px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium">
+          <span className="bg-warning500 h-[6px] w-[6px] rounded-full" />
           Ongoing
         </PFBadge>
       ),
@@ -29,8 +29,13 @@ const OrderPage = () => {
       1: "13th January, 2024",
       2: "12pm - 4pm",
       3: 4,
-      4: "$40, 000.00",
-      5: <PFBadge>Ongoing</PFBadge>,
+      4: "₦40, 000.00",
+      5: (
+        <PFBadge className="bg-warning50 text-warning700 px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium">
+          <span className="bg-warning500 h-[6px] w-[6px] rounded-full" />
+          Ongoing
+        </PFBadge>
+      ),
       6: "+ others",
       7: "...",
     },
@@ -39,8 +44,13 @@ const OrderPage = () => {
       1: "13th January, 2024",
       2: "12pm - 4pm",
       3: 4,
-      4: "$40, 000.00",
-      5: <PFBadge>Ongoing</PFBadge>,
+      4: "₦40, 000.00",
+      5: (
+        <PFBadge className="bg-success50 text-success700 px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium">
+          <span className="bg-success500 h-[6px] w-[6px] rounded-full" />
+          Completed
+        </PFBadge>
+      ),
       6: "+ others",
       7: "...",
     },
