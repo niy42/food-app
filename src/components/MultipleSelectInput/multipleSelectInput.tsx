@@ -1,15 +1,17 @@
-'use client'
+"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 
 import CloseIcon from "@mui/icons-material/Close";
 import { Box, Typography } from "@mui/material";
+import classNames from "classnames"
 
 export interface MultipleSelectInputProps {
   label?: string;
   items?: string[];
   placeholder?: string;
   helperText?: string;
+  className?: string;
   errorText?: string;
   onAdd?: (value: string) => void;
   onRemove?: (value: string) => void;
@@ -24,6 +26,7 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
   placeholder,
   helperText,
   errorText,
+  className,
   items: initialItems = [],
   ...props
 }) => {
@@ -75,7 +78,9 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
   };
 
   return (
-    <Box className="multiple-select-input text-textColor">
+    <Box
+      className={classNames("multiple-select-input text-textColor", className)}
+    >
       <Typography className="pb-1">{label}</Typography>
       <Box
         ref={scrollableContainerRef}

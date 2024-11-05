@@ -11,7 +11,6 @@ export const useAuthLayout = () => {
 
   useEffect(() => {
     const pathExists = AUTH_LAYOUT_URLS.includes(pathname as AuthRoutes);
-    console.log(pathExists);
     setIsFixedWidth(!!pathExists);
   }, [pathname]);
   return { isFixedWidth };

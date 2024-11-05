@@ -8,6 +8,7 @@ import React from "react";
 import { PFTextArea } from "@/components/PFTextArea/pfTextArea";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { MultipleSelectInput } from "@/components/MultipleSelectInput";
 
 export const InviteMembers = () => {
   const { handleNavigation } = usePush();
@@ -22,10 +23,9 @@ export const InviteMembers = () => {
       </Typography>
       <Box className="mt-14">
         <form className="mt-8 flex flex-col gap-y-4">
-          <PFTextArea
-            className="mb-10"
+          <MultipleSelectInput
             placeholder={`Enter team member emails and separate by pressing ‘Enter key’`}
-            minRows={4}
+            className="mb-10"
           />
           <PFButton
             className="mt-2 w-full"

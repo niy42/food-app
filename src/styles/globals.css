@@ -26,6 +26,10 @@ body {
 p,
 .MuiTypography-root,
 .MuiTypography-body1 {
+  font-size: none;
+  font-weight: none;
+  line-height: none;
+  letter-spacing: none;
   font-family: "Jost";
 }
 

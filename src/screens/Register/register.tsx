@@ -22,6 +22,7 @@ export const Register = () => {
         <PFTextField
           className="rounded-full"
           placeholder="Company email address"
+          
         />
         <PFTextField
           className="rounded-full"
@@ -34,7 +35,7 @@ export const Register = () => {
           type="password"
         />
         <PFButton
-          className="mt-2 w-full"
+          className="mt-2 w-full font-semibold"
           onClick={() => handleNavigation(AuthRoutes.verifyEmail)}
         >
           Create account
