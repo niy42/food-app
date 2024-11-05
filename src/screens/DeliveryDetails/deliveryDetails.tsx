@@ -1,3 +1,5 @@
+"use client";
+
 import { PFDropdown } from "@/components/PFDropdown";
 import {
   PFTextField,
@@ -11,12 +13,16 @@ import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFButton } from "@/components/PFButton";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { usePush } from "@/utils/usePush";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 const DeliveryDetails = () => {
+  const { handleNavigation } = usePush();
+
   const stateOptions = [
     {
-      name: "Kaduna",
-      value: "Kaduna",
+      name: "Abuja",
+      value: "Abuja",
     },
   ];
 
@@ -27,8 +33,14 @@ const DeliveryDetails = () => {
     },
   ];
 
-  const textFieldProps: PFTextFieldProps = {
+  const stateTextFieldProps: PFTextFieldProps = {
     inputClasses: "!h-11",
+    placeholder: "State",
+  };
+
+  const countryTextFieldProps: PFTextFieldProps = {
+    inputClasses: "!h-11",
+    placeholder: "Nigeria",
   };
 
   return (
@@ -42,17 +54,17 @@ const DeliveryDetails = () => {
         </Typography>
       </div>
       <div className="flex flex-col gap-y-3">
-        <PFTextField />
+        <PFTextField placeholder="Delivery address" />
         <div className="flex flex-row gap-x-4">
           <PFDropdown
             options={stateOptions}
             isForm
-            textFieldProps={textFieldProps}
+            textFieldProps={stateTextFieldProps}
           />
           <PFDropdown
             options={countryOptions}
             isForm
-            textFieldProps={textFieldProps}
+            textFieldProps={countryTextFieldProps}
           />
         </div>
       </div>
@@ -92,10 +104,15 @@ const DeliveryDetails = () => {
           </FormGroup>
         </div>
       </div>
-      <PFButton className="mt-4">Proceed to Dashboard</PFButton>
+      <PFButton
+        className="mt-4"
+        onClick={() => handleNavigation(DashboardRoutes.menu)}
+      >
+        Proceed to Dashboard
+      </PFButton>
       <div className="flex flex-row items-center justify-between text-sm mt-4">
         <Link
-          href={AuthRoutes.createPantry}
+          href={AuthRoutes.reviewPantry}
           className="flex flex-row items-center justify-center"
         >
           <KeyboardBackspaceIcon className="mr-2" />

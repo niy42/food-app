@@ -28,7 +28,7 @@ export const ProfileSetup = () => {
   const { handleNavigation } = usePush();
 
   return (
-    <div>
+    <div className="overflow-y-auto h-[calc(100vh-200px)]">
       <Typography className="!font-cormorant text-4xl font-bold">
         Profile setup
       </Typography>
@@ -71,7 +71,7 @@ export const ProfileSetup = () => {
       </form>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link
-          href="#"
+          href={AuthRoutes.verifyEmail}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-3xl" />

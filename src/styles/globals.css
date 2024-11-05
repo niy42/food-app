@@ -5,24 +5,36 @@
 :root {
   --background: #f2ebff;
   --foreground: #2e0352;
+  font-family: "Jost";
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #f2ebff;
     --foreground: #2e0352;
-    font-family: var(--jost-variable-mono);
+    font-family: "Jost";
   }
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--jost-variable-mono);
+  font-family: "Jost";
 }
 
+*,
+p,
 .MuiTypography-root {
-  font-family: inherit;
+  font-family: "Jost";
+}
+
+.MuiTypography-root,
+.MuiFormControlLabel-label,
+.MuiTypography-body1 {
+  font-size: none;
+  font-weight: none;
+  line-height: none;
+  letter-spacing: none;
 }
 
 @layer utilities {
@@ -39,3 +51,103 @@ body {
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
 }
+
+@layer base {
+  @font-face {
+    font-family: "Jost";
+    font-weight: normal;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-Regular.ttf");
+  }
+
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: normal;
+    font-style: normal;
+    src: url("../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf");
+  }
+}
+
+/* @font-face {
+    font-family: 'Avenir Bold';
+    font-weight: normal;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 100;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 200;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 300;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 350;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 400;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 500;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 600;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 700;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 800;
+    font-style: normal;
+    src: url('../assets/fonts/Jost/Jost-Regular.ttf');
+  }
+
+@font-face {
+  font-family: 'Means';
+  font-weight: 300;
+  font-style: normal;
+  src: url('../modules/shared/assets/fonts/means/Means-Light-Web.ttf');
+}
+
+@font-face {
+  font-family: 'Means';
+  font-weight: 500;
+  font-style: normal;
+  src: url('../modules/shared/assets/fonts/means/Means-Regular-Web.ttf'); 
+} */

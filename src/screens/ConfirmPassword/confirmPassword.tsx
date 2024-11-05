@@ -1,3 +1,5 @@
+"use client";
+
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";
@@ -5,8 +7,11 @@ import React from "react";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { usePush } from "@/utils/usePush";
 
 const ConfirmPassword = () => {
+  const { handleNavigation } = usePush();
+
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-col gap-y-3">
@@ -22,10 +27,15 @@ const ConfirmPassword = () => {
           <PFTextField placeholder="Enter new password" type="password" />
           <PFTextField placeholder="Confirm password" type="password" />
         </div>
-        <PFButton className="w-full font-semibold">Proceed</PFButton>
+        <PFButton
+          className="w-full font-semibold"
+          onClick={() => handleNavigation(AuthRoutes.login)}
+        >
+          Proceed
+        </PFButton>
         <div className="flex flex-row items-center justify-between text-sm">
           <Link
-            href={AuthRoutes.login}
+            href={`${AuthRoutes.verifyEmail}?login=true`}
             className="flex flex-row items-center justify-center"
           >
             <KeyboardBackspaceIcon className="mr-2" />

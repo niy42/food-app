@@ -7,6 +7,8 @@ import React, { useState } from "react";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import Radio from "@mui/material/Radio";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
+import { AuthRoutes } from "@/routes/auth.routes";
+import { usePush } from "@/utils/usePush";
 
 export const menuItemSubData = [
   {
@@ -64,6 +66,8 @@ export const menuItemSubData = [
 export const PaymentType = () => {
   const [selectedValue, setSelectedValue] = useState(0);
   const [selectedSubValue, setSelectedSubValue] = useState(0);
+    const { handleNavigation } = usePush();
+
 
   return (
     <div>
@@ -73,8 +77,8 @@ export const PaymentType = () => {
       <Typography className="font-medium text-sm text-textColorGray500">
         Who is paying and how is payment handled
       </Typography>
-      <Box className="mt-14">
-        <form className="mt-8 flex flex-col gap-y-4">
+      <Box className="mt-7 overflow-y-auto h-[calc(100vh-300px)]">
+        <form className="flex flex-col gap-y-4">
           <RadioGroup value={selectedValue}>
             {menuItemSubData.map((item) => (
               <PFMenuItem
@@ -104,73 +108,80 @@ export const PaymentType = () => {
                 endItem={
                   selectedValue === item.id ? (
                     <Box>
-                    <Typography className="text-xl font-semibold text-textColor font-jost mb-2 ">
-                      {item.splitMethodQA}
-                    </Typography>
-                    <Box className="pr-6">
-                      {item.splitMethodQAOptions?.map((item) => (
-                        <RadioGroup value={selectedSubValue}>
-                          <Box key={item.id} className="mb-3">
-                            <Box className="flex gap-4 items-center w-full">
-                              <Box className="w-full">
-                                {item.input.radio ? (
-                                  <PFMenuItem
-                                    onClick={() => setSelectedSubValue(item.id)}
-                                    className="p-0"
-                                    menuItemClassName="rounded-lg border-solid border-2 border-textColorGray500"
-                                    startItem={
-                                      <Box className="flex justify-between items-center">
-                                        <Typography className="text-xl font-normal text-textColor font-jost">
-                                          {item.text}
-                                        </Typography>
-                                        <Radio
-                                          checked={selectedSubValue === item.id}
-                                          onChange={() =>
-                                            setSelectedSubValue(item.id)
-                                          }
-                                        />
-                                      </Box>
-                                    }
-                                    startClassName="w-full"
-                                  />
-                                ) : (
-                                  <PFTextField
-                                    defaultValue={item.text}
-                                    readOnly
-                                    inputClasses="text-xl font-normal text-textColor font-jost"
-                                    className="rounded-xl text-xl  border-textColorGray500 "
-                                  />
-                                )}
-                              </Box>
-                              {item.input.input ? (
-                                <Box className="w-72">
-                                  <PFTextField
-                                    endIcon={<Box className="text-xl">%</Box>}
-                                    type="number"
-                                    className="rounded-xl  border-textColorGray500"
-                                  />
+                      <Typography className="text-xl font-semibold text-textColor font-jost mb-2 ">
+                        {item.splitMethodQA}
+                      </Typography>
+                      <Box className="pr-6">
+                        {item.splitMethodQAOptions?.map((item) => (
+                          <RadioGroup key={item.id}>
+                            <Box key={item.id} className="mb-3">
+                              <Box className="flex gap-4 items-center w-full">
+                                <Box className="w-full">
+                                  {item.input.radio ? (
+                                    <PFMenuItem
+                                      onClick={() =>
+                                        setSelectedSubValue(item.id)
+                                      }
+                                      className="p-0"
+                                      menuItemClassName="rounded-lg border-solid border-2 border-textColorGray500"
+                                      startItem={
+                                        <Box className="flex justify-between items-center">
+                                          <Typography className="text-xl font-normal text-textColor font-jost">
+                                            {item.text}
+                                          </Typography>
+                                          <Radio
+                                            checked={
+                                              selectedSubValue === item.id
+                                            }
+                                            onChange={() =>
+                                              setSelectedSubValue(item.id)
+                                            }
+                                          />
+                                        </Box>
+                                      }
+                                      startClassName="w-full"
+                                    />
+                                  ) : (
+                                    <PFTextField
+                                      defaultValue={item.text}
+                                      readOnly
+                                      inputClasses="text-xl font-normal text-textColor font-jost"
+                                      className="rounded-xl text-xl  border-textColorGray500 "
+                                    />
+                                  )}
                                 </Box>
-                              ) : null}
+                                {item.input.input ? (
+                                  <Box className="w-72">
+                                    <PFTextField
+                                      endIcon={<Box className="text-xl">%</Box>}
+                                      type="number"
+                                      className="rounded-xl  border-textColorGray500"
+                                    />
+                                  </Box>
+                                ) : null}
+                              </Box>
                             </Box>
-                          </Box>
-                        </RadioGroup>
-                      ))}
+                          </RadioGroup>
+                        ))}
+                      </Box>
                     </Box>
-                  </Box>
                   ) : null
                 }
                 endClassName="w-full"
               />
             ))}
           </RadioGroup>
-          <PFButton className="mt-2 w-full text-base font-jost font-semibold">
+          <PFButton
+            className="mt-2 w-full text-base font-jost font-semibold"
+            onClick={() => handleNavigation(AuthRoutes.createPantry)}
+          >
             Continue
           </PFButton>
         </form>
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link
-          href="#"
+          href={AuthRoutes.subscription}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-3xl" />

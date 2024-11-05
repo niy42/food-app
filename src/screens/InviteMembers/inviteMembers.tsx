@@ -29,7 +29,7 @@ export const InviteMembers = () => {
           />
           <PFButton
             className="mt-2 w-full"
-            onClick={() => handleNavigation(AuthRoutes.paymentType)}
+            onClick={() => handleNavigation(AuthRoutes.subscription)}
           >
             Continue
           </PFButton>
@@ -37,7 +37,7 @@ export const InviteMembers = () => {
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         <Link
-          href="#"
+          href={AuthRoutes.profileSetup}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-3xl" />

@@ -1,11 +1,12 @@
 "use client";
 
-import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
 import Link from "next/link";
 import React from "react";
+import DP from "@/assets/image/dp.jpg";
+import Image from "next/image";
 
 const DashboardMenu = () => {
   return (
@@ -25,7 +26,7 @@ const DashboardMenu = () => {
               <Typography className="text-lg !font-cormorant font-bold">
                 FlipCoin&apos;s pantry
               </Typography>
-              <button className="!bg-pfOrange text-textColor py-[10px] px-4 rounded-full text-sm">
+              <button className="!bg-pfOrange text-textColor py-[5px] px-4 rounded-full text-sm">
                 + Add to menu
               </button>
             </div>
@@ -51,9 +52,9 @@ const DashboardMenu = () => {
             .fill(null)
             .map((_, index) => (
               <PFMenuItem
-                menuItemClassName="flex flex-row gap-x-3"
+                menuItemClassName="flex flex-row gap-x-3 p-0"
                 key={index}
-                startItem={<PFAvatarVisual />}
+                startItem={<Image src={DP} alt="dp" className="w-16 h-16 rounded-full" />}
                 centerItem={
                   <div className="flex flex-col gap-y-1">
                     <Typography className="text-xl font-medium">
