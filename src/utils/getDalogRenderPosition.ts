@@ -76,14 +76,14 @@ export function getDialogRenderPosition({
 }
 
 export function getDropdownHeight<T extends DropdownValue>(
-  options: DropdownOptionProps<T>,
+  options?: DropdownOptionProps<T>,
   hasSearch?: boolean,
   maxHeight?: number,
   title?: string
 ) {
   if (maxHeight) return maxHeight;
 
-  const optionsHeight = options?.length * 48;
+  const optionsHeight = (options|| [])?.length * 48;
 
   if (hasSearch && title) {
     return optionsHeight + 140 > DEFAULT_DROPDOWN_MAX_HEIGHT
