@@ -21,8 +21,8 @@ export function PFBadge({
       className={classNames(
         `${
           defaultClass
-            ? `!normal-case !text-[#2E0352] !text-sm !rounded-full !py-2 !px-4 ${
-                isActive ? "!bg-[#F6AC62] !font-semibold" : "!bg-gray-100 "
+            ? `!normal-case text-[#2E0352] text-sm rounded-full py-2 !px-4 ${
+                isActive ? "bg-[#F6AC62] font-semibold" : "bg-badgeBg "
               }`
             : ""
         }`,

@@ -21,7 +21,9 @@ const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
   },
-  
+  images: {
+    domains: ['encrypted-tbn0.gstatic.com'],
+  },
   async redirects() {
     return [
       {
