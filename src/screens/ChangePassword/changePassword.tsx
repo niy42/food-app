@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { PFButton } from "@/components/PFButton";
 import { Typography } from "@mui/material";
@@ -25,7 +25,7 @@ const ChangePassword = () => {
         <PFTextField placeholder="Company email address" />
         <PFButton
           className="w-full font-semibold"
-          onClick={() => handleNavigation(AuthRoutes.verifyEmail)}
+          onClick={() => handleNavigation(AuthRoutes.verifyPasswordEmail)}
         >
           Proceed
         </PFButton>

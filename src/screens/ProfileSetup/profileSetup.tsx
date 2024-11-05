@@ -37,7 +37,7 @@ export const ProfileSetup = () => {
       </Typography>
       <Box className="mt-14">
         <Box className="flex gap-4 font-jost ">
-          <CompanyLogoIcon className="w-16 h-16" />
+          <CompanyLogoIcon className="w-11 h-11" />
           <Box className="flex flex-col gap-3">
             <Typography className="text-textColorGray900 font-semibold">
               Upload your company logo
