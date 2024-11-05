@@ -24,18 +24,17 @@ body {
 
 *,
 p,
-.MuiTypography-root {
+.MuiTypography-root,
+.MuiTypography-body1 {
   font-family: "Jost";
 }
 
-.MuiTypography-root,
-.MuiFormControlLabel-label,
-.MuiTypography-body1 {
+.MuiFormControlLabel-label {
   font-size: none;
   font-weight: none;
   line-height: none;
   letter-spacing: none;
-    font-family: "Jost" !important;
+  font-family: "Jost" !important;
 }
 
 @layer utilities {
