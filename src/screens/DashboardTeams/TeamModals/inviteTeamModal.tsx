@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, Typography } from "@mui/material";
 import React, { useState } from "react";
@@ -67,8 +68,9 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
       <>
         <Box className="flex gap-2">
           {" "}
-          {firstThreeImages.map((imgItems) => (
+          {firstThreeImages.map((imgItems, index) => (
             <PFAvatarVisual
+              key={index}
               className="rounded-full absolute"
               size={50}
               imageLink={imgItems.imgUrl}
