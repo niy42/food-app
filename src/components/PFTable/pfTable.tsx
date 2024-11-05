@@ -148,7 +148,7 @@ export const PFTable: React.FC<TableProps> = ({
       className={classNames("!rounded-0 !border-0 !border-none !h-10", {
         "!bg-skyblue text-dark !rounded-l-lg !w-20": item.type === "previous",
         "!bg-skyblue !text-dark rounded-r-lg !w-16": item.type === "next",
-        "!bg-primary-main !text-white  !w-10": item.selected,
+        "!bg-primary50 !text-warning600  !w-10": item.selected,
         "!bg-skyblue text-dark  !w-10":
           item.type !== "previous" && item.type !== "next" && !item.selected,
       })}
