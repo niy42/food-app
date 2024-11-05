@@ -29,6 +29,7 @@ const config: Config = {
         textSecondaryGrey: "#344054",
         textInitialGrey: "#f2f4f7",
         badgeSecondary: "#F6AC62",
+        tableGrey: "#F9FAFB"
       },
     },
   },
