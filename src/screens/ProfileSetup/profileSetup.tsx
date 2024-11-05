@@ -29,7 +29,7 @@ export const ProfileSetup = () => {
 
   return (
     <div className="overflow-y-auto h-[calc(100vh-200px)]">
-      <Typography className="!font-cormorant text-4xl font-bold">
+      <Typography className="!font-cormorant text-2xl font-bold">
         Profile setup
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">
@@ -39,10 +39,10 @@ export const ProfileSetup = () => {
         <Box className="flex gap-4 font-jost ">
           <CompanyLogoIcon className="w-16 h-16" />
           <Box className="flex flex-col gap-3">
-            <Typography className="text-textColorGray900 text-xl font-semibold">
+            <Typography className="text-textColorGray900 font-semibold">
               Upload your company logo
             </Typography>
-            <span className="text-textColorGray500 text-sm font-normal ">
+            <span className="text-textColorGray500 text-xs font-normal ">
               Max size should be 5MB
             </span>
             <PFButton className="bg-transparent text-textColorGray900 font-semibold border-solid border-2 border-textColorGray500 w-fit ">

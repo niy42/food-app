@@ -12,7 +12,7 @@ export const Register = () => {
   const { handleNavigation } = usePush();
   return (
     <div>
-      <Typography className="!font-cormorant !text-4xl !font-bold">
+      <Typography className="!font-cormorant text-2xl font-bold">
         Create an account
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">
@@ -22,7 +22,6 @@ export const Register = () => {
         <PFTextField
           className="rounded-full"
           placeholder="Company email address"
-          
         />
         <PFTextField
           className="rounded-full"
