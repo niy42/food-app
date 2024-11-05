@@ -1,9 +1,8 @@
-import React from 'react'
+import DashboardTeams from "@/screens/DashboardTeams/dashboardTeams";
+import React from "react";
 
 const Page = () => {
-  return (
-    <div>Teams</div>
-  )
-}
+  return <DashboardTeams />;
+};
 
 export default Page;

@@ -71,7 +71,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   title?: string;
 
   value?: T | DropdownOption<T>;
-  options: DropdownOptionProps<T>;
+  options?: DropdownOptionProps<T>;
   triggerIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
   triggerComponent?: React.ReactNode;

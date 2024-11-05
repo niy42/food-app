@@ -10,64 +10,64 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
 
+export const menuItemSubData = [
+  {
+    id: 1,
+    firstText: "Split payment",
+    secondText:
+      "Payments are split between management and team members at a specific percentage",
+    splitMethodQA: "How is the payment split?",
+    splitMethodQAOptions: [
+      {
+        id: 1,
+        text: "Management",
+        input: {
+          radio: false,
+          input: true,
+        },
+      },
+      {
+        id: 2,
+        text: "Team Meambers",
+        input: {
+          radio: false,
+          input: true,
+        },
+      },
+    ],
+  },
+  {
+    id: 2,
+    firstText: "Solo payment",
+    secondText:
+      "A single party (management or team members) would be fully (100%) responsible for payments",
+    splitMethodQA: "How is the payment split?",
+    splitMethodQAOptions: [
+      {
+        id: 1,
+        text: "Management",
+        input: {
+          radio: true,
+          input: false,
+        },
+      },
+      {
+        id: 2,
+        text: "Team Meambers",
+        input: {
+          radio: true,
+          input: false,
+        },
+      },
+    ],
+  },
+];
+
 export const PaymentType = () => {
   const [selectedValue, setSelectedValue] = useState(0);
   const [selectedSubValue, setSelectedSubValue] = useState(0);
     const { handleNavigation } = usePush();
 
-
-  const menuItemSubData = [
-    {
-      id: 1,
-      firstText: "Split payment",
-      secondText:
-        "Payments are split between management and team members at a specific percentage",
-      splitMethodQA: "How is the payment split?",
-      splitMethodQAOptions: [
-        {
-          id: 1,
-          text: "Management",
-          input: {
-            radio: false,
-            input: true,
-          },
-        },
-        {
-          id: 2,
-          text: "Team Members",
-          input: {
-            radio: false,
-            input: true,
-          },
-        },
-      ],
-    },
-    {
-      id: 2,
-      firstText: "Solo payment",
-      secondText:
-        "A single party (management or team members) would be fully (100%) responsible for payments",
-      splitMethodQA: "How is the payment split?",
-      splitMethodQAOptions: [
-        {
-          id: 1,
-          text: "Management",
-          input: {
-            radio: true,
-            input: false,
-          },
-        },
-        {
-          id: 2,
-          text: "Team Members",
-          input: {
-            radio: true,
-            input: false,
-          },
-        },
-      ],
-    },
-  ];
 
   return (
     <div>
@@ -99,11 +99,12 @@ export const PaymentType = () => {
                 }
                 centerItem={
                   <Box className="">
-                    <Typography className="text-textColorGray500 text-sm font-medium">
+                    <Typography className="text-textColorGray500  text-sm font-medium">
                       {item.secondText}
                     </Typography>
                   </Box>
                 }
+                centerClassName="w-full pl-2"
                 endItem={
                   selectedValue === item.id ? (
                     <Box>
