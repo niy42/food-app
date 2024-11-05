@@ -105,11 +105,11 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
         <Box className="w-full flex justify-between px-4">
           <PFButton
             onClick={handleClose}
-            className="bg-transparent text-base font-semibold px-24 text-black  border-solid border border-textColorGray500"
+            className="bg-transparent text-base font-semibold px-20 text-black  border-solid border border-textColorGray500"
           >
             Cancle
           </PFButton>{" "}
-          <PFButton className=" text-base font-semibold px-16">
+          <PFButton className=" text-base font-semibold px-14">
             Create group
           </PFButton>
         </Box>

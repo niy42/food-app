@@ -118,10 +118,10 @@ export const CreatTeamModal: React.FC<CreatTeamModalProps> = ({
           ))}
         <Typography className="text-lg my-3">No member added</Typography>
         <Box className="w-full flex justify-between px-4">
-          <PFButton onClick={handleClose} className="bg-transparent text-base font-semibold px-24 text-black  border-solid border border-textColorGray500">
+          <PFButton onClick={handleClose} className="bg-transparent text-base font-semibold px-20 text-black  border-solid border border-textColorGray500">
             Cancle
           </PFButton>{" "}
-          <PFButton className=" text-base font-semibold px-16">Create group</PFButton>
+          <PFButton className=" text-base font-semibold px-14">Create group</PFButton>
         </Box>
       </form>
     </Box>
