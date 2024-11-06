@@ -1,7 +1,7 @@
-import React from 'react';
-import classNames from 'classnames';
+import React from "react";
+import classNames from "classnames";
 
-import { ListItem, ListItemButton, ListItemProps } from '@mui/material';
+import { ListItem, ListItemButton, ListItemProps } from "@mui/material";
 
 interface MenuItemProps extends ListItemProps {
   startItem?: React.ReactNode;

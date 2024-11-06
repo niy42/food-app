@@ -120,7 +120,7 @@ export const ProfileSetup = () => {
         />
 
         <PFButton
-          className="mt-2 w-full"
+          className="mt-2 w-full font-semibold"
           onClick={() => handleNavigation(AuthRoutes.inviteMembers)}
         >
           Continue

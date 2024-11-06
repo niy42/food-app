@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 import CloseIcon from "@mui/icons-material/Close";
 import { Box, Typography } from "@mui/material";
-import classNames from "classnames"
+import classNames from "classnames";
 
 export interface MultipleSelectInputProps {
   label?: string;
@@ -84,7 +84,7 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
       <Typography className="pb-1">{label}</Typography>
       <Box
         ref={scrollableContainerRef}
-        className="border border-primary border-solid rounded h-[52px] min-w-full flex overflow-x-auto items-center px-3 bd-scrollbar"
+        className="border border-primary border-solid rounded min-h-[88px] min-w-full flex flex-row flex-wrap overflow-y-auto items-start px-3 bd-scrollbar"
       >
         {!!items[0]?.length &&
           items?.map((item, index) => (
