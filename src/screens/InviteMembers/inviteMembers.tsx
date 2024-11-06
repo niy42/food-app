@@ -5,7 +5,6 @@ import { Box, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import React from "react";
-import { PFTextArea } from "@/components/PFTextArea/pfTextArea";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { MultipleSelectInput } from "@/components/MultipleSelectInput";

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../styles/globals.css";
-import { CssBaseline, ThemeProvider } from "@mui/material";
-import theme from "@/styles/miuTheme";
 
 const cormorantGaramond = localFont({
   src: "../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf",
@@ -22,19 +20,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
       <body
         className={`${jostVariable.variable} ${cormorantGaramond.variable} antialiased`}
       >
-        {" "}
-        <ThemeProvider theme={theme}>
-          <CssBaseline />
-          {children}{" "}
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   );
