@@ -31,6 +31,7 @@ p,
   line-height: none;
   letter-spacing: none;
   font-family: "Jost";
+  color: #2e0352 !important;
 }
 
 .MuiFormControlLabel-label {
