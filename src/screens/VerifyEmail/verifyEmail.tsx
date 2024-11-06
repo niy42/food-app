@@ -38,7 +38,7 @@ export const VerifyEmail = () => {
           Confirm
         </PFButton>
       </form>
-      <Typography className="w-full text-center text-textColorGray500 mt-5 text-xs">
+      <Typography className="w-full text-center text-textColorGray500 mt-6 text-xs">
         <Link
           href={AuthRoutes.signup}
           className="font-bold text-textColor flex gap-2 items-center"

@@ -16,6 +16,7 @@ interface CountryListModalProps extends Omit<DropdownProps, "options"> {
   flagHeight?: string;
   showFlag?: boolean;
   showDial?: boolean;
+  showName?: boolean;
   startClassName?: string;
   centerClassName?: string;
   itemClassName?: string;
@@ -29,6 +30,7 @@ interface CountryListModalProps extends Omit<DropdownProps, "options"> {
 export const CountryListModal: React.FC<CountryListModalProps> = ({
   showFlag,
   showDial,
+  showName=false,
   flagWidth,
   flagHeight,
   textFieldProps,
@@ -45,7 +47,9 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
       minWidth={400}
       maxHeight={420}
       options={countries.map((country) => ({
-        name: `${showDial ? `(${country.dial})` : ""} ${country.name} `,
+        name: `${showDial ? `(${country.dial})` : ""} ${
+          showName && country.name
+        } `,
         component: (
           <Box className="flex gap-3">
             {showFlag && (
@@ -59,7 +63,7 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
               />
             )}
             <Typography>
-              {showDial && ` (${country.dial})`} {country.name}
+              {showDial && ` (${country.dial})`} {showName && country.name}
             </Typography>
           </Box>
         ),

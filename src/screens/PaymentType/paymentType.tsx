@@ -74,7 +74,7 @@ export const PaymentType = () => {
       <Typography className="!font-cormorant text-2xl font-bold mb-[6px]">
         Payment type
       </Typography>
-      <Typography className="font-medium text-xs text-textColorGray500">
+      <Typography className="font-medium text-xs text-textColorGray500 mt-2">
         Who is paying and how is payment handled
       </Typography>
       <Box className="mt-9 overflow-y-auto h-[calc(100vh-300px)]">
@@ -190,7 +190,7 @@ export const PaymentType = () => {
           </PFButton>
         </form>
       </Box>
-      <Typography className="w-full text-center text-textColorGray500 mt-5 text-sm">
+      <Typography className="w-full text-center text-textColorGray500 mt-6 text-sm">
         <Link
           href={AuthRoutes.subscription}
           className="font-bold text-textColor flex gap-2 items-center"

@@ -26,7 +26,7 @@ export const ProfileSetup = () => {
 
   const fileInputRef = useRef<any | null>(null);
   const [selectedCountry, setSelectedCountry] = useState<CountryProps>({
-    name: `${countries[0].dial} ${countries[0].name} `,
+    name: `${countries[0].dial}} `,
     value: countries[0].code,
   });
 
@@ -64,7 +64,7 @@ export const ProfileSetup = () => {
       <Typography className="!font-cormorant text-2xl font-bold">
         Profile setup
       </Typography>
-      <Typography className="font-medium text-xs text-textColorGray500">
+      <Typography className="font-medium text-xs text-textColorGray500 mt-2">
         Fill in the fields to get your company profile looking great. <br />
       </Typography>
       <Box className="mt-8">
@@ -126,7 +126,7 @@ export const ProfileSetup = () => {
           Continue
         </PFButton>
       </form>
-      <Typography className="w-full text-center text-textColorGray500 mt-5 text-xs">
+      <Typography className="w-full text-center text-textColorGray500 mt-6 text-xs">
         <Link
           href={AuthRoutes.verifyEmail}
           className="font-bold text-textColor flex gap-2 items-center"

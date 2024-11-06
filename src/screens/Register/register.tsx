@@ -15,16 +15,16 @@ export const Register = () => {
       <Typography className="!font-cormorant text-2xl font-bold">
         Create an account
       </Typography>
-      <Typography className="font-medium text-xs text-textColorGray500">
+      <Typography className="font-medium text-xs text-textColorGray500 mt-2">
         Start ordering meals at your terms, it&apos;s that easy{" "}
       </Typography>
       <form className="mt-8 flex flex-col gap-y-4">
         <PFTextField
-          className="rounded-full"
+          className="rounded-full text-sm"
           placeholder="Company email address"
         />
         <PFTextField
-          className="rounded-full"
+          className="rounded-full text-sm"
           placeholder="Enter password"
           type="password"
         />

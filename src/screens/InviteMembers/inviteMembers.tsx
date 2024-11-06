@@ -17,7 +17,7 @@ export const InviteMembers = () => {
       <Typography className="!font-cormorant text-2xl font-bold">
         Invite team members
       </Typography>
-      <Typography className="font-medium text-xs text-textColorGray500">
+      <Typography className="font-medium text-xs text-textColorGray500 mt-2">
         Everyone is always welcome to enjoy great meals.
       </Typography>
       <Box className="mt-14">
@@ -34,7 +34,7 @@ export const InviteMembers = () => {
           </PFButton>
         </form>
       </Box>
-      <Typography className="w-full text-center text-textColorGray500 mt-5 text-sm">
+      <Typography className="w-full text-center text-textColorGray500 mt-6 text-sm">
         <Link
           href={AuthRoutes.profileSetup}
           className="font-bold text-textColor flex gap-2 items-center"

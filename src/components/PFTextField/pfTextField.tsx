@@ -81,7 +81,7 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
             aria-label="toggle password visibility"
             onClick={handleClickShowPassword}
           >
-            {showPassword ? <EyeShowIcon /> : <EyeHideIcon />}
+            {showPassword ? <EyeShowIcon className="text-sm"/> : <EyeHideIcon className="text-sm"/>}
           </IconButton>
         );
       if (isLoading)
