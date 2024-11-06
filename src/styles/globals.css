@@ -35,6 +35,7 @@ p,
 }
 
 .MuiFormControlLabel-label {
+  color: #2e0352;
   font-size: none;
   font-weight: none;
   line-height: none;
