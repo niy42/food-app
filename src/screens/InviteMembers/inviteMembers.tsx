@@ -14,7 +14,7 @@ export const InviteMembers = () => {
 
   return (
     <div>
-      <Typography className="!font-cormorant text-4xl font-bold">
+      <Typography className="!font-cormorant text-2xl font-bold">
         Invite team members
       </Typography>
       <Typography className="font-medium text-sm text-textColorGray500">

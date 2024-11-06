@@ -29,7 +29,7 @@ export const PFOtpInput: FC<OtpInputProps> = ({
   descriptionText,
   descriptionClassName,
   inputWidth = "60px",
-  inputHeight = "44px",
+  inputHeight = "60px",
   contentClassName,
   ...props
 }) => {

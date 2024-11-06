@@ -15,7 +15,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
   const { isFixedWidth } = useAuthLayout();
   return (
     <ThemeProviderClient>
-      <div className="flex flex-row gap-x-[28px] p-5 h-screen">
+      <div className="flex flex-row gap-x-[28px] px-7 py-5 h-screen">
         <div
           className={`${
             isFixedWidth ? "basis-[70%]" : "basis-[45%]"
