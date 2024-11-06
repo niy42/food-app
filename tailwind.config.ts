@@ -6,11 +6,7 @@ const config: Config = {
     "./src/screens/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  corePlugins: {
-    preflight: true,
-  },
-  // important: "#_next",
-  // prefix: "tw-",
+  important: true,
   theme: {
     extend: {
       fontFamily: {
