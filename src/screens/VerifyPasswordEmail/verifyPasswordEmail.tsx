@@ -16,7 +16,7 @@ export const VerifyPasswordEmail = () => {
   return (
     <div>
       <Typography className="!font-cormorant text-2xl font-bold">
-        Reset Password
+        Reset password
       </Typography>
       <Typography className="font-medium text-xs text-textColorGray500 mt-2">
         An OTP has been sent to the email you provided to reset your password.
@@ -42,7 +42,7 @@ export const VerifyPasswordEmail = () => {
           href={AuthRoutes.resetPassword}
           className="font-bold text-textColor flex gap-2 items-center"
         >
-          <KeyboardBackspaceIcon className="text-xs" />
+          <KeyboardBackspaceIcon className="text-xs font-bold" />
           <span>Back </span>
         </Link>
       </Typography>

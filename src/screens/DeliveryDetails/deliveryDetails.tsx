@@ -34,27 +34,33 @@ const DeliveryDetails = () => {
   ];
 
   const stateTextFieldProps: PFTextFieldProps = {
-    inputClasses: "!h-11",
     placeholder: "State",
+    className: "h-8 text-sm",
+    inputClasses: "h-8 text-sm",
   };
 
   const countryTextFieldProps: PFTextFieldProps = {
-    inputClasses: "!h-11",
     placeholder: "Nigeria",
+    className: "h-8 text-sm",
+    inputClasses: "h-8 text-sm",
   };
 
   return (
-    <div className="flex flex-col gap-y-3 h-[calc(100vh-160px)] overflow-y-auto">
+    <div className="flex flex-col gap-y-4 h-[calc(100vh-160px)] overflow-y-auto">
       <div className="flex flex-col gap-y-2">
-        <Typography className="text-4xl font-bold !font-cormorant">
+        <Typography className="text-2xl !font-cormorant font-bold">
           Delivery details
         </Typography>
-        <Typography className="text-sm font-medium text-textColorGray500">
+        <Typography className="text-xs font-medium text-textColorGray500">
           Setup your delivery details
         </Typography>
       </div>
       <div className="flex flex-col gap-y-3">
-        <PFTextField placeholder="Delivery address" />
+        <PFTextField
+          placeholder="Delivery address"
+          className="h-8 text-sm"
+          inputClasses="h-8 text-sm"
+        />
         <div className="flex flex-row gap-x-4">
           <PFDropdown
             options={stateOptions}
@@ -75,11 +81,13 @@ const DeliveryDetails = () => {
             {DAYS_OF_WEEK.map((item, index) => (
               <FormControlLabel
                 key={item}
-                className="width-[47%]"
+                className="width-[47%] text-textColorGray900"
                 control={<Checkbox defaultChecked={index === 0} size="small" />}
                 label={item}
                 sx={{
                   height: "30px",
+                  fontSize: "13px",
+                  color: "#101828",
                   "& .MuiSvgIcon-root": { fontSize: 14 },
                 }}
               />
@@ -92,11 +100,13 @@ const DeliveryDetails = () => {
             {TIME_PERIODS.map((item, index) => (
               <FormControlLabel
                 key={item}
-                className="width-[47%]"
+                className="width-[47%] text-textColorGray900"
                 control={<Checkbox defaultChecked={index === 0} size="small" />}
                 label={item}
                 sx={{
                   height: "30px",
+                  fontSize: "13px",
+                  color: "#101828",
                   "& .MuiSvgIcon-root": { fontSize: 14 },
                 }}
               />
@@ -110,12 +120,12 @@ const DeliveryDetails = () => {
       >
         Proceed to Dashboard
       </PFButton>
-      <div className="flex flex-row items-center justify-between text-sm mt-4">
+      <div className="flex flex-row items-center justify-between text-sm mt-4 font-medium">
         <Link
           href={AuthRoutes.reviewPantry}
           className="flex flex-row items-center justify-center"
         >
-          <KeyboardBackspaceIcon className="mr-2" />
+          <KeyboardBackspaceIcon className="mr-2 text-sm font-medium" />
           Back
         </Link>
       </div>

@@ -2,35 +2,46 @@
 
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import Review from "@/assets/image/meal-review.jpg";
 import Delete from "@/assets/svg/trash-2.svg";
 import Image from "next/image";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
-import { PFButton } from "@/components/PFButton";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { CashViewer } from "@/components/CashViewer";
+import { PFModal } from "@/components/PFModal";
+import CloseIcon from "@mui/icons-material/Close";
 
 const PantryReview = () => {
   const { handleNavigation } = usePush();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
   return (
     <div className="flex flex-col gap-y-4">
       <div className="flex flex-col gap-y-3">
-        <Typography className="text-4xl !font-cormorant font-bold">
+        <Typography className="text-2xl !font-cormorant font-bold">
           Review pantry
         </Typography>
-        <Typography className="text-sm font-medium text-textColorGray500">
+        <Typography className="text-xs font-medium text-textColorGray500">
           Give a second glance at the list of meals you selected
         </Typography>
       </div>
-      <div className="flex flex-col gap-y-3 h-[calc(100vh-300px)] overflow-y-auto">
+      <div className="flex flex-col gap-y-3 h-[calc(100vh-300px)] overflow-y-auto hide-scrollbar">
         {Array(6)
           .fill(null)
           .map((_, index) => (
             <PFMenuItem
               key={index}
-              menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg"
+              className="!p-0"
+              menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg !px-3"
               startItem={
                 <Image
                   src={Review}
@@ -39,32 +50,71 @@ const PantryReview = () => {
                 />
               }
               centerItem={
-                <div className="flex flex-col gap-y-2 flex-1">
-                  <Typography className="text-2xl font-semibold !font-cormorant">
+                <div className="flex flex-col gap-y-1 flex-1">
+                  <Typography className="font-semibold !font-cormorant">
                     Party Jollof with Chicken
                   </Typography>
-                  <Typography className="font-medium text-textColorGray500">
-                    ₦ 4000
-                  </Typography>
+                  <CashViewer
+                    amount={4000}
+                    valueClassName="text-sm font-medium text-textColorGray500"
+                    symbolClassName="text-sm font-medium text-textColorGray500 !font-jost"
+                  />
                 </div>
               }
-              endItem={<Delete className="text-trashRed" />}
+              endItem={<Delete className="text-trashRed" onClick={openModal} />}
               centerClassName="flex-1"
             />
           ))}
       </div>
-      <div className="flex flex-row items-center justify-between text-sm">
+      <div className="flex flex-row items-center justify-between text-sm font-medium">
         <Link
           href={AuthRoutes.createPantry}
           className="flex flex-row items-center justify-center"
         >
-          <KeyboardBackspaceIcon className="mr-2" />
+          <KeyboardBackspaceIcon className="mr-2 text-sm font-medium" />
           Back
         </Link>
-        <PFButton onClick={() => handleNavigation(AuthRoutes.deliveryDetails)}>
+        <button
+          className=" !h-8 bg-orange py-[6px] px-3 rounded-full text-white font-semibold text-xs"
+          onClick={() => handleNavigation(AuthRoutes.deliveryDetails)}
+        >
           Continue
-        </PFButton>
+        </button>
       </div>
+      <PFModal isOpen={isModalOpen} onClose={closeModal} className="rounded-xl">
+        <div className="flex flex-col gap-y-6">
+          <div className="flex flex-col gap-y-1">
+            <div className="flex flex-row gap-y-1 items-center justify-between">
+              <Typography className="!font-bold !font-cormorant">
+                Remove meal from pantry
+              </Typography>
+              <CloseIcon
+                className="text-sm cursor-pointer"
+                onClick={closeModal}
+              />
+            </div>
+            <Typography className="text-xs text-textColorGray500">
+              Are you sure you want to remove{" "}
+              <span className="font-bold">Party Jollof with Chicken</span> from
+              the pantry?
+            </Typography>
+          </div>
+          <div className="flex flex-row items-center gap-x-2">
+            <button
+              className="flex-1 border border-solid border-otpBorder text-xs font-semibold px-3 py-[6px] rounded-full"
+              onClick={closeModal}
+            >
+              No, keep meal
+            </button>
+            <button
+              className="flex-1 bg-orange text-xs font-semibold text-white px-3 py-[6px] rounded-full"
+              onClick={closeModal}
+            >
+              Yes, remove
+            </button>
+          </div>
+        </div>
+      </PFModal>
     </div>
   );
 };

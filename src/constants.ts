@@ -5,24 +5,113 @@ export const ITEMS_PER_PAGE = 10;
 export const AUTH_LAYOUT_URLS = [AuthRoutes.createPantry];
 
 export const DAYS_OF_WEEK = [
-  "Sunday",
   "Monday",
   "Tuesday",
   "Wednesday",
   "Thursday",
   "Friday",
-  "Saturday",
 ];
 
 export const TIME_PERIODS = [
   "Breakfast (10am - 12pm)",
-  "Monday (12pm - 4pm)",
-  "Tuesday (4pm - 6pm)",
+  "Lunch (12pm - 4pm)",
+  "Dinner (4pm - 6pm)",
 ];
 
 export const COUNTRY_CODES = [
   {
-    name: '',
-    value: ''
-  }
-]
+    name: "",
+    value: "",
+  },
+];
+
+export const pantryCategories = [
+  {
+    id: 1,
+    name: "All meals",
+  },
+  {
+    id: 2,
+    name: "Pasta",
+  },
+  {
+    id: 3,
+    name: "Pastries",
+  },
+  {
+    id: 4,
+    name: "Drinks",
+  },
+  {
+    id: 5,
+    name: "Salads",
+  },
+  {
+    id: 6,
+    name: "Fruits & Veggies",
+  },
+  {
+    id: 7,
+    name: "Confectionaries",
+  },
+  {
+    id: 8,
+    name: "Dinners",
+  },
+  {
+    id: 9,
+    name: "Breakfast",
+  },
+  {
+    id: 10,
+    name: "Lunch",
+  },
+];
+
+export const pantryMeals = [
+  {
+    id: 1,
+    name: "Grilled Salmon with Roasted vegetables",
+    amount: 3000,
+  },
+  {
+    id: 2,
+    name: "Salvory Beef stew",
+    amount: 4000,
+  },
+  {
+    id: 3,
+    name: "Spicy Chicken Curry",
+    amount: 3000,
+  },
+  {
+    id: 4,
+    name: "Vegetable Stir-Fry",
+    amount: 3000,
+  },
+  {
+    id: 5,
+    name: "Grilled Salmon with Roasted vegetables2",
+    amount: 3000,
+  },
+  {
+    id: 6,
+    name: "Spicy Chicken Curry2",
+    amount: 3000,
+  },
+  {
+    id: 7,
+    name: "Salvory Beef stew2",
+    amount: 4000,
+  },
+  {
+    id: 8,
+    name: "Grilled Salmon with Roasted vegetables3",
+    amount: 8000,
+  },
+  {
+    id: 9,
+    name: "Vegetable Stir-Fry2",
+    amount: 5500,
+  },
+];

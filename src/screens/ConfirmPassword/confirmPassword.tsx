@@ -15,10 +15,10 @@ const ConfirmPassword = () => {
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-col gap-y-3">
-        <Typography className="text-4xl !font-cormorant font-bold">
-          Confirm password
+        <Typography className="text-2xl !font-cormorant font-bold">
+          Reset password
         </Typography>
-        <Typography className="text-sm font-medium text-textColorGray500">
+        <Typography className="text-xs font-medium text-textColorGray500">
           Enter your new password and confirm to reset.
         </Typography>
       </div>
@@ -33,12 +33,12 @@ const ConfirmPassword = () => {
         >
           Proceed
         </PFButton>
-        <div className="flex flex-row items-center justify-between text-sm">
+        <div className="flex flex-row items-center justify-between text-sm font-semibold">
           <Link
-            href={`${AuthRoutes.verifyEmail}?login=true`}
+            href={`${AuthRoutes.verifyPasswordEmail}`}
             className="flex flex-row items-center justify-center"
           >
-            <KeyboardBackspaceIcon className="mr-2" />
+            <KeyboardBackspaceIcon className="mr-2 text-sm font-semibold" />
             Back
           </Link>
         </div>

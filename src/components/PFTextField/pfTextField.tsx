@@ -140,11 +140,11 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
               }),
             },
             className: classNames(
-              " !text-dark rounded-lg",
+              " !text-dark rounded-lg text-sm",
               {
                 "!rounded-full": isRounded,
-                "!h-11": !isSearch,
-                "bg-white !rounded-full !h-[46px]": isSearch,
+                "!h-8": !isSearch,
+                "bg-white !rounded-full !h-8": isSearch,
               },
               inputClasses
             ),
