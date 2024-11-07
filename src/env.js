@@ -1,0 +1,1 @@
+export const API_URL = "https://pocketfood-backend.onrender.com/api/v1";
