@@ -30,7 +30,7 @@ interface CountryListModalProps extends Omit<DropdownProps, "options"> {
 export const CountryListModal: React.FC<CountryListModalProps> = ({
   showFlag,
   showDial,
-  showName=false,
+  showName = false,
   flagWidth,
   flagHeight,
   textFieldProps,
