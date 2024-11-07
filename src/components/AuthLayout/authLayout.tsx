@@ -5,7 +5,7 @@ import LayoutImage from "@/assets/image/layoutImage.jpg";
 import LogoIcon from "@/assets/svg/pf-logo.svg";
 import Image from "next/image";
 import { useAuthLayout } from "./hooks/useAuthLayout";
-import ThemeProviderClient from "../ThemeProvider/themeProvider";
+// import ThemeProviderClient from "../ThemeProvider/themeProvider";
 
 export interface AuthLayoutProps {
   children: ReactNode;
@@ -14,7 +14,7 @@ export interface AuthLayoutProps {
 export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
   const { isFixedWidth } = useAuthLayout();
   return (
-    <ThemeProviderClient>
+    // <ThemeProviderClient>
       <div className="flex flex-row gap-x-[28px] px-7 py-5 h-screen">
         <div
           className={`${
@@ -36,6 +36,6 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
           />
         </div>
       </div>
-    </ThemeProviderClient>
+    // </ThemeProviderClient>
   );
 };

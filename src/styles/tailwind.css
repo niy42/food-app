@@ -1,0 +1,19 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  @font-face {
+    font-family: "Jost";
+    font-weight: normal;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-Regular.ttf");
+  }
+
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: normal;
+    font-style: normal;
+    src: url("../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf");
+  }
+}

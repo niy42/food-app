@@ -6,12 +6,11 @@ const config: Config = {
     "./src/screens/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  important: true,
   theme: {
     extend: {
       fontFamily: {
-        cormorant: ["var(--cormorant-garamond)"],
-        jost: ["var(--jost-variable-mono)"],
+        cormorant: ["Cormorant"],
+        jost: ["Jost"],
       },
       colors: {
         textColor: "#2e0352",
