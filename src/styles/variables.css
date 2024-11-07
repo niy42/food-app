@@ -1,6 +1,9 @@
 html {
   --text-color: #2e0352;
   --dark: var(--text-color);
+  --background: #f2ebff;
+  --foreground: #2e0352;
+  --foreground: #2e0352;
 }
 
 * {
@@ -9,6 +12,7 @@ html {
 
 html {
   color: var(--text-color);
+  background-color: var(--background);
 }
 
 .hide-scrollbar::-webkit-scrollbar {
