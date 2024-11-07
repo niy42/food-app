@@ -16,6 +16,8 @@ import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import { usePush } from "@/utils/usePush";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { useDashboardLayout } from "./hooks/useDashboardLayout";
+import { PFModal } from "../PFModal";
 
 export interface DashboardLayoutProps {
   children: ReactNode;
@@ -35,6 +37,7 @@ export interface TabValueProps {
 }
 
 const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
+  const { isSearchOpen, openSearch, closeSearch } = useDashboardLayout();
   const [value, setValue] = React.useState(0);
   const { handleNavigation } = usePush();
 
@@ -119,43 +122,51 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
   }
 
   return (
-    <div className="py-10 px-[60px] flex flex-col gap-y-8 h-screen">
-      <div className="flex flex-row justify-between">
-        <div className="w-[125px] h-10">
-          <Image
-            src={Logo}
-            alt="dashboard-logo"
-            className="w-full h-full object-cover"
-          />
+    <>
+      <div className="py-10 px-[60px] flex flex-col gap-y-8 h-screen">
+        <div className="flex flex-row justify-between">
+          <div className="w-[125px] h-10">
+            <Image
+              src={Logo}
+              alt="dashboard-logo"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="">
+            <TabBar
+              tabOptions={defaultTabOptions}
+              value={value}
+              handleChange={handleChange}
+            />
+          </div>
+          <div className="flex flex-row gap-x-2">
+            <button
+              className="w-11 h-11 rounded-full bg-white"
+              onClick={openSearch}
+            >
+              <SearchIcon />
+            </button>
+            <button className="w-11 h-11 rounded-full bg-white">
+              <SettingsOutlinedIcon />
+            </button>
+            <button className="w-11 h-11 rounded-full bg-white">
+              <LogoutOutlinedIcon />
+            </button>
+          </div>
         </div>
-        <div className="">
-          <TabBar
-            tabOptions={defaultTabOptions}
-            value={value}
-            handleChange={handleChange}
-          />
-        </div>
-        <div className="flex flex-row gap-x-2">
-          <button className="w-11 h-11 rounded-full bg-white">
-            <SearchIcon />
-          </button>
-          <button className="w-11 h-11 rounded-full bg-white">
-            <SettingsOutlinedIcon />
-          </button>
-          <button className="w-11 h-11 rounded-full bg-white">
-            <LogoutOutlinedIcon />
-          </button>
+        <div>
+          {" "}
+          {defaultTabOptions.map((item, index) => (
+            <CustomTabPanel value={value} index={index} key={item.name}>
+              {children}
+            </CustomTabPanel>
+          ))}
         </div>
       </div>
-      <div>
-        {" "}
-        {defaultTabOptions.map((item, index) => (
-          <CustomTabPanel value={value} index={index} key={item.name}>
-            {children}
-          </CustomTabPanel>
-        ))}
-      </div>
-    </div>
+      <PFModal isOpen={isSearchOpen} onClose={closeSearch}>
+        <div>Search Modal</div>
+      </PFModal>
+    </>
   );
 };
 

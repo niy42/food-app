@@ -12,6 +12,7 @@ import { PFDropdown } from "@/components/PFDropdown";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { CashViewer } from "@/components/CashViewer";
 
 const CreatePantry = () => {
   const { handleNavigation } = usePush();
@@ -40,10 +41,10 @@ const CreatePantry = () => {
     <div className="flex flex-col gap-y-4">
       <div className="flex flex-row items-start justify-between">
         <div className="flex flex-col items-start basis-[55%] gap-y-2">
-          <Typography className="!font-cormorant font-bold text-4xl">
+          <Typography className="!font-cormorant font-bold text-2xl">
             Create pantry
           </Typography>
-          <Typography className="text-textColorGray500 text-sm font-medium">
+          <Typography className="text-textColorGray500 text-xs font-medium">
             Select your company&apos;s pantry of meals. Team members would only
             able to select meals from the pantry you create
           </Typography>
@@ -81,7 +82,7 @@ const CreatePantry = () => {
                 Grilled Salmon with Roasted vegetables
               </Typography>
               <Typography className="font-medium text-textColorGray500">
-                ₦ 5400
+                <CashViewer amount={5400}/>
               </Typography>
             </div>
           ))}

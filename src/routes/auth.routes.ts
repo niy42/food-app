@@ -4,6 +4,7 @@ export enum AuthRoutes {
   login = `${AuthRoutes.root}/login`,
   welcome = `${AuthRoutes.root}/welcome`,
   verifyEmail = `${AuthRoutes.root}/verify-email`,
+  verifyPasswordEmail = `${AuthRoutes.root}/verify-password-email`,
   createPantry = `${AuthRoutes.root}/create-pantry`,
   reviewPantry = `${AuthRoutes.root}/pantry-review`,
   resetPassword = `${AuthRoutes.root}/reset-password`,

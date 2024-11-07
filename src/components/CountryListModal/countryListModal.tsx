@@ -1,0 +1,77 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React from "react";
+import CountryFlag from "react-country-flag";
+
+import { Box, TextFieldProps, Typography } from "@mui/material";
+
+import countries from "@/assets/json/countryCodes.json";
+import { DropdownProps, PFDropdown } from "../PFDropdown";
+import Check from "@/assets/svg/check.svg";
+
+// import './countryListModal.css';
+
+interface CountryListModalProps extends Omit<DropdownProps, "options"> {
+  title?: string;
+  flagWidth?: string;
+  flagHeight?: string;
+  showFlag?: boolean;
+  showDial?: boolean;
+  startClassName?: string;
+  centerClassName?: string;
+  itemClassName?: string;
+  endClassName?: string;
+  textFieldProps?: TextFieldProps;
+  label?: string;
+  variant?: "filled" | "outlined" | "standard";
+  value?: any;
+}
+
+export const CountryListModal: React.FC<CountryListModalProps> = ({
+  showFlag,
+  showDial,
+  flagWidth,
+  flagHeight,
+  textFieldProps,
+  label,
+  value = countries[0],
+  ...props
+}) => {
+  return (
+    <PFDropdown
+      {...props}
+      isForm
+      hasSearch
+      searchPlaceholder="Search by country name"
+      minWidth={400}
+      maxHeight={420}
+      options={countries.map((country) => ({
+        name: `${showDial ? `(${country.dial})` : ""} ${country.name} `,
+        component: (
+          <Box className="flex gap-3">
+            {showFlag && (
+              <CountryFlag
+                countryCode={country.code}
+                svg
+                style={{
+                  width: flagWidth || "1.5em",
+                  height: flagHeight || "1.5em",
+                }}
+              />
+            )}
+            <Typography>
+              {showDial && ` (${country.dial})`} {country.name}
+            </Typography>
+          </Box>
+        ),
+        value: country?.code,
+        endIcon: value?.value === country?.code ? <Check /> : <span />,
+      }))}
+      textFieldProps={{
+        label,
+        labelOnTop: true,
+        ...textFieldProps,
+      }}
+      onSelect={props.onSelect}
+    />
+  );
+};

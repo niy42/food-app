@@ -18,9 +18,6 @@ const nextConfig = {
     });
     return config;
   },
-  experimental: {
-    missingSuspenseWithCSRBailout: false,
-  },
   images: {
     domains: ['encrypted-tbn0.gstatic.com'],
   },

@@ -1,18 +1,17 @@
 /* eslint-disable max-lines */
-'use client';
+"use client";
 
-import React, { ReactNode, useCallback, useState } from 'react';
+import React, { ReactNode, useCallback, useState } from "react";
 
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import {
   Box,
   CircularProgress,
   createTheme,
-  MenuItem,
   Pagination,
   PaginationItem,
   PaginationRenderItemParams,
-  Select,
   Table as MUITable,
   TableBody,
   TableCell,
@@ -21,17 +20,15 @@ import {
   TableHead,
   TableRow,
   ThemeProvider,
-  Typography,
-} from '@mui/material';
+} from "@mui/material";
 import {
   InfiniteData,
   InfiniteQueryObserverResult,
-} from '@tanstack/react-query';
+} from "@tanstack/react-query";
 
-import classNames from 'classnames';
+import classNames from "classnames";
 
-import { ITEMS_PER_PAGE } from '../../constants';
-
+import { ITEMS_PER_PAGE } from "../../constants";
 
 type TableData = ReactNode | Record<string, ReactNode>;
 interface TableProps {
@@ -70,7 +67,7 @@ interface TableProps {
 }
 
 const tableTheme = createTheme({
-  palette: { primary: { main: '#003df6' } },
+  palette: { primary: { main: "#003df6" } },
 });
 
 export const PFTable: React.FC<TableProps> = ({
@@ -105,8 +102,9 @@ export const PFTable: React.FC<TableProps> = ({
 }) => {
   const [currentPage, setPage] = React.useState(initPage);
   const [selectedRow, setSelectedRow] = useState<number>(-1);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [rowsPerPage, setRowsPerPage] = useState(
-    initRowsPagePage || rowsPerPageList?.[0],
+    initRowsPagePage || rowsPerPageList?.[0]
   );
 
   const handlePageChange = useCallback(
@@ -119,7 +117,7 @@ export const PFTable: React.FC<TableProps> = ({
       setPage(page - 1);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [currentPage, hasMore, onLoadMore],
+    [currentPage, hasMore, onLoadMore]
   );
 
   const handlerRowClick = (row: TableData, index: number) => {
@@ -128,34 +126,48 @@ export const PFTable: React.FC<TableProps> = ({
     onRowClick?.(row, index);
   };
 
-  function getShowingInfo() {
-    const total = tableData.length;
-    const start = rowsPerPage * currentPage + 1;
+  // function getShowingInfo() {
+  //   const total = tableData.length;
+  //   const start = rowsPerPage * currentPage + 1;
 
-    let end = rowsPerPage > total ? total : rowsPerPage * (currentPage + 1);
-    end = totalItems ? Math.min(totalItems, end) : end;
+  //   let end = rowsPerPage > total ? total : rowsPerPage * (currentPage + 1);
+  //   end = totalItems ? Math.min(totalItems, end) : end;
 
-    return `Showing ${start} to ${end} of ${totalItems || total} entries`;
-  }
+  //   return `Showing ${start} to ${end} of ${totalItems || total} entries`;
+  // }
 
   const rows = tableData;
 
   const renderPaginationItem = (item: PaginationRenderItemParams) => (
     <PaginationItem
       slots={{
-        previous: () => 'Previous',
-        next: () => 'Next',
+        previous: () => "Previous",
+        next: () => "Next",
       }}
       {...item}
-      className={classNames('!rounded-0 !border-0 !border-none !h-10', {
-        '!bg-skyblue text-dark !rounded-l-lg !w-20': item.type === 'previous',
-        '!bg-skyblue !text-dark rounded-r-lg !w-16': item.type === 'next',
-        '!bg-primary-main !text-white  !w-10': item.selected,
-        '!bg-skyblue text-dark  !w-10':
-          item.type !== 'previous' && item.type !== 'next' && !item.selected,
+      className={classNames("!rounded-0 !border-0 !border-none !h-10", {
+        "!bg-skyblue text-dark !rounded-l-lg !w-20": item.type === "previous",
+        "!bg-skyblue !text-dark rounded-r-lg !w-16": item.type === "next",
+        "!bg-primary50 !text-warning600  !w-10": item.selected,
+        "!bg-skyblue text-dark  !w-10":
+          item.type !== "previous" && item.type !== "next" && !item.selected,
       })}
     />
   );
+
+  const handlePrevPage = (value: number) => {
+    if (currentPage >= 1) {
+      setPage(value - 1);
+      onPageChange?.({ page: value, rowsPerPage });
+    }
+  };
+
+  const handleNextPage = (value: number) => {
+    if ((value + 1) * rowsPerPage <= (totalItems || 0)) {
+      setPage(value);
+      onPageChange?.({ page: value + 1, rowsPerPage });
+    }
+  };
 
   const ComposedTableRow = ({
     cellsMap,
@@ -171,26 +183,26 @@ export const PFTable: React.FC<TableProps> = ({
         <TableRow
           onClick={() => handlerRowClick(cellsMap, rowIndex)}
           className={classNames(
-            'bg-white rounded-lg hover:bg-white-offset01 cursor-pointer',
+            "bg-white rounded-lg hover:bg-white-offset01 cursor-pointer",
             {
-              'h-20': !isCondense,
-              '!border-2 border-black':
+              "h-20": !isCondense,
+              "!border-2 border-black":
                 selectableRows && selectedRow === rowIndex,
             },
-            bodyRowClassName,
+            bodyRowClassName
           )}
         >
           {cells.map((value, i) => (
             <TableCell
               key={i}
               className={classNames(
-                '!border-0 !text-base  !text-dark !font-[350] !py-0',
+                "!border-0 !text-base  !text-textColorGray900 !py-0",
                 {
-                  'rounded-l-2xl ': i === 0 && !isCondense && !isCollapse,
-                  'rounded-r-2xl':
+                  "rounded-l-2xl ": i === 0 && !isCondense && !isCollapse,
+                  "rounded-r-2xl":
                     i === headers.length - 1 && !isCondense && !isCollapse,
                 },
-                bodyCellClassName,
+                bodyCellClassName
               )}
             >
               {value}
@@ -214,49 +226,46 @@ export const PFTable: React.FC<TableProps> = ({
     <ThemeProvider theme={tableTheme}>
       <Box
         className={classNames(
-          'table-wrapper relative items-center flex flex-col',
-          className,
+          "table-wrapper relative items-center flex flex-col",
+          className
         )}
       >
         {isFetching && !!rows.length && (
           <Box className="absolute flex items-center justify-center rounded-full border-grey-lighten border-4 border-solid top-14 box-border bg-grey-lighten">
-            <CircularProgress
-              thickness={4}
-              size={30}
-            />
+            <CircularProgress thickness={4} size={30} />
           </Box>
         )}
         <TableContainer
           component={Box}
-          className={classNames('shadow-none w-full', tableContainerClassName)}
+          className={classNames("shadow-none w-full", tableContainerClassName)}
         >
           <MUITable
-            className={classNames('min-w-full bg-transparent ', tableClassName)}
-            aria-label={arialLabel || 'Table'}
+            className={classNames("min-w-full bg-transparent ", tableClassName)}
+            aria-label={arialLabel || "Table"}
           >
             {!!headers.length && (
               <TableHead className="">
                 <TableRow
                   className={classNames(
-                    '!border-0 !bg-skyblue ',
-                    { 'h-20': !isCondense },
-                    headerRowClassName,
+                    "!border-0 bg-tableGrey ",
+                    { "h-20": !isCondense },
+                    headerRowClassName
                   )}
                 >
                   {headers.map((value, i) => (
                     <TableCell
                       key={i}
                       className={classNames(
-                        '!font-medium !text-dark !text-base',
+                        "!font-medium !text-textColorGray500 !text-sm",
                         {
-                          'rounded-tl-2xl ':
+                          "rounded-tl-2xl ":
                             i === 0 && !isCondense && !isCollapse,
-                          'rounded-tr-2xl':
+                          "rounded-tr-2xl":
                             i === headers.length - 1 &&
                             !isCondense &&
                             !isCollapse,
                         },
-                        headerCellClassName,
+                        headerCellClassName
                       )}
                     >
                       {value}
@@ -279,16 +288,16 @@ export const PFTable: React.FC<TableProps> = ({
                 <TableRow
                   key={-1}
                   className={classNames(
-                    'bg-white rounded-lg h-96',
-                    bodyRowClassName,
+                    "bg-white rounded-lg h-96",
+                    bodyRowClassName
                   )}
                 >
                   <TableCell
                     colSpan={headers.length}
                     className={classNames(
-                      '!border-0 !text-base  !text-dark !font-light !text-center',
-                      { 'rounded-2xl ': !isCondense && !isCollapse },
-                      bodyCellClassName,
+                      "!border-0 !text-base  !text-dark !font-light !text-center",
+                      { "rounded-2xl ": !isCondense && !isCollapse },
+                      bodyCellClassName
                     )}
                   >
                     No data to display
@@ -299,22 +308,19 @@ export const PFTable: React.FC<TableProps> = ({
                 <TableRow
                   key={-1}
                   className={classNames(
-                    'bg-white rounded-lg h-96',
-                    bodyRowClassName,
+                    "bg-white rounded-lg h-96",
+                    bodyRowClassName
                   )}
                 >
                   <TableCell
                     colSpan={headers.length}
                     className={classNames(
-                      '!border-0 !text-base  !text-dark !font-light !text-center',
-                      { 'rounded-2xl ': !isCondense && !isCollapse },
-                      bodyCellClassName,
+                      "!border-0 !text-base  !text-dark !font-light !text-center",
+                      { "rounded-2xl ": !isCondense && !isCollapse },
+                      bodyCellClassName
                     )}
                   >
-                    <CircularProgress
-                      thickness={4}
-                      size={30}
-                    />
+                    <CircularProgress thickness={4} size={30} />
                     <p>Getting data ...</p>
                   </TableCell>
                 </TableRow>
@@ -335,16 +341,16 @@ export const PFTable: React.FC<TableProps> = ({
               <TableFooter>
                 <TableRow
                   className={classNames(
-                    'bg-white rounded-lg !border-0',
+                    "bg-white rounded-lg !border-0",
                     {
-                      'h-20': !isCondense,
+                      "h-20": !isCondense,
                     },
-                    paginationRowClassName,
+                    paginationRowClassName
                   )}
                 >
-                  <TableCell
-                    className={classNames('!border-0 !text-dark !font-[350]', {
-                      'rounded-l-2xl': !isCondense && !isCollapse,
+                  {/* <TableCell
+                    className={classNames("!border-0 !text-dark !font-[350]", {
+                      "rounded-l-2xl": !isCondense && !isCollapse,
                     })}
                   >
                     <Box className="flex items-center space-x-3">
@@ -358,7 +364,7 @@ export const PFTable: React.FC<TableProps> = ({
                         value={rowsPerPage}
                         onChange={(event) => {
                           const selectedRowsCount = Number(
-                            event.target.value || ITEMS_PER_PAGE,
+                            event.target.value || ITEMS_PER_PAGE
                           );
 
                           setRowsPerPage(selectedRowsCount);
@@ -391,24 +397,47 @@ export const PFTable: React.FC<TableProps> = ({
                   </TableCell>
                   <TableCell className="!border-0 !text-dark  !font-[350]">
                     {getShowingInfo()}
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell
-                    className={classNames('!border-0 !text-dark !font-[350]', {
-                      'rounded-r-2xl': !isCondense && !isCollapse,
+                    className={classNames("!border-0 !text-dark !font-[350]", {
+                      "rounded-r-2xl": !isCondense && !isCollapse,
                     })}
                   >
-                    <div className="flex justify-end">
-                      <Pagination
+                    <div className="flex flex-row items-center justify-between">
+                      {/* <Pagination
                         page={currentPage + 1}
                         variant="outlined"
                         shape="rounded"
-                        onChange={handlePageChange}
-                        classes={{ ul: 'space-x-1 ' }}
-                        count={Math.ceil(
-                          (totalItems || tableData.length) / rowsPerPage,
-                        )}
+                        classes={{ ul: "space-x-1 " }}
+                        /> */}
+                      <button
+                        className="px-[10px] py-1 border border-otpBorder border-solid rounded-full flex flex-row gap-x-[6px] items-center justify-start"
+                        onClick={() => handlePrevPage(currentPage)}
+                      >
+                        <ArrowBackIcon className="text-sm" />
+                        Previous
+                      </button>
+                      <Pagination
                         renderItem={renderPaginationItem}
+                        count={Math.ceil(
+                          (totalItems || tableData.length) / rowsPerPage
+                        )}
+                        onChange={handlePageChange}
+                        defaultPage={currentPage + 1}
+                        page={currentPage + 1}
+                        boundaryCount={2}
+                        siblingCount={0}
+                        shape="rounded"
+                        hideNextButton
+                        hidePrevButton
                       />
+                      <button
+                        className="px-[10px] py-1 border border-otpBorder border-solid rounded-full flex flex-row gap-x-[6px] items-center justify-start"
+                        onClick={() => handleNextPage(currentPage + 1)}
+                      >
+                        Next
+                        <ArrowForwardIcon className="text-sm" />
+                      </button>
                     </div>
                   </TableCell>
                 </TableRow>

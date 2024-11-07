@@ -12,10 +12,10 @@ export const Register = () => {
   const { handleNavigation } = usePush();
   return (
     <div>
-      <Typography className="!font-cormorant !text-4xl !font-bold">
+      <Typography className="!font-cormorant text-2xl font-bold">
         Create an account
       </Typography>
-      <Typography className="font-medium text-sm text-textColorGray500">
+      <Typography className="font-medium text-xs text-textColorGray500">
         Start ordering meals at your terms, it&apos;s that easy{" "}
       </Typography>
       <form className="mt-8 flex flex-col gap-y-4">
@@ -34,16 +34,17 @@ export const Register = () => {
           type="password"
         />
         <PFButton
-          className="mt-2 w-full"
+          className="mt-2 w-full font-semibold"
           onClick={() => handleNavigation(AuthRoutes.verifyEmail)}
         >
           Create account
         </PFButton>
       </form>
-      <div className="flex flex-row gap-x-2 w-full mt-5">
-        <span className="border-t border-solid border-badgeBg flex-1 mt-[2%]"></span>
-        <Typography className="text-textColorGray500">OR</Typography>
-        <span className="border-t border-solid border-badgeBg flex-1 mt-[2%]"></span>
+      <div className="flex flex-row gap-x-2 w-full mt-5 relative items-center justify-center">
+        <span className="w-full absolute top-[50%] left-0 border-t border-solid border-badgeBg" />
+        <Typography className="text-textColorGray500 px-4 bg-white text-center z-10">
+          OR
+        </Typography>
       </div>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         Already have an account?{" "}

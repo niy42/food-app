@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, MenuItem, Radio, RadioGroup, Typography } from "@mui/material";
 import React, { useState } from "react";

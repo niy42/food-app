@@ -19,3 +19,10 @@ export const TIME_PERIODS = [
   "Monday (12pm - 4pm)",
   "Tuesday (4pm - 6pm)",
 ];
+
+export const COUNTRY_CODES = [
+  {
+    name: '',
+    value: ''
+  }
+]

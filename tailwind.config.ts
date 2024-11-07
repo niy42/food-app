@@ -1,12 +1,12 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  important: true,
   content: [
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/screens/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  important: true,
   theme: {
     extend: {
       fontFamily: {
@@ -29,6 +29,15 @@ const config: Config = {
         textSecondaryGrey: "#344054",
         textInitialGrey: "#f2f4f7",
         badgeSecondary: "#F6AC62",
+        tableGrey: "#F9FAFB",
+        primary50: "#FAD6B0",
+        warning50: "#FFFAEB",
+        warning500: "#F79009",
+        warning600: "#F18313",
+        warning700: "#B54708",
+        success50: "#ECFDF3",
+        success500: "#12B76A",
+        success700: "#O27A48",
       },
     },
   },

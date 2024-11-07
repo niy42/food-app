@@ -50,7 +50,7 @@ export const PFCountDown: React.FC<CountdownProps> = ({
       {seconds > 0 ? (
         <Typography
           className={classNames(
-            "text-base font-normal text-textColorGray500 font-jost",
+            "font-normal text-textColorGray500 font-jost text-sm",
             countDownClassName
           )}
         >
@@ -60,7 +60,7 @@ export const PFCountDown: React.FC<CountdownProps> = ({
         <Typography
           className={classNames(
             resendClassName,
-            "cursor-pointer font-extrabold text-primary-main"
+            "cursor-pointer font-extrabold text-sm"
           )}
           onClick={handleResend}
         >

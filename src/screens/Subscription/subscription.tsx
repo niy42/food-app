@@ -7,6 +7,7 @@ import React, { useState } from "react";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
+import Checkbox from '@/assets/svg/Checkbox.svg'
 
 export const Subscription = () => {
   const [selectedValue, setSelectedValue] = useState(1);
@@ -42,26 +43,27 @@ export const Subscription = () => {
 
   return (
     <div>
-      <Typography className="!font-cormorant text-4xl font-bold text-textColor">
+      <Typography className="!font-cormorant text-2xl font-bold text-textColor">
         Preferred budget
       </Typography>
-      <Typography className="font-medium text-sm text-textColorGray500 mb-4">
+      <Typography className="font-medium text-xs text-textColorGray500 mb-6">
         Let us know your preferred budget package
       </Typography>
       <Box className="h-[calc(100vh-280px)] overflow-y-auto">
-        <form className=" flex flex-col ">
-          <RadioGroup value={selectedValue}>
+        <form className=" flex flex-col gap-y-6">
+          <RadioGroup value={selectedValue} className="flex flex-col gap-y-2">
             {menuItemSubData.map((item) => (
               <PFMenuItem
                 onClick={() => handleRadioChange(item.id)}
                 key={item.id}
-                menuItemClassName="flex gap-2 justify-between items-center text-textColor w-full rounded-lg p-4 border-solid border-2 border-textColorGray500"
+                className="p-0"
+                menuItemClassName="p-3 pr-1 flex gap-2 justify-between items-center text-textColor w-full rounded-lg border-solid border border-otpBorder"
                 startItem={
-                  <Box className="flex flex-col gap-1">
-                    <Typography className=" text-2xl font-semibold text-textColor font-cormorant ">
+                  <Box className="flex flex-col gap-[6px]">
+                    <Typography className="font-semibold text-textColor !font-cormorant ">
                       {item.firstText}
                     </Typography>
-                    <Typography className="text-textColorGray500 text-sm font-medium font-jost">
+                    <Typography className="text-textColorGray500 text-xs font-medium">
                       {item.secondText}
                     </Typography>
                   </Box>
@@ -70,6 +72,10 @@ export const Subscription = () => {
                   <Radio
                     checked={selectedValue === item.id}
                     onChange={() => handleRadioChange(item.id)}
+                    checkedIcon={<Checkbox />}
+                    icon={
+                      <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
+                    }
                   />
                 }
                 endClassName="self-start"
@@ -77,19 +83,19 @@ export const Subscription = () => {
             ))}
           </RadioGroup>
           <PFButton
-            className="mt-2 w-full text-base font-jost font-semibold"
+            className="w-full text-base font-jost font-semibold"
             onClick={() => handleNavigation(AuthRoutes.paymentType)}
           >
             Continue
           </PFButton>
         </form>
       </Box>
-      <Typography className="w-full text-center text-textColorGray500 mt-5">
+      <Typography className="w-full text-center text-textColorGray500 mt-5 text-sm">
         <Link
           href={AuthRoutes.inviteMembers}
           className="font-bold text-textColor flex gap-2 items-center"
         >
-          <KeyboardBackspaceIcon className="text-3xl" />
+          <KeyboardBackspaceIcon className="text-sm" />
           <span>Back</span>
         </Link>
       </Typography>

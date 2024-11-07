@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
@@ -13,7 +13,7 @@ const ResetPassword = () => {
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-col gap-y-3">
-        <Typography className="text-4xl !font-cormorant font-bold">
+        <Typography className="text-2xl !font-cormorant font-bold">
           Reset password
         </Typography>
         <Typography className="text-sm font-medium text-textColorGray500">
@@ -25,7 +25,7 @@ const ResetPassword = () => {
         <PFTextField placeholder="Company email address" />
         <PFButton
           className="w-full font-semibold"
-          onClick={() => handleNavigation(`${AuthRoutes.verifyEmail}?login=true`)}
+          onClick={() => handleNavigation(AuthRoutes.verifyPasswordEmail)}
         >
           Proceed
         </PFButton>

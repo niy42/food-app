@@ -203,14 +203,16 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
       >
         {(title || hasSearch) && (
           <DialogTitle className={classNames("!p-0", dialogTitleClasses)}>
-            <Typography
-              className={classNames(
-                "bd-dropdown-title pt-5 pb-4 pl-6 !text-xl !font-means",
-                titleClassName
-              )}
-            >
-              {title}
-            </Typography>
+            {title && (
+              <Typography
+                className={classNames(
+                  "bd-dropdown-title pt-5 pb-4 pl-6 !text-xl !font-means",
+                  titleClassName
+                )}
+              >
+                {title}
+              </Typography>
+            )}
             {hasSearch && (
               <DropdownSearch
                 value={search}
@@ -218,7 +220,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                 inputClassName={searchInputClassName}
                 containerClassName={searchContainerClassName}
                 placeholder={
-                  searchPlaceholder || title ? `Search ${title}` : "Search"
+                  searchPlaceholder || (title ? `Search ${title}` : "Search")
                 }
               />
             )}
@@ -305,7 +307,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
   return (
     <Box
       className={classNames(
-        "bg-mistGray h-20 px-5 pt-[17.5px]",
+        "bg-mistGray px-5 pt-[17.5px]",
         containerClassName
       )}
     >
