@@ -26,8 +26,8 @@ html {
 
 .MuiTypography-root,
 .MuiTypography-body1 {
-  font-weight: inherit !important;
-  font-size: inherit !important;
-  line-height: inherit !important;
-  letter-spacing: inherit !important;
+  font-weight: none;
+  font-size: none;
+  line-height: none;
+  letter-spacing: none;
 }
