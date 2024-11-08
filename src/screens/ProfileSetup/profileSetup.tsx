@@ -48,10 +48,12 @@ export const ProfileSetup = () => {
 
   const offset: any = {
     horizontal: 100,
+    vertical: -50,
   };
 
   const textFieldProps: PFTextFieldProps = {
-    className: "w-[100px] !border-0 text-xs",
+    className: "w-[80px] !border-0 text-xs !border-b-0",
+    inputClasses: "!border-b-0",
     variant: "standard",
   };
 
@@ -115,6 +117,7 @@ export const ProfileSetup = () => {
               onSelect={onSelect}
               value={selectedCountry}
               offset={offset}
+              dialogBodyClassName="!h-[300px]"
             />
           }
         />

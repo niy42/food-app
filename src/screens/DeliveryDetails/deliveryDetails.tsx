@@ -75,39 +75,41 @@ const DeliveryDetails = () => {
         </div>
       </div>
       <div className="flex flex-col gap-y-3">
-        <div>
+        <div className="flex flex-col gap-y-2">
           <Typography className="font-semibold">Delivery frequency</Typography>
           <FormGroup className="flex flex-col !h-[150px] flex-wrap">
             {DAYS_OF_WEEK.map((item, index) => (
               <FormControlLabel
                 key={item}
                 className="width-[47%] text-textColorGray900"
-                control={<Checkbox defaultChecked={index === 0} size="small" />}
+                control={<Checkbox defaultChecked={index === 0} />}
                 label={item}
                 sx={{
                   height: "30px",
                   fontSize: "13px",
                   color: "#101828",
-                  "& .MuiSvgIcon-root": { fontSize: 14 },
+                  "& .MuiSvgIcon-root": { fontSize: 24 },
                 }}
               />
             ))}
           </FormGroup>
         </div>
-        <div>
+        <div className="flex flex-col gap-y-2">
           <Typography className="font-semibold">Delivery window</Typography>
           <FormGroup className="flex flex-col !h-[100px] flex-wrap">
             {TIME_PERIODS.map((item, index) => (
               <FormControlLabel
                 key={item}
                 className="width-[47%] text-textColorGray900"
-                control={<Checkbox defaultChecked={index === 0} size="small" />}
+                control={<Checkbox defaultChecked={index === 0} />}
                 label={item}
                 sx={{
                   height: "30px",
                   fontSize: "13px",
                   color: "#101828",
-                  "& .MuiSvgIcon-root": { fontSize: 14 },
+                  "& .MuiSvgIcon-root": {
+                    fontSize: 24,
+                  },
                 }}
               />
             ))}

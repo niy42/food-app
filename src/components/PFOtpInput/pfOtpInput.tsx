@@ -60,7 +60,7 @@ export const PFOtpInput: FC<OtpInputProps> = ({
           ref={initialValue ? pinRef : ref}
           length={length}
           className={classNames(
-            "min-h-10 max-w-[60px] min-w-5 flex-1 rounded border bg-transparent text-center text-2xl text-textColor hover:scale-105 focus:scale-105 transition border-primary-main border-1 border-otpBorder",
+            "min-h-10 max-w-auto min-w-5 flex-1 rounded border bg-transparent text-center text-2xl text-textColor hover:scale-105 focus:scale-105 transition border-primary-main border-1 border-otpBorder",
             className
           )}
           style={{ width: inputWidth, height: inputHeight }}

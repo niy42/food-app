@@ -24,7 +24,8 @@ export const InviteMembers = () => {
         <form className="mt-8 flex flex-col gap-y-4">
           <MultipleSelectInput
             placeholder={`Enter team member emails and separate by pressing ‘Enter key’`}
-            className="mb-10"
+            className="mb-10 max-h-[170px] overflow-y-auto hide-scrollbar text-sm"
+            inputClassName="text-sm"
           />
           <PFButton
             className="mt-2 w-full font-semibold"

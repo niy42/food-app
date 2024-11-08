@@ -104,13 +104,13 @@ const PantryReview = () => {
               className="flex-1 border border-solid border-otpBorder text-xs font-semibold px-3 py-[6px] rounded-full"
               onClick={closeModal}
             >
-              No, keep meal
+              Yes, remove
             </button>
             <button
               className="flex-1 bg-orange text-xs font-semibold text-white px-3 py-[6px] rounded-full"
               onClick={closeModal}
             >
-              Yes, remove
+              No, keep meal
             </button>
           </div>
         </div>

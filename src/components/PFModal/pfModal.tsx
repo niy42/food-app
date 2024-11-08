@@ -12,6 +12,7 @@ interface PFModalProps {
   height?: number | string;
   width?: number | string;
   modalStyle?: React.CSSProperties;
+  disableEnforceFocus?: boolean;
 }
 
 export const PFModal: FC<PFModalProps> = ({
@@ -20,6 +21,7 @@ export const PFModal: FC<PFModalProps> = ({
   isOpen,
   onClose,
   modalStyle,
+  disableEnforceFocus,
   ...props
 }) => {
   const defaultModalStyle = {
@@ -33,6 +35,7 @@ export const PFModal: FC<PFModalProps> = ({
       open={isOpen}
       onClose={onClose}
       closeAfterTransition
+      disableEnforceFocus={disableEnforceFocus}
       sx={{ ...defaultModalStyle, ...modalStyle }}
       {...props}
     >

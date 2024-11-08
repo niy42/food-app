@@ -132,7 +132,7 @@ const CreatePantry = () => {
       </div>
       <div className="w-full flex flex-wrap gap-3 overflow-y-auto h-[calc(100vh-370px)] hide-scrollbar">
         {pantryMeals.map((item, index) => (
-          <div className="flex flex-col basis-[23%]" key={index}>
+          <div className="flex flex-col basis-[23%] flex-1" key={index}>
             <div
               className={`relative cursor-pointer ${
                 isIdPresent(item.id) && "border border-solid border-warning600"

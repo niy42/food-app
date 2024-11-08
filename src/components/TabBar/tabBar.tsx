@@ -43,7 +43,7 @@ export const TabBar: React.FC<TabBarProps> = ({
   ))({
     "& .MuiTabs-flexContainer": {
       height: "32px",
-      gap: "12px",
+      gap: "11px",
     },
     "& .MuiTabs-indicator": {
       display: "flex",
@@ -67,10 +67,13 @@ export const TabBar: React.FC<TabBarProps> = ({
         marginRight: "6px",
       },
       "&.Mui-selected": {
-        color: "#2e0352",
-        fontWeight: 600,
+        color: "#2e0352 !important",
+        fontWeight: "600 !important",
         backgroundColor: "#f8c189",
         borderRadius: "40px",
+        "& span.bg-badge": {
+          backgroundColor: "#34405580 !important",
+        },
       },
     })
   );
@@ -82,7 +85,7 @@ export const TabBar: React.FC<TabBarProps> = ({
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
-          className="flex flex-row gap-x-3 rounded-full h-11 !min-h-11 p-[6px]"
+          className="flex flex-row gap-x-3 rounded-full h-11 !min-h-11 py-[6px]"
         >
           {tabOptions.map((item: TabValueProps, index) => (
             <StyledTab

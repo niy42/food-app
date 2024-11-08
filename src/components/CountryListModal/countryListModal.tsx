@@ -48,7 +48,7 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
       maxHeight={420}
       options={countries.map((country) => ({
         name: `${showDial ? `(${country.dial})` : ""} ${
-          showName && country.name
+          showName ? country.name : ""
         } `,
         component: (
           <Box className="flex gap-3">
@@ -63,7 +63,7 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
               />
             )}
             <Typography>
-              {showDial && ` (${country.dial})`} {showName && country.name}
+              {showDial && ` (${country.dial})`} {showName ? country.name : ""}
             </Typography>
           </Box>
         ),

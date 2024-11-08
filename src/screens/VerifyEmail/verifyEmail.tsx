@@ -24,7 +24,7 @@ export const VerifyEmail = () => {
         ${userEmail}, enter OTP to continue`}
       </Typography>
       <form className="mt-8 flex flex-col gap-y-4">
-        <PFOtpInput />
+        <PFOtpInput className="flex-1" />
         <PFCountDown
           duration={60}
           countDownClassName="text-left"

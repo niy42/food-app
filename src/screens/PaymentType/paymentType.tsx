@@ -113,7 +113,7 @@ export const PaymentType = () => {
                 endItem={
                   selectedValue === item.id ? (
                     <Box>
-                      <Typography className="font-medium text-textColor mt-[2px] text-sm mb-2 pr-6">
+                      <Typography className="font-medium text-textColor mt-3 text-sm mb-2 pr-6">
                         {item.splitMethodQA}
                       </Typography>
                       <Box className="pr-6">

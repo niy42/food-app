@@ -12,6 +12,7 @@ export interface MultipleSelectInputProps {
   placeholder?: string;
   helperText?: string;
   className?: string;
+  inputClassName?: string;
   errorText?: string;
   onAdd?: (value: string) => void;
   onRemove?: (value: string) => void;
@@ -27,6 +28,7 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
   helperText,
   errorText,
   className,
+  inputClassName,
   items: initialItems = [],
   ...props
 }) => {
@@ -103,7 +105,7 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
         <input
           placeholder={placeholder || "Type..."}
           value={value}
-          className="!border-none !outline-none flex-1 bg-transparent"
+          className={classNames("!border-none !outline-none flex-1 bg-transparent", inputClassName)}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleInputKeyDown}
           onBlur={handleBlur}
