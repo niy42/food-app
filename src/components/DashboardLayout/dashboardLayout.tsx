@@ -4,7 +4,6 @@ import React, { FC, ReactNode } from "react";
 import Logo from "@/assets/image/dashboard-logo.png";
 import Image from "next/image";
 import { TabBar } from "../TabBar";
-import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import { Box } from "@mui/material";
 import { PFBadge } from "../PFBadge/pfBadge";
 import { Typography } from "@mui/material";
