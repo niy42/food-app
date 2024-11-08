@@ -18,9 +18,9 @@ const DashboardMenu = () => {
         </Typography>
         <div className="h-full flex flex-col gap-y-[18px]">
           <div className="flex flex-row justify-between gap-[18px]">
-            <PFMealDetailsCard containerClassName="flex-1 h-[220px]" />
-            <PFMealDetailsCard containerClassName="flex-1 h-[220px]" />
-            <PFMealDetailsCard containerClassName="flex-1 h-[220px]" />
+            <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
+            <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
+            <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
           </div>
           <div className="flex flex-col gap-y-3">
             <div className="flex flex-row items-center justify-between">
@@ -32,9 +32,9 @@ const DashboardMenu = () => {
               </button>
             </div>
             <div className="flex flex-row justify-between gap-[18px] flex-wrap">
-              <PFMealDetailsCard containerClassName="flex-1 h-[220px]" />
-              <PFMealDetailsCard containerClassName="flex-1 h-[220px]" />
-              <PFMealDetailsCard containerClassName="flex-1 h-[220px]" />
+              <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
+              <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
+              <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
             </div>
           </div>
         </div>

@@ -78,7 +78,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               </Typography>
             </div>
             <CancelIcon
-              onClose={() => {
+              onClick={() => {
                 setIsOpen(false);
               }}
             />
@@ -92,7 +92,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               />
               <div className="flex flex-col gap-y-1">
                 <Typography className="!font-cormorant font-semibold">
-                  Quantity
+                  Minced Irish Potatowith glizzard
                 </Typography>
                 <CashViewer
                   amount={5000}

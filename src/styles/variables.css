@@ -23,3 +23,12 @@ html {
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
 }
+
+.MuiInputBase-root-MuiFilledInput-root::before {
+  border-bottom: none !important;
+  content: "" !important
+}
+
+.MuiInputBase-root-MuiFilledInput-root{
+  background-color: transparent;
+}

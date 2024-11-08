@@ -18,6 +18,10 @@ import SettingsOutlinedIcon from "@/assets/svg/settings.svg";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
 import { PFTextField } from "../PFTextField/pfTextField";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
+import CancelLightIcon from "@/assets/svg/cancel-light.svg";
+import LogoutIcon from "@/assets/svg/log-out.svg";
+import styles from "./dashboardLayout.module.css";
+import classNames from "classnames";
 
 export interface DashboardLayoutProps {
   children: ReactNode;
@@ -126,15 +130,23 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
           </div>
           <div
             className={`min-w-[525px] ${
-              isSearchOpen && "z-[9999] flex items-end"
+              isSearchOpen && "z-[9999] flex items-start"
             }`}
           >
             {isSearchOpen ? (
               <PFTextField
-                className="flex-1 w-full h-full bg-white rounded-full"
+                className={classNames(
+                  "flex-1 w-full h-11 bg-white rounded-full",
+                  styles.searchText
+                )}
+                inputClasses="z-[9999] h-11"
                 isSearch
-                inputClasses="z-[9999] !border-0 rounded-full !border-none"
-                endIcon={<CancelIcon />}
+                endIcon={<CancelIcon className="font-light" />}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "100% !important",
+                  },
+                }}
               />
             ) : (
               <TabBar
@@ -152,7 +164,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
               onClick={toggleSearch}
             >
               {isSearchOpen ? (
-                <CancelIcon className="w-4 h-4" />
+                <CancelLightIcon className="w-4 h-4" />
               ) : (
                 <SearchIcon />
               )}
@@ -161,7 +173,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
               <SettingsOutlinedIcon />
             </button>
             <button className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center">
-              <LogoutOutlinedIcon className="w-4 h-4" />
+              <LogoutIcon className="w-4 h-4" />
             </button>
           </div>
         </div>
