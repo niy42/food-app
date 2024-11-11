@@ -26,7 +26,7 @@ const DashboardSearch: FC<DashboardSearchProps> = ({ isOpen, onClose }) => {
       onClose={onClose}
       modalStyle={modalSx}
       className="!top-[43%] mt-2 -ml-3 w-[525px] rounded-2xl"
-      disableEnforceFocus={true}
+      disableEnforceFocus={isOpen}
     >
       <div className="flex flex-col gap-y-2">
         <Typography className="text-textColorGray500 text-xs">

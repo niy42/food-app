@@ -1,20 +1,20 @@
-"use client"
+"use client";
 
-import { FC, useState } from 'react';
+import { FC, useState } from "react";
 
-import { RadioButtonCheckedRounded as RadioIcon } from '@mui/icons-material';
-import { Box, Button, ListItem } from '@mui/material';
+import { RadioButtonCheckedRounded as RadioIcon } from "@mui/icons-material";
+import { Box, Button, ListItem } from "@mui/material";
 
-import classNames from 'classnames';
+import classNames from "classnames";
 
-import { PFModal } from '../PFModal';
+import { PFModal } from "../PFModal";
 
 export interface PFOptionPickerProps {
   hasRadio?: boolean;
   className?: string;
   buttonClassName?: string;
-  orientation?: 'horizontal' | 'vertical';
-  anchorPosition?: 'top' | 'bottom';
+  orientation?: "horizontal" | "vertical";
+  anchorPosition?: "top" | "bottom";
   buttonIcon?: React.ReactNode;
   onSelect?: (args: string | number) => void;
   options?: Array<{
@@ -41,7 +41,7 @@ export const PFOptionPicker: FC<PFOptionPickerProps> = ({
   hasRadio = true,
   buttonClassName,
   options = [],
-  anchorPosition = 'top',
+  anchorPosition = "top",
   modalProps: {
     itemClassName,
     optionWrapperClassName,
@@ -50,43 +50,38 @@ export const PFOptionPicker: FC<PFOptionPickerProps> = ({
     headerContent,
   } = {},
 }) => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isOpen, setIsOpen] = useState<boolean>(true);
   const [current, setCurrent] = useState<number>(0);
 
   const getModalStyle = () => {
     return {
-      position: 'relative',
-      top: anchorPosition === 'top' ? '10%' : 'auto',
-      bottom: anchorPosition === 'bottom' ? '10%' : 'auto',
-      left: '50%',
-      transform: 'translateX(-50%)',
+      position: "relative",
+      top: anchorPosition === "top" ? "10%" : "auto",
+      bottom: anchorPosition === "bottom" ? "10%" : "auto",
+      left: "50%",
+      transform: "translateX(-50%)",
     };
   };
+
+  console.log(isOpen);
 
   return (
     <>
       <Button
         onClick={() => setIsOpen(true)}
         className={classNames(
-          'p-2 text-2xl font-extrabold text-white',
           {
-            'rotate-90': orientation === 'vertical',
+            "rotate-90": orientation === "vertical",
           },
-          buttonClassName,
+          buttonClassName
         )}
       >
-        {buttonIcon || '...'}
+        {buttonIcon || "..."}
       </Button>
-      <PFModal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-      >
-        <Box
-          className={classNames('')}
-          sx={getModalStyle()}
-        >
-          <div className={classNames(className, '')}>
-            <div className={classNames(headerContainerClass, '')}>
+      <PFModal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+        <Box className={classNames("")} sx={getModalStyle()}>
+          <div className={classNames(className, "")}>
+            <div className={classNames(headerContainerClass, "")}>
               {headerContent && (
                 <div className={classNames(headerContentClass)}>
                   {headerContent}
@@ -97,7 +92,7 @@ export const PFOptionPicker: FC<PFOptionPickerProps> = ({
             <div
               className={classNames(
                 optionWrapperClassName,
-                'flex flex-col cursor-pointer',
+                "flex flex-col cursor-pointer"
               )}
             >
               {options.map(({ renderOption, value, onClick }, i) => (
@@ -105,7 +100,7 @@ export const PFOptionPicker: FC<PFOptionPickerProps> = ({
                   key={value}
                   className={classNames(
                     itemClassName,
-                    'flex justify-between gap-8',
+                    "flex justify-between gap-8"
                   )}
                   onClick={() => {
                     setCurrent(i);
@@ -119,11 +114,11 @@ export const PFOptionPicker: FC<PFOptionPickerProps> = ({
                     <RadioIcon
                       fontSize="small"
                       className={classNames(
-                        'text-primary-main min-w-[20px] ml-[36px]',
+                        "text-primary-main min-w-[20px] ml-[36px]",
                         {
-                          'opacity-20': current !== i,
-                          'opacity-100': current === i,
-                        },
+                          "opacity-20": current !== i,
+                          "opacity-100": current === i,
+                        }
                       )}
                     />
                   )}

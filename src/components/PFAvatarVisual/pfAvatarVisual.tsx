@@ -1,12 +1,12 @@
 import React from "react";
 
 import { avatarGenerator } from "../../utils/avatarGenerator";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 
 interface PFAvatarVisualProps {
-  identityString?: string;
-  imageLink?: string;
-  imageData?: string;
+  identityString?: string | StaticImageData;
+  imageLink?: string | StaticImageData;
+  imageData?: string | StaticImageData;
   className?: string;
   size?: number;
 }

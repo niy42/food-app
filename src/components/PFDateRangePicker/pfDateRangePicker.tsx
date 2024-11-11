@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 /* eslint-disable max-lines */
 import React, { useEffect, useState } from "react";
@@ -78,7 +78,7 @@ export const PFDateRangePicker: React.FC<PFDateRangePickerProps> = ({
   const handleClickInside = (event: React.MouseEvent) => {
     event.stopPropagation();
   };
-console.log(CalendarRangeStopIcon)
+  console.log(CalendarRangeStopIcon);
   const handleSelectDate = (value: Date, type: string) => {
     const prevDate = date ? date : {};
     const newDate = { ...prevDate, [type]: value };
