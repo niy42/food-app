@@ -16,8 +16,8 @@ const ResetPassword = () => {
         <Typography className="text-2xl !font-cormorant font-bold">
           Reset password
         </Typography>
-        <Typography className="text-sm font-medium text-textColorGray500">
-          Forgot your password? No worries we can help you recover it Provide
+        <Typography className="text-xs font-medium text-textColorGray500">
+          Forgot your password? No worries we can help you recover it, Provide
           the email you used to create the account.
         </Typography>
       </div>
@@ -29,12 +29,12 @@ const ResetPassword = () => {
         >
           Proceed
         </PFButton>
-        <div className="flex flex-row items-center justify-between text-sm">
+        <div className="flex flex-row items-center justify-between text-sm font-medium">
           <Link
             href={AuthRoutes.login}
             className="flex flex-row items-center justify-center"
           >
-            <KeyboardBackspaceIcon className="mr-2" />
+            <KeyboardBackspaceIcon className="mr-2 text-sm font-medium" />
             Back
           </Link>
         </div>

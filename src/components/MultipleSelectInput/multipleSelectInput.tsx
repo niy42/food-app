@@ -12,6 +12,7 @@ export interface MultipleSelectInputProps {
   placeholder?: string;
   helperText?: string;
   className?: string;
+  inputClassName?: string;
   errorText?: string;
   onAdd?: (value: string) => void;
   onRemove?: (value: string) => void;
@@ -27,6 +28,7 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
   helperText,
   errorText,
   className,
+  inputClassName,
   items: initialItems = [],
   ...props
 }) => {
@@ -84,17 +86,17 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
       <Typography className="pb-1">{label}</Typography>
       <Box
         ref={scrollableContainerRef}
-        className="border border-primary border-solid rounded min-h-[88px] min-w-full flex flex-row flex-wrap overflow-y-auto items-start px-3 bd-scrollbar"
+        className="border border-primary border-solid rounded min-h-[88px] min-w-full flex flex-row flex-wrap overflow-y-auto items-start p-3 bd-scrollbar"
       >
         {!!items[0]?.length &&
           items?.map((item, index) => (
             <Box key={index}>
-              <Box className="flex gap-2 bg-badgeBg items-center h-8 mr-3 px-3 py-2 rounded-full">
-                <Typography className="font-medium !whitespace-nowrap text-textColor">
+              <Box className="flex gap-2 bg-badgeBg items-center h-8 mr-3 mb-2 px-3 py-2 rounded-full">
+                <Typography className="font-medium !whitespace-nowrap text-textColor text-sm">
                   {item}
                 </Typography>
                 <CloseIcon
-                  className="!w-4 !h-4 cursor-pointer text-textColor"
+                  className="!w-4 !h-4 cursor-pointer text-textColor text-sm"
                   onClick={() => removeItem(index)}
                 />
               </Box>
@@ -103,7 +105,7 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
         <input
           placeholder={placeholder || "Type..."}
           value={value}
-          className="!border-none !outline-none flex-1 bg-transparent"
+          className={classNames("!border-none !outline-none flex-1 bg-transparent", inputClassName)}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleInputKeyDown}
           onBlur={handleBlur}

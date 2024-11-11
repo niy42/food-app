@@ -59,6 +59,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   textFieldClassName?: string;
   searchInputClassName?: string;
   searchContainerClassName?: string;
+  listItemIconClassName?: string;
   errorText?: string;
   isError?: boolean;
 
@@ -122,6 +123,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     itemClassName,
     hasCheck = true,
     errorText,
+    listItemIconClassName,
   } = props;
 
   const {
@@ -246,7 +248,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                   <MenuItem
                     key={index}
                     onClick={(event) => handleSelect(option, event)}
-                    className={classNames("!p-3", itemClassName)}
+                    className={classNames("p-3", itemClassName)}
                   >
                     <div
                       className={classNames(
@@ -257,7 +259,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                       {option.component || <span>{option.name}</span>}
                     </div>
                     {(hasCheck || endIcon || option.endIcon) && (
-                      <ListItemIcon>
+                      <ListItemIcon className={listItemIconClassName}>
                         {endIcon || option.endIcon || (
                           <RadioIcon
                             fontSize="small"

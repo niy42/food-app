@@ -5,7 +5,9 @@ import LayoutImage from "@/assets/image/layoutImage.jpg";
 import LogoIcon from "@/assets/svg/pf-logo.svg";
 import Image from "next/image";
 import { useAuthLayout } from "./hooks/useAuthLayout";
-import ThemeProviderClient from "../ThemeProvider/themeProvider";
+import { Provider } from "react-redux";
+import { persistor, store } from "@/redux/store";
+import { PersistGate } from "redux-persist/integration/react";
 
 export interface AuthLayoutProps {
   children: ReactNode;
@@ -14,28 +16,31 @@ export interface AuthLayoutProps {
 export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
   const { isFixedWidth } = useAuthLayout();
   return (
-    <ThemeProviderClient>
-      <div className="flex flex-row gap-x-[28px] px-7 py-5 h-screen">
-        <div
-          className={`${
-            isFixedWidth ? "basis-[70%]" : "basis-[45%]"
-          } h-full rounded-3xl bg-white py-5 px-10 flex flex-col gap-y-[20px] min-w-[370px] `}
-        >
-          <div className="w-[169px] h-[56px]">
-            <LogoIcon className="w-full h-full object-cover" />
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        {/* <ZPToast /> */}
+        <div className="flex flex-row gap-x-[28px] px-7 py-5 h-screen">
+          <div
+            className={`${
+              isFixedWidth ? "basis-[70%]" : "basis-[45%]"
+            } h-full rounded-3xl bg-white py-5 px-10 flex flex-col gap-y-[20px] min-w-[370px] `}
+          >
+            <div className="w-[169px] h-[56px]">
+              <LogoIcon className="w-full h-full object-cover" />
+            </div>
+            {children}
           </div>
-          {children}
+          <div className={isFixedWidth ? "basis-[30%]" : "basis-[55%]"}>
+            <Image
+              src={LayoutImage}
+              alt="layout-image"
+              objectFit="cover"
+              objectPosition="center"
+              className="w-full h-full object-cover rounded-3xl"
+            />
+          </div>
         </div>
-        <div className={isFixedWidth ? "basis-[30%]" : "basis-[55%]"}>
-          <Image
-            src={LayoutImage}
-            alt="layout-image"
-            objectFit="cover"
-            objectPosition="center"
-            className="w-full h-full object-cover rounded-3xl"
-          />
-        </div>
-      </div>
-    </ThemeProviderClient>
+      </PersistGate>
+    </Provider>
   );
 };

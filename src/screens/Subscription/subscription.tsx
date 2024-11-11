@@ -46,7 +46,7 @@ export const Subscription = () => {
       <Typography className="!font-cormorant text-2xl font-bold text-textColor">
         Preferred budget
       </Typography>
-      <Typography className="font-medium text-xs text-textColorGray500 mb-6">
+      <Typography className="font-medium text-xs text-textColorGray500 mb-6 mt-2">
         Let us know your preferred budget package
       </Typography>
       <Box className="h-[calc(100vh-280px)] overflow-y-auto">
@@ -90,7 +90,7 @@ export const Subscription = () => {
           </PFButton>
         </form>
       </Box>
-      <Typography className="w-full text-center text-textColorGray500 mt-5 text-sm">
+      <Typography className="w-full text-center text-textColorGray500 mt-6 text-sm">
         <Link
           href={AuthRoutes.inviteMembers}
           className="font-bold text-textColor flex gap-2 items-center"

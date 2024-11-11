@@ -24,7 +24,7 @@ export const VerifyEmail = () => {
         ${userEmail}, enter OTP to continue`}
       </Typography>
       <form className="mt-8 flex flex-col gap-y-4">
-        <PFOtpInput />
+        <PFOtpInput className="flex-1" />
         <PFCountDown
           duration={60}
           countDownClassName="text-left"
@@ -38,7 +38,7 @@ export const VerifyEmail = () => {
           Confirm
         </PFButton>
       </form>
-      <Typography className="w-full text-center text-textColorGray500 mt-5 text-xs">
+      <Typography className="w-full text-center text-textColorGray500 mt-6 text-xs">
         <Link
           href={AuthRoutes.signup}
           className="font-bold text-textColor flex gap-2 items-center"

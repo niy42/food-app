@@ -81,7 +81,11 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
             aria-label="toggle password visibility"
             onClick={handleClickShowPassword}
           >
-            {showPassword ? <EyeShowIcon /> : <EyeHideIcon />}
+            {showPassword ? (
+              <EyeShowIcon className="text-sm" />
+            ) : (
+              <EyeHideIcon className="text-sm" />
+            )}
           </IconButton>
         );
       if (isLoading)
@@ -111,7 +115,7 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
           ref={ref}
           placeholder={placeholder}
           className={classNames(
-            "!text-dark",
+            "!text-textColorGray500",
             { "bd-text-field": !isSearch },
             className
           )}
@@ -140,11 +144,11 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
               }),
             },
             className: classNames(
-              " !text-dark rounded-lg",
+              " !text-textColorGray500 rounded-lg text-xs",
               {
                 "!rounded-full": isRounded,
-                "!h-11": !isSearch,
-                "bg-white !rounded-full !h-[46px]": isSearch,
+                "!h-8": !isSearch,
+                "bg-white !rounded-full !h-8": isSearch,
               },
               inputClasses
             ),

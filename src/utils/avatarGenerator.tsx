@@ -1,7 +1,8 @@
 import md5 from 'md5'
+import { StaticImageData } from 'next/image';
 
 export interface AvatarGeneratorProps {
-  identityString: string;
+  identityString: string | StaticImageData;
   size?: number;
 }
 

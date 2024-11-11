@@ -4,20 +4,23 @@ import React, { FC, ReactNode } from "react";
 import Logo from "@/assets/image/dashboard-logo.png";
 import Image from "next/image";
 import { TabBar } from "../TabBar";
-import SearchIcon from "@mui/icons-material/Search";
-import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
-import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import { Box } from "@mui/material";
 import { PFBadge } from "../PFBadge/pfBadge";
 import { Typography } from "@mui/material";
-import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
-import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
-import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
-import { usePush } from "@/utils/usePush";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useDashboardLayout } from "./hooks/useDashboardLayout";
-import { PFModal } from "../PFModal";
+import Menu from "@/assets/svg/menu.svg";
+import Orders from "@/assets/svg/shopping-cart-grey.svg";
+import Team from "@/assets/svg/team.svg";
+import Checkout from "@/assets/svg/checkout-grey.svg";
+import SearchIcon from "@/assets/svg/searchIcon.svg";
+import SettingsOutlinedIcon from "@/assets/svg/settings.svg";
+import DashboardSearch from "../DashboardSearch/dashboardSearch";
+import { PFTextField } from "../PFTextField/pfTextField";
+import CancelIcon from "@/assets/svg/x-cancel.svg";
+import CancelLightIcon from "@/assets/svg/cancel-light.svg";
+import LogoutIcon from "@/assets/svg/log-out.svg";
+import styles from "./dashboardLayout.module.css";
+import classNames from "classnames";
 
 export interface DashboardLayoutProps {
   children: ReactNode;
@@ -37,71 +40,63 @@ export interface TabValueProps {
 }
 
 const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
-  const { isSearchOpen, openSearch, closeSearch } = useDashboardLayout();
-  const [value, setValue] = React.useState(0);
-  const { handleNavigation } = usePush();
-
-  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    setValue(newValue);
-    if (newValue === 0) {
-      handleNavigation(DashboardRoutes.menu);
-    } else if (newValue === 1) {
-      handleNavigation(DashboardRoutes.orders);
-    } else if (newValue === 2) {
-      handleNavigation(DashboardRoutes.teams);
-    } else {
-      handleNavigation(DashboardRoutes.checkout);
-    }
-  };
+  const {
+    isSearchOpen,
+    // openSearch,
+    closeSearch,
+    value,
+    handleChange,
+    toggleSearch,
+  } = useDashboardLayout();
 
   const defaultTabOptions: TabValueProps[] = [
     {
       name: "menu",
       value: (
-        <Typography className="text-sm flex flex-row gap-x-2 items-center justify-center">
+        <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Menu{" "}
-          <PFBadge className="bg-badgeBg text-sm py-[2px] px-2 rounded-2xl">
+          <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
             8
           </PFBadge>
         </Typography>
       ),
-      icon: <RadioButtonUncheckedIcon className="h-6 w-6" />,
+      icon: <Menu className="h-3 w-3" />,
     },
     {
       name: "orders",
       value: (
-        <Typography className="text-sm flex flex-row gap-x-2 items-center justify-center">
+        <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Orders{" "}
-          <PFBadge className="bg-badgeBg text-sm py-[2px] px-2 rounded-2xl">
+          <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
             8
           </PFBadge>
         </Typography>
       ),
-      icon: <ShoppingCartOutlinedIcon className="h-6 w-6" />,
+      icon: <Orders className="h-3 w-3" />,
     },
     {
       name: "team",
       value: (
-        <Typography className="text-sm flex flex-row gap-x-2 items-center justify-center">
+        <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Teams{" "}
-          <PFBadge className="bg-badgeBg text-sm py-[2px] px-2 rounded-2xl">
+          <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
             20
           </PFBadge>
         </Typography>
       ),
-      icon: <PeopleAltOutlinedIcon className="h-6 w-6" />,
+      icon: <Team className="h-3 w-3" />,
     },
     {
       name: "checkout",
       value: (
-        <Typography className="text-sm flex flex-row gap-x-2 items-center justify-center">
+        <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Checkout{" "}
-          <PFBadge className="bg-badgeBg text-sm py-[2px] px-2 rounded-2xl">
+          <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
             10
           </PFBadge>
         </Typography>
       ),
-      icon: <CreditCardOutlinedIcon className="h-6 w-6" />,
+      icon: <Checkout className="h-3 w-3" />,
     },
   ];
 
@@ -132,25 +127,52 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="">
-            <TabBar
-              tabOptions={defaultTabOptions}
-              value={value}
-              handleChange={handleChange}
-            />
+          <div
+            className={`min-w-[525px] ${
+              isSearchOpen && "z-[9999] flex items-start"
+            }`}
+          >
+            {isSearchOpen ? (
+              <PFTextField
+                className={classNames(
+                  "flex-1 w-full h-11 bg-white rounded-full",
+                  styles.searchText
+                )}
+                inputClasses="z-[9999] h-11"
+                isSearch
+                endIcon={<CancelIcon className="font-light" />}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "100% !important",
+                  },
+                }}
+              />
+            ) : (
+              <TabBar
+                tabOptions={defaultTabOptions}
+                value={value}
+                handleChange={handleChange}
+              />
+            )}
           </div>
           <div className="flex flex-row gap-x-2">
             <button
-              className="w-11 h-11 rounded-full bg-white"
-              onClick={openSearch}
+              className={`w-11 h-11 rounded-full bg-white flex items-center justify-center ${
+                isSearchOpen && "z-[9999]"
+              }`}
+              onClick={toggleSearch}
             >
-              <SearchIcon />
+              {isSearchOpen ? (
+                <CancelLightIcon className="w-4 h-4" />
+              ) : (
+                <SearchIcon />
+              )}
             </button>
-            <button className="w-11 h-11 rounded-full bg-white">
+            <button className="w-11 h-11 rounded-full bg-white flex items-center justify-center">
               <SettingsOutlinedIcon />
             </button>
-            <button className="w-11 h-11 rounded-full bg-white">
-              <LogoutOutlinedIcon />
+            <button className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center">
+              <LogoutIcon className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -163,9 +185,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
           ))}
         </div>
       </div>
-      <PFModal isOpen={isSearchOpen} onClose={closeSearch}>
-        <div>Search Modal</div>
-      </PFModal>
+      <DashboardSearch isOpen={isSearchOpen} onClose={closeSearch} />
     </>
   );
 };

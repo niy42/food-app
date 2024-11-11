@@ -2,40 +2,52 @@
 
 import React from "react";
 import { PFButton } from "@/components/PFButton";
-import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";
 import Link from "next/link";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { usePush } from "@/utils/usePush";
+import useRegister from "./hooks/useRegister";
+import { BDTextField } from "@/components/FormFields/BDTextField";
 
 export const Register = () => {
-  const { handleNavigation } = usePush();
+  const { formInstance, onSubmit } = useRegister();
+  const { handleSubmit, control } = formInstance;
+
   return (
     <div>
       <Typography className="!font-cormorant text-2xl font-bold">
         Create an account
       </Typography>
-      <Typography className="font-medium text-xs text-textColorGray500">
+      <Typography className="font-medium text-xs text-textColorGray500 mt-2">
         Start ordering meals at your terms, it&apos;s that easy{" "}
       </Typography>
-      <form className="mt-8 flex flex-col gap-y-4">
-        <PFTextField
-          className="rounded-full"
+      <form
+        className="mt-8 flex flex-col gap-y-4"
+        onSubmit={handleSubmit(onSubmit)}
+      >
+        <BDTextField
+          name="email"
+          control={control}
+          className="rounded-full text-sm"
           placeholder="Company email address"
         />
-        <PFTextField
-          className="rounded-full"
+        <BDTextField
+          name="password"
+          control={control}
+          className="rounded-full text-sm"
           placeholder="Enter password"
           type="password"
         />
-        <PFTextField
+        <BDTextField
+          name="confirmPassword"
+          control={control}
           className="rounded-full"
           placeholder="Confirm password"
           type="password"
         />
+
         <PFButton
           className="mt-2 w-full font-semibold"
-          onClick={() => handleNavigation(AuthRoutes.verifyEmail)}
+          type="submit"
         >
           Create account
         </PFButton>

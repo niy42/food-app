@@ -1,17 +1,6 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "../styles/globals.css";
-
-const cormorantGaramond = localFont({
-  src: "../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf",
-  variable: "--cormorant-garamond",
-  weight: "400",
-});
-const jostVariable = localFont({
-  src: "../assets/fonts/Jost/Jost-Regular.ttf",
-  variable: "--jost-variable-mono",
-  weight: "400",
-});
+import { Suspense } from "react";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Pocket Food",
@@ -25,10 +14,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body
-        className={`${jostVariable.variable} ${cormorantGaramond.variable} antialiased`}
-      >
-        {children}
+      <body>
+        <Suspense>{children}</Suspense>
       </body>
     </html>
   );

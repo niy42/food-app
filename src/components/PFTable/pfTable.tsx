@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable max-lines */
 "use client";
 
@@ -34,6 +35,7 @@ type TableData = ReactNode | Record<string, ReactNode>;
 interface TableProps {
   isCollapse?: boolean;
   isCondense?: boolean;
+  isCellCustomized?: boolean;
   notPaginated?: boolean;
   headers?: Array<ReactNode>;
   tableData?: TableData[];
@@ -64,6 +66,7 @@ interface TableProps {
     InfiniteQueryObserverResult<InfiniteData<any, any>, Error>
   >;
   className?: string;
+  customCellClassName?: string;
 }
 
 const tableTheme = createTheme({
@@ -76,6 +79,7 @@ export const PFTable: React.FC<TableProps> = ({
   notPaginated,
   isCondense,
   isCollapse,
+  isCellCustomized,
   initPage = 0,
   headers = [],
   tableData = [],
@@ -99,6 +103,7 @@ export const PFTable: React.FC<TableProps> = ({
   hasMore,
   onLoadMore,
   className,
+  customCellClassName,
 }) => {
   const [currentPage, setPage] = React.useState(initPage);
   const [selectedRow, setSelectedRow] = useState<number>(-1);
@@ -152,7 +157,7 @@ export const PFTable: React.FC<TableProps> = ({
         "!bg-skyblue text-dark  !w-10":
           item.type !== "previous" && item.type !== "next" && !item.selected,
       })}
-    />
+  />
   );
 
   const handlePrevPage = (value: number) => {
@@ -163,7 +168,11 @@ export const PFTable: React.FC<TableProps> = ({
   };
 
   const handleNextPage = (value: number) => {
-    if ((value + 1) * rowsPerPage <= (totalItems || 0)) {
+    if (
+      totalItems &&
+      totalItems > 0 &&
+      (value) * rowsPerPage <= totalItems
+    ) {
       setPage(value);
       onPageChange?.({ page: value + 1, rowsPerPage });
     }
@@ -202,7 +211,8 @@ export const PFTable: React.FC<TableProps> = ({
                   "rounded-r-2xl":
                     i === headers.length - 1 && !isCondense && !isCollapse,
                 },
-                bodyCellClassName
+                bodyCellClassName,
+                { customCellClassName: isCellCustomized && i === 3 }
               )}
             >
               {value}
