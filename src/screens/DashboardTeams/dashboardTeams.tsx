@@ -6,19 +6,10 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
-import {
-  Box,
-  Popover,
-  Typography,
-} from "@mui/material";
-import React, {
-  useState,
-  MouseEvent,
-  ReactNode,
-  useRef,
-} from "react";
+import { Box, Popover, Typography } from "@mui/material";
+import React, { useState, MouseEvent, ReactNode, useRef } from "react";
 import { PFTable } from "@/components/PFTable";
-import { CreatTeamModal } from "./TeamModals/creatTeamModal";
+import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
 
 interface TeamMemberOption {
@@ -44,7 +35,6 @@ const DashboardTeams: React.FC = () => {
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLSpanElement | null>(null);
   const [activeFilterId, setActiveFilterId] = useState<string | null>(null);
-
 
   const elementRef = useRef<HTMLDivElement | null>(null);
 
@@ -73,7 +63,7 @@ const DashboardTeams: React.FC = () => {
     setAnchorEl(null);
     setActiveFilterId(null);
   };
- 
+
   const teamMembersFunctionOptions: TeamMemberOption[] = [
     {
       id: "1",
@@ -120,7 +110,10 @@ const DashboardTeams: React.FC = () => {
       badgeSvg: <AddIcon />,
       modalClass: "p-6 rounded-lg w-1/3 ",
       modalValue: (
-        <CreatTeamModal setActiveModalId={setActiveModalId} setAnchorEl={setAnchorEl}/>
+        <CreateTeamModal
+          setActiveModalId={setActiveModalId}
+          setAnchorEl={setAnchorEl}
+        />
       ),
     },
     {
@@ -129,9 +122,16 @@ const DashboardTeams: React.FC = () => {
       badgeClass: "bg-orange text-white",
       badgeSvg: <PersonAddAltOutlinedIcon />,
       modalClass: "p-6 rounded-lg w-1/3 ",
-      modalValue: <InviteTeamModal setActiveModalId={setActiveModalId} setAnchorEl={setAnchorEl}/>,
+      modalValue: (
+        <InviteTeamModal
+          setActiveModalId={setActiveModalId}
+          setAnchorEl={setAnchorEl}
+        />
+      ),
     },
   ];
+
+  const headers = ["Group", "Status", "Order status", "Role", ""];
 
   return (
     <Box>
@@ -144,7 +144,7 @@ const DashboardTeams: React.FC = () => {
             <React.Fragment key={item.id}>
               <PFBadge
                 onClick={(e) => toggleMainPopover(e, item.id)}
-                className={`${item.badgeClass} py-[10px] cursor-pointer px-4 rounded-2xl flex gap-x-2`}
+                className={`${item.badgeClass}  cursor-pointer rounded-full py-[7px] px-3 flex items-center gap-x-2`}
               >
                 {item.badgeSvg}
                 <Typography className="!text-base !font-jost !font-medium">
@@ -211,7 +211,14 @@ const DashboardTeams: React.FC = () => {
         </Box>
       </Box>
       <Box>
-        <PFTable />
+        <PFTable
+          headers={headers}
+          className=""
+          headerRowClassName="!h-6 "
+          headerCellClassName="py-[6px] text-start px-4 "
+          bodyCellClassName="text-start h-10 border-b border-solid border-badgeBg !font-jost"
+          isCondense
+        />
       </Box>
     </Box>
   );

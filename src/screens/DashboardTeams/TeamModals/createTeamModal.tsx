@@ -8,11 +8,11 @@ import CloseIcon from "@mui/icons-material/Close";
 import { Dispatch, SetStateAction } from "react";
 import { PFButton } from "@/components/PFButton";
 
-interface CreatTeamModalProps {
+interface CreateTeamModalProps {
   setActiveModalId: Dispatch<SetStateAction<any | null>>;
   setAnchorEl: Dispatch<SetStateAction<HTMLElement | null>>;
 }
-export const CreatTeamModal: React.FC<CreatTeamModalProps> = ({
+export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   setActiveModalId,
   setAnchorEl,
 }) => {
@@ -33,12 +33,12 @@ export const CreatTeamModal: React.FC<CreatTeamModalProps> = ({
     <Box className="">
       <Box className="flex justify-between items-center">
         <Typography className="text-2xl font-semibold text-textColor">
-          Creat group
+          Create group
         </Typography>
         <CloseIcon onClick={handleClose} />
       </Box>
       <Typography className="text-textColorGray500 mb-2">
-        Group your team memners for easy control
+        Group your team members for easy control
       </Typography>
       <form action="submit">
         <PFTextField placeholder="Group name" />
@@ -120,7 +120,7 @@ export const CreatTeamModal: React.FC<CreatTeamModalProps> = ({
         <Typography className="text-lg my-3">No member added</Typography>
         <Box className="w-full flex justify-between px-4">
           <PFButton onClick={handleClose} className="bg-transparent text-base font-semibold px-20 text-black  border-solid border border-textColorGray500">
-            Cancle
+            Cancel
           </PFButton>{" "}
           <PFButton className=" text-base font-semibold px-14">Create group</PFButton>
         </Box>
