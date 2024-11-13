@@ -23,6 +23,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   const selectedItem = menuItemSubData.find(
     (item) => item.id === selectedMenuItemSubDataId
   );
+  const [percentValue, setPercentValue] = useState("");
 
   const handleClose = () => {
     setActiveModalId(null);
@@ -43,20 +44,17 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
       <form action="submit">
         <PFTextField placeholder="Group name" />
         <Typography className=" text-lg my-3">Add Team members</Typography>
-        <PFTextField
-          label="Click to add team members"
-          placeholder="Click to add members"
-        ></PFTextField>
+        <PFTextField placeholder="Click to add members"></PFTextField>
         <Typography className="text-lg my-3">Payment Type</Typography>
 
         <PFTextField
           select
-          inputClasses="text-textColor text-lg font-medium"
-          className="mb-8"
+          inputClasses="text-textColor text-base font-medium"
+          className="mb-6"
         >
           {menuItemSubData.map((createGroupItem) => (
             <MenuItem
-              className="text-textColor text-lg font-medium"
+              className="text-textColor text-base font-medium"
               key={createGroupItem.id}
               value={createGroupItem.firstText}
               onClick={() => setSelectedMenuItemSubDataId(createGroupItem.id)}
@@ -77,13 +75,14 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                           setSelectedSubValue(createGroupSubItem.id)
                         }
                         className="p-0"
-                        menuItemClassName="rounded-lg border-solid border-2 border-textColorGray500"
+                        menuItemClassName="rounded-lg border-solid border border-textColorGray500 h-8"
                         startItem={
                           <Box className="flex justify-between items-center">
-                            <Typography className="text-lg font-normal text-textColor font-jost">
+                            <Typography className="text-base font-normal text-textColor font-jost">
                               {createGroupSubItem.text}
                             </Typography>
                             <Radio
+                              size="small"
                               checked={
                                 selectedSubValue === createGroupSubItem.id
                               }
@@ -109,6 +108,15 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                       <PFTextField
                         endIcon={<Box className="text-xl">%</Box>}
                         type="number"
+                        value={percentValue}
+                        onChange={(e) => {
+                          let inputValue = e.target.value;
+
+                          inputValue === "" ||
+                          (Number(inputValue) >= 1 && Number(inputValue) <= 100)
+                            ? setPercentValue(inputValue)
+                            : null;
+                        }}
                         className="rounded-xl border-textColorGray500"
                       />
                     </Box>
@@ -119,10 +127,15 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           ))}
         <Typography className="text-lg my-3">No member added</Typography>
         <Box className="w-full flex justify-between px-4">
-          <PFButton onClick={handleClose} className="bg-transparent text-base font-semibold px-20 text-black  border-solid border border-textColorGray500">
+          <PFButton
+            onClick={handleClose}
+            className="bg-transparent text-base font-semibold px-20 text-black  border-solid border border-textColorGray500"
+          >
             Cancel
           </PFButton>{" "}
-          <PFButton className=" text-base font-semibold px-14">Create group</PFButton>
+          <PFButton className=" text-base font-semibold px-14">
+            Create group
+          </PFButton>
         </Box>
       </form>
     </Box>

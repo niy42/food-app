@@ -121,7 +121,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogBodyClassName,
     itemTextClassName,
     itemClassName,
-    hasCheck = true,
+    hasCheck,
     errorText,
     listItemIconClassName,
   } = props;
@@ -229,7 +229,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
           </DialogTitle>
         )}
         <DialogContent
-          className={classNames("!px-3 !py-0", dialogBodyClassName)}
+          className={classNames("px-3 py-0", dialogBodyClassName)}
         >
           {isLoading ? (
             <Box

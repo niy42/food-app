@@ -8,7 +8,8 @@ import { PFButton } from "@/components/PFButton";
 import AddIcon from "@mui/icons-material/Add";
 import styles from "./inviteTeamModal.module.css";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
-import { imgDumyData } from "@/screens/DashboardTeams/constant";
+import { imgDummyData } from "@/screens/DashboardTeams/constant";
+import TableAvatar from "@/assets/image/tableAvatar.jpg";
 
 interface InviteTeamModalProps {
   setActiveModalId: Dispatch<SetStateAction<any | null>>;
@@ -16,34 +17,31 @@ interface InviteTeamModalProps {
 }
 export const dummyData = [
   { id: 1, name: "john@gmail.com", value: "john value" },
-  { id: 2, name: "john@gmail.com", value: "john value" },
-  { id: 3, name: "john@gmail.com", value: "john value" },
-  { id: 4, name: "john@gmail.com", value: "john value" },
 ];
 export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   setActiveModalId,
   setAnchorEl,
 }) => {
-  const [dummyDataitems, setDummyDataitems] = useState(dummyData);
+  const [dummyDataItems, setDummyDataItems] = useState(dummyData);
 
   const addItem = () => {
-    const newItem = { id: dummyDataitems.length + 1, name: "", value: "" }; // Add properties based on your data structure
-    setDummyDataitems([...dummyDataitems, newItem]);
+    const newItem = { id: dummyDataItems.length + 1, name: "", value: "" }; 
+    setDummyDataItems([...dummyDataItems, newItem]);
   };
 
   const deleteItem = (id: number) => {
-    setDummyDataitems(dummyDataitems.filter((item) => item.id !== id));
+    setDummyDataItems(dummyDataItems.filter((item) => item.id !== id));
   };
 
   const handleClose = () => {
     setActiveModalId(null);
     setAnchorEl(null);
   };
-  const dataLength = imgDumyData.length;
+  const dataLength = imgDummyData.length;
   const ModalItems = () => {
     return (
       <>
-        {dummyDataitems.map((item) => (
+        {dummyDataItems.map((item) => (
           <Box key={item.id} className="flex items-center mb-4">
             <PFTextField value={item.name} />
             <PFTextField select value={item.value} />
@@ -62,18 +60,18 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   const SelectedImg = () => {
     const firstThreeImages = [];
     for (let i = 0; i < 3; i++) {
-      firstThreeImages.push(imgDumyData[i]);
+      firstThreeImages.push(imgDummyData[i]);
     }
     return (
       <>
-        <Box className="flex gap-2">
+        <Box component="div" className="flex flex-row">
           {" "}
           {firstThreeImages.map((imgItems, index) => (
             <PFAvatarVisual
               key={index}
-              className="rounded-full absolute"
-              size={50}
-              imageLink={imgItems.imgUrl}
+              className="rounded-full -ml-3 border border-solid border-textColor"
+              size={45}
+              imageLink={TableAvatar}
             />
           ))}
         </Box>

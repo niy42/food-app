@@ -1,0 +1,15 @@
+.noScrollBar{
+    scrollbar-width: none;
+    -moz-scrollbar-width: none;
+    -webkit-scrollber-width: none;
+    
+}
+.removePadding{
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    
+}
+.adjustPadding{
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}

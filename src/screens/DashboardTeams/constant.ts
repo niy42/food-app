@@ -1,5 +1,5 @@
 
-export const imgDumyData = [
+export const imgDummyData = [
     {
       id: 1,
       imgUrl:
