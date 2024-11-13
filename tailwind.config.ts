@@ -34,6 +34,7 @@ const config: Config = {
         primary50: "#FAD6B0",
         warning50: "#FFFAEB",
         warning500: "#F79009",
+        error500: "#F04438",
         warning600: "#F18313",
         warning700: "#B54708",
         success50: "#ECFDF3",

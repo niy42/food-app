@@ -2,74 +2,29 @@
 
 import { Typography } from "@mui/material";
 import React, { useState } from "react";
-import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
-import { PFBadge } from "@/components/PFBadge/pfBadge";
+import { useOrdersPage } from "./hooks/useOrdersPage";
+import useOrderUtils from "./orderUtils";
+import { PFDropdown } from "@/components/PFDropdown";
+import FilterCalendar from "@/components/FilterCalendar/filterCalendar";
+import { PFModal } from "@/components/PFModal";
 
 const OrderPage = () => {
-  const tableData = [
-    {
-      0: "0001",
-      1: "13th January, 2024",
-      2: "12pm - 4pm",
-      3: 4,
-      4: "₦40, 000.00",
-      5: (
-        <PFBadge className="bg-warning50 text-warning700 px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium">
-          <span className="bg-warning500 h-[6px] w-[6px] rounded-full" />
-          Ongoing
-        </PFBadge>
-      ),
-      6: "+ others",
-      7: "...",
-    },
-    {
-      0: "0001",
-      1: "13th January, 2024",
-      2: "12pm - 4pm",
-      3: 4,
-      4: "₦40, 000.00",
-      5: (
-        <PFBadge className="bg-warning50 text-warning700 px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium">
-          <span className="bg-warning500 h-[6px] w-[6px] rounded-full" />
-          Ongoing
-        </PFBadge>
-      ),
-      6: "+ others",
-      7: "...",
-    },
-    {
-      0: "0001",
-      1: "13th January, 2024",
-      2: "12pm - 4pm",
-      3: 4,
-      4: "₦40, 000.00",
-      5: (
-        <PFBadge className="bg-success50 text-success700 px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium">
-          <span className="bg-success500 h-[6px] w-[6px] rounded-full" />
-          Completed
-        </PFBadge>
-      ),
-      6: "+ others",
-      7: "...",
-    },
-  ];
+  const {
+    headers,
+    tableData,
+    triggerFilterComponent,
+    filterDropdownOptions,
+    isDateOpen,
+    onDateClose,
+    openDateModal,
+    anchorPosition,
+  } = useOrderUtils();
+  const { top, left, right, bottom } = anchorPosition;
   const [customTableData, setTableData] = useState(
     tableData.slice(0, ITEMS_PER_PAGE)
   );
-
-  const headers = [
-    "Order No.",
-    "Date",
-    "Delivery window",
-    "Meals ordered",
-    "Amount",
-    "Status",
-    "Ordered by",
-    "",
-  ];
-
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
 
@@ -78,36 +33,49 @@ const OrderPage = () => {
     const pageData = tableData.slice(startIndex, startIndex + rowsPerPage);
     setTableData(pageData);
   };
+
+  const { filterValue, onClickFilter } = useOrdersPage();
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-row items-center justify-between">
-        <Typography className="text-2xl font-bold !font-cormorant">
-          Orders
-        </Typography>
-        <button className="bg-white flex flex-row items-center justify-center rounded-full py-[5px] px-3">
-          <FilterAltOutlinedIcon className="text-sm" />
-          Filter by
-        </button>
+        <Typography className="font-bold !font-cormorant">Orders</Typography>
+        <PFDropdown
+          triggerComponent={triggerFilterComponent}
+          options={filterDropdownOptions}
+          itemClassName="!px-0 !py-0"
+          itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+          listItemIconClassName="!min-w-4"
+        />
       </div>
-      <div className="flex flex-row items-start gap-x-3 text-sm">
-        <button className="rounded-3xl bg-pfOrange py-[5px] px-3">
-          All orders{" "}
-          <span className="bg-otpBorder py-[2px] px-[7px] rounded-lg text-xs">
-            50
-          </span>
-        </button>
-        <button className="rounded-3xl bg-white py-[5px] px-3">
-          Ongoing/upcoming{" "}
-          <span className="bg-otpBorder py-[2px] px-[7px] rounded-lg text-xs">
-            10
-          </span>
-        </button>
-        <button className="rounded-3xl bg-white py-[5px] px-3">
-          Completed{" "}
-          <span className="bg-otpBorder py-[2px] px-[7px] rounded-lg text-xs">
-            38
-          </span>
-        </button>
+      <PFModal
+        isOpen={isDateOpen}
+        onClose={onDateClose}
+        modalStyle={{
+          borderRadius: "40px",
+        }}
+        className={`rounded-2xl !top-[${top}px] !bottom-[${bottom}px] !left-[${left}px] !right-[${right}px]`}
+      >
+        <FilterCalendar />
+      </PFModal>
+      <div className="flex flex-row items-start gap-x-3 text-xs">
+        {filterValue.map((item, index) => (
+          <button
+            className={`rounded-3xl ${
+              item.isFilter
+                ? "bg-pfOrange !text-textSecondaryGrey"
+                : "bg-white !text-textColorGray500"
+            } py-[5px] px-3 text-xs`}
+            key={index}
+            onClick={() => onClickFilter(item)}
+          >
+            {item.name}{" "}
+            <span
+              className={`bg-[#d0d5dda8] py-[2px] px-[7px] rounded-lg text-xs`}
+            >
+              {item.value}
+            </span>
+          </button>
+        ))}
       </div>
       <div>
         <PFTable
@@ -116,13 +84,15 @@ const OrderPage = () => {
           headers={headers}
           isCondense
           isCollapse
+          isCellCustomized
           headerRowClassName="!h-6"
-          headerCellClassName="py-[6px] text-start px-4"
-          bodyCellClassName="text-start h-10 border-b border-solid border-badgeBg !font-jost"
+          headerCellClassName="py-[6px] text-start px-4 text-xs"
+          bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
           hasMore={tableData?.length > ITEMS_PER_PAGE}
           initRowsPagePage={ITEMS_PER_PAGE}
           onPageChange={onPageChange}
           totalItems={tableData?.length}
+          customCellClassName="text-end"
         />
       </div>
     </div>
