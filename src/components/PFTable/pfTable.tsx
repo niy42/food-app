@@ -205,7 +205,7 @@ export const PFTable: React.FC<TableProps> = ({
             <TableCell
               key={i}
               className={classNames(
-                "!border-0 !text-base  !text-textColorGray900 !py-0",
+                "!border-0 !text-base  !text-textColorGray900",
                 {
                   "rounded-l-2xl ": i === 0 && !isCondense && !isCollapse,
                   "rounded-r-2xl":

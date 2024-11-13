@@ -123,3 +123,42 @@ export enum apiMethod {
   DELETE = "DELETE",
   PATCH = "PATCH",
 }
+
+export const TABLE_FIELDS = [
+  {
+    id: "00001",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+    people: 6,
+  },
+  {
+    id: "00002",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "completed",
+    people: 6,
+  },
+  {
+    id: "00003",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+    people: 6,
+  },
+  {
+    id: "00004",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+    people: 6,
+  },
+];

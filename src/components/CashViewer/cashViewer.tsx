@@ -46,7 +46,7 @@ interface CashViewerProps {
 
 export const CashViewer: FC<CashViewerProps> = ({
   amount = 0,
-  decimal = 0,
+  decimal = 2,
   currencySymbol,
   isSupSymbol = false,
   isDiscrete = false,

@@ -1,11 +1,19 @@
 import { useState } from "react";
 
-export const useOrdersPage = () => {
+export const useOrdersPage = ({
+  setOngoing,
+  setCompleted,
+  setAll,
+}: {
+  setOngoing?: () => void;
+  setCompleted?: () => void;
+  setAll?: () => void;
+}) => {
   const filterBy = [
     {
       name: "Ongoing/Incoming",
       value: 10,
-      isFilter: true,
+      isFilter: false,
     },
     {
       name: "Completed",
@@ -15,7 +23,7 @@ export const useOrdersPage = () => {
     {
       name: "All orders",
       value: 50,
-      isFilter: false,
+      isFilter: true,
     },
   ];
 
@@ -32,6 +40,13 @@ export const useOrdersPage = () => {
         isFilter: data.name === item.name,
       }))
     );
+    if (data.name === "Completed") {
+      setCompleted?.();
+    } else if (data.name === "Ongoing/Incoming") {
+      setOngoing?.();
+    } else {
+      setAll?.();
+    }
   };
   return {
     filterValue,

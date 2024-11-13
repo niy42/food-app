@@ -3,5 +3,6 @@ export enum DashboardRoutes {
   menu = `${DashboardRoutes.root}/menu`,
   teams = `${DashboardRoutes.root}/teams`,
   orders = `${DashboardRoutes.root}/orders`,
+  orderDetails = `${DashboardRoutes.orders}/details`,
   checkout = `${DashboardRoutes.root}/checkout`,
 }
