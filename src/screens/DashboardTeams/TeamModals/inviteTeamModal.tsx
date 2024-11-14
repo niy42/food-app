@@ -20,6 +20,29 @@ interface InviteTeamModalProps {
 export const dummyData = [
   { id: 1, name: "john@gmail.com", value: "john value" },
 ];
+export const dataLength = imgDummyData.length;
+export const SelectedImg = () => {
+  const firstThreeImages = [];
+  for (let i = 0; i < 3; i++) {
+    firstThreeImages.push(imgDummyData[i]);
+  }
+  return (
+    <>
+      <Box component="div" className="flex flex-row px-3">
+        {" "}
+        {firstThreeImages.map((imgItems, index) => (
+          <PFAvatarVisual
+            key={index}
+            className="rounded-full -ml-3 border border-solid border-textColor"
+            size={35}
+            imageLink={TableAvatar}
+          />
+        ))}
+      </Box>
+    </>
+  );
+};
+
 export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   setActiveModalId,
   setAnchorEl,
@@ -56,7 +79,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
     "Marketing Operations",
     "Others",
   ];
-  const dataLength = imgDummyData.length;
+  
   const ModalItems = () => {
     return (
       <>
@@ -129,27 +152,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
       </>
     );
   };
-  const SelectedImg = () => {
-    const firstThreeImages = [];
-    for (let i = 0; i < 3; i++) {
-      firstThreeImages.push(imgDummyData[i]);
-    }
-    return (
-      <>
-        <Box component="div" className="flex flex-row px-3">
-          {" "}
-          {firstThreeImages.map((imgItems, index) => (
-            <PFAvatarVisual
-              key={index}
-              className="rounded-full -ml-3 border border-solid border-textColor"
-              size={35}
-              imageLink={TableAvatar}
-            />
-          ))}
-        </Box>
-      </>
-    );
-  };
+
   return (
     <Box className="">
       <Box className="flex justify-between items-center">
