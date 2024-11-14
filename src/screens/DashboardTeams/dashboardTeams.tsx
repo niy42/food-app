@@ -54,7 +54,7 @@ const DashboardTeams: React.FC = () => {
       id: "1",
       actionText: "Filter By",
       badgeClass: "bg-white",
-      badgeSvg: <FilterAltOutlinedIcon />,
+      badgeSvg: <FilterAltOutlinedIcon className="text-sm" />,
       modalValue: <Box>filter</Box>,
       dropDown: true,
       filterOptions: [
@@ -63,9 +63,9 @@ const DashboardTeams: React.FC = () => {
           name: "Option 1",
           component: (
             <PFDropdown
-              itemClassName={`${styles.adjustPadding}`}
+              itemClassName={`${styles.removePaddingSec}`}
               alignDialog={{ vertical: "top", horizontal: "right" }}
-              offset={{ vertical: -98, horizontal: 28 }}
+              offset={{ vertical: -98, horizontal: 18 }}
               triggerComponent={
                 <Box className="flex justify-between">
                   <Typography>Status</Typography>
@@ -102,9 +102,9 @@ const DashboardTeams: React.FC = () => {
           name: "Option 2",
           component: (
             <PFDropdown
-              itemClassName={`${styles.adjustPadding}`}
+              itemClassName={`${styles.removePaddingSec}`}
               alignDialog={{ vertical: "top", horizontal: "right" }}
-              offset={{ vertical: -50, horizontal: 28 }}
+              offset={{ vertical: -60, horizontal: 18 }}
               triggerComponent={
                 <Box className="flex justify-between">
                   <Typography>Order Status</Typography>
@@ -142,16 +142,16 @@ const DashboardTeams: React.FC = () => {
           component: (
             <PFDropdown
               alignDialog={{ vertical: "top", horizontal: "right" }}
-              offset={{ vertical: -175, horizontal: 28 }}
+              offset={{ vertical: -195, horizontal: 18 }}
               triggerComponent={
                 <Box className="flex justify-between">
                   <Typography>Group</Typography>
                   <ChevronRightIcon />
                 </Box>
               }
-              dialogBodyClassName={`${styles.noScrollBar} w-fit `}
-              itemClassName={`${styles.removePadding}`}
-              dialogWidth={230}
+              
+              itemClassName={`${styles.adjustPadding}`}
+              dialogWidth={214}
               options={[
                 { value: 1, name: "Engineers" },
                 { value: 2, name: "Interns" },
@@ -170,8 +170,8 @@ const DashboardTeams: React.FC = () => {
       id: "2",
       actionText: "Create team groups",
       badgeClass: "bg-pfOrange",
-      badgeSvg: <AddIcon />,
-      modalClass: "p-6 rounded-lg w-1/3 ",
+      badgeSvg: <AddIcon className="text-base" />,
+      modalClass: "p-4 rounded-lg w-[440px] ",
       modalValue: (
         <CreateTeamModal
           setActiveModalId={setActiveModalId}
@@ -183,8 +183,8 @@ const DashboardTeams: React.FC = () => {
       id: "3",
       actionText: "Invite team members",
       badgeClass: "bg-orange text-white",
-      badgeSvg: <PersonAddAltOutlinedIcon />,
-      modalClass: "p-6 rounded-lg w-1/3 ",
+      badgeSvg: <PersonAddAltOutlinedIcon className="text-base" />,
+      modalClass: "p-4 rounded-lg w-[440px] ",
       modalValue: (
         <InviteTeamModal
           setActiveModalId={setActiveModalId}
@@ -210,15 +210,18 @@ const DashboardTeams: React.FC = () => {
                     triggerComponent={
                       <PFBadge
                         onClick={(e) => toggleMainPopover(e, item.id)}
-                        className={`${item.badgeClass}  cursor-pointer rounded-full py-[7px] px-3 flex items-center gap-x-2`}
+                        className={`${item.badgeClass}  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
                       >
                         {item.badgeSvg}
-                        <Typography className="!text-base !font-jost !font-medium">
+                        <Typography className="!text-sm !font-jost !font-medium">
                           {item.actionText}
                         </Typography>
                       </PFBadge>
                     }
                     options={item.filterOptions}
+                    dialogWidth={180}
+                    itemClassName={`${styles.removePadding}`}
+                    
                   />
                 </>
               ) : (
@@ -226,10 +229,10 @@ const DashboardTeams: React.FC = () => {
                   {" "}
                   <PFBadge
                     onClick={(e) => toggleMainPopover(e, item.id)}
-                    className={`${item.badgeClass}  cursor-pointer rounded-full py-[7px] px-3 flex items-center gap-x-2`}
+                    className={`${item.badgeClass}  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
                   >
                     {item.badgeSvg}
-                    <Typography className="!text-base !font-jost !font-medium">
+                    <Typography className="!text-sm !font-jost !font-medium">
                       {item.actionText}
                     </Typography>
                   </PFBadge>
