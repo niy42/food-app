@@ -1,13 +1,15 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
 
 export const useDashboardLayout = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [value, setValue] = useState(0);
   const { handleNavigation } = usePush();
+  const pathname = usePathname();
+  const [value, setValue] = useState<number | boolean>(false);
 
   const openSearch = () => {
     setIsSearchOpen(true);
@@ -38,6 +40,23 @@ export const useDashboardLayout = () => {
     setValue(newValue);
   };
 
+  const gotoSettings = () => {
+    setValue(false);
+    handleNavigation(DashboardRoutes.settingProfile);
+  };
+
+  useEffect(() => {
+    if (pathname === DashboardRoutes.menu) {
+      setValue(0);
+    } else if (pathname === DashboardRoutes.orders) {
+      setValue(1);
+    } else if (pathname === DashboardRoutes.teams) {
+      setValue(2);
+    } else if (pathname === DashboardRoutes.checkout) {
+      setValue(3);
+    } else setValue(false);
+  }, [pathname]);
+
   return {
     isSearchOpen,
     openSearch,
@@ -46,5 +65,7 @@ export const useDashboardLayout = () => {
     handleNavigation,
     handleChange,
     toggleSearch,
+    pathname,
+    gotoSettings,
   };
 };

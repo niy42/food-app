@@ -21,6 +21,7 @@ import CancelLightIcon from "@/assets/svg/cancel-light.svg";
 import LogoutIcon from "@/assets/svg/log-out.svg";
 import styles from "./dashboardLayout.module.css";
 import classNames from "classnames";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 export interface DashboardLayoutProps {
   children: ReactNode;
@@ -29,7 +30,7 @@ export interface DashboardLayoutProps {
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;
-  value: number;
+  value: number | boolean;
 }
 
 export interface TabValueProps {
@@ -42,11 +43,12 @@ export interface TabValueProps {
 const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
   const {
     isSearchOpen,
-    // openSearch,
     closeSearch,
     value,
     handleChange,
     toggleSearch,
+    pathname,
+    gotoSettings,
   } = useDashboardLayout();
 
   const defaultTabOptions: TabValueProps[] = [
@@ -168,7 +170,14 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
                 <SearchIcon />
               )}
             </button>
-            <button className="w-11 h-11 rounded-full bg-white flex items-center justify-center">
+            <button
+              className={`w-11 h-11 rounded-full ${
+                pathname.includes(DashboardRoutes.settings)
+                  ? "bg-pfOrange"
+                  : "bg-white"
+              } flex items-center justify-center`}
+              onClick={gotoSettings}
+            >
               <SettingsOutlinedIcon />
             </button>
             <button className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center">
@@ -178,11 +187,14 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
         </div>
         <div>
           {" "}
-          {defaultTabOptions.map((item, index) => (
-            <CustomTabPanel value={value} index={index} key={item.name}>
-              {children}
-            </CustomTabPanel>
-          ))}
+          {pathname.includes("/dashboard") &&
+            !pathname.includes(DashboardRoutes.settings) &&
+            defaultTabOptions.map((item, index) => (
+              <CustomTabPanel value={value} index={index} key={item.name}>
+                {children}
+              </CustomTabPanel>
+            ))}
+          {pathname.includes(DashboardRoutes.settings) && children}
         </div>
       </div>
       <DashboardSearch isOpen={isSearchOpen} onClose={closeSearch} />
