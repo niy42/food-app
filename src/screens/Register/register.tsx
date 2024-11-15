@@ -45,10 +45,7 @@ export const Register = () => {
           type="password"
         />
 
-        <PFButton
-          className="mt-2 w-full font-semibold"
-          type="submit"
-        >
+        <PFButton className="mt-2 w-full font-semibold" type="submit">
           Create account
         </PFButton>
       </form>

@@ -58,83 +58,89 @@ const SettingLayout: FC<SettingLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="h-[calc(100vh-156px)] flex flex-col">
-      <div className="flex flex-col gap-y-4">
-        <Box
-          sx={{
-            flexGrow: 1,
-            display: "flex",
-            height: "100%",
-          }}
-        >
-          <Tabs
-            TabIndicatorProps={{
-              children: <span className="MuiTabs-indicatorSpan" />,
-            }}
-            orientation="vertical"
-            variant="scrollable"
-            value={value}
-            onChange={handleChange}
-            aria-label="Vertical tabs example"
+    <div className="h-[calc(100vh-156px)] flex flex-row gap-x-6">
+      <div className="h-full flex flex-col">
+        <div className="flex flex-col gap-y-4">
+          <Box
             sx={{
-              marginRight: "24px",
-              width: "266px",
-              backgroundColor: "white",
-              borderRadius: "8px",
-              gap: "4px",
-              padding: "6px !important",
-              "& .MuiTabs-indicator": {
-                display: "none",
-                maxHeight: 0,
-                height: 0,
-              },
+              flexGrow: 1,
+              display: "flex",
+              height: "100%",
             }}
           >
-            {SETTINGS_FIELDS.map((item, index) => (
-              <Tab
-                key={index}
-                icon={item.icon}
-                iconPosition="start"
-                label={item.value}
-                className="!justify-start min-h-7 !h-9 !py-[6px] !px-3 !normal-case text-xs font-medium rounded-lg"
-                sx={{
-                  "&.Mui-selected": {
-                    color: "#2e0352 !important",
-                    fontWeight: "600 !important",
-                    backgroundColor: "#f2f4f7",
-                  },
-                }}
-                {...a11yProps(index)}
-              />
-            ))}
-          </Tabs>
-          {SETTINGS_FIELDS.map((item, index) => (
-            <div
-              key={index}
-              id={`simple-tab2panel-${index}`}
-              role="tab2panel"
-              hidden={value !== index}
-              aria-labelledby={`simple-tab2-${index}`}
+            <Tabs
+              TabIndicatorProps={{
+                children: <span className="MuiTabs-indicatorSpan" />,
+              }}
+              orientation="vertical"
+              variant="scrollable"
+              value={value}
+              onChange={handleChange}
+              aria-label="Vertical tabs example"
+              sx={{
+                width: "266px",
+                backgroundColor: "white",
+                borderRadius: "8px",
+                gap: "4px",
+                padding: "6px !important",
+                "& .MuiTabs-indicator": {
+                  display: "none",
+                  maxHeight: 0,
+                  height: 0,
+                },
+              }}
             >
-              {value === index && <Box sx={{}}>{children}</Box>}
+              {SETTINGS_FIELDS.map((item, index) => (
+                <Tab
+                  key={index}
+                  icon={item.icon}
+                  iconPosition="start"
+                  label={item.value}
+                  className="!justify-start min-h-7 !h-9 !py-[6px] !px-3 !normal-case text-xs font-medium rounded-lg"
+                  sx={{
+                    "&.Mui-selected": {
+                      color: "#2e0352 !important",
+                      fontWeight: "600 !important",
+                      backgroundColor: "#f2f4f7",
+                    },
+                  }}
+                  {...a11yProps(index)}
+                />
+              ))}
+            </Tabs>
+          </Box>
+          <div className="flex flex-col gap-y-4 bg-white rounded-lg w-[266px] px-[14px] pt-[10px] pb-5">
+            <Typography className="text-xs text-textSecondaryGrey">
+              Connect with us on socials
+            </Typography>
+            <div className="flex flex-row gap-x-4">
+              <Facebook />
+              <Twitter />
+              <Instagram />
+              <Linkedin />
             </div>
-          ))}
-        </Box>
-        <div className="flex flex-col gap-y-4 bg-white rounded-lg w-[266px] px-[14px] pt-[10px] pb-5">
-          <Typography className="text-xs text-textSecondaryGrey">
-            Connect with us on socials
-          </Typography>
-          <div className="flex flex-row gap-x-4">
-            <Facebook />
-            <Twitter />
-            <Instagram />
-            <Linkedin />
           </div>
         </div>
+        <Typography className="text-xs text-textSecondaryGrey h-full w-[266px] font-medium flex items-end">
+          &copy; Copyright 2024. Pocketfood Inc.
+        </Typography>
       </div>
-      <Typography className="text-xs text-textSecondaryGrey h-full w-[266px] font-medium flex items-end">
-        &copy; Copyright 2024. Pocketfood Inc.
-      </Typography>
+      <div className="w-full h-full">
+        {SETTINGS_FIELDS.map((item, index) => (
+          <div
+            key={index}
+            id={`simple-tab2panel-${index}`}
+            role="tab2panel"
+            hidden={value !== index}
+            aria-labelledby={`simple-tab2-${index}`}
+            className="w-full h-full"
+          >
+            {value === index && (
+              <Box sx={{ width: "100%", height: "100%" }}>{children}</Box>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
