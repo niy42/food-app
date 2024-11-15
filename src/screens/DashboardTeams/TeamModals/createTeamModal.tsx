@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, MenuItem, Radio, RadioGroup, Typography } from "@mui/material";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { menuItemSubData } from "../../PaymentType";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import CloseIcon from "@mui/icons-material/Close";
@@ -11,7 +11,7 @@ import { PFDropdown } from "@/components/PFDropdown";
 import styles from "./teamModal.module.css";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
-import { dataLength, SelectedImg } from "./inviteTeamModal";
+import { SelectedImg } from "./inviteTeamModal";
 
 interface NewItem {
   id: number;
@@ -34,7 +34,10 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   const selectedItem = menuItemSubData.find(
     (item) => item.id === selectedMenuItemSubDataId
   );
-  const [percentValue, setPercentValue] = useState("");
+  const [percentValue, setPercentValue] = useState<{ [key: number]: string }>(
+    {}
+  );
+  const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
   const [keepOpen, setKeepOpen] = useState(true);
   const [removeInputField, setRemoveInputField] = useState(false);
 
@@ -42,7 +45,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     setActiveModalId(null);
     setAnchorEl(null);
   };
-  const selectedDefaultValueArray = [
+  const selectedValueArray = [
     "Andrew James",
     " Engineer",
     "test Runor",
@@ -109,6 +112,12 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             keepOpen={keepOpen}
             onClose={() => {
               setKeepOpen(false);
+              setIsChecked((prevState) => {
+                const updatedState = Object.fromEntries(
+                  Object.keys(prevState).map((key) => [key, false])
+                );
+                return updatedState;
+              });
             }}
             handleClickOpen={() => {
               setKeepOpen(true);
@@ -117,19 +126,29 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               setKeepOpen(true);
             }}
             options={[
-              ...selectedDefaultValueArray.map((arrayValue, index) => ({
+              ...selectedValueArray.map((arrayValue, index) => ({
                 value: index,
                 name: "",
                 component: (
                   <div
+                    id={String(index + 1)}
                     className="flex justify-between items-center"
-                    onClick={() => {
+                    onClick={(e) => {
                       setKeepOpen(true);
                       const newItem: NewItem = {
-                        id: selectedInputArray.length + 1,
+                        id: index + 1,
                         value: arrayValue,
                       };
-                      setSelectedInputArray([...selectedInputArray, newItem]);
+                      const isInTheArray = selectedInputArray.some(
+                        (element) => element.id === index + 1
+                      );
+                      isInTheArray
+                        ? null
+                        : setSelectedInputArray([
+                            ...selectedInputArray,
+                            newItem,
+                          ]);
+                          setIsChecked(() => ({ [index + 1]: true }));
                     }}
                   >
                     <div className="flex items-center gap-2">
@@ -141,7 +160,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                       />{" "}
                       <span>{arrayValue}</span>
                     </div>
-                    <input type="checkbox" />
+                    <input checked={isChecked[index + 1]} type="checkbox" />
                   </div>
                 ),
               })),
@@ -150,6 +169,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
         ) : (
           <PFTextField
             readOnly
+            defaultValue={""}
             onClick={() => {
               setRemoveInputField(!removeInputField);
             }}
@@ -169,7 +189,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               <SelectedImg />{" "}
             </Box>
             <Typography className="text-base text-textSecondaryGrey font-semibold font-jost">
-              {dataLength} members already joined
+              {selectedInputArray.length} members added
             </Typography>
           </Box>
         ) : (
@@ -181,7 +201,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               alignDialog={{ vertical: "top" }}
               triggerComponent={
                 <PFTextField
-                  value={inputValues}
+                  defaultValue={inputValues}
                   readOnly
                   endIcon={<KeyboardArrowDownIcon />}
                   inputClasses="text-textColor text-base font-medium"
@@ -259,14 +279,16 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                           <PFTextField
                             endIcon={<Box className="text-xl">%</Box>}
                             type="number"
-                            value={percentValue}
+                            value={percentValue[createGroupSubItem.id]}
                             onChange={(e) => {
                               let inputValue = e.target.value;
-
                               inputValue === "" ||
                               (Number(inputValue) >= 1 &&
                                 Number(inputValue) <= 100)
-                                ? setPercentValue(inputValue)
+                                ? setPercentValue((prevState) => ({
+                                    ...prevState,
+                                    [createGroupSubItem.id]: inputValue,
+                                  }))
                                 : null;
                             }}
                             className="rounded-xl border-textColorGray500"
