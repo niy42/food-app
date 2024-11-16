@@ -31,7 +31,7 @@ export function PFButton({
   ...props
 }: MUIButtonProps) {
   const variantClasses = classNames({
-    "!h-[46px]": variant === "contained",
+    "!min-h-5": variant === "contained",
     "!opacity-50": loading || disabled,
     "!rounded-full": isRounded,
     loader: loading,

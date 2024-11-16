@@ -9,7 +9,7 @@ import {
   RegistrationFormFieldProps,
 } from "../register.constant";
 import { usePush } from "@/utils/usePush";
-// import { register } from "@/service/admin.auth.service";
+import { register } from "@/service/admin.auth.service";
 import { AuthRoutes } from "@/routes/auth.routes";
 
 const useRegister = () => {
@@ -21,12 +21,11 @@ const useRegister = () => {
   });
   //   const { getValues, setError, setValue } = formInstance;
 
-//   const onSubmit = async (values: RegistrationFormFieldProps) => {
-  const onSubmit = async () => {
-    // const { email, password } = values;
+  const onSubmit = async (values: RegistrationFormFieldProps) => {
+    const { email, password } = values;
     try {
-      //   const response = await register({ email, password });
-      //   console.log(response);
+      const response = await register({ email, password });
+      console.log(response);
       handleNavigation(AuthRoutes.verifyEmail);
     } catch (error: any) {
       console.log(error);

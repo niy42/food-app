@@ -1,4 +1,11 @@
 import { AuthRoutes } from "./routes/auth.routes";
+import Notification from "@/assets/svg/bell.svg";
+import FAQ from "@/assets/svg/help-circle.svg";
+import Help from "@/assets/svg/message-circle.svg";
+import Delivery from "@/assets/svg/package.svg";
+import Profile from "@/assets/svg/user.svg";
+import Pantry from "@/assets/svg/menu.svg";
+import Subscription from "@/assets/svg/checkout-grey.svg";
 
 export const ITEMS_PER_PAGE = 10;
 
@@ -123,3 +130,73 @@ export enum apiMethod {
   DELETE = "DELETE",
   PATCH = "PATCH",
 }
+
+export const TABLE_FIELDS = [
+  {
+    id: "00001",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+    people: 6,
+  },
+  {
+    id: "00002",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "completed",
+    people: 6,
+  },
+  {
+    id: "00003",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+    people: 6,
+  },
+  {
+    id: "00004",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+    people: 6,
+  },
+];
+
+export const SETTINGS_FIELDS = [
+  {
+    value: "Profile",
+    icon: <Profile />,
+  },
+  {
+    value: "Pantry",
+    icon: <Pantry />,
+  },
+  {
+    value: "Notifications",
+    icon: <Notification />,
+  },
+  {
+    value: "Manage subscriptions",
+    icon: <Subscription />,
+  },
+  {
+    value: "Manage delivery",
+    icon: <Delivery />,
+  },
+  {
+    value: "FAQs",
+    icon: <FAQ />,
+  },
+  {
+    value: "Help & Support",
+    icon: <Help />,
+  },
+];
