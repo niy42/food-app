@@ -85,7 +85,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
       <>
         {dummyDataItems.map((item) => (
           <Box key={item.id} className="flex items-center mb-2">
-            {/* note this bug i will fix it later */}
+            {/* note this bug i will fix it later (value does not store when another input is added.) */}
             <PFTextField
               ref={(el) => {
                 if (el instanceof HTMLInputElement) {
