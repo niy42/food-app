@@ -1,0 +1,166 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+import React, { useState } from "react";
+import { CashViewer } from "@/components/CashViewer";
+import { Box, Typography } from "@mui/material";
+import { MEMBERS_CHECKOUT_TABLE_FIELDS } from "@/constants";
+import { PFDropdown } from "@/components/PFDropdown";
+import { DropdownOptionProps } from "@/utils/interfaces";
+import TableAvatar from "@/assets/image/tableAvatar.jpg";
+import { PFAvatarVisual } from "@/components/PFAvatarVisual";
+const useCheckOutPageUtils = () => {
+  const [anchorPosition, setAnchorPosition] = useState<{
+    top?: number;
+    left?: number;
+    right?: number;
+    bottom?: number;
+  }>({});
+  const triggerComponent = (
+    <button className="h-5 w-5 flex items-center justify-center">...</button>
+  );
+  const alignDialog: {
+    vertical?: "top" | "bottom" | "center" | "screen";
+    horizontal?: "left" | "right" | "center" | "screen";
+  } = {
+    vertical: "bottom",
+    horizontal: "right",
+  };
+  const offset: {
+    vertical?: number;
+    horizontal?: number;
+  } = {
+    horizontal: -80,
+  };
+  const dropdownOptions = (status: string) => [
+    {
+      name: "Remove Order",
+      value: "Remove Order",
+      component: (
+        <button className=" text-center text-xs font-medium  text-textSecondaryGrey">
+          Remove Order
+        </button>
+      ),
+      endIcon: <span />,
+    },
+  ];
+
+  //   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>(
+  //     MEMBERS_DETAILS_TABLE_FIELDS.reduce((acc, _, ) => {
+  //       acc[_.id] = false; // Initialize all checkboxes to false
+  //       return acc;
+  //     }, {} as { [key: number]: boolean })
+  //   );
+
+  const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
+
+  const handleHeaderCheckboxChange = () => {
+    // const allChecked = Object.values(isChecked).every(
+    //   (value) => value === true
+    // );
+    // const newCheckedState = MEMBERS_DETAILS_TABLE_FIELDS.reduce(
+    //   (acc, _, index) => {
+    //     acc[index + 1] = !allChecked; // Toggle all checkboxes
+    //     return acc;
+    //   },
+    //   {} as { [key: number]: boolean }
+    // );
+    // setIsChecked(newCheckedState);
+    // console.log(Object.values(isChecked).some((value) => value === true))
+  };
+
+  const handleCheckboxChange = (id: number) => {
+    const newCheckedState = {
+      ...isChecked,
+      [id]: !isChecked[id], // Toggle the clicked checkbox
+    };
+    setIsChecked(newCheckedState);
+    console.log(isChecked[id]);
+  };
+
+  const headers = [
+    <Box className="flex gap-1 items-center">
+      <input
+        // checked={Object.values(isChecked).some((value) => value === true)} // Check if any are checked
+        onChange={handleHeaderCheckboxChange} // Use onChange for header checkbox
+        type="checkbox"
+      />
+      <Typography>Name</Typography>
+    </Box>,
+    "Meals Selected(QTY)",
+    "Amount paid",
+    "Balance left",
+    "",
+  ];
+  const formatTableData = (status?: "paid" | "pending") =>
+    MEMBERS_CHECKOUT_TABLE_FIELDS.map((item) => {
+      const dataStatus = status ? status : "";
+      const options = dropdownOptions(dataStatus);
+      return {
+        0: (
+          <div key={item.id} className="flex gap-2 items-center">
+            <input
+              id={String(item.id)}
+              checked={isChecked[item.id]}
+              onChange={() => handleCheckboxChange(item.id)}
+              type="checkbox"
+            />
+            <div className="flex gap-2 items-center">
+              <PFAvatarVisual
+                className="rounded-full border border-solid border-textColor"
+                size={30}
+                imageLink={TableAvatar}
+              />
+              <Typography className="text-sm font-jost !text-textColor">
+                {item.name}
+              </Typography>
+            </div>
+          </div>
+        ),
+        1: (
+          <Typography className="text-xs !text-textColor">
+            {item.meal}
+          </Typography>
+        ),
+        3: (
+          <CashViewer
+            className="text-xs"
+            amount={item.amountPaid}
+            valueClassName="!text-textColor"
+            symbolClassName="!text-textColor"
+          />
+        ),
+        4: (
+          <CashViewer
+            className="text-xs"
+            amount={item.balance}
+            valueClassName="!text-textColor"
+            symbolClassName="!text-textColor"
+          />
+        ),
+        5: (
+          <div className="!h-5 !w-5">
+            <PFDropdown
+              options={options as DropdownOptionProps<string>}
+              dialogWidth={160}
+              dialogBodyClassName="!flex !justify-center text-center"
+              dialogClassName=" text-center"
+              triggerComponent={triggerComponent}
+              itemClassName="  !px-0 !py-0"
+              itemTextClassName=" ml-4 !py-[5px]"
+              alignDialog={alignDialog}
+              offset={offset}
+            />
+          </div>
+        ),
+      };
+    });
+
+  const [stateTableData, setStateTableData] = useState(formatTableData);
+
+  return {
+    headers,
+    tableData: stateTableData,
+  };
+};
+
+export default useCheckOutPageUtils;

@@ -1,9 +1,8 @@
+import CheckOutPage from '@/screens/CheckOutPage/checkOutPage';
 import React from 'react'
 
 const Page = () => {
-  return (
-    <div>Checkout</div>
-  )
+  return <CheckOutPage/>
 }
 
 export default Page;

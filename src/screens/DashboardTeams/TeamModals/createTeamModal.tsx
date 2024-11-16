@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, MenuItem, Radio, RadioGroup, Typography } from "@mui/material";
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { menuItemSubData } from "../../PaymentType";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import CloseIcon from "@mui/icons-material/Close";

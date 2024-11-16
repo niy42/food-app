@@ -131,6 +131,80 @@ export enum apiMethod {
   PATCH = "PATCH",
 }
 
+export const MEMBERS_DETAILS_TABLE_FIELDS = [
+  {
+    id: 1,
+    date: "13th January, 2024",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    number: 4,
+    amount: 40000,
+    status: "completed",
+  },
+  {
+    id: 2,
+    date: "13th January, 2024",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+  },
+  {
+    id: 3,
+    date: "13th January, 2024",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+  },
+  {
+    id: 4,
+    date: "13th January, 2024",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+  },
+ 
+];
+export const MEMBERS_CHECKOUT_TABLE_FIELDS = [
+  {
+    id: 1,
+    name: "olive",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    balance: 4,
+    amountPaid: 40000,
+  },
+  {
+    id: 2,
+    name: "olive",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    balance: 4,
+    amountPaid: 40000,
+  },
+  {
+    id: 3,
+    name: "olive",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    balance: 4,
+    amountPaid: 40000,
+  },
+  {
+    id: 4,
+    name: "olive",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    balance: 4,
+    amountPaid: 40000,
+  },
+ 
+];
 export const TABLE_FIELDS = [
   {
     id: "00001",
@@ -169,6 +243,7 @@ export const TABLE_FIELDS = [
     people: 6,
   },
 ];
+
 
 export const SETTINGS_FIELDS = [
   {
