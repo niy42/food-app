@@ -251,15 +251,6 @@ const DashboardTeams: React.FC = () => {
         </Box>
       </Box>
       <Box>
-        <PFCustomTable
-          tableData={tableGroupsRow}
-          headers={headers}
-          isCondense
-          isCollapse
-          isCellCustomized
-          headerRowClassName="!h-6"
-          headerCellClassName="py-[6px] text-start px-4 text-xs"
-        />
         {/* i'm trying out different options here  */}
         <PFCustom2Table/>
       </Box>

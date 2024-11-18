@@ -9,10 +9,9 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import Paper from "@mui/material/Paper";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import KeyboardArrowUpIcon from "@/assets/svg/chevron-up.svg";
+import KeyboardArrowDownIcon from "@/assets/svg/dropdown-chevron-down.svg";
 import Chip from "@mui/material/Chip";
-import styles from "./pfCustomTable.module.css"
 
 interface TeamMember {
   name: string;
@@ -32,10 +31,27 @@ function GroupRow(props: { group: Group }) {
 
   return (
     <React.Fragment>
-      <TableRow>
-        <TableCell className="flex gap-4">
-          <Typography variant="subtitle1" component="div">
-            <Checkbox />
+      <TableRow
+        className="bg-white border-0 border-none rounded-full"
+        sx={{ borderRadius: "20%" }}
+      >
+        <TableCell
+          sx={{ borderBottom: "0px" }}
+          className="flex gap-4 border-0 border-none rounded-full p-1 pl-4"
+        >
+          <Typography
+            component="div"
+            className="text-xs flex flex-row items-center text-textColor font-medium"
+          >
+            <Checkbox
+              sx={{
+                padding: 0,
+                marginRight: "8px",
+                "& .MuiSvgIcon-root": {
+                  fontSize: 16,
+                },
+              }}
+            />
             {group.groupName}
           </Typography>
 
@@ -43,38 +59,57 @@ function GroupRow(props: { group: Group }) {
             aria-label="expand group"
             size="small"
             onClick={() => setOpen(!open)}
+            className="text-textColor"
           >
             {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
           </IconButton>
         </TableCell>
-        <TableCell />
-        <TableCell />
-        <TableCell />
-        <TableCell />
+        <TableCell sx={{ borderBottom: "0px" }} />
+        <TableCell sx={{ borderBottom: "0px" }} />
+        <TableCell sx={{ borderBottom: "0px" }} />
+        <TableCell sx={{ borderBottom: "0px" }} />
       </TableRow>
       {open
         ? group.members.map((member, index) => (
-            <TableRow key={index}>
-              <TableCell>
-                <Checkbox />
-                <>{member.name}</>
+            <TableRow
+              key={index}
+              className={`bg-white ${
+                index === 0 && "border-t border-solid border-otpBorder"
+              }`}
+            >
+              <TableCell className="p-1 pl-8 ">
+                <Typography
+                  component="div"
+                  className="text-xs flex flex-row items-center text-textColor font-medium"
+                >
+                  <Checkbox
+                    sx={{
+                      padding: 0,
+                      marginRight: "8px",
+                      "& .MuiSvgIcon-root": {
+                        fontSize: 16,
+                      },
+                    }}
+                  />
+                  <>{member.name}</>
+                </Typography>
               </TableCell>
-              <TableCell>
+              <TableCell className="">
                 <Chip
                   label={member.status}
                   color={member.status === "Active" ? "success" : "error"}
                   size="small"
                 />
               </TableCell>
-              <TableCell>
+              <TableCell className="">
                 <Chip
                   label={member.orderStatus}
                   color={member.orderStatus === "On" ? "success" : "warning"}
                   size="small"
                 />
               </TableCell>
-              <TableCell>{member.role}</TableCell>
-              <TableCell>...</TableCell>
+              <TableCell className="">{member.role}</TableCell>
+              <TableCell className="">...</TableCell>
             </TableRow>
           ))
         : null}
@@ -162,27 +197,63 @@ const groups: Group[] = [
 
 export default function PFCustom2Table() {
   return (
-    <TableContainer component={Paper}>
+    <TableContainer
+      component={Paper}
+      sx={{ backgroundColor: "transparent" }}
+      className="shadow-none h-[calc(100vh-226px)] overflow-y-auto"
+    >
       <Table aria-label="team table">
-        <TableHead className=" " >
-          <TableRow  >
-            <TableCell  sx={{ height: "10px", padding: "0px" }}>
-              <Checkbox /> Group
+        <TableHead className="bg-tableGrey h-8">
+          <TableRow className="border-0 border-none">
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+              className="text-textColorGray500 text-xs pl-4"
+            >
+              <Checkbox
+                sx={{
+                  padding: 0,
+                  marginRight: "8px",
+                  "& .MuiSvgIcon-root": {
+                    fontSize: 16,
+                  },
+                }}
+              />
+              Group
             </TableCell>
-            <TableCell sx={{ height: "10px", padding: "0px" }}>
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+              className="text-textColorGray500 text-xs"
+            >
               Status
             </TableCell>
-            <TableCell sx={{ height: "10px", padding: "0px" }}>
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+              className="text-textColorGray500 text-xs"
+            >
               Order Status
             </TableCell>
-            <TableCell sx={{ height: "10px", padding: "0px" }}>Role</TableCell>
-            <TableCell  sx={{ height: "10px", padding: "0px" }}> </TableCell>
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+              className="text-textColorGray500 text-xs"
+            >
+              Role
+            </TableCell>
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+            >
+              {" "}
+            </TableCell>
           </TableRow>
         </TableHead>
 
         <TableBody>
           {groups.map((group, index) => (
-            <GroupRow key={index} group={group} />
+            <>
+              <TableRow className="border-0 border-none rounded-full">
+                <TableCell className="p-0 pt-1" sx={{ borderBottom: "0px" }} />
+              </TableRow>
+              <GroupRow key={index} group={group} />
+            </>
           ))}
         </TableBody>
       </Table>
