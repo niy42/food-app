@@ -100,8 +100,8 @@ const useCheckOutPageUtils = () => {
           <div key={item.id} className="flex gap-2 items-center">
             <input
               id={String(item.id)}
-              checked={isChecked[item.id]}
-              onChange={() => handleCheckboxChange(item.id)}
+              // checked={isChecked[item.id]}
+              onChange={(e) => {console.log(e.target.value)}}
               type="checkbox"
             />
             <div className="flex gap-2 items-center">
