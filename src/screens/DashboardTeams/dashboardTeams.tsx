@@ -12,9 +12,8 @@ import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
 import { PFDropdown } from "@/components/PFDropdown";
 import styles from "./dashboardGlobal.module.css";
-import { PFCustomTable } from "@/components/PFCustomTable/pfCustomTable";
 import dashboardUtils from "./dashboardUtils";
-import PFCustom2Table from "@/components/PFCustomTable/pfCustomTable_copy";
+import PFCustomTable from "@/components/PFCustomTable/pfCustomTable";
 
 interface TeamMemberOption {
   id: string;
@@ -36,7 +35,7 @@ const DashboardTeams: React.FC = () => {
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLSpanElement | null>(null);
   const { headers, tableGroupsRow } = dashboardUtils();
-  const toggleMainPopover = (
+  const toggleMainModal = (
     event: MouseEvent<HTMLSpanElement>,
     id: string
   ) => {
@@ -176,6 +175,8 @@ const DashboardTeams: React.FC = () => {
         <CreateTeamModal
           setActiveModalId={setActiveModalId}
           setAnchorEl={setAnchorEl}
+          headerText="Create group"
+          buttonActionText=" Create group"
         />
       ),
     },
@@ -209,7 +210,7 @@ const DashboardTeams: React.FC = () => {
                     offset={{ vertical: 8, horizontal: -40 }}
                     triggerComponent={
                       <PFBadge
-                        onClick={(e) => toggleMainPopover(e, item.id)}
+                        onClick={(e) => toggleMainModal(e, item.id)}
                         className={`${item.badgeClass}  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
                       >
                         {item.badgeSvg}
@@ -228,7 +229,7 @@ const DashboardTeams: React.FC = () => {
                 <>
                   {" "}
                   <PFBadge
-                    onClick={(e) => toggleMainPopover(e, item.id)}
+                    onClick={(e) => toggleMainModal(e, item.id)}
                     className={`${item.badgeClass}  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
                   >
                     {item.badgeSvg}
@@ -252,7 +253,7 @@ const DashboardTeams: React.FC = () => {
       </Box>
       <Box>
         {/* i'm trying out different options here  */}
-        <PFCustom2Table/>
+        <PFCustomTable/>
       </Box>
     </Box>
   );

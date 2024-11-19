@@ -20,10 +20,14 @@ interface NewItem {
 interface CreateTeamModalProps {
   setActiveModalId: Dispatch<SetStateAction<any | null>>;
   setAnchorEl: Dispatch<SetStateAction<HTMLElement | null>>;
+  headerText: string;
+  buttonActionText: string;
 }
 export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   setActiveModalId,
   setAnchorEl,
+  headerText,
+  buttonActionText,
 }) => {
   const [selectedSubValue, setSelectedSubValue] = useState(0);
   const [selectedMenuItemSubDataId, setSelectedMenuItemSubDataId] = useState<
@@ -58,7 +62,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     <Box className="">
       <Box className="flex justify-between items-center">
         <Typography className="text-xl font-cormorant font-bold text-textColor mb-2">
-          Create group
+          {headerText}
         </Typography>
         <CloseIcon onClick={handleClose} />
       </Box>
@@ -313,7 +317,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             Cancel
           </button>{" "}
           <button className=" py-2 px-3 text-base text-white w-48 font-semibold rounded-full bg-orange">
-            Create group
+           {buttonActionText}
           </button>
         </Box>
       </form>

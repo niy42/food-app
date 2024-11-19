@@ -1,354 +1,424 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable max-lines */
-"use client";
+import * as React from "react";
+import IconButton from "@mui/material/IconButton";
+import Checkbox from "@mui/material/Checkbox";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Typography from "@mui/material/Typography";
+import Paper from "@mui/material/Paper";
+import KeyboardArrowUpIcon from "@/assets/svg/chevron-up.svg";
+import KeyboardArrowDownIcon from "@/assets/svg/dropdown-chevron-down.svg";
+import TableAvatar from "@/assets/image/tableAvatar.jpg";
+import { PFBadge } from "../PFBadge/pfBadge";
+import { PFAvatarVisual } from "../PFAvatarVisual";
+import { PFDropdown } from "../PFDropdown";
+import { DropdownOptionProps } from "@/utils/interfaces";
+import { PFModal } from "../PFModal";
+import { CreateTeamModal } from "@/screens/DashboardTeams/TeamModals/createTeamModal";
 
-import React, { ReactNode, useCallback, useState } from "react";
-
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import {
-  Box,
-  CircularProgress,
-  createTheme,
-  Pagination,
-  PaginationItem,
-  PaginationRenderItemParams,
-  Table as MUITable,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableFooter,
-  TableHead,
-  TableRow,
-  ThemeProvider,
-} from "@mui/material";
-import {
-  InfiniteData,
-  InfiniteQueryObserverResult,
-} from "@tanstack/react-query";
-
-import classNames from "classnames";
-
-import { ITEMS_PER_PAGE } from "../../constants";
-
-type TableData = ReactNode | Record<string, ReactNode>;
-interface TableProps {
-  isCollapse?: boolean;
-  isCondense?: boolean;
-  isCellCustomized?: boolean;
-  notPaginated?: boolean;
-  headers?: Array<ReactNode>;
-  tableData?: TableData[];
-  rowsPerPageList?: number[];
-  initRowsPagePage?: number;
-  initPage?: number;
-  isLoading?: boolean;
-  isFetching?: boolean;
-  headerMarginBottom?: number;
-  headerRowClassName?: string;
-  headerCellClassName?: string;
-  bodyRowClassName?: string;
-  bodyCellClassName?: string;
-  bodyMarginButton?: string;
-  tableClassName?: string;
-  tableContainerClassName?: string;
-  paginationRowClassName?: string;
-  arialLabel?: string;
-
-  totalItems?: number;
-  hasMore?: boolean;
-  onRowClick?: (rowData: TableData, rowIndex: number) => void;
-  onPageChange?: (_: { page: number; rowsPerPage: number }) => void;
-  selectableRows?: boolean;
-  onRowSelect?: (row: TableData, selected: boolean, rowIndex: number) => void;
-  onLoadMore?: () => Promise<
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    InfiniteQueryObserverResult<InfiniteData<any, any>, Error>
-  >;
-  className?: string;
-  customCellClassName?: string;
+interface TeamMember {
+  name: string;
+  status: string;
+  orderStatus: string;
+  role: string;
 }
 
-const tableTheme = createTheme({
-  palette: { primary: { main: "#003df6" } },
-});
+interface Group {
+  groupName: string;
+  members: TeamMember[];
+}
 
-export const PFCustomTable: React.FC<TableProps> = ({
-  rowsPerPageList = [ITEMS_PER_PAGE, 25, 50],
-  initRowsPagePage,
-  notPaginated,
-  isCondense,
-  isCollapse,
-  isCellCustomized,
-  initPage = 0,
-  headers = [],
-  tableData = [],
-  headerRowClassName,
-  headerCellClassName,
-  bodyRowClassName,
-  bodyCellClassName,
-  headerMarginBottom = 20,
-  bodyMarginButton = 20,
-  tableClassName,
-  tableContainerClassName,
-  paginationRowClassName,
-  onPageChange,
-  onRowClick,
-  arialLabel,
-  isLoading,
-  isFetching,
-  onRowSelect,
-  selectableRows,
-  totalItems,
-  hasMore,
-  onLoadMore,
-  className,
-  customCellClassName,
-}) => {
-  const [currentPage, setPage] = React.useState(initPage);
-  const [selectedRow, setSelectedRow] = useState<number>(-1);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [rowsPerPage, setRowsPerPage] = useState(
-    initRowsPagePage || rowsPerPageList?.[0]
-  );
-
-  const handlePageChange = useCallback(
-    (_: React.ChangeEvent<unknown>, page: number) => {
-      if (page > currentPage && hasMore) {
-        onLoadMore?.();
-      }
-
-      onPageChange?.({ page, rowsPerPage });
-      setPage(page - 1);
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [currentPage, hasMore, onLoadMore]
-  );
-
-  const handlerRowClick = (row: TableData, index: number) => {
-    setSelectedRow((prev) => (prev === index ? -1 : index));
-    onRowSelect?.(row, selectedRow !== index, index);
-    onRowClick?.(row, index);
+function GroupRow(props: { group: Group }) {
+  const { group } = props;
+  const [open, setOpen] = React.useState(false);
+  const [options, setOptions] = React.useState<DropdownOptionProps>();
+  const [activeModalId, setActiveModalId] = React.useState<string | null>(null);
+  const [anchorEl, setAnchorEl] = React.useState<HTMLSpanElement | null>(null);
+  const toggleMainModal = (
+    event: React.MouseEvent<HTMLSpanElement, MouseEvent>,
+    id: string
+  ) => {
+    setActiveModalId(activeModalId === id ? null : id);
+    setAnchorEl(event.currentTarget);
   };
 
-  // function getShowingInfo() {
-  //   const total = tableData.length;
-  //   const start = rowsPerPage * currentPage + 1;
-
-  //   let end = rowsPerPage > total ? total : rowsPerPage * (currentPage + 1);
-  //   end = totalItems ? Math.min(totalItems, end) : end;
-
-  //   return `Showing ${start} to ${end} of ${totalItems || total} entries`;
-  // }
-
-  const rows = tableData;
-
-  const renderPaginationItem = (item: PaginationRenderItemParams) => (
-    <PaginationItem
-      slots={{
-        previous: () => "Previous",
-        next: () => "Next",
-      }}
-      {...item}
-      className={classNames("!rounded-0 !border-0 !border-none !h-10", {
-        "!bg-skyblue text-dark !rounded-l-lg !w-20": item.type === "previous",
-        "!bg-skyblue !text-dark rounded-r-lg !w-16": item.type === "next",
-        "!bg-primary50 !text-warning600  !w-10": item.selected,
-        "!bg-skyblue text-dark  !w-10":
-          item.type !== "previous" && item.type !== "next" && !item.selected,
-      })}
-  />
-  );
-
-  const handlePrevPage = (value: number) => {
-    if (currentPage >= 1) {
-      setPage(value - 1);
-      onPageChange?.({ page: value, rowsPerPage });
-    }
+  const optionsArrayOne = [
+    "View details",
+    "Pause order",
+    "Move to another group",
+    "Remove from group",
+    "Make inactive",
+    "Remove team member",
+  ];
+  const optionsArrayTwo = ["Edit group", "Delete group"];
+  const alignDialog: {
+    vertical?: "top" | "bottom" | "center" | "screen";
+    horizontal?: "left" | "right" | "center" | "screen";
+  } = {
+    vertical: "bottom",
+    horizontal: "right",
+  };
+  const offset: {
+    vertical?: number;
+    horizontal?: number;
+  } = {
+    horizontal: 100,
+  };
+  const handleClose = () => {
+    setActiveModalId(null);
+    setAnchorEl(null);
   };
 
-  const handleNextPage = (value: number) => {
-    if (
-      totalItems &&
-      totalItems > 0 &&
-      (value) * rowsPerPage <= totalItems
-    ) {
-      setPage(value);
-      onPageChange?.({ page: value + 1, rowsPerPage });
-    }
-  };
-
-  const ComposedTableRow = ({
-    cellsMap,
-    rowIndex,
-  }: {
-    cellsMap: TableData;
-    rowIndex: number;
-  }) => {
-    const cells = Object.values(cellsMap || []);
-
-    return (
-      <>
-        <TableRow
-          onClick={() => handlerRowClick(cellsMap, rowIndex)}
-          className={classNames(
-            "bg-white rounded-lg hover:bg-white-offset01 cursor-pointer",
-            {
-              "h-20": !isCondense,
-              "!border-2 border-black":
-                selectableRows && selectedRow === rowIndex,
-            },
-            bodyRowClassName
-          )}
-        >
-          {cells.map((value, i) => (
-            <TableCell
-              key={i}
-              className={classNames(
-                "!border-0 !text-base  !text-textColorGray900 !py-0",
-                {
-                  "rounded-l-2xl ": i === 0 && !isCondense && !isCollapse,
-                  "rounded-r-2xl":
-                    i === headers.length - 1 && !isCondense && !isCollapse,
-                },
-                bodyCellClassName,
-                { customCellClassName: isCellCustomized && i === 3 }
-              )}
+  const dropdownOptions = (status: string): DropdownOptionProps => {
+    const optionsArray = [
+      ...optionsArrayOne.map((arrayValue, index) => ({
+        name: "subGroup",
+        value: index,
+        component: (
+          <button className="text-center text-xs font-medium text-textSecondaryGrey">
+            {arrayValue}
+          </button>
+        ),
+      })),
+      ...optionsArrayTwo.map((arrayValue, index) => ({
+        name: "group",
+        value: index,
+        component: (
+          <span   onClick={(e) => toggleMainModal(e, String(index))}  className="text-center text-xs font-medium text-textSecondaryGrey">
+            {arrayValue}
+            <PFModal
+              id={String(index)}
+              isOpen={activeModalId === String(index)}
+              onClose={handleClose}
+              className="p-4 rounded-lg w-[440px] "
             >
-              {value}
-            </TableCell>
-          ))}
-        </TableRow>
-        {!isCondense && !isCollapse && (
-          <TableRow key={`collapse-condense-row-${rowIndex}`}>
-            <TableCell
-              className={`!p-0 h-[${bodyMarginButton}px] !border-0 !text-transparent`}
-            >
-              .
-            </TableCell>
-          </TableRow>
-        )}
-      </>
-    );
+              <CreateTeamModal
+                setActiveModalId={setActiveModalId}
+                setAnchorEl={setAnchorEl}
+                headerText="Edit group"
+                buttonActionText="Save changes"
+              />
+            </PFModal>
+          </span>
+        ),
+      })),
+    ];
+    return optionsArray.filter((options) => options.name === status);
   };
 
   return (
-    <ThemeProvider theme={tableTheme}>
-      <Box
-        className={classNames(
-          "table-wrapper relative items-center flex flex-col",
-          className
-        )}
+    <React.Fragment>
+      <TableRow
+        className="bg-white border-0 border-none !rounded-full"
+        sx={{ borderRadius: "20%" }}
       >
-        {isFetching && !!rows.length && (
-          <Box className="absolute flex items-center justify-center rounded-full border-grey-lighten border-4 border-solid top-14 box-border bg-grey-lighten">
-            <CircularProgress thickness={4} size={30} />
-          </Box>
-        )}
-        <TableContainer
-          component={Box}
-          className={classNames("shadow-none w-full", tableContainerClassName)}
+        <TableCell
+          sx={{ borderBottom: "0px" }}
+          className="flex gap-4 border-0 border-none !rounded-full p-1 pl-4"
         >
-          <MUITable
-            className={classNames("min-w-full bg-transparent ", tableClassName)}
-            aria-label={arialLabel || "Table"}
+          <Typography
+            component="div"
+            className="text-xs flex flex-row items-center text-textColor font-medium"
           >
-            {!!headers.length && (
-              <TableHead className="">
-                <TableRow
-                  className={classNames(
-                    "!border-0 bg-tableGrey ",
-                    { "h-20": !isCondense },
-                    headerRowClassName
-                  )}
+            <Checkbox
+              sx={{
+                padding: 0,
+                marginRight: "8px",
+                "& .MuiSvgIcon-root": {
+                  fontSize: 16,
+                },
+              }}
+            />
+            {group.groupName}
+          </Typography>
+
+          <IconButton
+            aria-label="expand group"
+            size="small"
+            onClick={() => setOpen(!open)}
+            className="text-textColor"
+          >
+            {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
+          </IconButton>
+        </TableCell>
+        <TableCell sx={{ borderBottom: "0px" }} />
+        <TableCell sx={{ borderBottom: "0px" }} />
+        <TableCell sx={{ borderBottom: "0px" }} />
+        <TableCell
+          sx={{ borderBottom: "0px" }}
+          className="flex gap-4 border-0 border-none !rounded-full p-1 pl-4"
+        >
+          <div>
+            <PFDropdown
+              options={options as DropdownOptionProps<string>}
+              triggerComponent={
+                <button
+                  onClick={() => {
+                    setOptions(dropdownOptions("group"));
+                  }}
                 >
-                  {headers.map((value, i) => (
-                    <TableCell
-                      key={i}
-                      className={classNames(
-                        "!font-medium !text-textColorGray500 !text-sm",
-                        {
-                          "rounded-tl-2xl ":
-                            i === 0 && !isCondense && !isCollapse,
-                          "rounded-tr-2xl":
-                            i === headers.length - 1 &&
-                            !isCondense &&
-                            !isCollapse,
-                        },
-                        headerCellClassName
-                      )}
-                    >
-                      {value}
-                    </TableCell>
-                  ))}
-                </TableRow>
-                {!isCondense && !isCollapse && (
-                  <TableRow>
-                    <TableCell
-                      className={`!p-0 h-[${headerMarginBottom}px] !border-0 !text-transparent`}
-                    >
-                      .
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableHead>
-            )}
-            <TableBody>
-              {rows.length === 0 && !isLoading && (
-                <TableRow
-                  key={-1}
-                  className={classNames(
-                    "bg-white rounded-lg h-96",
-                    bodyRowClassName
-                  )}
+                  <span className="font-extrabold"> ...</span>
+                </button>
+              }
+              itemClassName="!px-0 !py-0"
+              itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+              alignDialog={alignDialog}
+              offset={offset}
+            />
+          </div>
+        </TableCell>
+      </TableRow>
+      {open
+        ? group.members.map((member, index) => (
+            <TableRow
+              key={index}
+              className={`bg-white ${
+                index === 0 && "border-t border-solid border-otpBorder"
+              }`}
+            >
+              <TableCell className="p-1 pl-8 ">
+                <Typography
+                  component="div"
+                  className="text-xs flex flex-row items-center text-textColor font-medium"
                 >
-                  <TableCell
-                    colSpan={headers.length}
-                    className={classNames(
-                      "!border-0 !text-base  !text-dark !font-light !text-center",
-                      { "rounded-2xl ": !isCondense && !isCollapse },
-                      bodyCellClassName
-                    )}
-                  >
-                    No data to display
-                  </TableCell>
-                </TableRow>
-              )}
-              {isLoading && (
-                <TableRow
-                  key={-1}
-                  className={classNames(
-                    "bg-white rounded-lg h-96",
-                    bodyRowClassName
-                  )}
-                >
-                  <TableCell
-                    colSpan={headers.length}
-                    className={classNames(
-                      "!border-0 !text-base  !text-dark !font-light !text-center",
-                      { "rounded-2xl ": !isCondense && !isCollapse },
-                      bodyCellClassName
-                    )}
-                  >
-                    <CircularProgress thickness={4} size={30} />
-                    <p>Getting data ...</p>
-                  </TableCell>
-                </TableRow>
-              )}
-              {rows?.length > 0 &&
-                !isLoading &&
-                rows.map((cellsMap, index) => (
-                  <ComposedTableRow
-                    key={index}
-                    rowIndex={index}
-                    cellsMap={cellsMap}
+                  <Checkbox
+                    sx={{
+                      padding: 0,
+                      marginRight: "8px",
+                      "& .MuiSvgIcon-root": {
+                        fontSize: 16,
+                      },
+                    }}
                   />
-                ))}
-            </TableBody>
-          </MUITable>
-          
-        </TableContainer>
-      </Box>
-    </ThemeProvider>
+                  <div className="flex gap-2 items-center">
+                    <PFAvatarVisual
+                      className="rounded-full border border-solid border-textColor"
+                      size={30}
+                      imageLink={TableAvatar}
+                    />
+                    <Typography className="text-sm font-jost !text-textColor">
+                      <>{member.name}</>
+                    </Typography>
+                  </div>
+                </Typography>
+              </TableCell>
+              <TableCell className="">
+                <PFBadge
+                  className={`${
+                    member.status === "Inactive"
+                      ? "bg-warning50 text-warning700"
+                      : "bg-success50 text-success700"
+                  }   rounded-full font-medium`}
+                >
+                  <div className="flex items-center px-2 gap-x-2">
+                    <span
+                      className={`${
+                        member.status === "Inactive"
+                          ? "bg-warning500"
+                          : "bg-success500"
+                      } h-[6px] w-[6px] rounded-full`}
+                    />
+                    <span>
+                      {member.status === "Inactive" ? "Inactive" : "Active"}
+                    </span>
+                  </div>
+                </PFBadge>
+              </TableCell>
+              <TableCell className="">
+                <PFBadge
+                  className={`${
+                    member.orderStatus === "Paused"
+                      ? "bg-warning50 text-warning700"
+                      : "bg-success50 text-success700"
+                  } rounded-full font-medium`}
+                >
+                  <div className="flex items-center px-2 gap-x-2">
+                    <span
+                      className={`${
+                        member.orderStatus === "Paused"
+                          ? "bg-warning500"
+                          : "bg-success500"
+                      } h-[6px] w-[6px] rounded-full`}
+                    />
+                    <span>
+                      {member.orderStatus === "Paused" ? "Paused" : "On"}
+                    </span>
+                  </div>
+                </PFBadge>
+              </TableCell>
+              <TableCell className="text-textColor">{member.role}</TableCell>
+              <TableCell className="font-extrabold">
+                {" "}
+                <div className="!h-5 !w-5">
+                  <PFDropdown
+                    options={options as DropdownOptionProps<string>}
+                    triggerComponent={
+                      <button
+                        onClick={() => {
+                          setOptions(dropdownOptions("subGroup"));
+                        }}
+                        className="font-extrabold"
+                      >
+                        ...
+                      </button>
+                    }
+                    itemClassName="!px-0 !py-0"
+                    itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+                    alignDialog={alignDialog}
+                    offset={offset}
+                  />
+                </div>
+              </TableCell>
+            </TableRow>
+          ))
+        : null}
+    </React.Fragment>
   );
-};
+}
+
+const groups: Group[] = [
+  {
+    groupName: "Management",
+    members: [
+      {
+        name: "Olivia Rhye",
+        status: "Inactive",
+        orderStatus: "Paused",
+        role: "Product Manager",
+      },
+      {
+        name: "Phoenix Baker",
+        status: "Active",
+        orderStatus: "On",
+        role: "Frontend Developer",
+      },
+      {
+        name: "Lana Steiner",
+        status: "Active",
+        orderStatus: "On",
+        role: "Backend Developer",
+      },
+      {
+        name: "Demi Wilkinson",
+        status: "Active",
+        orderStatus: "Paused",
+        role: "Fullstack Developer",
+      },
+    ],
+  },
+  {
+    groupName: "Interns",
+    members: [
+      {
+        name: "Chris Parker",
+        status: "Active",
+        orderStatus: "On",
+        role: "Intern",
+      },
+      {
+        name: "Alex Johnson",
+        status: "Inactive",
+        orderStatus: "Paused",
+        role: "Intern",
+      },
+      {
+        name: "Sam Lee",
+        status: "Active",
+        orderStatus: "On",
+        role: "Intern",
+      },
+    ],
+  },
+  {
+    groupName: "Others",
+    members: [
+      {
+        name: "Olivia Rhye",
+        status: "Inactive",
+        orderStatus: "Paused",
+        role: "Product Manager",
+      },
+      {
+        name: "Phoenix Baker",
+        status: "Active",
+        orderStatus: "On",
+        role: "Frontend Developer",
+      },
+      {
+        name: "John Doe",
+        status: "Active",
+        orderStatus: "On",
+        role: "Consultant",
+      },
+    ],
+  },
+];
+
+export default function PFCustomTable() {
+  return (
+    <TableContainer
+      component={Paper}
+      sx={{ backgroundColor: "transparent" }}
+      className="shadow-none h-[calc(100vh-226px)] overflow-y-auto"
+    >
+      <Table aria-label="team table">
+        <TableHead className="bg-tableGrey h-8">
+          <TableRow className="border-0 border-none">
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+              className="text-textColorGray500 text-xs pl-4"
+            >
+              <Checkbox
+                sx={{
+                  padding: 0,
+                  marginRight: "8px",
+                  "& .MuiSvgIcon-root": {
+                    fontSize: 16,
+                  },
+                }}
+              />
+              Group
+            </TableCell>
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+              className="text-textColorGray500 text-xs"
+            >
+              Status
+            </TableCell>
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+              className="text-textColorGray500 text-xs"
+            >
+              Order Status
+            </TableCell>
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+              className="text-textColorGray500 text-xs"
+            >
+              Role
+            </TableCell>
+            <TableCell
+              sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
+            >
+              {" "}
+            </TableCell>
+          </TableRow>
+        </TableHead>
+
+        <TableBody>
+          {groups.map((group, index) => (
+            <>
+              <TableRow className="border-0 border-none rounded-full">
+                <TableCell className="p-0 pt-1" sx={{ borderBottom: "0px" }} />
+              </TableRow>
+              <GroupRow key={index} group={group} />
+            </>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+}
