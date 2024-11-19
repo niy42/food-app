@@ -6,8 +6,13 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";
 import React from "react";
 import Logo from "@/assets/svg/companyLogo.svg";
+import { CountryListModal } from "@/components/CountryListModal";
+import useSettingsProfile from "./hooks/useSettingsProfile";
 
 const SettingsProfile = () => {
+  const { alignDialog, offset, onSelect, textFieldProps, selectedCountry } =
+    useSettingsProfile();
+    
   return (
     <div className="bg-white h-full w-full rounded-2xl p-4">
       <div className="flex flex-col gap-y-1">
@@ -39,6 +44,24 @@ const SettingsProfile = () => {
           <div className="mt-8 w-[380px] flex flex-col gap-y-2">
             <PFTextField />
             <PFTextField />
+            <PFTextField
+              className="rounded-full"
+              placeholder="Company phone number"
+              startAdornmentComponent={
+                <CountryListModal
+                  isForm
+                  showDial
+                  showFlag
+                  alignDialog={alignDialog}
+                  searchPlaceholder="Search by country name"
+                  textFieldProps={textFieldProps}
+                  onSelect={onSelect}
+                  value={selectedCountry}
+                  offset={offset}
+                  dialogBodyClassName="!h-[300px]"
+                />
+              }
+            />
             <PFTextField />
             <div className="flex flex-row gap-x-3">
               <PFTextField />

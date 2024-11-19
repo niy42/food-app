@@ -115,7 +115,7 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
           ref={ref}
           placeholder={placeholder}
           className={classNames(
-            "!text-textColorGray500",
+            "!text-textColor",
             { "bd-text-field": !isSearch },
             className
           )}
