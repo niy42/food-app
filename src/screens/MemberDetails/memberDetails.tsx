@@ -23,7 +23,7 @@ function MemberDetails() {
     const startIndex = (page - 1) * rowsPerPage;
 
     const pageData = tableData.slice(startIndex, startIndex + rowsPerPage);
-    setTableData(pageData);
+    // setTableData(pageData);
   };
 
   // useEffect(() => {

@@ -5,6 +5,7 @@ import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Typography } from "@mui/material";
 import { ITEMS_PER_PAGE, MEMBERS_DETAILS_TABLE_FIELDS } from "@/constants";
+import Checkbox from "@mui/material/Checkbox";
 
 const useMemberDetailsUtils = () => {
   //   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>(
@@ -31,21 +32,20 @@ const useMemberDetailsUtils = () => {
     // console.log(Object.values(isChecked).some((value) => value === true))
   };
 
-  const handleCheckboxChange = (id: number) => {
-    const newCheckedState = {
-      ...isChecked,
-      [id]: !isChecked[id], // Toggle the clicked checkbox
-    };
-    setIsChecked(newCheckedState);
-    console.log(isChecked[id]);
+  const handleCheckboxChange = (e, id: number) => {
+    // const newCheckedState = {
+    //   ...isChecked,
+    //   [id]: !isChecked[id], // Toggle the clicked checkbox
+    // };
+    // setIsChecked(newCheckedState);
+    console.log(e.target.value);
   };
 
   const headers = [
     <Box className="flex gap-1 items-center" key={0}>
-      <input
+      <Checkbox
         // checked={Object.values(isChecked).some((value) => value === true)} // Check if any are checked
         onChange={handleHeaderCheckboxChange} // Use onChange for header checkbox
-        type="checkbox"
       />
       <Typography>Date</Typography>
     </Box>,
@@ -53,6 +53,8 @@ const useMemberDetailsUtils = () => {
     "Order status",
     "Amount",
   ];
+  const [yes, setYes] = useState(false);
+
   const formatTableData = (status?: "ongoing" | "completed") =>
     MEMBERS_DETAILS_TABLE_FIELDS.map((item) => {
       const dataStatus = status ? status : item.status;
@@ -65,7 +67,10 @@ const useMemberDetailsUtils = () => {
               onChange={() => handleCheckboxChange(item.id)}
               type="checkbox"
             /> */}
-            <input type="checkbox" />
+            <Checkbox
+              checked={yes}
+              onChange={() => setYes(!yes)}
+            />
             <Typography className="text-xs !text-textColor">
               {item.date}
             </Typography>
@@ -103,9 +108,11 @@ const useMemberDetailsUtils = () => {
       };
     });
 
-  const [stateTableData, setStateTableData] = useState(
+    
+    const [stateTableData, setStateTableData] = useState(
     formatTableData().slice(0, ITEMS_PER_PAGE)
   );
+  console.log(stateTableData);
 
   const setOngoing = () => {
     setStateTableData(formatTableData("ongoing"));
@@ -118,10 +125,6 @@ const useMemberDetailsUtils = () => {
   const setAll = () => {
     setStateTableData(formatTableData());
   };
-
-  useEffect(() => {
-    setStateTableData(formatTableData().slice(0, ITEMS_PER_PAGE));
-  }, [formatTableData()]);
 
   return {
     headers,
