@@ -80,7 +80,7 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
                 }}
               />
             )}
-            <Typography>
+            <Typography >
               {showDial && ` (${country.dial})`} {showName ? country.name : ""}
             </Typography>
           </Box>

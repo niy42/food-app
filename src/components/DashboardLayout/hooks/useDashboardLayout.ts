@@ -48,9 +48,15 @@ export const useDashboardLayout = () => {
   useEffect(() => {
     if (pathname === DashboardRoutes.menu) {
       setValue(0);
-    } else if (pathname === DashboardRoutes.orders) {
+    } else if (
+      pathname === DashboardRoutes.orders ||
+      pathname === DashboardRoutes.orderDetails
+    ) {
       setValue(1);
-    } else if (pathname === DashboardRoutes.teams) {
+    } else if (
+      pathname === DashboardRoutes.teams ||
+      pathname === DashboardRoutes.teamMembers
+  ) {
       setValue(2);
     } else if (pathname === DashboardRoutes.checkout) {
       setValue(3);
