@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { CashViewer } from "@/components/CashViewer";
@@ -9,7 +10,7 @@ import { Typography } from "@mui/material";
 
 const dashboardUtils = () => {
   const headers = [
-    <div>
+    <div key={0}>
       <CheckBox /> <span>Group</span>
     </div>,
     "Status",

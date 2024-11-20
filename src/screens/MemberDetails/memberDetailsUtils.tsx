@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import React, { useEffect, useState } from "react";
@@ -32,7 +33,7 @@ const useMemberDetailsUtils = () => {
     // console.log(Object.values(isChecked).some((value) => value === true))
   };
 
-  const handleCheckboxChange = (e, id: number) => {
+  const handleCheckboxChange = (e: any, id: number) => {
     // const newCheckedState = {
     //   ...isChecked,
     //   [id]: !isChecked[id], // Toggle the clicked checkbox

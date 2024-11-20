@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import * as React from "react";
 import IconButton from "@mui/material/IconButton";
 import Checkbox from "@mui/material/Checkbox";
@@ -54,8 +55,9 @@ function GroupRow({
   const [open, setOpen] = React.useState(false);
   const [options, setOptions] = React.useState<DropdownOptionProps>();
   const [activeModalId, setActiveModalId] = React.useState<string | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [anchorEl, setAnchorEl] = React.useState<HTMLSpanElement | null>(null);
-  
+
   const toggleMainModal = (
     event: React.MouseEvent<HTMLSpanElement, MouseEvent>,
     id: string
@@ -208,7 +210,7 @@ function GroupRow({
               key={memberIndex}
               className={`bg-white ${
                 memberIndex === 0 && "border-t border-solid border-otpBorder"
-              } ${memberIndex === group.length-1 && "border-b-0 border-none"}`}
+              }`}
             >
               <TableCell className="p-1 pl-8 ">
                 <Typography
@@ -288,7 +290,9 @@ function GroupRow({
                   </div>
                 </PFBadge>
               </TableCell>
-              <TableCell className="text-textColor text-center">{member.role}</TableCell>
+              <TableCell className="text-textColor text-center">
+                {member.role}
+              </TableCell>
               <TableCell className="font-extrabold">
                 {" "}
                 <div className="!h-5 !w-5">
@@ -535,7 +539,10 @@ export default function PFCustomTable() {
           {groups.map((group, groupIndex) => (
             <>
               <TableRow className="border-0 border-none rounded-full">
-                <TableCell className="p-0 pt-[6px]" sx={{ borderBottom: "0px" }} />
+                <TableCell
+                  className="p-0 pt-[6px]"
+                  sx={{ borderBottom: "0px" }}
+                />
               </TableRow>
               <GroupRow
                 key={groupIndex}

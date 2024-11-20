@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import React, { useState } from "react";
@@ -78,7 +79,7 @@ const useCheckOutPageUtils = () => {
   };
 
   const headers = [
-    <Box className="flex gap-1 items-center">
+    <Box className="flex gap-1 items-center" key={0}>
       <input
         // checked={Object.values(isChecked).some((value) => value === true)} // Check if any are checked
         onChange={handleHeaderCheckboxChange} // Use onChange for header checkbox

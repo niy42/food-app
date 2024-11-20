@@ -1,6 +1,5 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import ProfileCard from "@/screens/MemberDetails/component/profileCard";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
