@@ -12,14 +12,12 @@ import {
 } from "../login.constant";
 import { usePush } from "@/utils/usePush";
 import { login } from "@/service/admin.auth.service";
-import {
-  setToken,
-  setUser,
-  setUserSession,
-} from "@/utils/utils";
-
+import { setToken, setUser, setUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { useToast } from "@/utils/useToast";
+
 const useLoginPage = () => {
+  const { successToast, errorToast } = useToast();
   const { handleNavigation } = usePush();
   const reduxDispatch = useDispatch();
 
@@ -68,10 +66,11 @@ const useLoginPage = () => {
       await setUserSession(token, userData);
       await setUser(userData);
       reduxDispatch(setUserData(userData));
-
+      successToast("Login Successful!");
       handleNavigation(DashboardRoutes.menu);
     } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
     setIsLoading(false);
   };

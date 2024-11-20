@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { resendOtp, verifyEmail } from "@/service/admin.auth.service";
@@ -6,8 +7,10 @@ import { useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import useUser from "@/utils/useUser";
+import { useToast } from "@/utils/useToast";
 
 const useVerifyEmail = () => {
+  const { successToast, errorToast } = useToast();
   const { handleNavigation } = usePush();
   const { setReduxUser } = useUser();
 
@@ -26,9 +29,11 @@ const useVerifyEmail = () => {
     try {
       await verifyEmail({ otp });
       setReduxUser({ isEmailVerified: true });
+      successToast("Account Verified!");
       handleNavigation(AuthRoutes.profileSetup);
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
     setIsLoading(false);
   };

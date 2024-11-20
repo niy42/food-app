@@ -17,6 +17,7 @@ import {
 } from "../profile.setup.constant";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { useToast } from "@/utils/useToast";
 
 export interface CountryProps {
   name: string;
@@ -24,6 +25,7 @@ export interface CountryProps {
 }
 
 const useProfileSetup = () => {
+  const { successToast, errorToast } = useToast();
   const { setReduxUser, setReduxUserBusiness } = useUser();
   const { handleNavigation } = usePush();
   const [bizLogo, setBizLogo] = useState("");
@@ -99,11 +101,13 @@ const useProfileSetup = () => {
         logo_url: bizLogo,
         phone_no: `${selectedCountry?.name}${phone_no}`,
       };
-      const {data} = await createBusinessProfile(reqData);
+      const { data } = await createBusinessProfile(reqData);
       await setReduxUserBusiness(data);
-      handleNavigation(AuthRoutes.inviteMembers)
-    } catch (error) {
+      successToast("Profile Setup Successful!");
+      handleNavigation(AuthRoutes.inviteMembers);
+    } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
     setIsLoading(false);
   };
@@ -122,7 +126,7 @@ const useProfileSetup = () => {
     formInstance,
     bizLogo,
     onSubmit,
-    isLoading
+    isLoading,
   };
 };
 

@@ -20,9 +20,11 @@ import {
 import { useDispatch } from "react-redux";
 import { setUserData } from "@/redux/slice/user.slice";
 import { useState } from "react";
+import { useToast } from "@/utils/useToast";
 
 const useRegister = () => {
   const { handleNavigation } = usePush();
+  const { successToast, errorToast } = useToast();
   const reduxDispatch = useDispatch();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -75,9 +77,11 @@ const useRegister = () => {
       const link = appendQueryParams(AuthRoutes.verifyEmail, {
         email: response.email,
       });
+            successToast("Registration Successful! OTP has been sent to your mail");
       handleNavigation(link);
     } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
     setIsLoading(false);
   };

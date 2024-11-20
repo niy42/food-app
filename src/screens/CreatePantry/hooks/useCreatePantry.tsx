@@ -9,12 +9,12 @@ import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { options } from "../create-pantry.constant";
 import { appendQueryParams } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { getSettingPantry } from "@/service/pantry.service";
+import { getSettingPantry, getPantryCategory } from "@/service/pantry.service";
 
 const useCreatePantry = () => {
   const searchParams = useSearchParams();
   const rawSub = searchParams.get("sub");
-  const backLink = appendQueryParams(AuthRoutes.paymentType, {sub: rawSub});
+  const backLink = appendQueryParams(AuthRoutes.paymentType, { sub: rawSub });
   const sub = atob(searchParams.get("sub") || "");
 
   const { handleNavigation } = usePush();
@@ -77,16 +77,26 @@ const useCreatePantry = () => {
 
   const handleFetchSystemPantries = async () => {
     try {
-      const {data} = await getSettingPantry();
+      const { data } = await getSettingPantry();
       console.log(data);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-  }
+  };
+
+  const handleFetchPantryCategory = async () => {
+    try {
+      const { data } = await getPantryCategory();
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   useEffect(() => {
-    handleFetchSystemPantries()
-  }, [])
+    handleFetchSystemPantries();
+    handleFetchPantryCategory();
+  }, []);
 
   return {
     handleNavigation,

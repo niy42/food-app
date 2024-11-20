@@ -5,8 +5,13 @@ import { apiMethod } from "@/constants";
 
 const enum url {
   root = `${API_URL}/pantry`,
+  pantryCategory = `${url.root}/categories`,
 }
 
 export const getSettingPantry = () => {
   return request(url.root, {}, apiMethod.GET);
+};
+
+export const getPantryCategory = () => {
+  return request(url.pantryCategory, {}, apiMethod.GET);
 };

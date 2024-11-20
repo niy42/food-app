@@ -1,3 +1,4 @@
+import { ToastProps } from "@/redux/slice/toast.slice";
 import { UserStateProps } from "@/redux/slice/user.slice";
 
 export interface DateProps {
@@ -27,6 +28,7 @@ export type DropdownOptionProps<T extends DropdownValue = DropdownValue> =
   | DropdownOption<T>[];
 
   export interface StateProps {
-    user: UserStateProps
+    user: UserStateProps;
+    toast: ToastProps;
   }
   

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { useSearchParams } from "next/navigation";
@@ -5,8 +6,10 @@ import { AuthRoutes } from "@/routes/auth.routes";
 import { appendQueryParams } from "@/utils/utils";
 import { paymentSettings } from "@/service/payment.service";
 import useUser from "@/utils/useUser";
+import { useToast } from "@/utils/useToast";
 
 const usePaymentType = () => {
+  const { successToast, errorToast } = useToast();
   const { setReduxUserBusiness } = useUser();
   const [selectedValue, setSelectedValue] = useState(0);
   const [selectedSubValue, setSelectedSubValue] = useState(0);
@@ -42,9 +45,11 @@ const usePaymentType = () => {
       const { data: responseData } = await paymentSettings(reqData);
       setReduxUserBusiness(responseData);
       const link = appendQueryParams(AuthRoutes.createPantry, { sub });
+      successToast("Payment Setup Successful!");
       handleNavigation(link);
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
   };
 

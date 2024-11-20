@@ -25,6 +25,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { Provider } from "react-redux";
 import { persistor, store } from "@/redux/store";
 import { PersistGate } from "redux-persist/integration/react";
+import { PFToast } from "../PFToast";
 
 export interface DashboardLayoutProps {
   children: ReactNode;
@@ -202,6 +203,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
           </div>
         </div>
         <DashboardSearch isOpen={isSearchOpen} onClose={closeSearch} />
+        <PFToast />
       </PersistGate>
     </Provider>
   );
