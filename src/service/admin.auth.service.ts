@@ -38,12 +38,12 @@ export const login = (data: RegisterRequestBody) => {
   return request(url.login, data, apiMethod.POST);
 };
 
-export const resendOtp = (token: string) => {
+export const resendOtp = (token?: string) => {
   return request(url.resendOtp, token, apiMethod.POST);
 };
 
-export const verifyEmail = (otp: string) => {
-  return request(url.verifyEmail, otp, apiMethod.POST);
+export const verifyEmail = (data: {otp: string}) => {
+  return request(url.verifyEmail, data, apiMethod.POST);
 };
 
 export const initiatePasswordReset = (email: string) => {

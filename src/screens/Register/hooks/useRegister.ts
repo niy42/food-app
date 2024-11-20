@@ -11,9 +11,22 @@ import {
 import { usePush } from "@/utils/usePush";
 import { register } from "@/service/admin.auth.service";
 import { AuthRoutes } from "@/routes/auth.routes";
+import {
+  appendQueryParams,
+  setToken,
+  setUser,
+  setUserSession,
+} from "@/utils/utils";
+import { useDispatch } from "react-redux";
+import { setUserData } from "@/redux/slice/user.slice";
+import { useState } from "react";
 
 const useRegister = () => {
   const { handleNavigation } = usePush();
+  const reduxDispatch = useDispatch();
+
+  const [isLoading, setIsLoading] = useState(false);
+
   const formInstance = useFormValidator<RegistrationFormFieldProps>({
     validationSchema,
     defaultValues: initialValue,
@@ -23,19 +36,57 @@ const useRegister = () => {
 
   const onSubmit = async (values: RegistrationFormFieldProps) => {
     const { email, password } = values;
+    setIsLoading(true);
     try {
-      const response = await register({ email, password });
-      console.log(response);
-      handleNavigation(AuthRoutes.verifyEmail);
+      const { data: response } = await register({ email, password });
+
+      const {
+        first_name,
+        last_name,
+        phone_no,
+        email: responseEmail,
+        address,
+        allowEmailNotification,
+        allowPushNotification,
+        isActive,
+        isEmailVerified,
+        orderPausedTill,
+        token,
+      } = response;
+
+      const userData = {
+        first_name,
+        last_name,
+        phone_no,
+        email: responseEmail,
+        address,
+        allowEmailNotification,
+        allowPushNotification,
+        isActive,
+        isEmailVerified,
+        orderPausedTill,
+      };
+
+      await setToken(token);
+      await setUserSession(token, userData);
+      await setUser(userData);
+      reduxDispatch(setUserData(userData));
+
+      const link = appendQueryParams(AuthRoutes.verifyEmail, {
+        email: response.email,
+      });
+      handleNavigation(link);
     } catch (error: any) {
       console.log(error);
     }
+    setIsLoading(false);
   };
 
   return {
     formInstance,
     handleNavigation,
     onSubmit,
+    isLoading,
   };
 };
 

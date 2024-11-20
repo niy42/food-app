@@ -8,11 +8,10 @@ import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import React from "react";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { usePush } from "@/utils/usePush";
+import useVerifyEmail from "./hooks/useVerifyEmail";
 
 export const VerifyEmail = () => {
-  const { handleNavigation } = usePush();
-  const userEmail = "drew@mail.com";
+  const { email, onChange, confirmOtp, isLoading, onResend } = useVerifyEmail();
 
   return (
     <div>
@@ -21,19 +20,24 @@ export const VerifyEmail = () => {
       </Typography>
       <Typography className="font-medium text-xs text-textColorGray500 mt-2">
         {`We just sent a 6-digit OTP code to the email
-        ${userEmail}, enter OTP to continue`}
+        ${email}, enter OTP to continue`}
       </Typography>
       <form className="mt-8 flex flex-col gap-y-4">
-        <PFOtpInput className="flex-1" />
+        <PFOtpInput
+          className="flex-1"
+          onChange={onChange}
+        />
         <PFCountDown
           duration={60}
           countDownClassName="text-left"
           resendClassName="text-right text-orange"
           countdownText="left"
+          onResend={onResend}
         />
         <PFButton
           className="mt-2 w-full"
-          onClick={() => handleNavigation(AuthRoutes.profileSetup)}
+          onClick={confirmOtp}
+          loading={isLoading}
         >
           Confirm
         </PFButton>

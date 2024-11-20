@@ -5,12 +5,17 @@ import { Box, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import React from "react";
-import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { MultipleSelectInput } from "@/components/MultipleSelectInput";
+import useInviteMembers from "./hooks/useInviteMembers";
 
 export const InviteMembers = () => {
-  const { handleNavigation } = usePush();
+
+  const {
+    inviteNewTeamMembers,
+    isLoading,
+    onChange,
+  } = useInviteMembers();
 
   return (
     <div>
@@ -26,10 +31,12 @@ export const InviteMembers = () => {
             placeholder={`Enter team member emails and separate by pressing ‘Enter key’`}
             className="mb-10 max-h-[170px] overflow-y-auto hide-scrollbar text-sm"
             inputClassName="text-sm"
+            onChange={onChange}
           />
           <PFButton
             className="mt-2 w-full font-semibold"
-            onClick={() => handleNavigation(AuthRoutes.subscription)}
+            onClick={inviteNewTeamMembers}
+            loading={isLoading}
           >
             Continue
           </PFButton>

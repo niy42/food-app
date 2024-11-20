@@ -1,3 +1,5 @@
+import { UserStateProps } from "@/redux/slice/user.slice";
+
 export interface DateProps {
   startDate?: string;
   endDate?: string;
@@ -23,4 +25,8 @@ export type DropdownOptionProps<T extends DropdownValue = DropdownValue> =
   | string[]
   | number[]
   | DropdownOption<T>[];
+
+  export interface StateProps {
+    user: UserStateProps
+  }
   

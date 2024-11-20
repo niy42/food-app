@@ -1,21 +1,21 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const setUserLogin = () => {
-  sessionStorage.setItem("isLipLoggedIn", "true");
+  sessionStorage.setItem("isPFLoggedIn", "true");
 };
 
 export const setUserLogOut = () => {
-  sessionStorage.removeItem("isLipLoggedIn");
+  sessionStorage.removeItem("isPFLoggedIn");
 };
 
 export const getUserLogin = () => {
-  const isUserLoggedIn = sessionStorage.getItem("isLipLoggedIn") === "true";
+  const isUserLoggedIn = sessionStorage.getItem("isPFLoggedIn") === "true";
 
   if (isUserLoggedIn) return isUserLoggedIn;
   else return null;
 };
 
 export function getToken() {
-  const token = sessionStorage.getItem("lipToken");
+  const token = sessionStorage.getItem("pfToken");
 
   if (token) return token;
   else return null;
@@ -28,33 +28,33 @@ export function getUser() {
 }
 
 export const setToken = (token: string) => {
-  sessionStorage.removeItem("lipToken");
-  sessionStorage.setItem("lipToken", token);
+  sessionStorage.removeItem("pfToken");
+  sessionStorage.setItem("pfToken", token);
 };
 
 export const setUserSession = (token: string, user: any) => {
-  sessionStorage.removeItem("lipToken");
+  sessionStorage.removeItem("pfToken");
   sessionStorage.removeItem("vacInUser");
-  sessionStorage.setItem("lipToken", token);
-  sessionStorage.setItem("vacInUser", JSON.stringify(user));
+  sessionStorage.setItem("pfToken", token);
+  sessionStorage.setItem("pfUser", JSON.stringify(user));
 };
 
 export const setUser = (user: any) => {
-  sessionStorage.removeItem("vacInUser");
-  sessionStorage.setItem("vacInUser", JSON.stringify(user));
+  sessionStorage.removeItem("pfUser");
+  sessionStorage.setItem("pfUser", JSON.stringify(user));
 };
 
 export const removeUserSession = () => {
-  sessionStorage.removeItem("lipToken");
-  sessionStorage.removeItem("vacInUser");
+  sessionStorage.removeItem("pfToken");
+  sessionStorage.removeItem("pfUser");
 };
 
 export const setDontShowIntro = (data: any) => {
-  localStorage.setItem("dontShowVacIntro", data);
+  localStorage.setItem("dontShowPftro", data);
 };
 
 export const dontShowIntro = () => {
-  const result = localStorage.getItem("dontShowVacIntro");
+  const result = localStorage.getItem("dontShowPftro");
 
   if (result) return result;
   else return null;
