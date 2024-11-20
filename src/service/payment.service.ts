@@ -3,7 +3,7 @@ import { API_URL } from "../env";
 import { apiMethod } from "@/constants";
 
 const enum url {
-  root = `${API_URL}/busness/setup`,
+  root = `${API_URL}/business/setup`,
   paymentSettings = `${url.root}/payment`,
 }
 

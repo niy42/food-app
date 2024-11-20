@@ -3,6 +3,7 @@ import { usePush } from "@/utils/usePush";
 import { useSearchParams } from "next/navigation";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { appendQueryParams } from "@/utils/utils";
+import { paymentSettings } from "@/service/payment.service";
 
 const usePaymentType = () => {
   const [selectedValue, setSelectedValue] = useState(0);
@@ -37,8 +38,8 @@ const usePaymentType = () => {
             ? 0
             : 100,
       };
-    //   const { data: responseData } = await paymentSettings(reqData);
-    //   console.log(responseData);
+      const { data: responseData } = await paymentSettings(reqData);
+      console.log(responseData);
       const link = appendQueryParams(AuthRoutes.createPantry, { sub });
       handleNavigation(link);
     } catch (error) {
