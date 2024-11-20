@@ -3,16 +3,14 @@
 import { Typography } from "@mui/material";
 import Link from "next/link";
 import { PFButton } from "@/components/PFButton";
-import {
-  PFTextField,
-  PFTextFieldProps,
-} from "@/components/PFTextField/pfTextField";
+import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { usePush } from "@/utils/usePush";
+import useLoginPage from "./hooks/useLoginPage";
+import { BDTextField } from "@/components/FormFields/BDTextField";
 
 const LoginPage = () => {
-  const { handleNavigation } = usePush();
+  const { formInstance, onSubmit, isLoading } = useLoginPage();
+  const { handleSubmit, control } = formInstance;
 
   const textFieldProps: PFTextFieldProps = {
     className: "h-8 text-sm",
@@ -29,9 +27,23 @@ const LoginPage = () => {
           We are glad to have you back
         </Typography>
       </div>
-      <div className="flex flex-col gap-y-2 mt-3">
-        <PFTextField placeholder="Company email address" {...textFieldProps} />
-        <PFTextField placeholder="Enter password" type="password" {...textFieldProps} />
+      <form
+        className="flex flex-col gap-y-2 mt-3"
+        onSubmit={handleSubmit(onSubmit)}
+      >
+        <BDTextField
+          name="email"
+          control={control}
+          placeholder="Company email address"
+          {...textFieldProps}
+        />
+        <BDTextField
+          name="password"
+          control={control}
+          placeholder="Enter password"
+          type="password"
+          {...textFieldProps}
+        />
         <Link
           href={AuthRoutes.resetPassword}
           className="w-full text-right text-warning font-bold text-xs"
@@ -40,11 +52,12 @@ const LoginPage = () => {
         </Link>
         <PFButton
           className="w-full font-semibold mt-2"
-          onClick={() => handleNavigation(DashboardRoutes.menu)}
+          type="submit"
+          loading={isLoading}
         >
           Login
         </PFButton>
-      </div>
+      </form>
       <div>
         <div className="flex flex-row gap-x-3 mt-5">
           <div className="flex-1 border-t border-solid border-otpBorder my-[2%]" />
@@ -53,7 +66,10 @@ const LoginPage = () => {
         </div>
         <Typography className="mt-5 text-textColorGray500 w-full text-center text-sm">
           Don&apos;t have an account?{" "}
-          <Link href={AuthRoutes.signup} className="text-warning font-bold text-sm">
+          <Link
+            href={AuthRoutes.signup}
+            className="text-warning font-bold text-sm"
+          >
             Create an account
           </Link>
         </Typography>
