@@ -25,8 +25,8 @@ export interface UserBusiness {
   delivery_window?: boolean;
   id?: number;
   logoUrl?: string;
-  management_percentage?: string;
-  member_percentage?: string;
+  management_percentage?: number;
+  member_percentage?: number;
   name?: string;
   owner?: { id?: number };
   preferred_budget?: string;

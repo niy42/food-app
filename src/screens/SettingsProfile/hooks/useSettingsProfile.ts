@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useState } from 'react';
 import { PFTextFieldProps } from '@/components/PFTextField/pfTextField';
 import { CountryProps } from '@/screens/ProfileSetup';
-import { useState } from 'react';
 import countries from "@/assets/json/countryCodes.json";
 
 

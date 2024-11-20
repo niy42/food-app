@@ -7,8 +7,13 @@ const enum url {
   inviteMembers = `${url.root}/invite`,
 }
 
+interface MemberInviteProps {
+  email: string;
+  role?: string;
+}
+
 interface InviteMemberRequestBody {
-  emails: string[];
+  invitees: MemberInviteProps[];
 }
 
 export const FetchTeamMembers = () => {

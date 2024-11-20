@@ -3,7 +3,6 @@ import { inviteMembers } from "@/service/team.service";
 import { useState } from "react";
 import { usePush } from "@/utils/usePush";
 
-
 const useInviteMembers = () => {
   const { handleNavigation } = usePush();
 
@@ -17,7 +16,11 @@ const useInviteMembers = () => {
   const inviteNewTeamMembers = async () => {
     setIsLoading(true);
     try {
-      await inviteMembers({ emails });
+      const invitees = emails.map((item) => ({
+        email: item,
+        role: ""
+      }))
+      await inviteMembers({ invitees });
       handleNavigation(AuthRoutes.subscription);
     } catch (error) {
       console.log(error);
@@ -28,7 +31,6 @@ const useInviteMembers = () => {
     inviteNewTeamMembers,
     isLoading,
     onChange,
-    
   };
 };
 

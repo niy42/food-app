@@ -30,7 +30,7 @@ const useUser = () => {
     reduxDispatch(
       setUserData({
         ...user,
-        newUserData,
+        ...newUserData,
       })
     );
   };
@@ -39,7 +39,7 @@ const useUser = () => {
     reduxDispatch(
       setUserBusiness({
         ...business,
-        newBusinessData,
+        ...newBusinessData,
       })
     );
   };

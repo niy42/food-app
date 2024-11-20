@@ -4,8 +4,10 @@ import { useSearchParams } from "next/navigation";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { appendQueryParams } from "@/utils/utils";
 import { paymentSettings } from "@/service/payment.service";
+import useUser from "@/utils/useUser";
 
 const usePaymentType = () => {
+  const { setReduxUserBusiness } = useUser();
   const [selectedValue, setSelectedValue] = useState(0);
   const [selectedSubValue, setSelectedSubValue] = useState(0);
   const [firstValue, setFirstValue] = useState<number | "">("");
@@ -15,8 +17,7 @@ const usePaymentType = () => {
 
   const searchParams = useSearchParams();
   const sub = searchParams.get("sub");
-    const backLink = appendQueryParams(AuthRoutes.subscription, {sub});
-
+  const backLink = appendQueryParams(AuthRoutes.subscription, { sub });
 
   const handleSoloPercentage = (id: number) => {
     setFirstValue("");
@@ -39,7 +40,7 @@ const usePaymentType = () => {
             : 100,
       };
       const { data: responseData } = await paymentSettings(reqData);
-      console.log(responseData);
+      setReduxUserBusiness(responseData);
       const link = appendQueryParams(AuthRoutes.createPantry, { sub });
       handleNavigation(link);
     } catch (error) {
