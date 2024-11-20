@@ -12,6 +12,7 @@ import styles from "./teamModal.module.css";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { SelectedImg } from "./inviteTeamModal";
+import Checkbox from "@/assets/svg/Checkbox.svg";
 
 interface NewItem {
   id: number;
@@ -19,7 +20,7 @@ interface NewItem {
 }
 interface CreateTeamModalProps {
   setActiveModalId: Dispatch<SetStateAction<any | null>>;
-  setAnchorEl: Dispatch<SetStateAction<HTMLElement | null>>;
+  setAnchorEl?: Dispatch<SetStateAction<HTMLElement | null>>;
   headerText: string;
   buttonActionText: string;
 }
@@ -47,7 +48,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
 
   const handleClose = () => {
     setActiveModalId(null);
-    setAnchorEl(null);
+    setAnchorEl ? setAnchorEl(null) : null;
   };
   const selectedValueArray = [
     "Andrew James",
@@ -132,7 +133,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             options={[
               ...selectedValueArray.map((arrayValue, index) => ({
                 value: index,
-                name: "",
+                name: arrayValue,
                 component: (
                   <div
                     id={String(index + 1)}
@@ -152,7 +153,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                             ...selectedInputArray,
                             newItem,
                           ]);
-                          setIsChecked(() => ({ [index + 1]: true }));
+                      setIsChecked(() => ({ [index + 1]: true }));
                     }}
                   >
                     <div className="flex items-center gap-2">
@@ -257,12 +258,16 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                                   {createGroupSubItem.text}
                                 </Typography>
                                 <Radio
-                                  size="small"
+                          
                                   checked={
                                     selectedSubValue === createGroupSubItem.id
                                   }
                                   onChange={() =>
                                     setSelectedSubValue(createGroupSubItem.id)
+                                  }
+                                  checkedIcon={<Checkbox />}
+                                  icon={
+                                    <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
                                   }
                                 />
                               </Box>
@@ -317,7 +322,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             Cancel
           </button>{" "}
           <button className=" py-2 px-3 text-base text-white w-48 font-semibold rounded-full bg-orange">
-           {buttonActionText}
+            {buttonActionText}
           </button>
         </Box>
       </form>

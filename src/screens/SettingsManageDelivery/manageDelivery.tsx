@@ -42,7 +42,7 @@ const ManageDelivery = () => {
         ? (options = [
             ...states.map((arrayValue, index) => ({
               value: index,
-              name: "",
+              name: arrayValue.name,
               component: (
                 <div
                   key={index}

@@ -54,16 +54,7 @@ function GroupRow({
   const [open, setOpen] = React.useState(false);
   const [options, setOptions] = React.useState<DropdownOptionProps>();
   const [activeModalId, setActiveModalId] = React.useState<string | null>(null);
-  const [anchorEl, setAnchorEl] = React.useState<HTMLSpanElement | null>(null);
-  
-  const toggleMainModal = (
-    event: React.MouseEvent<HTMLSpanElement, MouseEvent>,
-    id: string
-  ) => {
-    setActiveModalId(activeModalId === id ? null : id);
-    setAnchorEl(event.currentTarget);
-  };
-
+ 
   const optionsArrayOne = [
     "View details",
     "Pause order",
@@ -88,14 +79,13 @@ function GroupRow({
   };
   const handleClose = () => {
     setActiveModalId(null);
-    setAnchorEl(null);
   };
 
   const dropdownOptions = (status: string): DropdownOptionProps => {
     const optionsArray = [
       ...optionsArrayOne.map((arrayValue, index) => ({
         name: "subGroup",
-        value: index,
+        value: `${index} + subGroup`,
         component: (
           <button className="text-center text-xs font-medium text-textSecondaryGrey">
             {arrayValue}
@@ -104,22 +94,20 @@ function GroupRow({
       })),
       ...optionsArrayTwo.map((arrayValue, index) => ({
         name: "group",
-        value: index,
+        value: `${index} + group`,
         component: (
           <span
-            onClick={(e) => toggleMainModal(e, String(index))}
             className="text-center text-xs font-medium text-textSecondaryGrey"
           >
             {arrayValue}
             <PFModal
               id={String(index)}
-              isOpen={activeModalId === String(index)}
-              onClose={handleClose}
+              isOpen={activeModalId === `${index} + group`}
+              onClose={() => setActiveModalId(null)}
               className="p-4 rounded-lg w-[440px] "
             >
               <CreateTeamModal
                 setActiveModalId={setActiveModalId}
-                setAnchorEl={setAnchorEl}
                 headerText="Edit group"
                 buttonActionText="Save changes"
               />
@@ -186,18 +174,19 @@ function GroupRow({
             <PFDropdown
               options={options as DropdownOptionProps<string>}
               triggerComponent={
-                <button
+                <div
                   onClick={() => {
                     setOptions(dropdownOptions("group"));
                   }}
                 >
                   <span className="font-extrabold"> ...</span>
-                </button>
+                </div>
               }
               itemClassName="!px-0 !py-0"
               itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
               alignDialog={alignDialog}
               offset={offset}
+              onSelect={(e) => setActiveModalId(e)}
             />
           </div>
         </TableCell>

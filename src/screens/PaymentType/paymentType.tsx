@@ -68,6 +68,9 @@ export const PaymentType = () => {
   const [selectedValue, setSelectedValue] = useState(0);
   const [selectedSubValue, setSelectedSubValue] = useState(0);
   const { handleNavigation } = usePush();
+  const [percentValue, setPercentValue] = useState<{ [key: number]: string }>(
+    {}
+  );
 
   return (
     <div>
@@ -164,8 +167,19 @@ export const PaymentType = () => {
                                     <PFTextField
                                       endIcon={<Box className="text-sm">%</Box>}
                                       type="number"
-                                      min={0}
-                                      max={100}
+                                      value={percentValue[item.id]}
+                                      onChange={(e) => {
+                                        let inputValue = e.target.value;
+                                        inputValue === "" ||
+                                        (Number(inputValue) >= 1 &&
+                                          Number(inputValue) <= 100)
+                                          ? setPercentValue((prevState) => ({
+                                              ...prevState,
+                                              [item.id]:
+                                                inputValue,
+                                            }))
+                                          : null;
+                                      }}
                                       className="rounded-xl  border-textColorGray500 text-sm"
                                     />
                                   </Box>
