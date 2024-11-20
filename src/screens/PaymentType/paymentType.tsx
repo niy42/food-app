@@ -1,15 +1,15 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
+import React from "react";
 import { PFButton } from "@/components/PFButton";
 import { Box, RadioGroup, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
-import React, { useState } from "react";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import Radio from "@mui/material/Radio";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { AuthRoutes } from "@/routes/auth.routes";
-import { usePush } from "@/utils/usePush";
 import Checkbox from "@/assets/svg/Checkbox.svg";
+import usePaymentType from "./hooks/usePaymentType";
 
 export const menuItemSubData = [
   {
@@ -65,12 +65,27 @@ export const menuItemSubData = [
 ];
 
 export const PaymentType = () => {
+<<<<<<< HEAD
   const [selectedValue, setSelectedValue] = useState(0);
   const [selectedSubValue, setSelectedSubValue] = useState(0);
   const { handleNavigation } = usePush();
   const [percentValue, setPercentValue] = useState<{ [key: number]: string }>(
     {}
   );
+=======
+  const {
+    selectedValue,
+    setSelectedValue,
+    selectedSubValue,
+    firstValue,
+    secondValue,
+    setFirstValue,
+    setSecondValue,
+    handleSoloPercentage,
+    handlePayment,
+    backLink,
+  } = usePaymentType();
+>>>>>>> dev
 
   return (
     <div>
@@ -120,7 +135,7 @@ export const PaymentType = () => {
                         {item.splitMethodQA}
                       </Typography>
                       <Box className="pr-6">
-                        {item.splitMethodQAOptions?.map((item) => (
+                        {item.splitMethodQAOptions?.map((item, index) => (
                           <RadioGroup key={item.id}>
                             <Box key={item.id} className="mb-3">
                               <Box className="flex gap-4 items-center w-full">
@@ -128,7 +143,7 @@ export const PaymentType = () => {
                                   {item.input.radio ? (
                                     <PFMenuItem
                                       onClick={() =>
-                                        setSelectedSubValue(item.id)
+                                        handleSoloPercentage(item.id)
                                       }
                                       className="p-0"
                                       menuItemClassName="pr-1 rounded-lg border-solid border border-textColorGray500 text-sm"
@@ -142,7 +157,7 @@ export const PaymentType = () => {
                                               selectedSubValue === item.id
                                             }
                                             onChange={() =>
-                                              setSelectedSubValue(item.id)
+                                              handleSoloPercentage(item.id)
                                             }
                                             checkedIcon={<Checkbox />}
                                             icon={
@@ -165,8 +180,9 @@ export const PaymentType = () => {
                                 {item.input.input ? (
                                   <Box className="basis-[40%]">
                                     <PFTextField
-                                      endIcon={<Box className="text-sm">%</Box>}
+                                      endIcon="%"
                                       type="number"
+<<<<<<< HEAD
                                       value={percentValue[item.id]}
                                       onChange={(e) => {
                                         let inputValue = e.target.value;
@@ -181,6 +197,44 @@ export const PaymentType = () => {
                                           : null;
                                       }}
                                       className="rounded-xl  border-textColorGray500 text-sm"
+=======
+                                      className="rounded-xl border-textColorGray500 text-sm"
+                                      value={
+                                        index === 0 ? firstValue : secondValue
+                                      }
+                                      onChange={(e: any) => {
+                                        const value = Math.max(
+                                          0,
+                                          Math.min(
+                                            100,
+                                            parseInt(e.target.value || "0", 10)
+                                          )
+                                        );
+                                        if (index === 0) {
+                                          setFirstValue(
+                                            value === 0 ? "" : value
+                                          );
+                                          setSecondValue(
+                                            value === 0 ? "" : 100 - value
+                                          );
+                                        } else {
+                                          setSecondValue(
+                                            value === 0 ? "" : value
+                                          );
+                                          setFirstValue(
+                                            value === 0 ? "" : 100 - value
+                                          );
+                                        }
+                                      }}
+                                      onInput={(
+                                        e: React.ChangeEvent<HTMLInputElement>
+                                      ) => {
+                                        e.target.value = e.target.value.slice(
+                                          0,
+                                          2
+                                        );
+                                      }}
+>>>>>>> dev
                                     />
                                   </Box>
                                 ) : null}
@@ -198,7 +252,7 @@ export const PaymentType = () => {
           </RadioGroup>
           <PFButton
             className="w-full text-base font-semibold"
-            onClick={() => handleNavigation(AuthRoutes.createPantry)}
+            onClick={handlePayment}
           >
             Continue
           </PFButton>
@@ -206,7 +260,7 @@ export const PaymentType = () => {
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-6 text-sm">
         <Link
-          href={AuthRoutes.subscription}
+          href={backLink}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-sm" />

@@ -1,5 +1,5 @@
 .bg_IMG{
-    background-image: url("../../assets/image/card-image.png");
+    background-image: url("../../assets/image/card-image.png") !important;
     background-repeat: no-repeat;
 	background-size: cover;
     background-position: center;

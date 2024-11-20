@@ -1,20 +1,22 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Typography } from "@mui/material";
-import { MEMBERS_DETAILS_TABLE_FIELDS } from "@/constants";
+import { ITEMS_PER_PAGE, MEMBERS_DETAILS_TABLE_FIELDS } from "@/constants";
+import Checkbox from "@mui/material/Checkbox";
 
 const useMemberDetailsUtils = () => {
-//   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>(
-//     MEMBERS_DETAILS_TABLE_FIELDS.reduce((acc, _, ) => {
-//       acc[_.id] = false; // Initialize all checkboxes to false
-//       return acc;
-//     }, {} as { [key: number]: boolean })
-//   );
+  //   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>(
+  //     MEMBERS_DETAILS_TABLE_FIELDS.reduce((acc, _, ) => {
+  //       acc[_.id] = false; // Initialize all checkboxes to false
+  //       return acc;
+  //     }, {} as { [key: number]: boolean })
+  //   );
 
-const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
+  const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
 
   const handleHeaderCheckboxChange = () => {
     // const allChecked = Object.values(isChecked).every(
@@ -31,21 +33,20 @@ const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
     // console.log(Object.values(isChecked).some((value) => value === true))
   };
 
-  const handleCheckboxChange = (id: number) => {
-    const newCheckedState = {
-      ...isChecked,
-      [id]: !isChecked[id], // Toggle the clicked checkbox
-    };
-    setIsChecked(newCheckedState);
-    console.log(isChecked[id])
+  const handleCheckboxChange = (e: any, id: number) => {
+    // const newCheckedState = {
+    //   ...isChecked,
+    //   [id]: !isChecked[id], // Toggle the clicked checkbox
+    // };
+    // setIsChecked(newCheckedState);
+    console.log(e.target.value);
   };
 
   const headers = [
-    <Box className="flex gap-1 items-center">
-      <input
+    <Box className="flex gap-1 items-center" key={0}>
+      <Checkbox
         // checked={Object.values(isChecked).some((value) => value === true)} // Check if any are checked
         onChange={handleHeaderCheckboxChange} // Use onChange for header checkbox
-        type="checkbox"
       />
       <Typography>Date</Typography>
     </Box>,
@@ -53,17 +54,23 @@ const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
     "Order status",
     "Amount",
   ];
+  const [yes, setYes] = useState(false);
+
   const formatTableData = (status?: "ongoing" | "completed") =>
     MEMBERS_DETAILS_TABLE_FIELDS.map((item) => {
       const dataStatus = status ? status : item.status;
       return {
         0: (
           <div key={item.id} className="flex gap-1 items-center">
-            <input
+            {/* <input
               id={String(item.id)}
-              checked={isChecked[item.id]}
+              // checked={isChecked[item.id]}
               onChange={() => handleCheckboxChange(item.id)}
               type="checkbox"
+            /> */}
+            <Checkbox
+              checked={yes}
+              onChange={() => setYes(!yes)}
             />
             <Typography className="text-xs !text-textColor">
               {item.date}
@@ -102,7 +109,11 @@ const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
       };
     });
 
-  const [stateTableData, setStateTableData] = useState(formatTableData);
+    
+    const [stateTableData, setStateTableData] = useState(
+    formatTableData().slice(0, ITEMS_PER_PAGE)
+  );
+  console.log(stateTableData);
 
   const setOngoing = () => {
     setStateTableData(formatTableData("ongoing"));

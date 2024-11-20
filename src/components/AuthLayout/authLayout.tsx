@@ -8,6 +8,7 @@ import { useAuthLayout } from "./hooks/useAuthLayout";
 import { Provider } from "react-redux";
 import { persistor, store } from "@/redux/store";
 import { PersistGate } from "redux-persist/integration/react";
+import { PFToast } from "../PFToast";
 
 export interface AuthLayoutProps {
   children: ReactNode;
@@ -18,7 +19,6 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        {/* <ZPToast /> */}
         <div className="flex flex-row gap-x-[28px] px-7 py-5 h-screen">
           <div
             className={`${
@@ -40,6 +40,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
             />
           </div>
         </div>
+        <PFToast />
       </PersistGate>
     </Provider>
   );

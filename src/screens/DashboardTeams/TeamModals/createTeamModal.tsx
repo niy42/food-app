@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, MenuItem, Radio, RadioGroup, Typography } from "@mui/material";
@@ -87,8 +89,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               <div
                 className={`${styles.noScrollBar} border border-solid border-slate-400 p-2 h-20 w-full rounded-lg flex flex-wrap gap-x-2 gap-y-2 overflow-y-scroll`}
               >
-                {selectedInputArray.map((itemsArray) => (
-                  <div className="flex gap-2 items-center py-1 px-2 bg-badgeBg rounded-full w-fit h-fit">
+                {selectedInputArray.map((itemsArray, index) => (
+                  <div className="flex gap-2 items-center py-1 px-2 bg-badgeBg rounded-full w-fit h-fit" key={index}>
                     <PFAvatarVisual
                       className="rounded-full border border-solid border-textColor"
                       size={20}
@@ -290,7 +292,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                             type="number"
                             value={percentValue[createGroupSubItem.id]}
                             onChange={(e) => {
-                              let inputValue = e.target.value;
+                              const inputValue = e.target.value;
                               inputValue === "" ||
                               (Number(inputValue) >= 1 &&
                                 Number(inputValue) <= 100)

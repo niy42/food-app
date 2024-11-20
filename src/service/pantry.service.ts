@@ -1,0 +1,17 @@
+import { request } from "./api";
+import { API_URL } from "../env";
+import { apiMethod } from "@/constants";
+// import { appendQueryParams } from "@/utils/utils";
+
+const enum url {
+  root = `${API_URL}/pantry`,
+  pantryCategory = `${url.root}/categories`,
+}
+
+export const getSettingPantry = () => {
+  return request(url.root, {}, apiMethod.GET);
+};
+
+export const getPantryCategory = () => {
+  return request(url.pantryCategory, {}, apiMethod.GET);
+};

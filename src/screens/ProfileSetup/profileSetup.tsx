@@ -6,15 +6,12 @@ import CompanyLogoIcon from "@/assets/svg/companyLogo.svg";
 import { Box, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
-import React, { useRef, useState } from "react";
-import {
-  PFTextField,
-  PFTextFieldProps,
-} from "@/components/PFTextField/pfTextField";
-import { usePush } from "@/utils/usePush";
+import React from "react";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { CountryListModal } from "@/components/CountryListModal";
-import countries from "@/assets/json/countryCodes.json";
+import useProfileSetup from "./hooks/useProfileSetup";
+import { BDTextField } from "@/components/FormFields/BDTextField";
+import Image from "next/image";
 
 export interface CountryProps {
   name: string;
@@ -22,44 +19,22 @@ export interface CountryProps {
 }
 
 export const ProfileSetup = () => {
-  const { handleNavigation } = usePush();
+  const {
+    selectedCountry,
+    isLoading,
+    handleImageChange,
+    handleUploadClick,
+    alignDialog,
+    offset,
+    textFieldProps,
+    onSelect,
+    fileInputRef,
+    formInstance,
+    bizLogo,
+    onSubmit,
+  } = useProfileSetup();
 
-  const fileInputRef = useRef<any | null>(null);
-  const [selectedCountry, setSelectedCountry] = useState<CountryProps>({
-    name: `${countries[0].dial}} `,
-    value: countries[0].code,
-  });
-
-  const handleUploadClick = () => {
-    fileInputRef?.current?.click?.();
-  };
-
-  const handleImageChange = (event: any) => {
-    const file = event.target.files[0];
-    if (file) {
-      console.log("File selected:", file);
-    }
-  };
-
-  const alignDialog: { vertical: "top"; horizontal: "center" } = {
-    vertical: "top",
-    horizontal: "center",
-  };
-
-  const offset: any = {
-    horizontal: 100,
-    vertical: -50,
-  };
-
-  const textFieldProps: PFTextFieldProps = {
-    className: "w-[80px] !border-0 text-xs !border-b-0",
-    inputClasses: "!border-b-0",
-    variant: "standard",
-  };
-
-  const onSelect = (value: any, option: any) => {
-    setSelectedCountry({ name: option.name, value: option.value });
-  };
+  const { handleSubmit, control } = formInstance;
 
   return (
     <div className="overflow-y-auto h-[calc(100vh-200px)]">
@@ -71,7 +46,17 @@ export const ProfileSetup = () => {
       </Typography>
       <Box className="mt-8">
         <Box className="flex gap-4 font-jost ">
-          <CompanyLogoIcon className="w-11 h-11" />
+          {bizLogo ? (
+            <Image
+              src={bizLogo}
+              alt="company-logo"
+              className="w-11 h-11 rounded-full"
+              width={44}
+              height={44}
+            />
+          ) : (
+            <CompanyLogoIcon className="w-11 h-11" />
+          )}
           <Box className="flex flex-col gap-x-1">
             <Typography className="text-textColorGray900 font-semibold">
               Upload your company logo
@@ -97,13 +82,34 @@ export const ProfileSetup = () => {
           </Box>
         </Box>
       </Box>
-      <form className="mt-8 flex flex-col gap-y-4">
+      <form
+        className="mt-8 flex flex-col gap-y-4"
+        onSubmit={handleSubmit(onSubmit)}
+      >
         <Box className="flex gap-4">
-          <PFTextField className="rounded-full" placeholder="First Name" />
-          <PFTextField className="rounded-full" placeholder="Last Name" />
+          <BDTextField
+            name="first_name"
+            control={control}
+            className="rounded-full"
+            placeholder="First Name"
+          />
+          <BDTextField
+            name="last_name"
+            control={control}
+            className="rounded-full"
+            placeholder="Last Name"
+          />
         </Box>
-        <PFTextField className="rounded-full" placeholder="Company name" />
-        <PFTextField
+        <BDTextField
+          name="business_name"
+          control={control}
+          className="rounded-full"
+          placeholder="Company name"
+        />
+        <BDTextField
+          name="phone_no"
+          type="number"
+          control={control}
           className="rounded-full"
           placeholder="Company phone number"
           startAdornmentComponent={
@@ -124,7 +130,8 @@ export const ProfileSetup = () => {
 
         <PFButton
           className="mt-2 w-full font-semibold"
-          onClick={() => handleNavigation(AuthRoutes.inviteMembers)}
+          type="submit"
+          loading={isLoading}
         >
           Continue
         </PFButton>

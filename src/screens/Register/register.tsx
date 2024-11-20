@@ -9,7 +9,7 @@ import useRegister from "./hooks/useRegister";
 import { BDTextField } from "@/components/FormFields/BDTextField";
 
 export const Register = () => {
-  const { formInstance, onSubmit } = useRegister();
+  const { formInstance, onSubmit, isLoading } = useRegister();
   const { handleSubmit, control } = formInstance;
 
   return (
@@ -45,7 +45,11 @@ export const Register = () => {
           type="password"
         />
 
-        <PFButton className="mt-2 w-full font-semibold" type="submit">
+        <PFButton
+          className="mt-2 w-full font-semibold"
+          type="submit"
+          loading={isLoading}
+        >
           Create account
         </PFButton>
       </form>

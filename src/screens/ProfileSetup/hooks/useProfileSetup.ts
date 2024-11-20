@@ -1,0 +1,133 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
+import { usePush } from "@/utils/usePush";
+import { useRef, useState } from "react";
+import countries from "@/assets/json/countryCodes.json";
+import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
+import {
+  createBusinessProfile,
+  uploadPhoto,
+} from "@/service/user.profile.service";
+import { useFormValidator } from "@/utils/useFormValidator";
+import {
+  initialValue,
+  validationSchema,
+  ProfileFieldProps,
+} from "../profile.setup.constant";
+import useUser from "@/utils/useUser";
+import { AuthRoutes } from "@/routes/auth.routes";
+import { useToast } from "@/utils/useToast";
+
+export interface CountryProps {
+  name: string;
+  value: string;
+}
+
+const useProfileSetup = () => {
+  const { successToast, errorToast } = useToast();
+  const { setReduxUser, setReduxUserBusiness } = useUser();
+  const { handleNavigation } = usePush();
+  const [bizLogo, setBizLogo] = useState("");
+  const [isImageLoading, setIsImageLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const formInstance = useFormValidator<ProfileFieldProps>({
+    validationSchema,
+    defaultValues: initialValue,
+    reValidateMode: "onChange",
+  });
+
+  const fileInputRef = useRef<any | null>(null);
+  const [selectedCountry, setSelectedCountry] = useState<
+    CountryProps | undefined
+  >(
+    countries
+      .map((item) => ({ name: item.dial, value: item.code }))
+      .find(({ value }) => value === "NG")
+  );
+
+  const handleUploadClick = () => {
+    fileInputRef?.current?.click?.();
+  };
+
+  const handleImageChange = async (event: any) => {
+    setIsImageLoading(true);
+    try {
+      const formData = new FormData();
+      const file = event.target.files[0];
+      if (file) {
+        formData.append("photo", file);
+        formData.append("target", "BUSINESS");
+        const { data } = await uploadPhoto(formData);
+        console.log(data.imageUrl);
+        setBizLogo(data.imageUrl);
+        setReduxUser({ imageUrl: data.imageUrl });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+    setIsImageLoading(false);
+  };
+
+  const alignDialog: { vertical: "top"; horizontal: "center" } = {
+    vertical: "top",
+    horizontal: "center",
+  };
+
+  const offset: any = {
+    horizontal: 100,
+    vertical: -50,
+  };
+
+  const textFieldProps: PFTextFieldProps = {
+    className: "w-[80px] !border-0 text-xs !border-b-0",
+    inputClasses: "!border-b-0",
+    variant: "standard",
+  };
+
+  const onSelect = (value: any, option: any) => {
+    setSelectedCountry({ name: option.name, value: option.value });
+  };
+
+  const onSubmit = async (values: ProfileFieldProps) => {
+    setIsLoading(true);
+    const { first_name, last_name, business_name, phone_no } = values;
+    try {
+      const reqData = {
+        first_name,
+        last_name,
+        business_name,
+        logo_url: bizLogo,
+        phone_no: `${selectedCountry?.name}${phone_no}`,
+      };
+      const { data } = await createBusinessProfile(reqData);
+      await setReduxUserBusiness(data);
+      successToast("Profile Setup Successful!");
+      handleNavigation(AuthRoutes.inviteMembers);
+    } catch (error: any) {
+      console.log(error);
+      errorToast(error.message);
+    }
+    setIsLoading(false);
+  };
+
+  return {
+    selectedCountry,
+    handleNavigation,
+    handleImageChange,
+    handleUploadClick,
+    alignDialog,
+    offset,
+    textFieldProps,
+    onSelect,
+    fileInputRef,
+    isImageLoading,
+    formInstance,
+    bizLogo,
+    onSubmit,
+    isLoading,
+  };
+};
+
+export default useProfileSetup;

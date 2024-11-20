@@ -1,5 +1,5 @@
 // next.config.mjs
-import { createRequire } from 'module';
+import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 
 const nextConfig = {
@@ -9,7 +9,7 @@ const nextConfig = {
       test: /\.svg$/,
       use: [
         {
-          loader: require.resolve('@svgr/webpack'),
+          loader: require.resolve("@svgr/webpack"),
           options: {
             icon: true,
           },
@@ -19,7 +19,15 @@ const nextConfig = {
     return config;
   },
   images: {
-    domains: ['encrypted-tbn0.gstatic.com'],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "firebasestorage.googleapis.com",
+        port: "",
+        pathname: "/v0/b/zippypay-test.appspot.com/o/**",
+      },
+    ],
+    domains: ["encrypted-tbn0.gstatic.com"],
   },
   async redirects() {
     return [

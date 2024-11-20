@@ -1,0 +1,120 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePush } from "@/utils/usePush";
+import { pantryCategories } from "@/constants";
+import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
+import { options } from "../create-pantry.constant";
+import { appendQueryParams } from "@/utils/utils";
+import { AuthRoutes } from "@/routes/auth.routes";
+import { getSettingPantry, getPantryCategory } from "@/service/pantry.service";
+
+const useCreatePantry = () => {
+  const searchParams = useSearchParams();
+  const rawSub = searchParams.get("sub");
+  const backLink = appendQueryParams(AuthRoutes.paymentType, { sub: rawSub });
+  const sub = atob(searchParams.get("sub") || "");
+
+  const { handleNavigation } = usePush();
+  const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
+  const [selectedPastries, setSelectedPastries] = useState<any>([]);
+  const [selectedPlan, setSelectedPlan] = useState<any>(
+    options.find(({ value }) => value === sub)
+  );
+
+  const onSelect = (value: any, option: any) => {
+    setSelectedPlan({
+      name: option.name,
+      value: option.value,
+    });
+  };
+
+  const alignDialog: {
+    vertical?: "top" | "bottom" | "center" | "screen";
+    horizontal?: "left" | "right" | "center" | "screen";
+  } = {
+    horizontal: "center",
+    vertical: "bottom",
+  };
+
+  const offset = {
+    vertical: 0,
+    horizontal: 0,
+  };
+
+  const textFieldProps: PFTextFieldProps = {
+    className: "!h-8",
+    inputClasses: "!h-8",
+  };
+
+  const handleClickCategories = (type: { id: number; name: string }) => {
+    setSelectedCategory(type);
+  };
+
+  const isIdPresent = (id: number) => {
+    return selectedPastries.some((item: any) => item.id === id);
+  };
+
+  const handleClickPastries = (type: {
+    id: number;
+    name: string;
+    amount: number;
+  }) => {
+    const exists = selectedPastries.some(
+      (pastry: any) => pastry.id === type.id
+    );
+
+    if (exists) {
+      setSelectedPastries(
+        selectedPastries.filter((pastry: any) => pastry.id !== type.id)
+      );
+    } else {
+      setSelectedPastries([...selectedPastries, type]);
+    }
+  };
+
+  const handleFetchSystemPantries = async () => {
+    try {
+      const { data } = await getSettingPantry();
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleFetchPantryCategory = async () => {
+    try {
+      const { data } = await getPantryCategory();
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    handleFetchSystemPantries();
+    handleFetchPantryCategory();
+  }, []);
+
+  return {
+    handleNavigation,
+    selectedCategory,
+    setSelectedCategory,
+    selectedPastries,
+    setSelectedPastries,
+    selectedPlan,
+    setSelectedPlan,
+    onSelect,
+    alignDialog,
+    offset,
+    textFieldProps,
+    handleClickCategories,
+    isIdPresent,
+    handleClickPastries,
+    backLink,
+  };
+};
+
+export default useCreatePantry;

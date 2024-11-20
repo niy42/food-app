@@ -1,92 +1,37 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import React from "react";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { Typography } from "@mui/material";
 import Image from "next/image";
-import React, { useState } from "react";
 import Pantry from "@/assets/image/defaultPantry.jpg";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFDropdown } from "@/components/PFDropdown";
-import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
-import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { CashViewer } from "@/components/CashViewer";
 import { pantryCategories, pantryMeals } from "@/constants";
 import Checkbox from "@/assets/svg/Checkbox.svg";
+import useCreatePantry from "./hooks/useCreatePantry";
+import { options } from "./create-pantry.constant";
 import Check from "@/assets/svg/check.svg";
 
 const CreatePantry = () => {
-  const { handleNavigation } = usePush();
-  const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
-  const [selectedPastries, setSelectedPastries] = useState<any>([]);
-  const [selectedPlan, setSelectedPlan] = useState<any>([]);
-
-  const options = [
-    {
-      name: "Standard",
-      value: "Standard",
-      endIcon: selectedPlan.value === "Standard" ? <Check /> : <span />,
-    },
-    {
-      name: "Deluxe",
-      value: "Deluxe",
-      endIcon: selectedPlan.value === "Deluxe" ? <Check /> : <span />,
-    },
-  ];
-
-  const onSelect = (value: any, option: any) => {
-    setSelectedPlan({
-      name: option.name,
-      value: option.value,
-    });
-  };
-
-  const alignDialog: {
-    vertical?: "top" | "bottom" | "center" | "screen";
-    horizontal?: "left" | "right" | "center" | "screen";
-  } = {
-    horizontal: "center",
-    vertical: "bottom",
-  };
-
-  const offset = {
-    vertical: 0,
-    horizontal: 0,
-  };
-
-  const textFieldProps: PFTextFieldProps = {
-    className: "!h-8",
-    inputClasses: "!h-8",
-    defaultValue: options[0].name,
-  };
-
-  const handleClickCategories = (type: { id: number; name: string }) => {
-    setSelectedCategory(type);
-  };
-
-  const isIdPresent = (id: number) => {
-    return selectedPastries.some((item: any) => item.id === id);
-  };
-
-  const handleClickPastries = (type: {
-    id: number;
-    name: string;
-    amount: number;
-  }) => {
-    const exists = selectedPastries.some(
-      (pastry: any) => pastry.id === type.id
-    );
-
-    if (exists) {
-      setSelectedPastries(
-        selectedPastries.filter((pastry: any) => pastry.id !== type.id)
-      );
-    } else {
-      setSelectedPastries([...selectedPastries, type]);
-    }
-  };
+  const {
+    handleNavigation,
+    selectedCategory,
+    selectedPastries,
+    onSelect,
+    alignDialog,
+    offset,
+    textFieldProps,
+    handleClickCategories,
+    isIdPresent,
+    handleClickPastries,
+    selectedPlan,
+    backLink,
+  } = useCreatePantry();
 
   return (
     <div className="flex flex-col gap-y-5">
@@ -105,13 +50,17 @@ const CreatePantry = () => {
             Change preferred budget
           </Typography>
           <PFDropdown
-            options={options}
+            options={options.map((item) => ({
+              ...item,
+              endIcon: selectedPlan.value === item.value ? <Check /> : <span />,
+            }))}
             isForm
             alignDialog={alignDialog}
             textFieldProps={textFieldProps}
             offset={offset}
             onSelect={onSelect}
             itemClassName="!p-0"
+            value={selectedPlan}
           />
         </div>
       </div>
@@ -163,7 +112,7 @@ const CreatePantry = () => {
       </div>
       <div className="flex flex-row items-start mt-2 justify-between text-sm font-semibold">
         <Link
-          href={AuthRoutes.paymentType}
+          href={backLink}
           className="flex flex-row items-center justify-center"
         >
           <KeyboardBackspaceIcon className="mr-2 text-sm font-semibold" />

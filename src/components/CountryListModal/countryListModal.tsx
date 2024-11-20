@@ -35,9 +35,29 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
   flagHeight,
   textFieldProps,
   label,
-  value = countries[0],
+  value,
   ...props
 }) => {
+  const defaultValue = {
+    name: "+234",
+    value: "NG",
+    component: (
+      <Box className="flex gap-3">
+        <CountryFlag
+          countryCode="NG"
+          svg
+          style={{
+            width: flagWidth || "1.5em",
+            height: flagHeight || "1.5em",
+          }}
+        />
+
+        <Typography>+234</Typography>
+      </Box>
+    ),
+    endIcon: <span />,
+  };
+
   return (
     <PFDropdown
       {...props}
@@ -47,9 +67,7 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
       minWidth={400}
       maxHeight={420}
       options={countries.map((country) => ({
-        name: `${showDial ? `(${country.dial})` : ""} ${
-          showName ? country.name : ""
-        } `,
+        name: `${showDial ? country.dial : ""} ${showName ? country.name : ""}`,
         component: (
           <Box className="flex gap-3">
             {showFlag && (
@@ -68,8 +86,14 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
           </Box>
         ),
         value: country?.code,
-        endIcon: value?.value === country?.code ? <Check /> : <span />,
+        endIcon:
+          value?.value === country?.code ? (
+            <Check />
+          ) : (
+            <span />
+          ),
       }))}
+      value={defaultValue}
       textFieldProps={{
         label,
         labelOnTop: true,

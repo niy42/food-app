@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client"
-import React, { useEffect, useState } from "react";
+import React from "react";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import ProfileCard from "./component/profileCard";
 import { Box, Typography } from "@mui/material";
@@ -14,21 +15,21 @@ function MemberDetails() {
     tableData,
     
   } = useMemberDetailsUtils();
-  const [customTableData, setTableData] = useState(
-    tableData.slice(0, ITEMS_PER_PAGE)
-  );
+  // const [customTableData, setTableData] = useState(
+  //   tableData.slice(0, ITEMS_PER_PAGE)
+  // );
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
 
     const startIndex = (page - 1) * rowsPerPage;
 
     const pageData = tableData.slice(startIndex, startIndex + rowsPerPage);
-    setTableData(pageData);
+    // setTableData(pageData);
   };
 
-  useEffect(() => {
-    setTableData(tableData.slice(0, ITEMS_PER_PAGE));
-  }, [tableData]);
+  // useEffect(() => {
+  //   setTableData(tableData.slice(0, ITEMS_PER_PAGE));
+  // }, [tableData]);
 
 
   return (
@@ -51,7 +52,7 @@ function MemberDetails() {
         <div className=" h-[70vh]">
           <PFTable
             className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
-            tableData={customTableData}
+            tableData={tableData}
             headers={headers}
             isCondense
             isCollapse
