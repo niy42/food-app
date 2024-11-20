@@ -1,9 +1,5 @@
 "use client";
-import AddIcon from "@mui/icons-material/Add";
-import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
-import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-
+import ChevronRightIcon from "@/assets/svg/chevron-right.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
 import { Box, Checkbox, Typography } from "@mui/material";
@@ -14,6 +10,9 @@ import { PFDropdown } from "@/components/PFDropdown";
 import styles from "./dashboardGlobal.module.css";
 import dashboardUtils from "./dashboardUtils";
 import PFCustomTable from "@/components/PFCustomTable/pfCustomTable";
+import FilterIcon from "@/assets/svg/filter-empty.svg";
+import InviteIcon from "@/assets/svg/user-plus.svg";
+import AddIcon from "@/assets/svg/plus.svg";
 
 interface TeamMemberOption {
   id: string;
@@ -53,7 +52,7 @@ const DashboardTeams: React.FC = () => {
       id: "1",
       actionText: "Filter By",
       badgeClass: "bg-white",
-      badgeSvg: <FilterAltOutlinedIcon className="text-sm" />,
+      badgeSvg: <FilterIcon className="text-xs" />,
       modalValue: <Box>filter</Box>,
       dropDown: true,
       filterOptions: [
@@ -66,8 +65,10 @@ const DashboardTeams: React.FC = () => {
               alignDialog={{ vertical: "top", horizontal: "right" }}
               offset={{ vertical: -98, horizontal: 18 }}
               triggerComponent={
-                <Box className="flex justify-between">
-                  <Typography>Status</Typography>
+                <Box className="flex justify-between text-textSecondaryGrey">
+                  <Typography className="text-xs text-textSecondaryGrey">
+                    Status
+                  </Typography>
                   <ChevronRightIcon />
                 </Box>
               }
@@ -78,7 +79,9 @@ const DashboardTeams: React.FC = () => {
                   component: (
                     <Box className="flex gap-2 items-center">
                       <Checkbox />
-                      <Typography>Active</Typography>
+                      <Typography className="text-xs text-textSecondaryGrey">
+                        Active
+                      </Typography>
                     </Box>
                   ),
                 },
@@ -88,7 +91,9 @@ const DashboardTeams: React.FC = () => {
                   component: (
                     <Box className="flex gap-2 items-center">
                       <Checkbox />
-                      <Typography>Inactive</Typography>
+                      <Typography className="text-xs text-textSecondaryGrey">
+                        Inactive
+                      </Typography>
                     </Box>
                   ),
                 },
@@ -105,8 +110,10 @@ const DashboardTeams: React.FC = () => {
               alignDialog={{ vertical: "top", horizontal: "right" }}
               offset={{ vertical: -60, horizontal: 18 }}
               triggerComponent={
-                <Box className="flex justify-between">
-                  <Typography>Order Status</Typography>
+                <Box className="flex justify-between text-textSecondaryGrey">
+                  <Typography className="text-xs text-textSecondaryGrey">
+                    Order Status
+                  </Typography>
                   <ChevronRightIcon />
                 </Box>
               }
@@ -117,7 +124,9 @@ const DashboardTeams: React.FC = () => {
                   component: (
                     <Box className="flex gap-2 items-center">
                       <Checkbox />
-                      <Typography>On</Typography>
+                      <Typography className="text-xs text-textSecondaryGrey">
+                        On
+                      </Typography>
                     </Box>
                   ),
                 },
@@ -127,7 +136,9 @@ const DashboardTeams: React.FC = () => {
                   component: (
                     <Box className="flex gap-2 items-center">
                       <Checkbox />
-                      <Typography>Paused</Typography>
+                      <Typography className="text-xs text-textSecondaryGrey">
+                        Paused
+                      </Typography>
                     </Box>
                   ),
                 },
@@ -143,13 +154,14 @@ const DashboardTeams: React.FC = () => {
               alignDialog={{ vertical: "top", horizontal: "right" }}
               offset={{ vertical: -195, horizontal: 18 }}
               triggerComponent={
-                <Box className="flex justify-between">
-                  <Typography>Group</Typography>
+                <Box className="flex justify-between text-textSecondaryGrey">
+                  <Typography className="text-xs text-textSecondaryGrey">
+                    Group
+                  </Typography>
                   <ChevronRightIcon />
                 </Box>
               }
-              
-              itemClassName={`${styles.adjustPadding}`}
+              itemClassName={`${styles.adjustPadding} text-xs text-textSecondaryGrey font-medium`}
               dialogWidth={214}
               options={[
                 { value: 1, name: "Engineers" },
@@ -169,7 +181,7 @@ const DashboardTeams: React.FC = () => {
       id: "2",
       actionText: "Create team groups",
       badgeClass: "bg-pfOrange",
-      badgeSvg: <AddIcon className="text-base" />,
+      badgeSvg: <AddIcon className="text-xs" />,
       modalClass: "p-4 rounded-lg w-[440px] ",
       modalValue: (
         <CreateTeamModal
@@ -184,7 +196,7 @@ const DashboardTeams: React.FC = () => {
       id: "3",
       actionText: "Invite team members",
       badgeClass: "bg-orange text-white",
-      badgeSvg: <PersonAddAltOutlinedIcon className="text-base" />,
+      badgeSvg: <InviteIcon className="text-xs" />,
       modalClass: "p-4 rounded-lg w-[440px] ",
       modalValue: (
         <InviteTeamModal
@@ -211,10 +223,10 @@ const DashboardTeams: React.FC = () => {
                     triggerComponent={
                       <PFBadge
                         onClick={(e) => toggleMainModal(e, item.id)}
-                        className={`${item.badgeClass}  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
+                        className={`${item.badgeClass}  cursor-pointer rounded-full py-[5px] px-3 h-full flex items-center gap-x-[6px]`}
                       >
                         {item.badgeSvg}
-                        <Typography className="!text-sm !font-jost !font-medium">
+                        <Typography className="text-xs font-medium">
                           {item.actionText}
                         </Typography>
                       </PFBadge>
@@ -233,7 +245,7 @@ const DashboardTeams: React.FC = () => {
                     className={`${item.badgeClass}  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
                   >
                     {item.badgeSvg}
-                    <Typography className="!text-sm !font-jost !font-medium">
+                    <Typography className="text-xs !font-medium">
                       {item.actionText}
                     </Typography>
                   </PFBadge>
@@ -252,7 +264,6 @@ const DashboardTeams: React.FC = () => {
         </Box>
       </Box>
       <Box>
-        {/* i'm trying out different options here  */}
         <PFCustomTable/>
       </Box>
     </Box>

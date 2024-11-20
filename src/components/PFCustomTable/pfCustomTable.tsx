@@ -139,7 +139,7 @@ function GroupRow({
     <React.Fragment>
       <TableRow
         className="bg-white border-0 border-none !rounded-full"
-        sx={{ borderRadius: "20%" }}
+        sx={{ borderRadius: "20% !important" }}
       >
         <TableCell
           sx={{ borderBottom: "0px" }}
@@ -208,7 +208,7 @@ function GroupRow({
               key={memberIndex}
               className={`bg-white ${
                 memberIndex === 0 && "border-t border-solid border-otpBorder"
-              }`}
+              } ${memberIndex === group.length-1 && "border-b-0 border-none"}`}
             >
               <TableCell className="p-1 pl-8 ">
                 <Typography
@@ -244,7 +244,7 @@ function GroupRow({
                   </div>
                 </Typography>
               </TableCell>
-              <TableCell className="">
+              <TableCell className="text-center">
                 <PFBadge
                   className={`${
                     member.status === "Inactive"
@@ -266,7 +266,7 @@ function GroupRow({
                   </div>
                 </PFBadge>
               </TableCell>
-              <TableCell className="">
+              <TableCell className="text-center">
                 <PFBadge
                   className={`${
                     member.orderStatus === "Paused"
@@ -288,7 +288,7 @@ function GroupRow({
                   </div>
                 </PFBadge>
               </TableCell>
-              <TableCell className="text-textColor">{member.role}</TableCell>
+              <TableCell className="text-textColor text-center">{member.role}</TableCell>
               <TableCell className="font-extrabold">
                 {" "}
                 <div className="!h-5 !w-5">
@@ -507,19 +507,19 @@ export default function PFCustomTable() {
             </TableCell>
             <TableCell
               sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
-              className="text-textColorGray500 text-xs"
+              className="text-textColorGray500 text-xs text-center"
             >
               Status
             </TableCell>
             <TableCell
               sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
-              className="text-textColorGray500 text-xs"
+              className="text-textColorGray500 text-xs text-center"
             >
               Order Status
             </TableCell>
             <TableCell
               sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
-              className="text-textColorGray500 text-xs"
+              className="text-textColorGray500 text-xs text-center"
             >
               Role
             </TableCell>
@@ -535,7 +535,7 @@ export default function PFCustomTable() {
           {groups.map((group, groupIndex) => (
             <>
               <TableRow className="border-0 border-none rounded-full">
-                <TableCell className="p-0 pt-1" sx={{ borderBottom: "0px" }} />
+                <TableCell className="p-0 pt-[6px]" sx={{ borderBottom: "0px" }} />
               </TableRow>
               <GroupRow
                 key={groupIndex}

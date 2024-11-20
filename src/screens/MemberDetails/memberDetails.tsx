@@ -14,9 +14,9 @@ function MemberDetails() {
     tableData,
     
   } = useMemberDetailsUtils();
-  const [customTableData, setTableData] = useState(
-    tableData.slice(0, ITEMS_PER_PAGE)
-  );
+  // const [customTableData, setTableData] = useState(
+  //   tableData.slice(0, ITEMS_PER_PAGE)
+  // );
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
 
@@ -26,9 +26,9 @@ function MemberDetails() {
     setTableData(pageData);
   };
 
-  useEffect(() => {
-    setTableData(tableData.slice(0, ITEMS_PER_PAGE));
-  }, [tableData]);
+  // useEffect(() => {
+  //   setTableData(tableData.slice(0, ITEMS_PER_PAGE));
+  // }, [tableData]);
 
 
   return (
@@ -51,7 +51,7 @@ function MemberDetails() {
         <div className=" h-[70vh]">
           <PFTable
             className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
-            tableData={customTableData}
+            tableData={tableData}
             headers={headers}
             isCondense
             isCollapse
