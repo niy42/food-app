@@ -30,6 +30,7 @@ const useSettingsProfile = () => {
   const onSelect = (value: any, option: any) => {
     setSelectedCountry({ name: option.name, value: option.value });
   };
+  
   return {
     alignDialog, offset, onSelect, textFieldProps, selectedCountry,
   }
