@@ -15,6 +15,7 @@ import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { SelectedImg } from "./inviteTeamModal";
 import Checkbox from "@/assets/svg/Checkbox.svg";
+import usePaymentType from "@/screens/PaymentType/hooks/usePaymentType";
 
 interface NewItem {
   id: number;
@@ -32,7 +33,6 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   headerText,
   buttonActionText,
 }) => {
-  const [selectedSubValue, setSelectedSubValue] = useState(0);
   const [selectedMenuItemSubDataId, setSelectedMenuItemSubDataId] = useState<
     number | null
   >(0);
@@ -41,13 +41,17 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   const selectedItem = menuItemSubData.find(
     (item) => item.id === selectedMenuItemSubDataId
   );
-  const [percentValue, setPercentValue] = useState<{ [key: number]: string }>(
-    {}
-  );
   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
   const [keepOpen, setKeepOpen] = useState(true);
   const [removeInputField, setRemoveInputField] = useState(false);
-
+  const {
+    selectedSubValue,
+    firstValue,
+    secondValue,
+    setFirstValue,
+    setSecondValue,
+    handleSoloPercentage,
+  } = usePaymentType();
   const handleClose = () => {
     setActiveModalId(null);
     setAnchorEl ? setAnchorEl(null) : null;
@@ -239,7 +243,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             />
 
             {selectedItem &&
-              selectedItem.splitMethodQAOptions.map((createGroupSubItem) => (
+              selectedItem.splitMethodQAOptions.map((createGroupSubItem, index) => (
                 <RadioGroup
                   value={selectedSubValue}
                   key={createGroupSubItem.id}
@@ -250,7 +254,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                         {createGroupSubItem.input.radio ? (
                           <PFMenuItem
                             onClick={() =>
-                              setSelectedSubValue(createGroupSubItem.id)
+                             
+                              handleSoloPercentage(createGroupSubItem.id)
                             }
                             className="p-0"
                             menuItemClassName="rounded-lg border-solid border border-textColorGray500 h-8"
@@ -265,7 +270,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                                     selectedSubValue === createGroupSubItem.id
                                   }
                                   onChange={() =>
-                                    setSelectedSubValue(createGroupSubItem.id)
+                                    handleSoloPercentage(createGroupSubItem.id)
                                   }
                                   checkedIcon={<Checkbox />}
                                   icon={
@@ -290,17 +295,40 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                           <PFTextField
                             endIcon={<Box className="text-xl">%</Box>}
                             type="number"
-                            value={percentValue[createGroupSubItem.id]}
-                            onChange={(e) => {
-                              const inputValue = e.target.value;
-                              inputValue === "" ||
-                              (Number(inputValue) >= 1 &&
-                                Number(inputValue) <= 100)
-                                ? setPercentValue((prevState) => ({
-                                    ...prevState,
-                                    [createGroupSubItem.id]: inputValue,
-                                  }))
-                                : null;
+                            value={
+                              index === 0 ? firstValue : secondValue
+                            }
+                            onChange={(e: any) => {
+                              const value = Math.max(
+                                0,
+                                Math.min(
+                                  100,
+                                  parseInt(e.target.value || "0", 10)
+                                )
+                              );
+                              if (index === 0) {
+                                setFirstValue(
+                                  value === 0 ? "" : value
+                                );
+                                setSecondValue(
+                                  value === 0 ? "" : 100 - value
+                                );
+                              } else {
+                                setSecondValue(
+                                  value === 0 ? "" : value
+                                );
+                                setFirstValue(
+                                  value === 0 ? "" : 100 - value
+                                );
+                              }
+                            }}
+                            onInput={(
+                              e: React.ChangeEvent<HTMLInputElement>
+                            ) => {
+                              e.target.value = e.target.value.slice(
+                                0,
+                                2
+                              );
                             }}
                             className="rounded-xl border-textColorGray500"
                           />

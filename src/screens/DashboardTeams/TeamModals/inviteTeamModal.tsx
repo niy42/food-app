@@ -48,14 +48,14 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   setAnchorEl,
 }) => {
   const [dummyDataItems, setDummyDataItems] = useState(dummyData);
-  const [inputOnchangeValues, setInputOnchangeValues] = useState<{
-    [key: string]: string;
-  }>({});
+  // const [inputOnchangeValues, setInputOnchangeValues] = useState<{
+  //   [key: string]: string;
+  // }>({});
   const inputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
   const [selectedValues, setSelectedValues] = useState<{
     [key: string]: string;
   }>({});
-  const [getSelectedInputId, setGetSelectedInputId] = useState<string | null>();
+  // const [getSelectedInputId, setGetSelectedInputId] = useState<string | null>();
 
   const addItem = () => {
     const newItem = { id: dummyDataItems.length + 1, name: "", value: "" };

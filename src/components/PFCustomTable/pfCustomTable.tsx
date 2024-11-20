@@ -55,21 +55,7 @@ function GroupRow({
   const [open, setOpen] = React.useState(false);
   const [options, setOptions] = React.useState<DropdownOptionProps>();
   const [activeModalId, setActiveModalId] = React.useState<string | null>(null);
-<<<<<<< HEAD
  
-=======
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [anchorEl, setAnchorEl] = React.useState<HTMLSpanElement | null>(null);
-
-  const toggleMainModal = (
-    event: React.MouseEvent<HTMLSpanElement, MouseEvent>,
-    id: string
-  ) => {
-    setActiveModalId(activeModalId === id ? null : id);
-    setAnchorEl(event.currentTarget);
-  };
-
->>>>>>> dev
   const optionsArrayOne = [
     "View details",
     "Pause order",
@@ -405,8 +391,8 @@ const groups: Group[] = [
 export default function PFCustomTable() {
   const [groupCheckboxState, setGroupCheckboxState] = React.useState<{
     [groupIndex: number]: {
-      groupChecked: boolean; // Represents if the group checkbox is checked
-      memberChecked: { [memberIndex: number]: boolean }; // Represents member checkboxes within the group
+      groupChecked: boolean; 
+      memberChecked: { [memberIndex: number]: boolean }; 
     };
   }>(() => {
     const initialState: { [groupIndex: number]: any } = {};
@@ -425,7 +411,7 @@ export default function PFCustomTable() {
     return initialState;
   });
 
-  // Check if all groups are checked
+ 
   const areAllGroupsChecked = Object.values(groupCheckboxState).every(
     (group) => group.groupChecked
   );
@@ -434,7 +420,7 @@ export default function PFCustomTable() {
     Object.values(groupCheckboxState).some((group) => group.groupChecked) &&
     !areAllGroupsChecked;
 
-  // Handle the main header checkbox
+
   const handleMainHeaderCheckBox = (e: React.ChangeEvent<HTMLInputElement>) => {
     const checked = e.target.checked;
     const updatedState = { ...groupCheckboxState };
@@ -451,12 +437,12 @@ export default function PFCustomTable() {
     setGroupCheckboxState(updatedState);
   };
 
-  // Handle group checkbox change
+ 
   const handleGroupCheckboxChange = (groupIndex: number, checked: boolean) => {
     const updatedState = { ...groupCheckboxState };
     updatedState[groupIndex].groupChecked = checked;
 
-    // Update all member checkboxes in the group
+   
     Object.keys(updatedState[groupIndex].memberChecked).forEach(
       (memberIndex) => {
         updatedState[groupIndex].memberChecked[+memberIndex] = checked;
@@ -466,7 +452,6 @@ export default function PFCustomTable() {
     setGroupCheckboxState(updatedState);
   };
 
-  // Handle member checkbox change
   const handleMemberCheckboxChange = (
     groupIndex: number,
     memberIndex: number,
@@ -475,7 +460,6 @@ export default function PFCustomTable() {
     const updatedState = { ...groupCheckboxState };
     updatedState[groupIndex].memberChecked[memberIndex] = checked;
 
-    // Update group checkbox state based on members
     const allMembersChecked = Object.values(
       updatedState[groupIndex].memberChecked
     ).every((value) => value);
