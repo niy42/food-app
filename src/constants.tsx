@@ -6,6 +6,9 @@ import Delivery from "@/assets/svg/package.svg";
 import Profile from "@/assets/svg/user.svg";
 import Pantry from "@/assets/svg/menu.svg";
 import Subscription from "@/assets/svg/checkout-grey.svg";
+import SettingsProfile from "./screens/SettingsProfile/settingsProfile";
+import ManageDelivery from "./screens/SettingsManageDelivery/manageDelivery";
+import SettingPantry from "./screens/SettingPantry/settingPantry";
 
 export const ITEMS_PER_PAGE = 10;
 
@@ -168,7 +171,6 @@ export const MEMBERS_DETAILS_TABLE_FIELDS = [
     amount: 40000,
     status: "ongoing",
   },
- 
 ];
 export const MEMBERS_CHECKOUT_TABLE_FIELDS = [
   {
@@ -203,7 +205,6 @@ export const MEMBERS_CHECKOUT_TABLE_FIELDS = [
     balance: 4,
     amountPaid: 40000,
   },
- 
 ];
 export const TABLE_FIELDS = [
   {
@@ -244,34 +245,40 @@ export const TABLE_FIELDS = [
   },
 ];
 
-
 export const SETTINGS_FIELDS = [
   {
     value: "Profile",
     icon: <Profile />,
+    component: <SettingsProfile />,
   },
   {
     value: "Pantry",
     icon: <Pantry />,
+    component: <SettingPantry />,
   },
   {
     value: "Notifications",
     icon: <Notification />,
+    component: <div>Notifications</div>,
   },
   {
     value: "Manage subscriptions",
     icon: <Subscription />,
+    component: <div>Subscriptions</div>,
   },
   {
     value: "Manage delivery",
     icon: <Delivery />,
+    component: <ManageDelivery />,
   },
   {
     value: "FAQs",
     icon: <FAQ />,
+    component: <div>Faqs</div>,
   },
   {
     value: "Help & Support",
     icon: <Help />,
+    component: <div>Help</div>,
   },
 ];

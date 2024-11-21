@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { FC, ReactNode, useState } from "react";
+import React, { useState } from "react";
 import PropTypes from "prop-types";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -46,11 +46,7 @@ function a11yProps(index: number) {
   };
 }
 
-interface SettingLayoutProps {
-  children: ReactNode;
-}
-
-const SettingLayout: FC<SettingLayoutProps> = ({ children }) => {
+const SettingLayout = () => {
   const [value, setValue] = useState(0);
 
   const handleChange = (event: any, newValue: any) => {
@@ -73,7 +69,6 @@ const SettingLayout: FC<SettingLayoutProps> = ({ children }) => {
                 children: <span className="MuiTabs-indicatorSpan" />,
               }}
               orientation="vertical"
-              variant="scrollable"
               value={value}
               onChange={handleChange}
               aria-label="Vertical tabs example"
@@ -136,7 +131,7 @@ const SettingLayout: FC<SettingLayoutProps> = ({ children }) => {
             className="w-full h-full"
           >
             {value === index && (
-              <Box sx={{ width: "100%", height: "100%" }}>{children}</Box>
+              <Box sx={{ width: "100%", height: "100%" }}>{item.component}</Box>
             )}
           </div>
         ))}

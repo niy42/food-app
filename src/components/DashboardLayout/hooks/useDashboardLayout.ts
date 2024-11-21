@@ -42,7 +42,7 @@ export const useDashboardLayout = () => {
 
   const gotoSettings = () => {
     setValue(false);
-    handleNavigation(DashboardRoutes.settingProfile);
+    handleNavigation(DashboardRoutes.settings);
   };
 
   useEffect(() => {
