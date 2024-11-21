@@ -14,10 +14,10 @@ export enum ToastType {
 }
 
 const toastContentClassNameMap = {
-  [ToastType.error]: "!bg-error500",
-  [ToastType.info]: "!bg-primary50",
-  [ToastType.warning]: "!bg-warning50",
-  [ToastType.success]: "!bg-success50 text-textColor text-xs",
+  [ToastType.error]: "!bg-toastErrorBg text-toastErrorText text-xs",
+  [ToastType.info]: "!bg-toastInfoBg text-toastInfoText text-xs",
+  [ToastType.warning]: "!bg-toastWarningBg text-toastWarningText text-xs",
+  [ToastType.success]: "!bg-success50 text-toastSuccessText text-xs",
 };
 
 export const PFToast = () => {

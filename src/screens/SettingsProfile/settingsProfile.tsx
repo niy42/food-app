@@ -1,18 +1,29 @@
 "use client";
 
-// import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { PFButton } from "@/components/PFButton";
-import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";
 import React from "react";
 import Logo from "@/assets/svg/companyLogo.svg";
 import { CountryListModal } from "@/components/CountryListModal";
 import useSettingsProfile from "./hooks/useSettingsProfile";
+import Image from "next/image";
+import { BDTextField } from "@/components/FormFields/BDTextField";
 
 const SettingsProfile = () => {
-  const { alignDialog, offset, onSelect, textFieldProps, selectedCountry } =
-    useSettingsProfile();
-    
+  const {
+    alignDialog,
+    offset,
+    onSelect,
+    textFieldProps,
+    selectedCountry,
+    business,
+    formInstance,
+    bizLogo,
+    onSubmit,
+  } = useSettingsProfile();
+
+  const { handleSubmit, control } = formInstance;
+
   return (
     <div className="bg-white h-full w-full rounded-2xl p-4">
       <div className="flex flex-col gap-y-1">
@@ -24,12 +35,22 @@ const SettingsProfile = () => {
         </Typography>
       </div>
       <div className="mt-8">
-        <form>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-row gap-x-3">
-            <Logo className="h-11 w-11" />
+            {bizLogo ? (
+              <Image
+                src={bizLogo}
+                alt="bizLogo"
+                className="w-11 h-11 rounded-full"
+                width={44}
+                height={44}
+              />
+            ) : (
+              <Logo className="h-11 w-11" />
+            )}
             <div className="flex flex-col gap-y-3 mt-[9px]">
               <Typography className="font-semibold text-textColorGray900">
-                FlipCoin Inc.
+                {business?.name}
               </Typography>
               <div className="flex flex-row gap-x-3">
                 <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
@@ -42,9 +63,21 @@ const SettingsProfile = () => {
             </div>
           </div>
           <div className="mt-8 w-[380px] flex flex-col gap-y-2">
-            <PFTextField />
-            <PFTextField />
-            <PFTextField
+            <BDTextField
+              name="business_name"
+              control={control}
+              className="rounded-full text-sm"
+              placeholder="Company Name"
+            />
+            <BDTextField
+              name="email"
+              control={control}
+              className="rounded-full text-sm"
+              placeholder="Company email address"
+            />
+            <BDTextField
+              name="phone_no"
+              control={control}
               className="rounded-full"
               placeholder="Company phone number"
               startAdornmentComponent={
@@ -62,10 +95,25 @@ const SettingsProfile = () => {
                 />
               }
             />
-            <PFTextField />
+            <BDTextField
+              name="address"
+              control={control}
+              className="rounded-full text-sm"
+              placeholder="Company address"
+            />
             <div className="flex flex-row gap-x-3">
-              <PFTextField />
-              <PFTextField />
+              <BDTextField
+                name="first_name"
+                control={control}
+                className="rounded-full text-sm"
+                placeholder="First Name"
+              />
+              <BDTextField
+                name="last_name"
+                control={control}
+                className="rounded-full text-sm"
+                placeholder="Last Name"
+              />
             </div>
           </div>
           <PFButton className="mt-8 !h-10 w-[145px]">Save changes</PFButton>

@@ -1,17 +1,36 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState } from 'react';
-import { PFTextFieldProps } from '@/components/PFTextField/pfTextField';
-import { CountryProps } from '@/screens/ProfileSetup';
+import { useEffect, useState } from "react";
+import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
+import { CountryProps } from "@/screens/ProfileSetup";
 import countries from "@/assets/json/countryCodes.json";
-
+import useUser from "@/utils/useUser";
+import {
+  initialValue,
+  validationSchema,
+  UpdateProfileProps,
+} from "../settings.profile.constant";
+import { useFormValidator } from "@/utils/useFormValidator";
 
 const useSettingsProfile = () => {
-      const [selectedCountry, setSelectedCountry] = useState<CountryProps>({
+  const { business, user } = useUser();
+  console.log(business);
+  console.log(user);
+  const [bizLogo, setBizLogo] = useState(business?.logoUrl);
+  const [selectedCountry, setSelectedCountry] = useState<CountryProps>({
     name: `${countries[0].dial}} `,
     value: countries[0].code,
   });
 
-      const alignDialog: { vertical: "top"; horizontal: "center" } = {
+  const formInstance = useFormValidator<UpdateProfileProps>({
+    validationSchema,
+    defaultValues: initialValue,
+    reValidateMode: "onChange",
+  });
+
+  const { setValue } = formInstance;
+
+  const alignDialog: { vertical: "top"; horizontal: "center" } = {
     vertical: "top",
     horizontal: "center",
   };
@@ -30,10 +49,33 @@ const useSettingsProfile = () => {
   const onSelect = (value: any, option: any) => {
     setSelectedCountry({ name: option.name, value: option.value });
   };
-  
-  return {
-    alignDialog, offset, onSelect, textFieldProps, selectedCountry,
-  }
-}
 
-export default useSettingsProfile
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const onSubmit = (values: UpdateProfileProps) => {};
+
+  useEffect(() => {
+    setValue("business_name", business?.name || "");
+    setValue("address", business?.address || "");
+    setValue("first_name", user?.first_name || "");
+    setValue("last_name", user?.last_name || "");
+    setValue("email", user?.email || "");
+    if (!bizLogo) {
+      setBizLogo(business?.logoUrl);
+    }
+  }, []);
+
+  return {
+    alignDialog,
+    offset,
+    onSelect,
+    textFieldProps,
+    selectedCountry,
+    business,
+    user,
+    formInstance,
+    bizLogo,
+    onSubmit,
+  };
+};
+
+export default useSettingsProfile;

@@ -8,8 +8,10 @@ import React from "react";
 import DP from "@/assets/image/dp.jpg";
 import Image from "next/image";
 import AddIcon from "@mui/icons-material/Add";
+import useDashboardMenu from "./hooks/useDashboardMenu";
 
 const DashboardMenu = () => {
+  const { business } = useDashboardMenu();
   return (
     <div className="flex flex-row gap-x-6">
       <div className="basis-[70%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] overflow-y-auto hide-scrollbar">
@@ -25,7 +27,7 @@ const DashboardMenu = () => {
           <div className="flex flex-col gap-y-3">
             <div className="flex flex-row items-center justify-between">
               <Typography className="text-xl !font-cormorant font-bold">
-                FlipCoin&apos;s pantry
+                {business?.name}
               </Typography>
               <button className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs">
                 <AddIcon className="text-xs" /> Add to menu

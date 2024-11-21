@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useDispatch, useSelector } from "react-redux";
 import { StateProps } from "./interfaces";
 import {
@@ -5,6 +6,8 @@ import {
   UserBusiness,
   setUserBusiness,
 } from "@/redux/slice/user.slice";
+import { getUserProfile } from "@/service/user.profile.service";
+import { useEffect } from "react";
 
 export interface NewUserProps {
   first_name?: string;
@@ -43,8 +46,22 @@ const useUser = () => {
       })
     );
   };
+
+  const handleFetchUser = async () => {
+    try {
+      const { data } = await getUserProfile();
+      console.log(data);
+    } catch (error: any) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    handleFetchUser();
+  }, []);
   return {
     user,
+    business,
     setReduxUser,
     setReduxUserBusiness,
   };

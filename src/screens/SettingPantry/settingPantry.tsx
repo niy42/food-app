@@ -1,0 +1,172 @@
+import { PFButton } from "@/components/PFButton";
+import { PFDropdown } from "@/components/PFDropdown";
+import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
+import { Radio, RadioGroup, Typography } from "@mui/material";
+import React from "react";
+import Checkbox from "@/assets/svg/Checkbox.svg";
+import Review from "@/assets/image/meal-review.jpg";
+import Image from "next/image";
+import useSettingPantry from "./hooks/useSettingPantry";
+import Check from "@/assets/svg/check.svg";
+import { CashViewer } from "@/components/CashViewer";
+import Pantry from "@/assets/image/defaultPantry.jpg";
+import DeleteIcon from "@/assets/svg/trash-2.svg";
+import { PFModal } from "@/components/PFModal";
+import CancelIcon from "@/assets/svg/x-cancel.svg";
+
+const SettingPantry = () => {
+  const {
+    onSelect,
+    alignDialog,
+    offset,
+    textFieldProps,
+    selectedPlan,
+    options,
+    isDeleteModalOpen,
+    openModal,
+    closeModal,
+  } = useSettingPantry();
+
+  return (
+    <>
+      <div className="w-full h-full flex flex-row gap-x-6">
+        <div className="flex flex-col gap-y-[18px] basis-[65%] bg-white rounded-2xl">
+          <div className="p-4 flex flex-row items-center justify-between">
+            <Typography className="font-bold !font-cormorant">
+              My Pantry
+            </Typography>
+            <PFButton>Save changes</PFButton>
+          </div>
+          <div className="flex px-5 flex-wrap gap-3 overflow-y-auto h-[calc(100vh-265px)] hide-scrollbar">
+            {Array(6)
+              .fill(null)
+              .map((_, index) => (
+                <div
+                  className="flex flex-col gap-y-2 basis-[30%] flex-1"
+                  key={index}
+                >
+                  <div className="relative">
+                    <Image
+                      src={Pantry}
+                      alt="pantry-img"
+                      className="w-full h-full object-cover rounded-lg"
+                    />
+                    <button
+                      className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
+                      onClick={openModal}
+                    >
+                      <DeleteIcon className="text-trashRed" />
+                    </button>
+                  </div>
+                  <div className="flex flex-col gap-y-1">
+                    <Typography className="text-sm font-medium">
+                      Minced Irish Potatoe with gizzard
+                    </Typography>
+                    <CashViewer
+                      amount={4000}
+                      symbolClassName="text-textColorGray500 text-xs font-medium"
+                      valueClassName="text-textColorGray500 text-xs font-medium"
+                    />
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-y-2 basis-[35%] bg-white rounded-2xl py-4 px-3">
+          <Typography className="font-bold !font-cormorant">
+            Pocketfood menu
+          </Typography>
+          <Typography className="text-xs text-textColorGray500">
+            Make edits to your pantry meals
+          </Typography>
+          <PFDropdown
+            options={options.map((item) => ({
+              ...item,
+              endIcon: selectedPlan.value === item.value ? <Check /> : <span />,
+            }))}
+            isForm
+            alignDialog={alignDialog}
+            textFieldProps={textFieldProps}
+            offset={offset}
+            onSelect={onSelect}
+            itemClassName="!p-0"
+            itemTextClassName="text-xs font-medium text-textSecondaryGrey"
+            value={selectedPlan}
+          />
+          <RadioGroup>
+            <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-292px)] overflow-y-auto hide-scrollbar">
+              {Array(6)
+                .fill(null)
+                .map((_, index) => (
+                  <PFMenuItem
+                    key={index}
+                    className="!p-0"
+                    menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg !px-2"
+                    startItem={
+                      <Image
+                        src={Review}
+                        alt="review-img"
+                        className="!w-7 !h-7 object-cover rounded"
+                      />
+                    }
+                    centerItem={
+                      <Typography className="font-medium text-sm">
+                        Party Jollof with Chicken
+                      </Typography>
+                    }
+                    endItem={
+                      <Radio
+                        //   checked={selectedValue.id === item.id}
+                        //   onChange={() => handleRadioChange(item)}
+                        checkedIcon={<Checkbox />}
+                        icon={
+                          <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
+                        }
+                      />
+                    }
+                    endClassName="self-start"
+                    centerClassName="flex-1"
+                  />
+                ))}
+            </div>
+          </RadioGroup>
+        </div>
+      </div>
+      <PFModal
+        isOpen={isDeleteModalOpen}
+        onClose={closeModal}
+        className="rounded-2xl w-[400px]"
+      >
+        <div className="flex flex-col gap-y-6">
+          <div className="flex flex-row items-start justify-between">
+            <div className="flex flex-col gap-y-1">
+              <Typography className="font-bold !font-cormorant">
+                Remove meal from pantry
+              </Typography>
+              <Typography className="text-xs text-textColorGray500">
+                Are you sure you want to remove <span className="font-medium">Party Jollof rice with Chicken</span> from the pantry?
+              </Typography>
+            </div>
+            <CancelIcon onClick={closeModal} />
+          </div>
+          <div className="flex flex-row gap-x-2">
+            <button
+              className="flex-1 border border-solid border-otpBorder rounded-full font-semibold text-xs py-[5px] px-3"
+              onClick={closeModal}
+            >
+              Yes, remove
+            </button>
+            <button
+              className="flex-1 font-semibold text-xs text-white bg-orange rounded-full py-[5px] px-3"
+              onClick={closeModal}
+            >
+              No, keep meal
+            </button>
+          </div>
+        </div>
+      </PFModal>
+    </>
+  );
+};
+
+export default SettingPantry;

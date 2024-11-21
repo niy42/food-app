@@ -9,7 +9,6 @@ import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
 import { PFDropdown } from "@/components/PFDropdown";
 import styles from "./dashboardGlobal.module.css";
-import dashboardUtils from "./dashboardUtils";
 import PFCustomTable from "@/components/PFCustomTable/pfCustomTable";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import InviteIcon from "@/assets/svg/user-plus.svg";
@@ -34,7 +33,7 @@ interface TeamMemberOption {
 const DashboardTeams: React.FC = () => {
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLSpanElement | null>(null);
-  const { headers, tableGroupsRow } = dashboardUtils();
+
   const toggleMainModal = (
     event: MouseEvent<HTMLSpanElement>,
     id: string

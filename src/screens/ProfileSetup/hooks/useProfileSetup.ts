@@ -47,6 +47,8 @@ const useProfileSetup = () => {
       .find(({ value }) => value === "NG")
   );
 
+  console.log(selectedCountry);
+
   const handleUploadClick = () => {
     fileInputRef?.current?.click?.();
   };
