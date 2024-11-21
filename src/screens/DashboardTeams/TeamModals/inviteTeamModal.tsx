@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, Typography } from "@mui/material";
-import React, { useRef, useState } from "react";
+import React, { Component, useRef, useState } from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import { Dispatch, SetStateAction } from "react";
 import { PFButton } from "@/components/PFButton";
@@ -11,8 +11,7 @@ import styles from "./teamModal.module.css";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { imgDummyData } from "@/screens/DashboardTeams/constant";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
-import { PFModal } from "@/components/PFModal";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { PFDropdown } from "@/components/PFDropdown";
 
 interface InviteTeamModalProps {
   setActiveModalId: Dispatch<SetStateAction<any | null>>;
@@ -49,14 +48,14 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   setAnchorEl,
 }) => {
   const [dummyDataItems, setDummyDataItems] = useState(dummyData);
-  const [inputOnchangeValues, setInputOnchangeValues] = useState<{
-    [key: string]: string;
-  }>({});
+  // const [inputOnchangeValues, setInputOnchangeValues] = useState<{
+  //   [key: string]: string;
+  // }>({});
   const inputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
   const [selectedValues, setSelectedValues] = useState<{
     [key: string]: string;
   }>({});
-  const [getSelectedInputId, setGetSelectedInputId] = useState<string | null>();
+  // const [getSelectedInputId, setGetSelectedInputId] = useState<string | null>();
 
   const addItem = () => {
     const newItem = { id: dummyDataItems.length + 1, name: "", value: "" };
@@ -65,6 +64,10 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
 
   const deleteItem = (id: number) => {
     setDummyDataItems(dummyDataItems.filter((item) => item.id !== id));
+    setSelectedValues((prevState) => {
+      const { [id]: _, ...rest } = prevState; 
+      return rest; 
+    });
   };
 
   const handleClose = () => {
@@ -80,7 +83,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
     "Marketing Operations",
     "Others",
   ];
-  
+
   const ModalItems = () => {
     return (
       <>
@@ -88,59 +91,63 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
           <Box key={item.id} className="flex items-center mb-2">
             {/* note this bug i will fix it later (value does not store when another input is added.) */}
             <PFTextField
+              inputClasses=" !rounded-r-none"
               ref={(el) => {
                 if (el instanceof HTMLInputElement) {
                   inputRefs.current[item.id] = el;
                 }
               }}
-              defaultValue={inputRefs.current[item.id]?.value || ""}
+              // defaultValue={inputOnchangeValues[item.id]}
+              value={inputRefs.current[item.id]?.value}
               onChange={(e) => {
                 const value = e.target.value;
                 if (inputRefs.current[item.id]) {
                   inputRefs.current[item.id]!.value = value;
                 }
+                // const newItem  = {
+                //   id: item.id,
+                //   value: value,
+                // };
+                //   setInputOnchangeValues((prev) => ({ ...prev, [item.id]: value }));
+
+                // console.log(value)
               }}
             />
             {/* note this bug i will fix it later */}
-            <PFTextField
-              id={String(item.id)}
-              sx={{ cursor: "pointer" }}
-              endIcon={<KeyboardArrowDownIcon />}
-              readOnly
-              defaultValue={selectedValues[item.id]}
-              onClick={(e: React.MouseEvent<HTMLInputElement>) => {
-                const target = e.target as HTMLInputElement;
-                setGetSelectedInputId(target.id);
+            <PFDropdown
+              isForm
+              value={selectedValues[item.id]}
+              textFieldProps={{
+                inputClasses: "!rounded-l-none",
+                id: String(item.id),
               }}
-            />
-            <PFModal
-              isOpen={getSelectedInputId === String(item.id)}
-              onClose={() => {
-                setGetSelectedInputId(null);
+              offset={{ vertical: -10, horizontal: -80 }}
+              hasSearch
+              maxHeight={330}
+              dialogWidth={402}
+              itemClassName={`${styles.removePaddingSec}`}
+              dialogBodyClassName={`${styles.noScrollBar}`}
+              onSelect={(selectedValue) => {
+                setSelectedValues((prevState) => ({
+                  ...prevState,
+                  [item.id]: selectedValue,
+                }));
               }}
-              className="p-4 rounded-lg w-[340px]"
-            >
-              <Box>
-                <PFTextField placeholder="Search role name " />
-                <div className="flex flex-col gap-y-2 mt-3">
-                  {selectedDefaultValueArray.map((arrayValue) => (
+              options={[
+                ...selectedDefaultValueArray.map((arrayValue) => ({
+                  value: arrayValue,
+                  name: arrayValue,
+                  component: (
                     <button
-                      key={arrayValue}
+                      key={item.id}
                       className="text-start text-textColorGray900"
-                      onClick={() => {
-                        setSelectedValues((prevState) => ({
-                          ...prevState,
-                          [item.id]: arrayValue,
-                        }));
-                        setGetSelectedInputId(null);
-                      }}
                     >
                       {arrayValue}
                     </button>
-                  ))}
-                </div>
-              </Box>
-            </PFModal>
+                  ),
+                })),
+              ]}
+            />
             <CloseIcon className="ml-2" onClick={() => deleteItem(item.id)} />
           </Box>
         ))}
