@@ -10,7 +10,7 @@ const SettingSubscription = () => {
   const { selectedPlan, alignDialog, offset, textFieldProps, onSelect } =
     useSettingSubscription();
   return (
-    <div className="h-full w-full bg-white rounded-2xl p-4">
+    <div className="h-full w-full bg-white rounded-2xl p-4 flex flex-col gap-y-6">
       <div className="flex items-center justify-between">
         <div className="flex flex-col gap-y-1">
           <Typography className="font-bold !font-cormorant">
@@ -23,7 +23,7 @@ const SettingSubscription = () => {
         </div>
         <PFButton>Save changes</PFButton>
       </div>
-      <div>
+      <div className="flex flex-col w-[40%] gap-y-[10px]">
         <PFDropdown
           options={options.map((item) => ({
             ...item,
@@ -38,17 +38,51 @@ const SettingSubscription = () => {
           itemTextClassName="text-xs font-medium text-textSecondaryGrey"
           value={selectedPlan}
         />
-        <div>
-          <div>
-            <Typography>Payment type: Split payment</Typography>
-            <button>Edit payment type</button>
+        <div className="flex flex-col w-full gap-y-1">
+          <div className="flex flex-row items-center justify-between text-xs">
+            <Typography className="text-xs">
+              Payment type: <span className="font-semibold">Split payment</span>
+            </Typography>
+            <button className="underline">Edit payment type</button>
           </div>
-          <Typography>Management: 50%</Typography>
-          <Typography>Team members: 50%</Typography>
+          <Typography className="text-xs ml-3">
+            Management: <span className="font-medium">50%</span>
+          </Typography>
+          <Typography className="text-xs ml-3">
+            Team members: <span className="font-medium">50%</span>
+          </Typography>
         </div>
       </div>
-      <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-4 w-[calc((3_*_min(1fr)+_16px*2)_+_16px)]">
-        
+      <div className="flex flex-col gap-y-1">
+        <Typography className="!font-cormorant text-xs font-bold">
+          Group payment type
+        </Typography>
+        <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-4 w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-460px)] overflow-y-auto hide-scrollbar">
+          {Array(5)
+            .fill(null)
+            .map((_, index) => (
+              <div
+                className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-1"
+                key={index}
+              >
+                <div className="flex flex-row items-center justify-between">
+                  <span className="bg-otpBorder p-1 text-xs rounded-2xl">
+                    Split payment
+                  </span>
+                  <button className="text-xs underline">Edit</button>
+                </div>
+                <Typography className="text-xs font-semibold">
+                  Executives
+                </Typography>
+                <Typography className="text-xs">
+                  Management: <span className="font-semibold">70%</span>
+                </Typography>
+                <Typography className="text-xs">
+                  Team members: <span className="font-semibold">30%</span>
+                </Typography>
+              </div>
+            ))}
+        </div>
       </div>
     </div>
   );
