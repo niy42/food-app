@@ -14,8 +14,6 @@ import { useFormValidator } from "@/utils/useFormValidator";
 
 const useSettingsProfile = () => {
   const { business, user } = useUser();
-  console.log(business);
-  console.log(user);
   const [bizLogo, setBizLogo] = useState(business?.logoUrl);
   const [selectedCountry, setSelectedCountry] = useState<CountryProps>({
     name: `${countries[0].dial}} `,

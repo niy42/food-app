@@ -9,6 +9,8 @@ import Subscription from "@/assets/svg/checkout-grey.svg";
 import SettingsProfile from "./screens/SettingsProfile/settingsProfile";
 import ManageDelivery from "./screens/SettingsManageDelivery/manageDelivery";
 import SettingPantry from "./screens/SettingPantry/settingPantry";
+import SettingsNotification from "./screens/SettingsNotifications/settingsNotification";
+import SettingSubscription from "./screens/SettingSubscription/settingSubscription";
 
 export const ITEMS_PER_PAGE = 10;
 
@@ -259,12 +261,12 @@ export const SETTINGS_FIELDS = [
   {
     value: "Notifications",
     icon: <Notification />,
-    component: <div>Notifications</div>,
+    component: <SettingsNotification />,
   },
   {
     value: "Manage subscriptions",
     icon: <Subscription />,
-    component: <div>Subscriptions</div>,
+    component: <SettingSubscription />,
   },
   {
     value: "Manage delivery",
