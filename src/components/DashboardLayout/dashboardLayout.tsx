@@ -15,6 +15,10 @@ import Checkout from "@/assets/svg/checkout-grey.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
 import SettingsOutlinedIcon from "@/assets/svg/settings.svg";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
+import DashboardMenu from "@/screens/DashboardMenu/dashboardMenu";
+import DashboardTeams from "@/screens/DashboardTeams/dashboardTeams";
+import OrderPage from "@/screens/OrderPage/orderPage";
+import CheckOutPage from "@/screens/CheckOutPage/checkOutPage";
 import { PFTextField } from "../PFTextField/pfTextField";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
 import CancelLightIcon from "@/assets/svg/cancel-light.svg";
@@ -67,6 +71,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
         </Typography>
       ),
       icon: <Menu className="h-3 w-3" />,
+      component: <DashboardMenu />,
     },
     {
       name: "orders",
@@ -79,6 +84,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
         </Typography>
       ),
       icon: <Orders className="h-3 w-3" />,
+      component: <OrderPage />,
     },
     {
       name: "team",
@@ -91,6 +97,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
         </Typography>
       ),
       icon: <Team className="h-3 w-3" />,
+      component: <DashboardTeams />,
     },
     {
       name: "checkout",
@@ -103,6 +110,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
         </Typography>
       ),
       icon: <Checkout className="h-3 w-3" />,
+      component: <CheckOutPage />
     },
   ];
 
@@ -196,7 +204,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
               !pathname.includes(DashboardRoutes.settings) &&
               defaultTabOptions.map((item, index) => (
                 <CustomTabPanel value={value} index={index} key={item.name}>
-                  {children}
+                  {item.component}
                 </CustomTabPanel>
               ))}
             {pathname.includes(DashboardRoutes.settings) && children}

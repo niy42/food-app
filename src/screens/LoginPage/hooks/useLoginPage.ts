@@ -67,7 +67,7 @@ const useLoginPage = () => {
       await setUser(userData);
       reduxDispatch(setUserData(userData));
       successToast("Login Successful!");
-      handleNavigation(DashboardRoutes.menu);
+      handleNavigation(DashboardRoutes.root);
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);

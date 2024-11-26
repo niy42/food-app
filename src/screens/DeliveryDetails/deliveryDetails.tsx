@@ -118,7 +118,7 @@ const DeliveryDetails = () => {
       </div>
       <PFButton
         className="mt-4 !min-h-7"
-        onClick={() => handleNavigation(DashboardRoutes.menu)}
+        onClick={() => handleNavigation(DashboardRoutes.root)}
       >
         Proceed to Dashboard
       </PFButton>

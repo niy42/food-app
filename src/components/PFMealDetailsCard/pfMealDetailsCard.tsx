@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { FC, useState } from "react";
@@ -21,6 +22,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   containerClassName,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [value, setValue] = useState(1);
   return (
     <>
       <Card
@@ -101,7 +103,15 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 />
               </div>
             </div>
-            <PFTextField endIcon={<span>Qty</span>} />
+            <PFTextField
+              type="number"
+              endIcon={<span>Qty</span>}
+              value={value}
+              onChange={(e: any) => {
+                const value = Math.max(1, parseInt(e.target.value || "", 10));
+                setValue(value);
+              }}
+            />
           </div>
           <div className="flex flex-row gap-x-2">
             <button

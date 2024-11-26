@@ -22,6 +22,7 @@ export const DAYS_OF_WEEK = [
   "Wednesday",
   "Thursday",
   "Friday",
+  "Saturday",
 ];
 
 export const TIME_PERIODS = [

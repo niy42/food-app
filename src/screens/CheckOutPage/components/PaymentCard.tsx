@@ -5,7 +5,7 @@ import { CashViewer } from "@/components/CashViewer";
 
 const PaymentCard = () => {
   return (
-    <div className="container mx-auto flex flex-col gap-3 ">
+    <div className="container mx-auto flex flex-col gap-3 max-h-[70vh] overflow-y-auto hide-scrollbar">
       <div className="bg-white rounded-lg shadow-md p-4">
         <div className="flex justify-between items-center mb-1">
           <h2 className="text-xs text-textColorGray500 font-normal">
@@ -50,48 +50,47 @@ const PaymentCard = () => {
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
               Total amount
             </Typography>
-              <CashViewer
-                className="text-sm font-normal"
-                amount={220000}
-                valueClassName="!text-textColor"
-                symbolClassName="!text-textColor"
-              />
-        
+            <CashViewer
+              className="text-sm font-normal"
+              amount={220000}
+              valueClassName="!text-textColor"
+              symbolClassName="!text-textColor"
+            />
           </div>
           <div>
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
-             Amount paid
+              Amount paid
             </Typography>
             <CashViewer
-                className="text-sm font-normal"
-                amount={120000}
-                valueClassName="!text-textColor"
-                symbolClassName="!text-textColor"
-              />
+              className="text-sm font-normal"
+              amount={120000}
+              valueClassName="!text-textColor"
+              symbolClassName="!text-textColor"
+            />
           </div>
           <div>
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
               Delivery fees
             </Typography>
             <CashViewer
-                className="text-sm font-normal"
-                amount={20000}
-                valueClassName="!text-textColor"
-                symbolClassName="!text-textColor"
-              />
+              className="text-sm font-normal"
+              amount={20000}
+              valueClassName="!text-textColor"
+              symbolClassName="!text-textColor"
+            />
           </div>
         </div>
         <div className="mt-3">
-            <Typography className="text-xs text-textColorGray500 font-normal mb-1">
-             Amount to be paid
-            </Typography>
-            <CashViewer
-                className="text-base font-semibold"
-                amount={120000}
-                valueClassName="!text-textColor"
-                symbolClassName="!text-textColor"
-              />
-          </div>
+          <Typography className="text-xs text-textColorGray500 font-normal mb-1">
+            Amount to be paid
+          </Typography>
+          <CashViewer
+            className="text-base font-semibold"
+            amount={120000}
+            valueClassName="!text-textColor"
+            symbolClassName="!text-textColor"
+          />
+        </div>
       </Box>
       <div className="bg-white rounded-lg shadow-md p-4">
         <button className="bg-orange text-center w-full py-2 rounded-full text-white">
