@@ -48,6 +48,7 @@ const config: Config = {
         toastWarningText: "#FEF6E7",
         toastErrorBg: "#CB1A14",
         toastErrorText: "#FBEAE9",
+        yellowInfo: "#F6D966",
       },
     },
   },

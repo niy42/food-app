@@ -16,9 +16,11 @@ import { TABLE_FIELDS } from "@/constants";
 import { DropdownOptionProps } from "@/utils/interfaces";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
+import useUser from "@/utils/useUser";
 
 const useOrderUtils = () => {
   const { handleNavigation } = usePush();
+  const { isAdmin } = useUser();
   const [isDateOpen, setIsDateOpen] = useState(false);
   const [isCancelOrderOpen, setIsCancelOrderOpen] = useState(false);
   const [anchorPosition, setAnchorPosition] = useState<{
@@ -147,6 +149,16 @@ const useOrderUtils = () => {
     "Ordered by",
     "",
   ];
+
+  const employeeHeaders = [
+    "Date",
+    "Meal ordered (Qty)",
+    "Delivery window",
+    "Amount",
+    "Status",
+    "",
+  ];
+
   const formatTableData = (status?: "ongoing" | "completed") =>
     TABLE_FIELDS.map((item) => {
       const dataStatus = status ? status : item.status;
@@ -227,22 +239,94 @@ const useOrderUtils = () => {
       };
     });
 
-  const [stateTableData, setStateTableData] = useState(formatTableData);
+  const employeeFormatTableData = (status?: "ongoing" | "completed") =>
+    TABLE_FIELDS.map((item) => {
+      const dataStatus = status ? status : item.status;
+      const options = dropdownOptions(dataStatus);
+      return {
+        0: (
+          <Typography className="text-xs !text-textColor">
+            {item.date}
+          </Typography>
+        ),
+        1: (
+          <div>
+            <Typography className="text-xs !text-textColor">
+              Jollof Rice and Beef (2)
+            </Typography>
+            <Typography className="text-xs !text-textColor">
+              Fruit Salad (1)
+            </Typography>
+          </div>
+        ),
+        2: (
+          <Typography className="text-xs !text-textColor">
+            {item.time}
+          </Typography>
+        ),
+        3: (
+          <CashViewer
+            className="text-xs"
+            amount={item.amount}
+            valueClassName="!text-textColor"
+            symbolClassName="!text-textColor"
+          />
+        ),
+        4: (
+          <PFBadge
+            className={`${
+              dataStatus === "ongoing"
+                ? "bg-warning50 text-warning700"
+                : "bg-success50 text-success700"
+            } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+          >
+            <span
+              className={`${
+                dataStatus === "ongoing" ? "bg-warning500" : "bg-success500"
+              } h-[6px] w-[6px] rounded-full`}
+            />
+            {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
+          </PFBadge>
+        ),
+        5: (
+          <div className="!h-5 !w-5">
+            <PFDropdown
+              options={options as DropdownOptionProps<string>}
+              triggerComponent={triggerComponent}
+              itemClassName="!px-0 !py-0"
+              itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+              alignDialog={alignDialog}
+              offset={offset}
+            />
+          </div>
+        ),
+      };
+    });
+
+  const [stateTableData, setStateTableData] = useState(
+    isAdmin ? formatTableData : employeeFormatTableData
+  );
 
   const setOngoing = () => {
-    setStateTableData(formatTableData("ongoing"));
+    setStateTableData(
+      isAdmin ? formatTableData("ongoing") : employeeFormatTableData("ongoing")
+    );
   };
 
   const setCompleted = () => {
-    setStateTableData(formatTableData("completed"));
+    setStateTableData(
+      isAdmin
+        ? formatTableData("completed")
+        : employeeFormatTableData("completed")
+    );
   };
 
   const setAll = () => {
-    setStateTableData(formatTableData());
+    setStateTableData(isAdmin ? formatTableData() : employeeFormatTableData());
   };
 
   return {
-    headers,
+    headers: isAdmin ? headers : employeeHeaders,
     tableData: stateTableData,
     triggerComponent,
     triggerFilterComponent,

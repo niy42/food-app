@@ -9,6 +9,7 @@ import { PFDropdown } from "@/components/PFDropdown";
 import { DropdownOptionProps } from "@/utils/interfaces";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
+import { EMPLOYEE_CHECKOUT_FIELDS } from "./checkout.constant";
 const useCheckOutPageUtils = () => {
   const [anchorPosition, setAnchorPosition] = useState<{
     top?: number;
@@ -32,12 +33,12 @@ const useCheckOutPageUtils = () => {
   } = {
     horizontal: -80,
   };
-  const dropdownOptions = (status: string) => [
+  const dropdownOptions = () => [
     {
       name: "Remove Order",
       value: "Remove Order",
       component: (
-        <button className=" text-center text-xs font-medium  text-textSecondaryGrey">
+        <button className="text-center text-xs font-medium  text-textSecondaryGrey">
           Remove Order
         </button>
       ),
@@ -92,17 +93,20 @@ const useCheckOutPageUtils = () => {
     "Balance left",
     "",
   ];
+
   const formatTableData = (status?: "paid" | "pending") =>
     MEMBERS_CHECKOUT_TABLE_FIELDS.map((item) => {
       const dataStatus = status ? status : "";
-      const options = dropdownOptions(dataStatus);
+      const options = dropdownOptions();
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center">
             <input
               id={String(item.id)}
               // checked={isChecked[item.id]}
-              onChange={(e) => {console.log(e.target.value)}}
+              onChange={(e) => {
+                console.log(e.target.value);
+              }}
               type="checkbox"
             />
             <div className="flex gap-2 items-center">
@@ -156,11 +160,76 @@ const useCheckOutPageUtils = () => {
       };
     });
 
-  const [stateTableData, setStateTableData] = useState(formatTableData);
+  const employeeHeaders = [
+    "Meal ordered (Qty)",
+    "Total amount",
+    "Management payment's",
+    "Balance due",
+    "",
+  ];
+
+  const employeeFormatData = EMPLOYEE_CHECKOUT_FIELDS.map((items, index) => {
+    const options = dropdownOptions();
+    return {
+      0: (
+        <div key={`products-${index}`}>
+          {items.products.map((title, titleIndex) => (
+            <Typography
+              key={`product-${index}-${titleIndex}`}
+              className="text-xs text-textColor"
+            >
+              {title}
+            </Typography>
+          ))}
+        </div>
+      ),
+      1: (
+        <CashViewer
+          key={`totalAmount-${index}`}
+          amount={items.totalAmount}
+          valueClassName="text-xs text-textColor"
+          symbolClassName="text-xs text-textColor"
+        />
+      ),
+      2: (
+        <CashViewer
+          key={`mgtPay-${index}`}
+          amount={items.mgtPay}
+          valueClassName="text-xs text-textColor"
+          symbolClassName="text-xs text-textColor"
+        />
+      ),
+      3: (
+        <CashViewer
+          key={`balance-${index}`}
+          amount={items.balance}
+          valueClassName="text-xs text-textColor"
+          symbolClassName="text-xs text-textColor"
+        />
+      ),
+      4: (
+        <div className="!h-5 !w-5">
+          <PFDropdown
+            options={options as DropdownOptionProps<string>}
+            dialogWidth={160}
+            dialogBodyClassName="!flex !justify-center text-center"
+            dialogClassName=" text-center"
+            triggerComponent={triggerComponent}
+            itemClassName="  !px-0 !py-0"
+            itemTextClassName=" ml-4 !py-[5px]"
+            alignDialog={alignDialog}
+            offset={offset}
+          />
+        </div>
+      ),
+    };
+  });
 
   return {
     headers,
-    tableData: stateTableData,
+    formatTableData,
+    employeeFormatData,
+    employeeHeaders,
   };
 };
 
