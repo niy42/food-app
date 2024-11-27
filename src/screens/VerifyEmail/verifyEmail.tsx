@@ -9,9 +9,11 @@ import Link from "next/link";
 import React from "react";
 import { AuthRoutes } from "@/routes/auth.routes";
 import useVerifyEmail from "./hooks/useVerifyEmail";
+import { appendQueryParams } from "@/utils/utils";
 
 export const VerifyEmail = () => {
-  const { email, onChange, confirmOtp, isLoading, onResend } = useVerifyEmail();
+  const { email, onChange, confirmOtp, isLoading, onResend, role } =
+    useVerifyEmail();
 
   return (
     <div>
@@ -23,10 +25,7 @@ export const VerifyEmail = () => {
         ${email}, enter OTP to continue`}
       </Typography>
       <form className="mt-8 flex flex-col gap-y-4">
-        <PFOtpInput
-          className="flex-1"
-          onChange={onChange}
-        />
+        <PFOtpInput className="flex-1" onChange={onChange} />
         <PFCountDown
           duration={60}
           countDownClassName="text-left"
@@ -44,7 +43,7 @@ export const VerifyEmail = () => {
       </form>
       <Typography className="w-full text-center text-textColorGray500 mt-6 text-xs">
         <Link
-          href={AuthRoutes.signup}
+          href={appendQueryParams(AuthRoutes.signup, { role })}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-xs" />

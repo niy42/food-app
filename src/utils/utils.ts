@@ -32,6 +32,18 @@ export const setToken = (token: string) => {
   sessionStorage.setItem("pfToken", token);
 };
 
+export const setRole = (role: string) => {
+  sessionStorage.removeItem("pfRole");
+  sessionStorage.setItem("pfRole", role);
+};
+
+export function getRole() {
+  const role = sessionStorage.getItem("pfRole");
+
+  if (role) return role;
+  else return null;
+}
+
 export const setUserSession = (token: string, user: any) => {
   sessionStorage.removeItem("pfToken");
   sessionStorage.removeItem("vacInUser");

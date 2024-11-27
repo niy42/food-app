@@ -8,6 +8,7 @@ import {
 } from "@/redux/slice/user.slice";
 import { getUserProfile } from "@/service/user.profile.service";
 import { useEffect } from "react";
+import { getRole } from "./utils";
 
 export interface NewUserProps {
   first_name?: string;
@@ -56,6 +57,10 @@ const useUser = () => {
     }
   };
 
+  const isAdmin = getRole() === "admin";
+
+  const isEmployee = getRole() === "employee";
+
   useEffect(() => {
     handleFetchUser();
   }, []);
@@ -64,6 +69,8 @@ const useUser = () => {
     business,
     setReduxUser,
     setReduxUserBusiness,
+    isAdmin,
+    isEmployee,
   };
 };
 

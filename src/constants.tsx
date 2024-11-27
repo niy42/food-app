@@ -16,6 +16,8 @@ export const ITEMS_PER_PAGE = 10;
 
 export const AUTH_LAYOUT_URLS = [AuthRoutes.createPantry];
 
+export const CENTERED_LAYOUT_URLS = [AuthRoutes.employeeInvite];
+
 export const DAYS_OF_WEEK = [
   "Monday",
   "Tuesday",

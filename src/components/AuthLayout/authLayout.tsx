@@ -15,7 +15,7 @@ export interface AuthLayoutProps {
 }
 
 export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
-  const { isFixedWidth } = useAuthLayout();
+  const { isFixedWidth, isImgCentered } = useAuthLayout();
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
@@ -23,7 +23,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
           <div
             className={`${
               isFixedWidth ? "basis-[70%]" : "basis-[45%]"
-            } h-full rounded-3xl bg-white py-5 px-10 flex flex-col gap-y-[20px] min-w-[370px] `}
+            } h-full rounded-3xl bg-white py-5 px-10 flex flex-col gap-y-[20px] min-w-[370px] ${isImgCentered && 'items-center'} `}
           >
             <div className="w-[169px] h-[56px]">
               <LogoIcon className="w-full h-full object-cover" />

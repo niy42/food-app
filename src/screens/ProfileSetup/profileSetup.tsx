@@ -12,6 +12,9 @@ import { CountryListModal } from "@/components/CountryListModal";
 import useProfileSetup from "./hooks/useProfileSetup";
 import { BDTextField } from "@/components/FormFields/BDTextField";
 import Image from "next/image";
+import { appendQueryParams } from "@/utils/utils";
+import { PFDropdown } from "@/components/PFDropdown";
+import { ROLE_OPTIONS } from "./profile.setup.constant";
 
 export interface CountryProps {
   name: string;
@@ -32,6 +35,10 @@ export const ProfileSetup = () => {
     formInstance,
     bizLogo,
     onSubmit,
+    role,
+    userTextFieldProps,
+    rolesTextFieldProps,
+    rolesAlignDialog,
   } = useProfileSetup();
 
   const { handleSubmit, control } = formInstance;
@@ -42,7 +49,10 @@ export const ProfileSetup = () => {
         Profile setup
       </Typography>
       <Typography className="font-medium text-xs text-textColorGray500 mt-2">
-        Fill in the fields to get your company profile looking great. <br />
+        {role && role === "1"
+          ? "Get yourself looking good for some nice meal"
+          : "Fill in the fields to get your company profile looking great."}{" "}
+        <br />
       </Typography>
       <Box className="mt-8">
         <Box className="flex gap-4 font-jost ">
@@ -59,7 +69,8 @@ export const ProfileSetup = () => {
           )}
           <Box className="flex flex-col gap-x-1">
             <Typography className="text-textColorGray900 font-semibold">
-              Upload your company logo
+              Upload your{" "}
+              {role && role === "1" ? "profile picture" : "company logo"}
             </Typography>
             <span className="text-textColorGray500 text-xs font-normal ">
               Max size should be 5MB
@@ -100,45 +111,83 @@ export const ProfileSetup = () => {
             placeholder="Last Name"
           />
         </Box>
-        <BDTextField
-          name="business_name"
-          control={control}
-          className="rounded-full"
-          placeholder="Company name"
-        />
-        <BDTextField
-          name="phone_no"
-          type="number"
-          control={control}
-          className="rounded-full"
-          placeholder="Company phone number"
-          startAdornmentComponent={
-            <CountryListModal
-              isForm
-              showDial
-              showFlag
-              alignDialog={alignDialog}
-              searchPlaceholder="Search by country name"
-              textFieldProps={textFieldProps}
-              onSelect={onSelect}
-              value={selectedCountry}
-              offset={offset}
-              dialogBodyClassName="!h-[300px]"
+        {role && role === "1" ? (
+          <div className="flex flex-row gap-x-3">
+            <BDTextField
+              name="phone_no"
+              type="number"
+              control={control}
+              className="rounded-full"
+              placeholder="Phone number"
+              startAdornmentComponent={
+                <CountryListModal
+                  isForm
+                  showDial
+                  showFlag
+                  alignDialog={alignDialog}
+                  searchPlaceholder="Search by country name"
+                  textFieldProps={userTextFieldProps}
+                  onSelect={onSelect}
+                  value={selectedCountry}
+                  offset={offset}
+                  dialogBodyClassName="!h-[300px]"
+                />
+              }
             />
-          }
-        />
+            <PFDropdown
+              isForm
+              hasSearch
+              options={ROLE_OPTIONS}
+              textFieldProps={rolesTextFieldProps}
+              alignDialog={rolesAlignDialog}
+              dialogWidth={364}
+              searchPlaceholder="Search role name"
+              itemTextClassName="font-medium text-xs text-textSecondaryGrey"
+            />
+          </div>
+        ) : (
+          <>
+            <BDTextField
+              name="business_name"
+              control={control}
+              className="rounded-full"
+              placeholder="Company name"
+            />
+            <BDTextField
+              name="phone_no"
+              type="number"
+              control={control}
+              className="rounded-full"
+              placeholder="Company phone number"
+              startAdornmentComponent={
+                <CountryListModal
+                  isForm
+                  showDial
+                  showFlag
+                  alignDialog={alignDialog}
+                  searchPlaceholder="Search by country name"
+                  textFieldProps={textFieldProps}
+                  onSelect={onSelect}
+                  value={selectedCountry}
+                  offset={offset}
+                  dialogBodyClassName="!h-[300px]"
+                />
+              }
+            />
+          </>
+        )}
 
         <PFButton
           className="mt-2 w-full font-semibold"
           type="submit"
           loading={isLoading}
         >
-          Continue
+          {role && role === "1" ? "Proceed to Dashboard" : "Continue"}
         </PFButton>
       </form>
       <Typography className="w-full text-center text-textColorGray500 mt-6 text-xs">
         <Link
-          href={AuthRoutes.verifyEmail}
+          href={appendQueryParams(AuthRoutes.verifyEmail, { role })}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-xs" />

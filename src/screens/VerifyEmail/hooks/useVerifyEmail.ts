@@ -8,6 +8,7 @@ import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import useUser from "@/utils/useUser";
 import { useToast } from "@/utils/useToast";
+import { appendQueryParams } from "@/utils/utils";
 
 const useVerifyEmail = () => {
   const { successToast, errorToast } = useToast();
@@ -16,6 +17,7 @@ const useVerifyEmail = () => {
 
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
+  const role = searchParams.get("role");
 
   const [otp, setOtp] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -30,7 +32,8 @@ const useVerifyEmail = () => {
       await verifyEmail({ otp });
       setReduxUser({ isEmailVerified: true });
       successToast("Account Verified!");
-      handleNavigation(AuthRoutes.profileSetup);
+      const link = appendQueryParams(AuthRoutes.profileSetup, { role });
+      handleNavigation(link);
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
@@ -52,6 +55,7 @@ const useVerifyEmail = () => {
     confirmOtp,
     isLoading,
     onResend,
+    role,
   };
 };
 

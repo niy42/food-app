@@ -15,6 +15,7 @@ import { PFButton } from "@/components/PFButton";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { setRole } from "@/utils/utils";
 
 const DeliveryDetails = () => {
   const { handleNavigation } = usePush();
@@ -44,6 +45,10 @@ const DeliveryDetails = () => {
     className: "h-8 text-sm",
     inputClasses: "h-8 text-sm",
   };
+
+  const goToDashboard = () => {
+    setRole("admin")
+    handleNavigation(DashboardRoutes.root)};
 
   return (
     <div className="flex flex-col gap-y-4 h-[calc(100vh-160px)] overflow-y-auto">
@@ -116,10 +121,7 @@ const DeliveryDetails = () => {
           </FormGroup>
         </div>
       </div>
-      <PFButton
-        className="mt-4 !min-h-7"
-        onClick={() => handleNavigation(DashboardRoutes.root)}
-      >
+      <PFButton className="mt-4 !min-h-7" onClick={goToDashboard}>
         Proceed to Dashboard
       </PFButton>
       <div className="flex flex-row items-center justify-between text-sm mt-4 font-medium">

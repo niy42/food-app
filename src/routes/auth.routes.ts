@@ -1,5 +1,6 @@
 export enum AuthRoutes {
   root = "/auth",
+  user = `${AuthRoutes.root}/user`,
   signup = `${AuthRoutes.root}/register`,
   login = `${AuthRoutes.root}/login`,
   welcome = `${AuthRoutes.root}/welcome`,
@@ -16,4 +17,5 @@ export enum AuthRoutes {
   paymentMethod = `${AuthRoutes.root}/payment-method`,
   deliveryDetails = `${AuthRoutes.root}/delivery-details`,
   subscription = `${AuthRoutes.root}/subscription`,
+  employeeInvite = `${AuthRoutes.user}/invite`,
 }

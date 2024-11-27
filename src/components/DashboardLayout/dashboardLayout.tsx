@@ -23,6 +23,7 @@ import { PFTextField } from "../PFTextField/pfTextField";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
 import CancelLightIcon from "@/assets/svg/cancel-light.svg";
 import LogoutIcon from "@/assets/svg/log-out.svg";
+import BizLogo from "@/assets/svg/companyLogo.svg";
 import styles from "./dashboardLayout.module.css";
 import classNames from "classnames";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
@@ -30,6 +31,9 @@ import { Provider } from "react-redux";
 import { persistor, store } from "@/redux/store";
 import { PersistGate } from "redux-persist/integration/react";
 import { PFToast } from "../PFToast";
+import { PFDropdown } from "../PFDropdown";
+import { getRole } from "@/utils/utils";
+import { USERS_LOGOUT_OPTIONS } from "./dashboard.layout.constant";
 
 export interface DashboardLayoutProps {
   children: ReactNode;
@@ -110,10 +114,9 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
         </Typography>
       ),
       icon: <Checkout className="h-3 w-3" />,
-      component: <CheckOutPage />
+      component: <CheckOutPage />,
     },
   ];
-
   function CustomTabPanel(props: TabPanelProps) {
     const { children, value, index, ...other } = props;
 
@@ -143,7 +146,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
               />
             </div>
             <div
-              className={`min-w-[525px] ${
+              className={`min-w-[400px] ${
                 isSearchOpen && "z-[9999] flex items-start"
               }`}
             >
@@ -193,9 +196,17 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
               >
                 <SettingsOutlinedIcon />
               </button>
-              <button className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center">
-                <LogoutIcon className="w-4 h-4" />
-              </button>
+              {getRole() === "admin" ? (
+                <button className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center">
+                  <LogoutIcon className="w-4 h-4" />
+                </button>
+              ) : (
+                <PFDropdown
+                  triggerComponent={<BizLogo className="h-11 w-11" />}
+                  options={USERS_LOGOUT_OPTIONS}
+                  itemClassName="!p-1 !py-2"
+                />
+              )}
             </div>
           </div>
           <div>

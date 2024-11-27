@@ -14,10 +14,14 @@ import {
   initialValue,
   validationSchema,
   ProfileFieldProps,
+  rolesValidationSchema,
 } from "../profile.setup.constant";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useToast } from "@/utils/useToast";
+import { useSearchParams } from "next/navigation";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { setRole } from "@/utils/utils";
 
 export interface CountryProps {
   name: string;
@@ -32,8 +36,12 @@ const useProfileSetup = () => {
   const [isImageLoading, setIsImageLoading] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
+  const searchParams = useSearchParams();
+  const role = searchParams.get("role");
+
   const formInstance = useFormValidator<ProfileFieldProps>({
-    validationSchema,
+    validationSchema:
+      role && role === "1" ? rolesValidationSchema : validationSchema,
     defaultValues: initialValue,
     reValidateMode: "onChange",
   });
@@ -46,8 +54,6 @@ const useProfileSetup = () => {
       .map((item) => ({ name: item.dial, value: item.code }))
       .find(({ value }) => value === "NG")
   );
-
-  console.log(selectedCountry);
 
   const handleUploadClick = () => {
     fileInputRef?.current?.click?.();
@@ -62,7 +68,6 @@ const useProfileSetup = () => {
         formData.append("photo", file);
         formData.append("target", "BUSINESS");
         const { data } = await uploadPhoto(formData);
-        console.log(data.imageUrl);
         setBizLogo(data.imageUrl);
         setReduxUser({ imageUrl: data.imageUrl });
       }
@@ -88,6 +93,28 @@ const useProfileSetup = () => {
     variant: "standard",
   };
 
+  const userTextFieldProps: PFTextFieldProps = {
+    className: "w-[60px] !border-0 text-xs !border-b-0",
+    inputClasses: "!border-b-0",
+    variant: "standard",
+  };
+
+  const rolesTextFieldProps: PFTextFieldProps = {
+    placeholder: "Role",
+  };
+
+  const rolesAlignDialog: {
+    vertical: "screen";
+    horizontal: "screen";
+  } = {
+    vertical: "screen",
+    horizontal: "screen",
+  };
+  // const rolesOffset: {
+  //   vertical: number;
+  //   horizontal: number;
+  // } = {};
+
   const onSelect = (value: any, option: any) => {
     setSelectedCountry({ name: option.name, value: option.value });
   };
@@ -106,7 +133,12 @@ const useProfileSetup = () => {
       const { data } = await createBusinessProfile(reqData);
       await setReduxUserBusiness(data);
       successToast("Profile Setup Successful!");
-      handleNavigation(AuthRoutes.inviteMembers);
+      const link =
+        role && role === "1" ? DashboardRoutes.root : AuthRoutes.inviteMembers;
+      if (role && role === "1") {
+        setRole("employee");
+      }
+      handleNavigation(link);
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
@@ -129,6 +161,10 @@ const useProfileSetup = () => {
     bizLogo,
     onSubmit,
     isLoading,
+    role,
+    userTextFieldProps,
+    rolesTextFieldProps,
+    rolesAlignDialog,
   };
 };
 

@@ -17,7 +17,7 @@ const toastContentClassNameMap = {
   [ToastType.error]: "!bg-toastErrorBg text-toastErrorText text-xs",
   [ToastType.info]: "!bg-toastInfoBg text-toastInfoText text-xs",
   [ToastType.warning]: "!bg-toastWarningBg text-toastWarningText text-xs",
-  [ToastType.success]: "!bg-success50 text-toastSuccessText text-xs",
+  [ToastType.success]: "!bg-toastSuccessBg text-toastSuccessText text-xs",
 };
 
 export const PFToast = () => {
