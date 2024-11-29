@@ -18,7 +18,7 @@ export const Register = () => {
         Create an account
       </Typography>
       <Typography className="font-medium text-xs text-textColorGray500 mt-2">
-        Start ordering meals at your terms, it&apos;s that easy{" "}
+        Start ordering meals at your terms. It&apos;s that easy 🥘 
       </Typography>
       <form
         className="mt-8 flex flex-col gap-y-4"
@@ -53,7 +53,7 @@ export const Register = () => {
           Create account
         </PFButton>
       </form>
-      <div className="flex flex-row gap-x-2 w-full mt-5 relative items-center justify-center">
+      <div className="sm:hidden flex flex-row gap-x-2 w-full mt-5 relative items-center justify-center">
         <span className="w-full absolute top-[50%] left-0 border-t border-solid border-badgeBg" />
         <Typography className="text-textColorGray500 px-4 bg-white text-center z-10">
           OR

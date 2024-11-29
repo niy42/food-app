@@ -50,6 +50,9 @@ const config: Config = {
         toastErrorText: "#FBEAE9",
         yellowInfo: "#F6D966",
       },
+      screens: {
+        sm: { max: "640px" }, // Define sm as max-width: 440px
+      },
     },
   },
   plugins: [],

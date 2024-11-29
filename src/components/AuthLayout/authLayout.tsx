@@ -19,18 +19,24 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <div className="flex flex-row gap-x-[28px] px-7 py-5 h-screen">
+        <div className="flex flex-row gap-x-[28px] px-7 py-5 sm:px-4 sm:py-4 h-screen">
           <div
             className={`${
               isFixedWidth ? "basis-[70%]" : "basis-[45%]"
-            } h-full rounded-3xl bg-white py-5 px-10 flex flex-col gap-y-[20px] min-w-[370px] ${isImgCentered && 'items-center'} `}
+            } sm:w-full sm:basis-full h-full rounded-3xl bg-white py-5 sm:py-6 px-10 sm:px-4 flex flex-col gap-y-[20px] min-w-[370px] sm:min-w-[250px] ${
+              isImgCentered && "items-center"
+            } `}
           >
-            <div className="w-[169px] h-[56px]">
+            <div className="w-[169px] h-[56px] sm:w-full">
               <LogoIcon className="w-full h-full object-cover" />
             </div>
             {children}
           </div>
-          <div className={isFixedWidth ? "basis-[30%]" : "basis-[55%]"}>
+          <div
+            className={`sm:hidden ${
+              isFixedWidth ? "basis-[30%]" : "basis-[55%]"
+            }`}
+          >
             <Image
               src={LayoutImage}
               alt="layout-image"
