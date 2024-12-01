@@ -1,12 +1,23 @@
+import { FetchTeamMembers } from "@/service/team.service";
 import useUser from "@/utils/useUser";
-// import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 const useDashboardMenu = () => {
   const { business, isAdmin, isEmployee } = useUser();
 
-  // useEffect(() => {
+  const handleFetchTeamMembers = async () => {
+    try {
+      const { data } = await FetchTeamMembers();
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-  // }, [])
+  useEffect(() => {
+    handleFetchTeamMembers();
+  }, []);
+
   return {
     business,
     isAdmin,

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { usePathname } from "next/navigation";
+import { removeUserSession } from "@/utils/utils";
 
 export const useDashboardLayout = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -56,6 +57,10 @@ export const useDashboardLayout = () => {
   //     setValue(3);
   //   } else setValue(false);
   // }, [pathname]);
+
+  const logoutUser = () => {
+    removeUserSession();
+  };
 
   return {
     isSearchOpen,

@@ -46,7 +46,6 @@ export function getRole() {
 
 export const setUserSession = (token: string, user: any) => {
   sessionStorage.removeItem("pfToken");
-  sessionStorage.removeItem("vacInUser");
   sessionStorage.setItem("pfToken", token);
   sessionStorage.setItem("pfUser", JSON.stringify(user));
 };
@@ -58,6 +57,8 @@ export const setUser = (user: any) => {
 
 export const removeUserSession = () => {
   sessionStorage.removeItem("pfToken");
+  sessionStorage.removeItem("pfUser");
+  sessionStorage.removeItem("pfRole");
   sessionStorage.removeItem("pfUser");
 };
 

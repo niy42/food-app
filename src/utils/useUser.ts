@@ -62,7 +62,9 @@ const useUser = () => {
   const isEmployee = getRole() === "employee";
 
   useEffect(() => {
-    handleFetchUser();
+    if (user.email === "") {
+      handleFetchUser();
+    }
   }, []);
   return {
     user,

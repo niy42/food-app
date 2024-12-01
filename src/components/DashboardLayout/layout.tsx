@@ -131,92 +131,92 @@ const Layout = ({ children }: { children?: ReactNode }) => {
 
   return (
     <>
-    <div className="py-10 px-[60px] flex flex-col gap-y-8 h-screen">
-      <div className="flex flex-row justify-between">
-        <div className="w-[125px] h-10">
-          <Image
-            src={Logo}
-            alt="dashboard-logo"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div
-          className={`min-w-[400px] ${
-            isSearchOpen && "z-[9999] flex items-start"
-          }`}
-        >
-          {isSearchOpen ? (
-            <PFTextField
-              className={classNames(
-                "flex-1 w-full h-11 bg-white rounded-full",
-                styles.searchText
-              )}
-              inputClasses="z-[9999] h-11"
-              isSearch
-              endIcon={<CancelIcon className="font-light" />}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: "100% !important",
-                },
-              }}
+      <div className="py-10 px-[60px] flex flex-col gap-y-8 h-screen">
+        <div className="flex flex-row justify-between">
+          <div className="w-[125px] h-10">
+            <Image
+              src={Logo}
+              alt="dashboard-logo"
+              className="w-full h-full object-cover"
             />
-          ) : (
-            <TabBar
-              tabOptions={tabOptions}
-              value={value}
-              handleChange={handleChange}
-            />
-          )}
-        </div>
-        <div className="flex flex-row gap-x-2">
-          <button
-            className={`w-11 h-11 rounded-full bg-white flex items-center justify-center ${
-              isSearchOpen && "z-[9999]"
+          </div>
+          <div
+            className={`min-w-[400px] ${
+              isSearchOpen && "z-[9999] flex items-start"
             }`}
-            onClick={toggleSearch}
           >
             {isSearchOpen ? (
-              <CancelLightIcon className="w-4 h-4" />
+              <PFTextField
+                className={classNames(
+                  "flex-1 w-full h-11 bg-white rounded-full",
+                  styles.searchText
+                )}
+                inputClasses="z-[9999] h-11"
+                isSearch
+                endIcon={<CancelIcon className="font-light" />}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "100% !important",
+                  },
+                }}
+              />
             ) : (
-              <SearchIcon />
+              <TabBar
+                tabOptions={tabOptions}
+                value={value}
+                handleChange={handleChange}
+              />
             )}
-          </button>
-          <button
-            className={`w-11 h-11 rounded-full ${
-              pathname.includes(DashboardRoutes.settings)
-                ? "bg-pfOrange"
-                : "bg-white"
-            } flex items-center justify-center`}
-            onClick={gotoSettings}
-          >
-            <SettingsOutlinedIcon />
-          </button>
-          {isAdmin ? (
-            <button className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center">
-              <LogoutIcon className="w-4 h-4" />
+          </div>
+          <div className="flex flex-row gap-x-2">
+            <button
+              className={`w-11 h-11 rounded-full bg-white flex items-center justify-center ${
+                isSearchOpen && "z-[9999]"
+              }`}
+              onClick={toggleSearch}
+            >
+              {isSearchOpen ? (
+                <CancelLightIcon className="w-4 h-4" />
+              ) : (
+                <SearchIcon />
+              )}
             </button>
-          ) : (
-            <PFDropdown
-              triggerComponent={<BizLogo className="h-11 w-11" />}
-              options={USERS_LOGOUT_OPTIONS}
-              itemClassName="!p-1 !py-2"
-            />
-          )}
+            <button
+              className={`w-11 h-11 rounded-full ${
+                pathname.includes(DashboardRoutes.settings)
+                  ? "bg-pfOrange"
+                  : "bg-white"
+              } flex items-center justify-center`}
+              onClick={gotoSettings}
+            >
+              <SettingsOutlinedIcon />
+            </button>
+            {isAdmin ? (
+              <button className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center">
+                <LogoutIcon className="w-4 h-4" />
+              </button>
+            ) : (
+              <PFDropdown
+                triggerComponent={<BizLogo className="h-11 w-11" />}
+                options={USERS_LOGOUT_OPTIONS}
+                itemClassName="!p-1 !py-2"
+              />
+            )}
+          </div>
+        </div>
+        <div>
+          {" "}
+          {pathname.includes("/dashboard") &&
+            !pathname.includes(DashboardRoutes.settings) &&
+            tabOptions.map((item, index) => (
+              <CustomTabPanel value={value} index={index} key={item.name}>
+                {item.component}
+              </CustomTabPanel>
+            ))}
+          {pathname.includes(DashboardRoutes.settings) && children}
         </div>
       </div>
-      <div>
-        {" "}
-        {pathname.includes("/dashboard") &&
-          !pathname.includes(DashboardRoutes.settings) &&
-          tabOptions.map((item, index) => (
-            <CustomTabPanel value={value} index={index} key={item.name}>
-              {item.component}
-            </CustomTabPanel>
-          ))}
-        {pathname.includes(DashboardRoutes.settings) && children}
-      </div>
-    </div>
-    <DashboardSearch isOpen={isSearchOpen} onClose={closeSearch} />
+      <DashboardSearch isOpen={isSearchOpen} onClose={closeSearch} />
     </>
   );
 };

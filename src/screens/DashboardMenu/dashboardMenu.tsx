@@ -24,7 +24,7 @@ const DashboardMenu = () => {
               Team&apos;s favourites
             </Typography>
             <div className="h-full flex flex-col gap-y-[18px]">
-              <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto hide-scrollbar">
+              <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
@@ -38,7 +38,7 @@ const DashboardMenu = () => {
                     <AddIcon className="text-xs" /> Add to menu
                   </button>
                 </div>
-                <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto hide-scrollbar">
+                <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
                   <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                   <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                   <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
