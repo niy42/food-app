@@ -1,29 +1,32 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
-import React, { useState } from "react";
+import React from "react";
 import Review from "@/assets/image/meal-review.jpg";
 import Delete from "@/assets/svg/trash-2.svg";
 import Image from "next/image";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
-import { usePush } from "@/utils/usePush";
-import { AuthRoutes } from "@/routes/auth.routes";
 import { CashViewer } from "@/components/CashViewer";
 import { PFModal } from "@/components/PFModal";
 import CloseIcon from "@mui/icons-material/Close";
+import usePantryReview from "./hooks/usePantryReview";
+import { AuthRoutes } from "@/routes/auth.routes";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const PantryReview = () => {
-  const { handleNavigation } = usePush();
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const {
+    openModal,
+    closeModal,
+    isModalOpen,
+    pantries,
+    onHandleDelete,
+    handleNavigateToDelivery,
+    isLoading,
+  } = usePantryReview();
 
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
-  const closeModal = () => {
-    setIsModalOpen(false);
-  };
   return (
     <div className="flex flex-col gap-y-4">
       <div className="flex flex-col gap-y-3">
@@ -35,36 +38,39 @@ const PantryReview = () => {
         </Typography>
       </div>
       <div className="flex flex-col gap-y-3 h-[calc(100vh-300px)] overflow-y-auto hide-scrollbar">
-        {Array(6)
-          .fill(null)
-          .map((_, index) => (
-            <PFMenuItem
-              key={index}
-              className="!p-0"
-              menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg !px-3"
-              startItem={
-                <Image
-                  src={Review}
-                  alt="review-img"
-                  className="w-[60px] h-[60px] object-cover rounded-sm"
+        {pantries.map((item: any, index) => (
+          <PFMenuItem
+            key={index}
+            className="!p-0"
+            menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg !px-3"
+            startItem={
+              <Image
+                src={Review}
+                alt="review-img"
+                className="w-[60px] h-[60px] object-cover rounded-sm"
+              />
+            }
+            centerItem={
+              <div className="flex flex-col gap-y-1 flex-1">
+                <Typography className="font-semibold !font-cormorant">
+                  {item?.name}
+                </Typography>
+                <CashViewer
+                  amount={item?.price}
+                  valueClassName="text-sm font-medium text-textColorGray500"
+                  symbolClassName="text-sm font-medium text-textColorGray500 !font-jost"
                 />
-              }
-              centerItem={
-                <div className="flex flex-col gap-y-1 flex-1">
-                  <Typography className="font-semibold !font-cormorant">
-                    Party Jollof with Chicken
-                  </Typography>
-                  <CashViewer
-                    amount={4000}
-                    valueClassName="text-sm font-medium text-textColorGray500"
-                    symbolClassName="text-sm font-medium text-textColorGray500 !font-jost"
-                  />
-                </div>
-              }
-              endItem={<Delete className="text-trashRed" onClick={openModal} />}
-              centerClassName="flex-1"
-            />
-          ))}
+              </div>
+            }
+            endItem={
+              <Delete
+                className="text-trashRed"
+                onClick={() => openModal(item)}
+              />
+            }
+            centerClassName="flex-1"
+          />
+        ))}
       </div>
       <div className="flex flex-row items-center justify-between text-sm font-medium">
         <Link
@@ -76,9 +82,13 @@ const PantryReview = () => {
         </Link>
         <button
           className=" !h-8 bg-orange py-[6px] px-3 rounded-full text-white font-semibold text-xs"
-          onClick={() => handleNavigation(AuthRoutes.deliveryDetails)}
+          onClick={handleNavigateToDelivery}
         >
-          Continue
+          {isLoading ? (
+            <CircularProgress className="text-white" size={24} />
+          ) : (
+            "Continue"
+          )}
         </button>
       </div>
       <PFModal isOpen={isModalOpen} onClose={closeModal} className="rounded-xl">
@@ -102,7 +112,7 @@ const PantryReview = () => {
           <div className="flex flex-row items-center gap-x-2">
             <button
               className="flex-1 border border-solid border-otpBorder text-xs font-semibold px-3 py-[6px] rounded-full"
-              onClick={closeModal}
+              onClick={onHandleDelete}
             >
               Yes, remove
             </button>

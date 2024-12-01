@@ -13,6 +13,7 @@ import Pantry from "@/assets/image/defaultPantry.jpg";
 import DeleteIcon from "@/assets/svg/trash-2.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
+import useUser from "@/utils/useUser";
 
 const SettingPantry = () => {
   const {
@@ -26,6 +27,7 @@ const SettingPantry = () => {
     openModal,
     closeModal,
   } = useSettingPantry();
+  const { isAdmin } = useUser();
 
   return (
     <>
@@ -35,14 +37,16 @@ const SettingPantry = () => {
             <Typography className="font-bold !font-cormorant">
               My Pantry
             </Typography>
-            <PFButton>Save changes</PFButton>
+            <PFButton>Save {isAdmin && "changes"}</PFButton>
           </div>
           <div className="flex px-5 flex-wrap gap-3 overflow-y-auto h-[calc(100vh-265px)] hide-scrollbar">
             {Array(6)
               .fill(null)
               .map((_, index) => (
                 <div
-                  className="flex flex-col gap-y-2 basis-[30%] flex-1"
+                  className={`flex flex-col gap-y-2 ${
+                    isAdmin ? "basis-[30%]" : "basis-[48%]"
+                  } flex-1`}
                   key={index}
                 >
                   <div className="relative">
@@ -79,20 +83,23 @@ const SettingPantry = () => {
           <Typography className="text-xs text-textColorGray500">
             Make edits to your pantry meals
           </Typography>
-          <PFDropdown
-            options={options.map((item) => ({
-              ...item,
-              endIcon: selectedPlan.value === item.value ? <Check /> : <span />,
-            }))}
-            isForm
-            alignDialog={alignDialog}
-            textFieldProps={textFieldProps}
-            offset={offset}
-            onSelect={onSelect}
-            itemClassName="!p-0"
-            itemTextClassName="text-xs font-medium text-textSecondaryGrey"
-            value={selectedPlan}
-          />
+          {isAdmin && (
+            <PFDropdown
+              options={options.map((item) => ({
+                ...item,
+                endIcon:
+                  selectedPlan.value === item.value ? <Check /> : <span />,
+              }))}
+              isForm
+              alignDialog={alignDialog}
+              textFieldProps={textFieldProps}
+              offset={offset}
+              onSelect={onSelect}
+              itemClassName="!p-0"
+              itemTextClassName="text-xs font-medium text-textSecondaryGrey"
+              value={selectedPlan}
+            />
+          )}
           <RadioGroup>
             <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-292px)] overflow-y-auto hide-scrollbar">
               {Array(6)
@@ -144,7 +151,11 @@ const SettingPantry = () => {
                 Remove meal from pantry
               </Typography>
               <Typography className="text-xs text-textColorGray500">
-                Are you sure you want to remove <span className="font-medium">Party Jollof rice with Chicken</span> from the pantry?
+                Are you sure you want to remove{" "}
+                <span className="font-medium">
+                  Party Jollof rice with Chicken
+                </span>{" "}
+                from the pantry?
               </Typography>
             </div>
             <CancelIcon onClick={closeModal} />

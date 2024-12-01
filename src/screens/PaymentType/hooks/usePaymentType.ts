@@ -3,7 +3,7 @@ import { useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { useSearchParams } from "next/navigation";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { appendQueryParams } from "@/utils/utils";
+import { appendQueryParams, getTempSub } from "@/utils/utils";
 import { paymentSettings } from "@/service/payment.service";
 import useUser from "@/utils/useUser";
 import { useToast } from "@/utils/useToast";
@@ -19,7 +19,8 @@ const usePaymentType = () => {
   const { handleNavigation } = usePush();
 
   const searchParams = useSearchParams();
-  const sub = searchParams.get("sub");
+  const tempSub = getTempSub() || "";
+  const sub = btoa(tempSub) || searchParams.get("sub");
   const backLink = appendQueryParams(AuthRoutes.subscription, { sub });
 
   const handleSoloPercentage = (id: number) => {

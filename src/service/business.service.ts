@@ -1,11 +1,13 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { request } from "./api";
 import { API_URL } from "../env";
 import { apiMethod } from "@/constants";
 
 const enum url {
-  root = `${API_URL}/busness`,
-  bizSetup = `${API_URL}/busness/setup`,
+  root = `${API_URL}/business`,
+  bizSetup = `${url.root}/setup`,
   deliverySettings = `${url.bizSetup}/delivery`,
+  pantry = `${url.root}/pantry`,
 }
 
 interface DeliverySettingsProps {
@@ -16,6 +18,15 @@ interface DeliverySettingsProps {
   delivery_window?: string[];
 }
 
+export interface NewPantryProps {
+  preferred_budget: "STANDARD" | "DELUXE" | "DELUXE EXTRA" | "PREMIUM";
+  items: number[];
+}
+
 export const deliverySettings = (data: DeliverySettingsProps) => {
   return request(url.deliverySettings, data, apiMethod.POST);
+};
+
+export const createBusinessPantry = (data: NewPantryProps) => {
+  return request(url.pantry, data, apiMethod.POST);
 };

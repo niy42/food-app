@@ -9,7 +9,7 @@ import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
 import Checkbox from "@/assets/svg/Checkbox.svg";
-import { appendQueryParams } from "@/utils/utils";
+import { appendQueryParams, setTempSub } from "@/utils/utils";
 import { menuItemSubData } from "./subscription.constant";
 
 interface SubProps {
@@ -30,6 +30,7 @@ export const Subscription = () => {
   };
 
   const gotoPaymentType = () => {
+    setTempSub(selectedValue.value)
     const link = appendQueryParams(AuthRoutes.paymentType, {
       sub: btoa(selectedValue.value),
     });

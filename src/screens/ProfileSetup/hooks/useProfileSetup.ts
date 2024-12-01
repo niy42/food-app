@@ -71,8 +71,9 @@ const useProfileSetup = () => {
         setBizLogo(data.imageUrl);
         setReduxUser({ imageUrl: data.imageUrl });
       }
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
     setIsImageLoading(false);
   };

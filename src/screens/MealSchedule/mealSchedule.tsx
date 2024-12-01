@@ -1,0 +1,85 @@
+import { PFButton } from "@/components/PFButton";
+import { Typography } from "@mui/material";
+import Image from "next/image";
+import React from "react";
+import DefaultImage from "@/assets/image/image.png";
+import { PFDropdown } from "@/components/PFDropdown";
+import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
+
+const MealSchedule = () => {
+  const daysValue = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ];
+  const timesValue = ["Breakfast", "Lunch", "Dinner"];
+
+  const dayOptions = daysValue.map((item) => ({
+    value: item,
+    name: item,
+  }));
+
+  const timeOptions = timesValue.map((item) => ({
+    value: item,
+    name: item,
+  }));
+
+  const dayTextfieldProps: PFTextFieldProps = {
+    placeholder: "Day",
+    className: "h-8 text-sm",
+    inputClasses: "h-8 text-sm",
+  };
+
+  const timeTextfieldProps: PFTextFieldProps = {
+    placeholder: "Time",
+    className: "h-8 text-sm",
+    inputClasses: "h-8 text-sm",
+  };
+
+  return (
+    <div className="w-full h-full flex flex-col gap-y-6 bg-white rounded-2xl p-4">
+      <div className="flex flex-row items-center justify-between">
+        <Typography className="font-bold !font-cormorant">My Pantry</Typography>
+        <PFButton>Save</PFButton>
+      </div>
+      <div className="flex flex-row flex-wrap gap-3">
+        {Array(6)
+          .fill(null)
+          .map((_, index) => (
+            <div
+              className="p-2 basis-[48%] flex flex-col gap-y-3 rounded border border-solid border-textInitialGrey"
+              key={index}
+            >
+              <div className="flex flex-row gap-x-2">
+                <Image
+                  src={DefaultImage}
+                  alt="defaultPantry"
+                  className="w-8 h-8 rounded-lg"
+                />
+                <Typography className="text-sm font-medium">
+                  Party Jollof Rice with Chicken
+                </Typography>
+              </div>
+              <div className="flex flex-row gap-x-2">
+                <PFDropdown
+                  options={dayOptions}
+                  isForm
+                  textFieldProps={dayTextfieldProps}
+                />
+                <PFDropdown
+                  options={timeOptions}
+                  isForm
+                  textFieldProps={timeTextfieldProps}
+                />
+              </div>
+            </div>
+          ))}
+      </div>
+    </div>
+  );
+};
+
+export default MealSchedule;

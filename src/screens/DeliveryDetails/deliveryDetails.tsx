@@ -1,10 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { PFDropdown } from "@/components/PFDropdown";
-import {
-  PFTextField,
-  PFTextFieldProps,
-} from "@/components/PFTextField/pfTextField";
+import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { FormControlLabel, FormGroup, Typography } from "@mui/material";
 import React from "react";
 import Checkbox from "@mui/material/Checkbox";
@@ -13,42 +11,22 @@ import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFButton } from "@/components/PFButton";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { usePush } from "@/utils/usePush";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { setRole } from "@/utils/utils";
+import { useDeliveryDetails } from "./hooks/useDeliveryDetails";
 
 const DeliveryDetails = () => {
-  const { handleNavigation } = usePush();
-
-  const stateOptions = [
-    {
-      name: "Abuja",
-      value: "Abuja",
-    },
-  ];
-
-  const countryOptions = [
-    {
-      name: "Nigeria",
-      value: "Nigeria",
-    },
-  ];
-
-  const stateTextFieldProps: PFTextFieldProps = {
-    placeholder: "State",
-    className: "h-8 text-sm",
-    inputClasses: "h-8 text-sm",
-  };
-
-  const countryTextFieldProps: PFTextFieldProps = {
-    placeholder: "Nigeria",
-    className: "h-8 text-sm",
-    inputClasses: "h-8 text-sm",
-  };
-
-  const goToDashboard = () => {
-    setRole("admin")
-    handleNavigation(DashboardRoutes.root)};
+  const {
+    onSelectState,
+    onSelectCountry,
+    stateOptions,
+    countryOptions,
+    stateTextFieldProps,
+    countryTextFieldProps,
+    goToDashboard,
+    setAddress,
+    handleDayChange,
+    handlePeriodChange,
+    isLoading,
+  } = useDeliveryDetails();
 
   return (
     <div className="flex flex-col gap-y-4 h-[calc(100vh-160px)] overflow-y-auto">
@@ -65,17 +43,22 @@ const DeliveryDetails = () => {
           placeholder="Delivery address"
           className="h-8 text-sm"
           inputClasses="h-8 text-sm"
+          onChange={(e: any) => setAddress(e.target.value)}
         />
         <div className="flex flex-row gap-x-4">
           <PFDropdown
             options={stateOptions}
             isForm
             textFieldProps={stateTextFieldProps}
+            itemTextClassName="text-sm font-medium"
+            onSelect={onSelectState}
           />
           <PFDropdown
             options={countryOptions}
             isForm
             textFieldProps={countryTextFieldProps}
+            itemTextClassName="text-sm font-medium"
+            onSelect={onSelectCountry}
           />
         </div>
       </div>
@@ -85,10 +68,14 @@ const DeliveryDetails = () => {
           <FormGroup className="flex flex-col !h-[150px] flex-wrap">
             {DAYS_OF_WEEK.map((item, index) => (
               <FormControlLabel
-                key={item}
+                key={index}
                 className="width-[47%] text-textColorGray900"
-                control={<Checkbox defaultChecked={index === 0} />}
-                label={item}
+                control={
+                  <Checkbox
+                    onChange={(e: any) => handleDayChange(e, item.value)}
+                  />
+                }
+                label={item.name}
                 sx={{
                   height: "30px",
                   fontSize: "13px",
@@ -104,10 +91,14 @@ const DeliveryDetails = () => {
           <FormGroup className="flex flex-col !h-[100px] flex-wrap">
             {TIME_PERIODS.map((item, index) => (
               <FormControlLabel
-                key={item}
+                key={index}
                 className="width-[47%] text-textColorGray900"
-                control={<Checkbox defaultChecked={index === 0} />}
-                label={item}
+                control={
+                  <Checkbox
+                    onChange={(e: any) => handlePeriodChange(e, item.value)}
+                  />
+                }
+                label={item.name}
                 sx={{
                   height: "30px",
                   fontSize: "13px",
@@ -121,7 +112,11 @@ const DeliveryDetails = () => {
           </FormGroup>
         </div>
       </div>
-      <PFButton className="mt-4 !min-h-7" onClick={goToDashboard}>
+      <PFButton
+        className="mt-4 !min-h-7"
+        onClick={goToDashboard}
+        loading={isLoading}
+      >
         Proceed to Dashboard
       </PFButton>
       <div className="flex flex-row items-center justify-between text-sm mt-4 font-medium">

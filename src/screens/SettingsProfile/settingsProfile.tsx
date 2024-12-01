@@ -8,6 +8,7 @@ import { CountryListModal } from "@/components/CountryListModal";
 import useSettingsProfile from "./hooks/useSettingsProfile";
 import Image from "next/image";
 import { BDTextField } from "@/components/FormFields/BDTextField";
+import useUser from "@/utils/useUser";
 
 const SettingsProfile = () => {
   const {
@@ -21,6 +22,7 @@ const SettingsProfile = () => {
     bizLogo,
     onSubmit,
   } = useSettingsProfile();
+  const { isAdmin } = useUser();
 
   const { handleSubmit, control } = formInstance;
 
@@ -54,32 +56,49 @@ const SettingsProfile = () => {
               </Typography>
               <div className="flex flex-row gap-x-3">
                 <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
-                  Change logo
+                  Change {isAdmin ? "logo" : "picture"}
                 </button>
                 <button className="py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid">
-                  Remove logo
+                  Remove {isAdmin ? "logo" : "picture"}
                 </button>
               </div>
             </div>
           </div>
           <div className="mt-8 w-[380px] flex flex-col gap-y-2">
-            <BDTextField
-              name="business_name"
-              control={control}
-              className="rounded-full text-sm"
-              placeholder="Company Name"
-            />
+            {isAdmin ? (
+              <BDTextField
+                name="business_name"
+                control={control}
+                className="rounded-full text-sm"
+                placeholder="Company Name"
+              />
+            ) : (
+              <div className="flex flex-row gap-x-3">
+                <BDTextField
+                  name="last_name"
+                  control={control}
+                  className="rounded-full text-sm"
+                  placeholder="Last Name"
+                />
+                <BDTextField
+                  name="first_name"
+                  control={control}
+                  className="rounded-full text-sm"
+                  placeholder="First Name"
+                />
+              </div>
+            )}
             <BDTextField
               name="email"
               control={control}
               className="rounded-full text-sm"
-              placeholder="Company email address"
+              placeholder={isAdmin ? "Company email address" : "Email address"}
             />
             <BDTextField
               name="phone_no"
               control={control}
               className="rounded-full"
-              placeholder="Company phone number"
+              placeholder={isAdmin ? "Company phone number" : "Phone number"}
               startAdornmentComponent={
                 <CountryListModal
                   isForm
@@ -99,22 +118,24 @@ const SettingsProfile = () => {
               name="address"
               control={control}
               className="rounded-full text-sm"
-              placeholder="Company address"
+              placeholder={isAdmin ? "Company address" : "Address"}
             />
-            <div className="flex flex-row gap-x-3">
-              <BDTextField
-                name="first_name"
-                control={control}
-                className="rounded-full text-sm"
-                placeholder="First Name"
-              />
-              <BDTextField
-                name="last_name"
-                control={control}
-                className="rounded-full text-sm"
-                placeholder="Last Name"
-              />
-            </div>
+            {isAdmin && (
+              <div className="flex flex-row gap-x-3">
+                <BDTextField
+                  name="first_name"
+                  control={control}
+                  className="rounded-full text-sm"
+                  placeholder="First Name"
+                />
+                <BDTextField
+                  name="last_name"
+                  control={control}
+                  className="rounded-full text-sm"
+                  placeholder="Last Name"
+                />
+              </div>
+            )}
           </div>
           <PFButton className="mt-8 !h-10 w-[145px]">Save changes</PFButton>
         </form>

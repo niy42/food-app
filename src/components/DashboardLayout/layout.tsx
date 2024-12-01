@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Image from "next/image";
@@ -29,6 +30,8 @@ import DashboardTeams from "@/screens/DashboardTeams/dashboardTeams";
 import OrderPage from "@/screens/OrderPage/orderPage";
 import CheckOutPage from "@/screens/CheckOutPage/checkOutPage";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
+import { usePush } from "@/utils/usePush";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -54,6 +57,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
     closeSearch,
   } = useDashboardLayout();
   const { isAdmin } = useUser();
+  const { handleNavigation } = usePush();
 
   function CustomTabPanel(props: TabPanelProps) {
     const { children, value, index, ...other } = props;
@@ -129,6 +133,12 @@ const Layout = ({ children }: { children?: ReactNode }) => {
     ? defaultTabOptions
     : defaultTabOptions.filter((item) => item.name !== "team");
 
+  const onSelect = (value: any) => {
+    if (value === "logout") {
+      handleNavigation(AuthRoutes.login);
+    }
+  };
+
   return (
     <>
       <div className="py-10 px-[60px] flex flex-col gap-y-8 h-screen">
@@ -200,6 +210,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
                 triggerComponent={<BizLogo className="h-11 w-11" />}
                 options={USERS_LOGOUT_OPTIONS}
                 itemClassName="!p-1 !py-2"
+                onSelect={onSelect}
               />
             )}
           </div>

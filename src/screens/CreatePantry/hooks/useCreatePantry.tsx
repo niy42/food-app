@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -7,7 +8,12 @@ import { usePush } from "@/utils/usePush";
 import { pantryCategories } from "@/constants";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { options } from "../create-pantry.constant";
-import { appendQueryParams } from "@/utils/utils";
+import {
+  appendQueryParams,
+  getTempSub,
+  setTempPantry,
+  getTempPantry,
+} from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { getSettingPantry, getPantryCategory } from "@/service/pantry.service";
 
@@ -15,11 +21,13 @@ const useCreatePantry = () => {
   const searchParams = useSearchParams();
   const rawSub = searchParams.get("sub");
   const backLink = appendQueryParams(AuthRoutes.paymentType, { sub: rawSub });
-  const sub = atob(searchParams.get("sub") || "");
+  const tempSub = getTempSub();
+  const sub = tempSub || atob(searchParams.get("sub") || "");
 
   const { handleNavigation } = usePush();
   const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
+  const [allPantry, setAllPantry] = useState<any>([]);
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
   );
@@ -50,6 +58,7 @@ const useCreatePantry = () => {
   };
 
   const handleClickCategories = (type: { id: number; name: string }) => {
+    console.log(type);
     setSelectedCategory(type);
   };
 
@@ -78,7 +87,7 @@ const useCreatePantry = () => {
   const handleFetchSystemPantries = async () => {
     try {
       const { data } = await getSettingPantry();
-      console.log(data);
+      setAllPantry(data);
     } catch (error) {
       console.log(error);
     }
@@ -87,15 +96,25 @@ const useCreatePantry = () => {
   const handleFetchPantryCategory = async () => {
     try {
       const { data } = await getPantryCategory();
-      console.log(data);
     } catch (error) {
       console.log(error);
     }
   };
 
+  const handleGoToReviewPantry = () => {
+    setTempPantry(selectedPastries);
+    handleNavigation(AuthRoutes.reviewPantry);
+  };
+
+  const handleInitFetches = async () => {
+    await handleFetchSystemPantries();
+    await handleFetchPantryCategory();
+    const tempSelectedPantry = getTempPantry();
+    setSelectedPastries(tempSelectedPantry);
+  };
+
   useEffect(() => {
-    handleFetchSystemPantries();
-    handleFetchPantryCategory();
+    handleInitFetches();
   }, []);
 
   return {
@@ -114,6 +133,8 @@ const useCreatePantry = () => {
     isIdPresent,
     handleClickPastries,
     backLink,
+    allPantry,
+    handleGoToReviewPantry,
   };
 };
 

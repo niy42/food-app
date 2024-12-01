@@ -228,9 +228,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
             )}
           </DialogTitle>
         )}
-        <DialogContent
-          className={classNames("px-3 py-0", dialogBodyClassName)}
-        >
+        <DialogContent className={classNames("px-3 py-0", dialogBodyClassName)}>
           {isLoading ? (
             <Box
               component="div"
@@ -308,10 +306,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
 }) => {
   return (
     <Box
-      className={classNames(
-        "bg-mistGray px-5 pt-[17.5px]",
-        containerClassName
-      )}
+      className={classNames("bg-mistGray px-5 pt-[17.5px]", containerClassName)}
     >
       <PFTextField
         // isSearch
