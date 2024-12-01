@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const setUserLogin = () => {
   sessionStorage.setItem("isPFLoggedIn", "true");
@@ -41,6 +42,40 @@ export function getRole() {
   const role = sessionStorage.getItem("pfRole");
 
   if (role) return role;
+  else return null;
+}
+
+export const setTempPantry = (data: any) => {
+  sessionStorage.removeItem("pfTempPantry");
+  sessionStorage.setItem("pfTempPantry", JSON.stringify(data));
+};
+
+export const removeTempPantry = (data: any) => {
+  sessionStorage.removeItem("pfTempPantry");
+};
+
+export function getTempPantry() {
+  const pfTempPantry = JSON.parse(
+    sessionStorage.getItem("pfTempPantry") || "{}"
+  );
+
+  if (pfTempPantry) return pfTempPantry;
+  else return null;
+}
+
+export const setTempSub = (data: any) => {
+  sessionStorage.removeItem("pfTempSub");
+  sessionStorage.setItem("pfTempSub", data);
+};
+
+export const removeTempSub = (data: any) => {
+  sessionStorage.removeItem("pfTempSub");
+};
+
+export function getTempSub() {
+  const pfTempSub = sessionStorage.getItem("pfTempSub");
+
+  if (pfTempSub) return pfTempSub;
   else return null;
 }
 

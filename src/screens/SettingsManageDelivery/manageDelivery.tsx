@@ -10,11 +10,14 @@ import styles from "@/screens/DashboardTeams/dashboardGlobal.module.css";
 import countries from "@/assets/json/countryCodes.json";
 import states from "@/assets/json/nigeriaState.json";
 import CountryFlag from "react-country-flag";
+import useUser from "@/utils/useUser";
 
 const ManageDelivery = () => {
   const [selectedValue, setSelectedValue] = useState<{ [key: number]: string }>(
     {}
   );
+
+  const { isAdmin } = useUser();
 
   const daysOfTheWeek = [
     "Monday",
@@ -38,7 +41,7 @@ const ManageDelivery = () => {
     let options;
     for (let i = 0; i < 2; i++) {
       i === 0 ? (horizontalNum = 100) : (horizontalNum = -100);
-      
+
       i === 0
         ? (options = [
             ...states.map((arrayValue, index) => ({
@@ -134,7 +137,7 @@ const ManageDelivery = () => {
       </div>
       <div className="mt-8">
         <form>
-          <div className="mt-8 w-[380px] flex flex-col gap-y-2">
+          {isAdmin && <div className="mt-8 w-[380px] flex flex-col gap-y-2">
             <PFTextField
               defaultValue={"23, Obafemi Awolowo Street, Maitama,"}
               inputClasses="text-base text-textColor"
@@ -142,7 +145,7 @@ const ManageDelivery = () => {
             <div>
               <DoubleDropDown />
             </div>
-          </div>
+          </div>}
 
           <div className="grid grid-cols-2 mt-4">
             <div>

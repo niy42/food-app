@@ -12,6 +12,7 @@ import Facebook from "@/assets/svg/social-fb.svg";
 import Linkedin from "@/assets/svg/social-in.svg";
 import Instagram from "@/assets/svg/social-ig.svg";
 import Twitter from "@/assets/svg/social-tw.svg";
+import useUser from "@/utils/useUser";
 
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -48,10 +49,22 @@ function a11yProps(index: number) {
 
 const SettingLayout = () => {
   const [value, setValue] = useState(0);
+  const { isAdmin } = useUser();
 
   const handleChange = (event: any, newValue: any) => {
     setValue(newValue);
   };
+
+  const filterSettingsFields = (fields: any) => {
+    return fields.filter((field: any) => {
+      if (isAdmin) {
+        return field.value !== "Meal schedule";
+      } else {
+        return field.value !== "Manage subscriptions";
+      }
+    });
+  };
+  const filteredFields = filterSettingsFields(SETTINGS_FIELDS);
 
   return (
     <div className="h-[calc(100vh-156px)] flex flex-row gap-x-6">
@@ -85,7 +98,7 @@ const SettingLayout = () => {
                 },
               }}
             >
-              {SETTINGS_FIELDS.map((item, index) => (
+              {filteredFields.map((item: any, index: number) => (
                 <Tab
                   key={index}
                   icon={item.icon}
@@ -121,7 +134,7 @@ const SettingLayout = () => {
         </Typography>
       </div>
       <div className="w-full h-full">
-        {SETTINGS_FIELDS.map((item, index) => (
+        {filteredFields.map((item: any, index: number) => (
           <div
             key={index}
             id={`simple-tab2panel-${index}`}

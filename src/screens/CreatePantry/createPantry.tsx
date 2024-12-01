@@ -9,9 +9,8 @@ import Pantry from "@/assets/image/defaultPantry.jpg";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFDropdown } from "@/components/PFDropdown";
-import { AuthRoutes } from "@/routes/auth.routes";
 import { CashViewer } from "@/components/CashViewer";
-import { pantryCategories, pantryMeals } from "@/constants";
+import { pantryCategories } from "@/constants";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import useCreatePantry from "./hooks/useCreatePantry";
 import { options } from "./create-pantry.constant";
@@ -19,7 +18,6 @@ import Check from "@/assets/svg/check.svg";
 
 const CreatePantry = () => {
   const {
-    handleNavigation,
     selectedCategory,
     selectedPastries,
     onSelect,
@@ -31,6 +29,8 @@ const CreatePantry = () => {
     handleClickPastries,
     selectedPlan,
     backLink,
+    allPantry,
+    handleGoToReviewPantry
   } = useCreatePantry();
 
   return (
@@ -80,7 +80,7 @@ const CreatePantry = () => {
         ))}
       </div>
       <div className="w-full flex flex-wrap gap-3 overflow-y-auto h-[calc(100vh-370px)] hide-scrollbar">
-        {pantryMeals.map((item, index) => (
+        {allPantry.map((item: any, index: number) => (
           <div className="flex flex-col basis-[23%] flex-1" key={index}>
             <div
               className={`relative cursor-pointer ${
@@ -103,7 +103,7 @@ const CreatePantry = () => {
               {item.name}
             </Typography>
             <CashViewer
-              amount={item.amount}
+              amount={item.price}
               valueClassName="text-sm font-medium text-textColorGray500"
               symbolClassName="text-sm font-medium text-textColorGray500 !font-jost"
             />
@@ -120,7 +120,7 @@ const CreatePantry = () => {
         </Link>
         <button
           className=" !h-8 bg-orange py-[6px] px-3 rounded-full text-white font-semibold text-xs"
-          onClick={() => handleNavigation(AuthRoutes.reviewPantry)}
+          onClick={handleGoToReviewPantry}
         >
           Review pantry (
           {!!selectedPastries?.length ? selectedPastries?.length : "0"})

@@ -1,6 +1,105 @@
+"use client";
+
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
+import { setRole } from "@/utils/utils";
+import { usePush } from "@/utils/usePush";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { useState } from "react";
+import { deliverySettings } from "@/service/business.service";
 
 export const useDeliveryDetails = () => {
-  return {
+  const { handleNavigation } = usePush();
+  const [address, setAddress] = useState("");
+  const [state, setState] = useState("");
+  const [country, setCountry] = useState("");
+  const [days, setDays] = useState<string[]>([]);
+  const [period, setPeriod] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
-  }
-}
+  const stateOptions = [
+    {
+      name: "Abuja",
+      value: "Abuja",
+    },
+  ];
+
+  const countryOptions = [
+    {
+      name: "Nigeria",
+      value: "Nigeria",
+    },
+  ];
+
+  const stateTextFieldProps: PFTextFieldProps = {
+    placeholder: "State",
+    className: "h-8 text-sm",
+    inputClasses: "h-8 text-sm",
+  };
+
+  const countryTextFieldProps: PFTextFieldProps = {
+    placeholder: "Nigeria",
+    className: "h-8 text-sm",
+    inputClasses: "h-8 text-sm",
+  };
+
+  const goToDashboard = async () => {
+    setIsLoading(true);
+    try {
+      const reqData = {
+        address,
+        state,
+        country,
+        delivery_frequency: days,
+        delivery_window: period,
+      };
+      const { data } = await deliverySettings(reqData);
+      setRole("admin");
+      handleNavigation(DashboardRoutes.root);
+    } catch (error) {
+      console.log(error);
+    }
+    setIsLoading(false);
+  };
+
+  const onSelectState = (value: string, option: any) => {
+    console.log(value, option);
+    setState(option.value);
+  };
+
+  const onSelectCountry = (value: string, option: any) => {
+    console.log(value, option);
+    setCountry(option.value);
+  };
+
+  const handleDayChange = (e: any, data: string) => {
+    if (e.target.value) {
+      setDays([...days, data]);
+    } else {
+      setDays(days.filter((item) => item !== data));
+    }
+  };
+
+  const handlePeriodChange = (e: any, data: string) => {
+    if (e.target.value) {
+      setPeriod([...period, data]);
+    } else {
+      setPeriod(period.filter((item) => item !== data));
+    }
+  };
+
+  return {
+    onSelectState,
+    onSelectCountry,
+    stateOptions,
+    countryOptions,
+    stateTextFieldProps,
+    countryTextFieldProps,
+    goToDashboard,
+    setAddress,
+    handleDayChange,
+    handlePeriodChange,
+    isLoading,
+  };
+};

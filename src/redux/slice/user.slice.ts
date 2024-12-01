@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createSlice } from "@reduxjs/toolkit";
 
 export interface User {
@@ -34,9 +35,17 @@ export interface UserBusiness {
   updatedAt?: string;
 }
 
+export interface UserPantry {
+  id: number;
+  name?: string;
+  vendor?: any;
+  price?: number;
+}
+
 export interface UserStateProps {
   user: User;
   business?: UserBusiness;
+  pantry?: UserPantry[];
 }
 
 const initialState: UserStateProps = {
@@ -55,6 +64,14 @@ const initialState: UserStateProps = {
   business: {
     address: "",
   },
+  pantry: [
+    {
+      id: 0,
+      name: "",
+      vendor: "",
+      price: 0,
+    },
+  ],
 };
 
 const userSlice = createSlice({
@@ -67,8 +84,11 @@ const userSlice = createSlice({
     setUserBusiness(state, action) {
       state.business = action.payload;
     },
+    setUserPantry(state, action) {
+      state.pantry = action.payload;
+    },
   },
 });
 
-export const { setUserData, setUserBusiness } = userSlice.actions;
+export const { setUserData, setUserBusiness, setUserPantry } = userSlice.actions;
 export default userSlice.reducer;

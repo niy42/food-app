@@ -5,6 +5,8 @@ import {
   setUserData,
   UserBusiness,
   setUserBusiness,
+  UserPantry,
+  setUserPantry,
 } from "@/redux/slice/user.slice";
 import { getUserProfile } from "@/service/user.profile.service";
 import { useEffect } from "react";
@@ -27,7 +29,7 @@ export interface NewUserProps {
 
 const useUser = () => {
   const { user: userData } = useSelector((state: StateProps) => state);
-  const { user, business } = userData;
+  const { user, business, pantry } = userData;
   const reduxDispatch = useDispatch();
 
   const setReduxUser = (newUserData: NewUserProps) => {
@@ -46,6 +48,10 @@ const useUser = () => {
         ...newBusinessData,
       })
     );
+  };
+
+  const setReduxUserPantry = (newPantryData: UserPantry[]) => {
+    reduxDispatch(setUserPantry([...(pantry || []), ...newPantryData]));
   };
 
   const handleFetchUser = async () => {
@@ -71,6 +77,7 @@ const useUser = () => {
     setReduxUserBusiness,
     isAdmin,
     isEmployee,
+    setReduxUserPantry,
   };
 };
 

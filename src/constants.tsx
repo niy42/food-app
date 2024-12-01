@@ -5,12 +5,14 @@ import Help from "@/assets/svg/message-circle.svg";
 import Delivery from "@/assets/svg/package.svg";
 import Profile from "@/assets/svg/user.svg";
 import Pantry from "@/assets/svg/menu.svg";
+import Calendar from "@/assets/svg/calendar.svg";
 import Subscription from "@/assets/svg/checkout-grey.svg";
 import SettingsProfile from "./screens/SettingsProfile/settingsProfile";
 import ManageDelivery from "./screens/SettingsManageDelivery/manageDelivery";
 import SettingPantry from "./screens/SettingPantry/settingPantry";
 import SettingsNotification from "./screens/SettingsNotifications/settingsNotification";
 import SettingSubscription from "./screens/SettingSubscription/settingSubscription";
+import MealSchedule from "./screens/MealSchedule/mealSchedule";
 
 export const ITEMS_PER_PAGE = 10;
 
@@ -19,18 +21,19 @@ export const AUTH_LAYOUT_URLS = [AuthRoutes.createPantry];
 export const CENTERED_LAYOUT_URLS = [AuthRoutes.employeeInvite];
 
 export const DAYS_OF_WEEK = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
+  { name: "Monday", value: "MON" },
+  { name: "Tuesday", value: "TUE" },
+  { name: "Wednesday", value: "WED" },
+  { name: "Thursday", value: "THUR" },
+  { name: "Friday", value: "FRI" },
+  { name: "Saturday", value: "SAT" },
+  { name: "Sunday", value: "SUN" },
 ];
 
 export const TIME_PERIODS = [
-  "Breakfast (10am - 12pm)",
-  "Lunch (12pm - 4pm)",
-  "Dinner (4pm - 6pm)",
+  { name: "Breakfast (10am - 12pm)", value: "BREAKFAST" },
+  { name: "Lunch (12pm - 4pm)", value: "LUNCH" },
+  { name: "Dinner (4pm - 6pm)", value: "DINNER" },
 ];
 
 export const COUNTRY_CODES = [
@@ -260,6 +263,11 @@ export const SETTINGS_FIELDS = [
     value: "Pantry",
     icon: <Pantry />,
     component: <SettingPantry />,
+  },
+  {
+    value: "Meal schedule",
+    icon: <Calendar />,
+    component: <MealSchedule />,
   },
   {
     value: "Notifications",
