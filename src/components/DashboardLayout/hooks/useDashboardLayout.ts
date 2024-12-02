@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { removeUserSession } from "@/utils/utils";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { useSearchParams } from "next/navigation";
 
 export const useDashboardLayout = () => {
   const { resetUserReduxData } = useUser();
@@ -14,6 +15,11 @@ export const useDashboardLayout = () => {
   const { handleNavigation } = usePush();
   const pathname = usePathname();
   const [value, setValue] = useState<number | boolean>(0);
+
+  const searchParams = useSearchParams();
+  const section = atob(searchParams.get("section") || "");
+
+  console.log(section);
 
   const openSearch = () => {
     setIsSearchOpen(true);
@@ -32,7 +38,7 @@ export const useDashboardLayout = () => {
   };
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    if (!value) {
+    if (!value || section) {
       handleNavigation(DashboardRoutes.root);
     }
     setValue(newValue);
@@ -45,22 +51,25 @@ export const useDashboardLayout = () => {
 
   useEffect(() => {
     if (pathname.includes(DashboardRoutes.settings)) setValue(false);
-    //   if (pathname === DashboardRoutes.menu) {
-    //     setValue(0);
-    //   } else if (
-    //     pathname === DashboardRoutes.orders ||
-    //     pathname === DashboardRoutes.orderDetails
-    //   ) {
-    //     setValue(1);
-    //   } else if (
-    //     pathname === DashboardRoutes.teams ||
-    //     pathname === DashboardRoutes.teamMembers
-    // ) {
-    //     setValue(2);
-    //   } else if (pathname === DashboardRoutes.checkout) {
-    //     setValue(3);
-    //   } else setValue(false);
-  }, [pathname]);
+    if (section) {
+      switch (section) {
+        case "menu":
+          setValue(0);
+          break;
+        case "orders":
+          setValue(1);
+          break;
+        case "team":
+          setValue(2);
+          break;
+        case "checkout":
+          setValue(3);
+          break;
+        default:
+          break;
+      }
+    }
+  }, [pathname, section]);
 
   const logoutUser = async () => {
     await removeUserSession();

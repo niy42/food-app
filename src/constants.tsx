@@ -27,7 +27,6 @@ export const DAYS_OF_WEEK = [
   { name: "Thursday", value: "THUR" },
   { name: "Friday", value: "FRI" },
   { name: "Saturday", value: "SAT" },
-  { name: "Sunday", value: "SUN" },
 ];
 
 export const TIME_PERIODS = [

@@ -79,7 +79,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Menu{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            8
+            0
           </PFBadge>
         </Typography>
       ),
@@ -92,7 +92,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Orders{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            8
+            0
           </PFBadge>
         </Typography>
       ),
@@ -105,7 +105,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Teams{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            20
+            0
           </PFBadge>
         </Typography>
       ),
@@ -118,7 +118,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Checkout{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            10
+            0
           </PFBadge>
         </Typography>
       ),

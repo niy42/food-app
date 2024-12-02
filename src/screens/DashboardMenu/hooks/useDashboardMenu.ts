@@ -26,6 +26,8 @@ const useDashboardMenu = () => {
     );
   };
 
+    const navigateToTeam = appendQueryParams(DashboardRoutes.root, { section: btoa("team") })
+
   useEffect(() => {
     if (!teamMembers?.length) {
       handleFetchTeamMembers();
@@ -38,6 +40,7 @@ const useDashboardMenu = () => {
     isEmployee,
     pantry,
     navigateToPantrySettings,
+    navigateToTeam
   };
 };
 

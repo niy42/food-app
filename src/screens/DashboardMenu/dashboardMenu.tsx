@@ -14,7 +14,7 @@ import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
 
 const DashboardMenu = () => {
-  const { business, isAdmin, pantry, navigateToPantrySettings } =
+  const { business, isAdmin, pantry, navigateToPantrySettings, navigateToTeam } =
     useDashboardMenu();
   return (
     <div className="flex flex-row gap-x-6">
@@ -25,15 +25,18 @@ const DashboardMenu = () => {
               Team&apos;s favourites
             </Typography>
             <div className="h-full flex flex-col gap-y-[18px]">
-              <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
+              {/* <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
+              </div> */}
+              <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
+                <Typography className="text-sm text-center font-medium w-[70%]">No favorites to display.</Typography>
               </div>
               <div className="flex flex-col gap-y-3">
                 <div className="flex flex-row items-center justify-between">
                   <Typography className="text-xl !font-cormorant font-bold">
-                    {business?.name}
+                    {`${business?.name}'s Pantry`}
                   </Typography>
                   <button
                     className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"
@@ -61,14 +64,14 @@ const DashboardMenu = () => {
                 Team members (0)
               </Typography>
               <Link
-                href="#"
+                href={navigateToTeam}
                 className="font-semibold text-orange underline text-xs"
               >
                 View all
               </Link>
             </div>
             <div className="flex flex-col gap-y-4 h-[calc(100vh-196px)] overflow-y-auto bg-white rounded-2xl p-4 hide-scrollbar">
-              {Array(6)
+              {/* {Array(6)
                 .fill(null)
                 .map((_, index) => (
                   <PFMenuItem
@@ -93,7 +96,10 @@ const DashboardMenu = () => {
                       </div>
                     }
                   />
-                ))}
+                ))} */}
+              <div className="w-full h-full bg-white rounded-lg flex items-center justify-center">
+                <Typography className="text-sm text-center font-medium">Go to your business profile to Invite Team Members to get started.</Typography>
+              </div>
             </div>
           </div>
         </>

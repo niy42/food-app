@@ -23,6 +23,11 @@ export const useDeliveryDetails = () => {
       name: "Abuja",
       value: "Abuja",
     },
+
+        {
+      name: "Lagos",
+      value: "Lagos",
+    },
   ];
 
   const countryOptions = [

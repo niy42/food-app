@@ -29,7 +29,7 @@ const DeliveryDetails = () => {
   } = useDeliveryDetails();
 
   return (
-    <div className="flex flex-col gap-y-4 h-[calc(100vh-160px)] overflow-y-auto">
+    <div className="flex flex-col gap-y-4 h-[calc(100vh-160px)] overflow-y-auto hide-scrollbar">
       <div className="flex flex-col gap-y-2">
         <Typography className="text-2xl !font-cormorant font-bold">
           Delivery details
