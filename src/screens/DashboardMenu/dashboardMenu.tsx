@@ -14,7 +14,8 @@ import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
 
 const DashboardMenu = () => {
-  const { business, isAdmin } = useDashboardMenu();
+  const { business, isAdmin, pantry, navigateToPantrySettings } =
+    useDashboardMenu();
   return (
     <div className="flex flex-row gap-x-6">
       {isAdmin ? (
@@ -34,14 +35,22 @@ const DashboardMenu = () => {
                   <Typography className="text-xl !font-cormorant font-bold">
                     {business?.name}
                   </Typography>
-                  <button className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs">
+                  <button
+                    className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"
+                    onClick={navigateToPantrySettings}
+                  >
                     <AddIcon className="text-xs" /> Add to menu
                   </button>
                 </div>
                 <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
-                  <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                  <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                  <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
+                  {!!pantry?.length &&
+                    pantry.map((item, index) => (
+                      <PFMealDetailsCard
+                        containerClassName="flex-1 h-[300px]"
+                        meal={item}
+                        key={index}
+                      />
+                    ))}
                 </div>
               </div>
             </div>

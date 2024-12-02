@@ -56,7 +56,7 @@ export const removeTempPantry = (data: any) => {
 
 export function getTempPantry() {
   const pfTempPantry = JSON.parse(
-    sessionStorage.getItem("pfTempPantry") || "{}"
+    sessionStorage.getItem("pfTempPantry") || "[]"
   );
 
   if (pfTempPantry) return pfTempPantry;
@@ -68,7 +68,7 @@ export const setTempSub = (data: any) => {
   sessionStorage.setItem("pfTempSub", data);
 };
 
-export const removeTempSub = (data: any) => {
+export const removeTempSub = () => {
   sessionStorage.removeItem("pfTempSub");
 };
 
@@ -93,8 +93,8 @@ export const setUser = (user: any) => {
 export const removeUserSession = () => {
   sessionStorage.removeItem("pfToken");
   sessionStorage.removeItem("pfUser");
-  sessionStorage.removeItem("pfRole");
-  sessionStorage.removeItem("pfUser");
+  sessionStorage.removeItem("pfTempPantry");
+  sessionStorage.removeItem("pfTempSub");
 };
 
 export const setDontShowIntro = (data: any) => {

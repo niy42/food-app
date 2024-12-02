@@ -27,7 +27,7 @@ const SettingPantry = () => {
     openModal,
     closeModal,
   } = useSettingPantry();
-  const { isAdmin } = useUser();
+  const { isAdmin, pantry } = useUser();
 
   return (
     <>
@@ -40,9 +40,8 @@ const SettingPantry = () => {
             <PFButton>Save {isAdmin && "changes"}</PFButton>
           </div>
           <div className="flex px-5 flex-wrap gap-3 overflow-y-auto h-[calc(100vh-265px)] hide-scrollbar">
-            {Array(6)
-              .fill(null)
-              .map((_, index) => (
+            {!!pantry?.length &&
+              pantry.map((item, index) => (
                 <div
                   className={`flex flex-col gap-y-2 ${
                     isAdmin ? "basis-[30%]" : "basis-[48%]"
@@ -64,10 +63,10 @@ const SettingPantry = () => {
                   </div>
                   <div className="flex flex-col gap-y-1">
                     <Typography className="text-sm font-medium">
-                      Minced Irish Potatoe with gizzard
+                      {item.name}
                     </Typography>
                     <CashViewer
-                      amount={4000}
+                      amount={item.price}
                       symbolClassName="text-textColorGray500 text-xs font-medium"
                       valueClassName="text-textColorGray500 text-xs font-medium"
                     />

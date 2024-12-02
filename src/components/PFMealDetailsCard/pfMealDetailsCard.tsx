@@ -16,13 +16,21 @@ import { PFTextField } from "../PFTextField/pfTextField";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
+  meal?: any;
 }
 
 export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   containerClassName,
+  meal
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedMeal, setSelectedMeal] = useState<any>(null);
   const [value, setValue] = useState(1);
+
+  const openModal = (item: any) => {
+    setSelectedMeal(item);
+    setIsOpen(true);
+  }
   return (
     <>
       <Card
@@ -32,7 +40,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         <CardContent className="absolute h-full w-full p-3">
           <Box className="flex justify-end w-full">
             <CashViewer
-              amount={4000}
+              amount={meal?.price}
               className="bg-white text-textColor text-xs py-1 px-2 rounded-full"
               valueClassName="font-semibold"
               symbolClassName="font-semibold"
@@ -42,7 +50,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             <Box className="flex flex-row gap-x-3 items-center">
               <Box className="flex flex-col gap-y-[5px]">
                 <Typography className="font-semibold text-xs">
-                  Minced Irish Potatoes with gizzard
+                  {meal?.name}
                 </Typography>
                 <Typography className="text-xs text-otpBorder">
                   Mon - Wed
@@ -51,7 +59,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
               <CardActionArea
                 className="basis-[15%] mr-3 rounded-full"
-                onClick={() => setIsOpen(true)}
+                onClick={() => openModal(meal)}
               >
                 <Box className="bg-orange rounded-full h-9 w-9 flex items-center justify-center">
                   <AddIcon className="" />
@@ -94,10 +102,10 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               />
               <div className="flex flex-col gap-y-1">
                 <Typography className="!font-cormorant font-semibold">
-                  Minced Irish Potatowith glizzard
+                  {selectedMeal?.name}
                 </Typography>
                 <CashViewer
-                  amount={5000}
+                  amount={selectedMeal?.price}
                   valueClassName="text-textColorGray500 text-xs"
                   symbolClassName="text-textColorGray500 text-xs"
                 />

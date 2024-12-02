@@ -62,11 +62,13 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
     setDummyDataItems([...dummyDataItems, newItem]);
   };
 
+  console.log(dummyDataItems);
+
   const deleteItem = (id: number) => {
     setDummyDataItems(dummyDataItems.filter((item) => item.id !== id));
     setSelectedValues((prevState) => {
-      const { [id]: _, ...rest } = prevState; 
-      return rest; 
+      const { [id]: _, ...rest } = prevState;
+      return rest;
     });
   };
 
@@ -87,9 +89,8 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   const ModalItems = () => {
     return (
       <>
-        {dummyDataItems.map((item) => (
+        {dummyDataItems.map((item, index) => (
           <Box key={item.id} className="flex items-center mb-2">
-            {/* note this bug i will fix it later (value does not store when another input is added.) */}
             <PFTextField
               inputClasses=" !rounded-r-none"
               ref={(el) => {
@@ -97,26 +98,23 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                   inputRefs.current[item.id] = el;
                 }
               }}
-              // defaultValue={inputOnchangeValues[item.id]}
               value={inputRefs.current[item.id]?.value}
               onChange={(e) => {
                 const value = e.target.value;
-                if (inputRefs.current[item.id]) {
-                  inputRefs.current[item.id]!.value = value;
-                }
-                // const newItem  = {
-                //   id: item.id,
-                //   value: value,
-                // };
-                //   setInputOnchangeValues((prev) => ({ ...prev, [item.id]: value }));
-
-                // console.log(value)
+                setDummyDataItems([
+                  ...dummyDataItems,
+                  {
+                    ...dummyDataItems[index],
+                    name: value
+                  }
+                ]);
               }}
             />
-            {/* note this bug i will fix it later */}
             <PFDropdown
               isForm
               value={selectedValues[item.id]}
+              searchContainerClassName="!px-3"
+              itemTextClassName="text-xs font-medium"
               textFieldProps={{
                 inputClasses: "!rounded-l-none",
                 id: String(item.id),
@@ -132,6 +130,13 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                   ...prevState,
                   [item.id]: selectedValue,
                 }));
+               setDummyDataItems([
+                 ...dummyDataItems,
+                 {
+                   ...dummyDataItems[index],
+                   name: selectedValue,
+                 },
+               ]);
               }}
               options={[
                 ...selectedDefaultValueArray.map((arrayValue) => ({
@@ -140,7 +145,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                   component: (
                     <button
                       key={item.id}
-                      className="text-start text-textColorGray900"
+                      className="text-start text-textColorGray900 h-7"
                     >
                       {arrayValue}
                     </button>

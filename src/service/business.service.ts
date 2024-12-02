@@ -30,3 +30,7 @@ export const deliverySettings = (data: DeliverySettingsProps) => {
 export const createBusinessPantry = (data: NewPantryProps) => {
   return request(url.pantry, data, apiMethod.POST);
 };
+
+export const getBusinessPantry = () => {
+  return request(url.pantry, {}, apiMethod.GET);
+};

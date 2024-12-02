@@ -30,8 +30,6 @@ import DashboardTeams from "@/screens/DashboardTeams/dashboardTeams";
 import OrderPage from "@/screens/OrderPage/orderPage";
 import CheckOutPage from "@/screens/CheckOutPage/checkOutPage";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
-import { usePush } from "@/utils/usePush";
-import { AuthRoutes } from "@/routes/auth.routes";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -55,9 +53,9 @@ const Layout = ({ children }: { children?: ReactNode }) => {
     gotoSettings,
     isSearchOpen,
     closeSearch,
+    logoutUser,
   } = useDashboardLayout();
   const { isAdmin } = useUser();
-  const { handleNavigation } = usePush();
 
   function CustomTabPanel(props: TabPanelProps) {
     const { children, value, index, ...other } = props;
@@ -135,7 +133,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
 
   const onSelect = (value: any) => {
     if (value === "logout") {
-      handleNavigation(AuthRoutes.login);
+      logoutUser();
     }
   };
 
@@ -202,7 +200,10 @@ const Layout = ({ children }: { children?: ReactNode }) => {
               <SettingsOutlinedIcon />
             </button>
             {isAdmin ? (
-              <button className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center">
+              <button
+                className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center"
+                onClick={logoutUser}
+              >
                 <LogoutIcon className="w-4 h-4" />
               </button>
             ) : (

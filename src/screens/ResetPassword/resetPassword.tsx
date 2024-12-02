@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { PFButton } from "@/components/PFButton";
@@ -7,9 +9,32 @@ import { usePush } from "@/utils/usePush";
 import { Typography } from "@mui/material";
 import Link from "next/link";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
+import { useToast } from "@/utils/useToast";
+import { initiatePasswordReset } from "@/service/admin.auth.service";
+import { useState } from "react";
+import { appendQueryParams } from "@/utils/utils";
 
 const ResetPassword = () => {
   const { handleNavigation } = usePush();
+  const { successToast, errorToast } = useToast();
+
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const onSubmit = async () => {
+    setLoading(true);
+    try {
+      const { data } = await initiatePasswordReset(email);
+      successToast("OTP sent to your email");
+      handleNavigation(
+        appendQueryParams(AuthRoutes.verifyPasswordEmail, { email })
+      );
+    } catch (error: any) {
+      console.log(error);
+      errorToast(error.message);
+    }
+    setLoading(false);
+  };
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex flex-col gap-y-3">
@@ -22,10 +47,14 @@ const ResetPassword = () => {
         </Typography>
       </div>
       <div className="flex flex-col gap-y-8 mt-6">
-        <PFTextField placeholder="Company email address" />
+        <PFTextField
+          placeholder="Company email address"
+          onChange={(e: any) => setEmail(e.target.value)}
+        />
         <PFButton
           className="w-full font-semibold"
-          onClick={() => handleNavigation(AuthRoutes.verifyPasswordEmail)}
+          onClick={onSubmit}
+          loading={loading}
         >
           Proceed
         </PFButton>

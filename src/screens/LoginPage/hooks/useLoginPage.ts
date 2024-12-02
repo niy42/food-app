@@ -12,7 +12,7 @@ import {
 } from "../login.constant";
 import { usePush } from "@/utils/usePush";
 import { login } from "@/service/admin.auth.service";
-import { setToken, setUser, setUserSession } from "@/utils/utils";
+import { setRole, setToken, setUser, setUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useToast } from "@/utils/useToast";
 
@@ -47,6 +47,7 @@ const useLoginPage = () => {
         isEmailVerified,
         orderPausedTill,
         token,
+        ownedBusiness,
       } = response;
 
       const userData = {
@@ -62,6 +63,12 @@ const useLoginPage = () => {
         orderPausedTill,
       };
 
+      if (ownedBusiness){
+        setRole("admin");
+      } else {
+        setRole("employee");
+
+      }
       await setToken(token);
       await setUserSession(token, userData);
       await setUser(userData);

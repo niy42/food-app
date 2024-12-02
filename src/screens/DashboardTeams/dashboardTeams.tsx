@@ -34,10 +34,7 @@ const DashboardTeams: React.FC = () => {
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLSpanElement | null>(null);
 
-  const toggleMainModal = (
-    event: MouseEvent<HTMLSpanElement>,
-    id: string
-  ) => {
+  const toggleMainModal = (event: MouseEvent<HTMLSpanElement>, id: string) => {
     setActiveModalId(activeModalId === id ? null : id);
     setAnchorEl(event.currentTarget);
   };
@@ -234,7 +231,6 @@ const DashboardTeams: React.FC = () => {
                     options={item.filterOptions}
                     dialogWidth={180}
                     itemClassName={`${styles.removePadding}`}
-                    
                   />
                 </>
               ) : (
@@ -264,7 +260,7 @@ const DashboardTeams: React.FC = () => {
         </Box>
       </Box>
       <Box>
-        <PFCustomTable/>
+        <PFCustomTable />
       </Box>
     </Box>
   );

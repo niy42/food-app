@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { usePathname } from "next/navigation";
 import { removeUserSession } from "@/utils/utils";
+import useUser from "@/utils/useUser";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 export const useDashboardLayout = () => {
+  const { resetUserReduxData } = useUser();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { handleNavigation } = usePush();
   const pathname = usePathname();
@@ -40,26 +43,29 @@ export const useDashboardLayout = () => {
     handleNavigation(DashboardRoutes.settings);
   };
 
-  // useEffect(() => {
-  //   if (pathname === DashboardRoutes.menu) {
-  //     setValue(0);
-  //   } else if (
-  //     pathname === DashboardRoutes.orders ||
-  //     pathname === DashboardRoutes.orderDetails
-  //   ) {
-  //     setValue(1);
-  //   } else if (
-  //     pathname === DashboardRoutes.teams ||
-  //     pathname === DashboardRoutes.teamMembers
-  // ) {
-  //     setValue(2);
-  //   } else if (pathname === DashboardRoutes.checkout) {
-  //     setValue(3);
-  //   } else setValue(false);
-  // }, [pathname]);
+  useEffect(() => {
+    if (pathname.includes(DashboardRoutes.settings)) setValue(false);
+    //   if (pathname === DashboardRoutes.menu) {
+    //     setValue(0);
+    //   } else if (
+    //     pathname === DashboardRoutes.orders ||
+    //     pathname === DashboardRoutes.orderDetails
+    //   ) {
+    //     setValue(1);
+    //   } else if (
+    //     pathname === DashboardRoutes.teams ||
+    //     pathname === DashboardRoutes.teamMembers
+    // ) {
+    //     setValue(2);
+    //   } else if (pathname === DashboardRoutes.checkout) {
+    //     setValue(3);
+    //   } else setValue(false);
+  }, [pathname]);
 
-  const logoutUser = () => {
-    removeUserSession();
+  const logoutUser = async () => {
+    await removeUserSession();
+    await resetUserReduxData();
+    handleNavigation(AuthRoutes.login);
   };
 
   return {
@@ -72,5 +78,6 @@ export const useDashboardLayout = () => {
     toggleSearch,
     pathname,
     gotoSettings,
+    logoutUser,
   };
 };

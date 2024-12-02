@@ -47,7 +47,7 @@ export const verifyEmail = (data: {otp: string}) => {
 };
 
 export const initiatePasswordReset = (email: string) => {
-  return request(url.initiatePasswordReset, email, apiMethod.POST);
+  return request(url.initiatePasswordReset, {email}, apiMethod.POST);
 };
 
 export const verifyPasswordReset = (data: VerifyPasswordProps) => {

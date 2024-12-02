@@ -45,7 +45,7 @@ export interface UserPantry {
 export interface UserStateProps {
   user: User;
   business?: UserBusiness;
-  pantry?: UserPantry[];
+  pantry?: UserPantry[] | null;
 }
 
 const initialState: UserStateProps = {
@@ -64,14 +64,7 @@ const initialState: UserStateProps = {
   business: {
     address: "",
   },
-  pantry: [
-    {
-      id: 0,
-      name: "",
-      vendor: "",
-      price: 0,
-    },
-  ],
+  pantry: null,
 };
 
 const userSlice = createSlice({
@@ -87,8 +80,27 @@ const userSlice = createSlice({
     setUserPantry(state, action) {
       state.pantry = action.payload;
     },
+    resetUserData(state) {
+      state.user = {
+        first_name: "",
+        last_name: "",
+        phone_no: "",
+        email: "",
+        address: "",
+        allowEmailNotification: false,
+        allowPushNotification: false,
+        isActive: false,
+        isEmailVerified: false,
+        orderPausedTill: false,
+      };
+      state.business = {
+        address: "",
+      };
+      state.pantry = null;
+    },
   },
 });
 
-export const { setUserData, setUserBusiness, setUserPantry } = userSlice.actions;
+export const { setUserData, setUserBusiness, setUserPantry, resetUserData } =
+  userSlice.actions;
 export default userSlice.reducer;

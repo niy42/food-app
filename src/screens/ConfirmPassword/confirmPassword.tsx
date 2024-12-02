@@ -1,16 +1,47 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Typography } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
+import { useSearchParams } from "next/navigation";
+import { finalizePasswordReset } from "@/service/admin.auth.service";
+import { useToast } from "@/utils/useToast";
 
 const ConfirmPassword = () => {
   const { handleNavigation } = usePush();
+    const { successToast, errorToast } = useToast();
+
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const searchParams = useSearchParams();
+  const email = atob(searchParams.get("email") || "");
+  const code = atob(searchParams.get("code") || "");
+
+  const resetPassword = async () => {
+    setIsLoading(true);
+    try {
+      const reqData = {
+        email,
+        otp: code,
+        password,
+        confirmPassword,
+      };
+      await finalizePasswordReset(reqData);
+      successToast("Password Reset!");
+      handleNavigation(AuthRoutes.login);
+    } catch (error: any) {
+      console.log(error);
+      errorToast(error.message);
+    }
+    setIsLoading(false);
+  };
 
   return (
     <div className="flex flex-col gap-y-3">
@@ -24,12 +55,23 @@ const ConfirmPassword = () => {
       </div>
       <div className="flex flex-col gap-y-8 mt-6">
         <div className="flex flex-col gap-y-4">
-          <PFTextField placeholder="Enter new password" type="password" />
-          <PFTextField placeholder="Confirm password" type="password" />
+          <PFTextField
+            placeholder="Enter new password"
+            type="password"
+            value={password}
+            onChange={(e: any) => setPassword(e.target.value)}
+          />
+          <PFTextField
+            placeholder="Confirm password"
+            type="password"
+            value={confirmPassword}
+            onChange={(e: any) => setConfirmPassword(e.target.value)}
+          />
         </div>
         <PFButton
           className="w-full font-semibold"
-          onClick={() => handleNavigation(AuthRoutes.login)}
+          loading={isLoading}
+          onClick={resetPassword}
         >
           Proceed
         </PFButton>

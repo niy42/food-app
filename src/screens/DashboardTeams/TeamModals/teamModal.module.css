@@ -1,4 +1,6 @@
 .noScrollBar{
+    padding-left: 20px !important;
+    padding-right: 20px !important;
     scrollbar-width: none;
     -moz-scrollbar-width: none;
     -webkit-scrollbar-width: none;

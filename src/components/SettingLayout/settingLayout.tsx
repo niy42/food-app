@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -13,6 +13,7 @@ import Linkedin from "@/assets/svg/social-in.svg";
 import Instagram from "@/assets/svg/social-ig.svg";
 import Twitter from "@/assets/svg/social-tw.svg";
 import useUser from "@/utils/useUser";
+import { useSearchParams } from "next/navigation";
 
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -50,10 +51,36 @@ function a11yProps(index: number) {
 const SettingLayout = () => {
   const [value, setValue] = useState(0);
   const { isAdmin } = useUser();
+  const searchParams = useSearchParams();
+  const tab = atob(searchParams.get("tab") || "");
 
   const handleChange = (event: any, newValue: any) => {
     setValue(newValue);
   };
+
+  useEffect(() => {
+    if (tab) {
+      switch (tab) {
+        case "profile":
+          setValue(0);
+          break;
+        case "pantry":
+          setValue(1);
+          break;
+        case "notifications":
+          setValue(2);
+          break;
+        case "subscriptions":
+          setValue(3);
+          break;
+        case "delivery":
+          setValue(4);
+          break;
+        default:
+          break;
+      }
+    }
+  }, []);
 
   const filterSettingsFields = (fields: any) => {
     return fields.filter((field: any) => {

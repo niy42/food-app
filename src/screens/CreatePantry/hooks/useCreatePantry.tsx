@@ -63,7 +63,7 @@ const useCreatePantry = () => {
   };
 
   const isIdPresent = (id: number) => {
-    return selectedPastries.some((item: any) => item.id === id);
+return (selectedPastries || []).some((item: any) => item.id === id);
   };
 
   const handleClickPastries = (type: {
@@ -80,6 +80,7 @@ const useCreatePantry = () => {
         selectedPastries.filter((pastry: any) => pastry.id !== type.id)
       );
     } else {
+      console.log([...selectedPastries, type]);
       setSelectedPastries([...selectedPastries, type]);
     }
   };
