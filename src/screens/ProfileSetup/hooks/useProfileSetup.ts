@@ -66,7 +66,7 @@ const useProfileSetup = () => {
       const file = event.target.files[0];
       if (file) {
         formData.append("photo", file);
-        formData.append("target", "BUSINESS");
+        formData.append("target", role && role === "1" ? "USER" : "BUSINESS");
         const { data } = await uploadPhoto(formData);
         setBizLogo(data.imageUrl);
         setReduxUser({ imageUrl: data.imageUrl });

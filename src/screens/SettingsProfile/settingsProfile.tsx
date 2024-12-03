@@ -23,7 +23,7 @@ const SettingsProfile = () => {
     onSubmit,
     isLoading,
   } = useSettingsProfile();
-  const { isAdmin } = useUser();
+  const { isAdmin, user } = useUser();
 
   const { handleSubmit, control } = formInstance;
 
@@ -53,7 +53,9 @@ const SettingsProfile = () => {
             )}
             <div className="flex flex-col gap-y-3 mt-[9px]">
               <Typography className="font-semibold text-textColorGray900">
-                {business?.name}
+                {isAdmin
+                  ? business?.name
+                  : `${user?.first_name} ${user?.last_name}`}
               </Typography>
               <div className="flex flex-row gap-x-3">
                 <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">

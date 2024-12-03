@@ -15,6 +15,7 @@ import DeleteIcon from "@/assets/svg/trash-2.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
 import useUser from "@/utils/useUser";
+import EmptyState from "@/assets/svg/myPantry-empty.svg";
 
 const SettingPantry = () => {
   const {
@@ -29,7 +30,7 @@ const SettingPantry = () => {
     closeModal,
   } = useSettingPantry();
   const { isAdmin, pantry } = useUser();
-  console.log(pantry)
+  console.log(pantry);
 
   return (
     <>
@@ -42,7 +43,7 @@ const SettingPantry = () => {
             <PFButton>Save {isAdmin && "changes"}</PFButton>
           </div>
           <div className="flex px-5 flex-wrap gap-3 overflow-y-auto h-[calc(100vh-265px)] hide-scrollbar">
-            {!!pantry?.length &&
+            {isAdmin && !!pantry?.length ? (
               pantry.map((item, index) => (
                 <div
                   className={`flex flex-col gap-y-2 ${
@@ -74,7 +75,18 @@ const SettingPantry = () => {
                     />
                   </div>
                 </div>
-              ))}
+              ))
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center bg-white">
+                <EmptyState className="w-[150px] h-[150px]"/>
+                <Typography className="text-lg !font-cormorant font-bold items-center">
+                  No meals in your pantry
+                </Typography>
+                <Typography className="text-xs font-medium items-center">
+                  Create your pantry by selecting meals.
+                </Typography>
+              </div>
+            )}
           </div>
         </div>
         <div className="flex flex-col gap-y-2 basis-[35%] bg-white rounded-2xl py-4 px-3">
@@ -136,11 +148,11 @@ const SettingPantry = () => {
                     centerClassName="flex-1"
                   />
                 ))} */}
-                <div className="h-full w-full flex items-center justify-center">
-                  <Typography className="text-xs text-textColorGray500 font-medium">
-                    You have no Pantry Meals under this category yet.
-                  </Typography>
-                </div>
+              <div className="h-full w-full flex items-center justify-center">
+                <Typography className="text-xs text-textColorGray500 font-medium">
+                  You have no Pantry Meals under this category yet.
+                </Typography>
+              </div>
             </div>
           </RadioGroup>
         </div>

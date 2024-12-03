@@ -100,7 +100,7 @@ const CheckOutPage = () => {
                     Order date
                   </Typography>
                   <Typography className="font-medium text-xs">
-                    Mon, 24th June, 2025
+                    --
                   </Typography>
                 </div>
                 <div>
@@ -108,7 +108,7 @@ const CheckOutPage = () => {
                     Delivery days
                   </Typography>
                   <Typography className="font-medium text-xs">
-                    Mon, Wed, Fri
+                    --
                   </Typography>
                 </div>
                 <div>
@@ -116,7 +116,7 @@ const CheckOutPage = () => {
                     Delivery window
                   </Typography>
                   <Typography className="font-medium text-xs">
-                    Lunch (12pm - 4pm)
+                    --
                   </Typography>
                 </div>
               </div>
@@ -126,7 +126,7 @@ const CheckOutPage = () => {
                     Total amount
                   </Typography>
                   <CashViewer
-                    amount={4000}
+                    amount={0}
                     valueClassName="font-medium text-xs text-textColor"
                     symbolClassName="font-medium text-xs text-textColor"
                   />
@@ -136,7 +136,7 @@ const CheckOutPage = () => {
                     Management&apos;s payment
                   </Typography>
                   <CashViewer
-                    amount={4000}
+                    amount={0}
                     valueClassName="font-medium text-xs text-textColor"
                     symbolClassName="font-medium text-xs text-textColor"
                   />
@@ -146,7 +146,7 @@ const CheckOutPage = () => {
                     Balance due
                   </Typography>
                   <CashViewer
-                    amount={2000}
+                    amount={0}
                     valueClassName="font-medium text-textColor"
                     symbolClassName="font-medium text-textColor"
                   />

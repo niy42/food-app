@@ -9,6 +9,7 @@ const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, pantry } = useUser();
   const [teamMembers, setTeamMembers] = useState([]);
+  const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
 
   const handleFetchTeamMembers = async () => {
     try {
@@ -26,10 +27,20 @@ const useDashboardMenu = () => {
     );
   };
 
-    const navigateToTeam = appendQueryParams(DashboardRoutes.root, { section: btoa("team") })
+  const openPantryModal = () => {
+    setIsPantryModalOpen(true);
+  };
+
+    const closePantryModal = () => {
+      setIsPantryModalOpen(false);
+    };
+
+  const navigateToTeam = appendQueryParams(DashboardRoutes.root, {
+    section: btoa("team"),
+  });
 
   useEffect(() => {
-    if (!teamMembers?.length) {
+    if (isAdmin && !teamMembers?.length) {
       handleFetchTeamMembers();
     }
   }, []);
@@ -40,7 +51,10 @@ const useDashboardMenu = () => {
     isEmployee,
     pantry,
     navigateToPantrySettings,
-    navigateToTeam
+    navigateToTeam,
+    openPantryModal,
+    closePantryModal,
+    isPantryModalOpen,
   };
 };
 

@@ -13,10 +13,12 @@ import {
 import { useFormValidator } from "@/utils/useFormValidator";
 import { updateBusinessProfile } from "@/service/business.service";
 import { useToast } from "@/utils/useToast";
+import { updateUserProfile } from "@/service/user.profile.service";
 
 const useSettingsProfile = () => {
   const { successToast, errorToast } = useToast();
-  const { business, user, setReduxUserBusiness } = useUser();
+  const { business, user, setReduxUserBusiness, isAdmin, setReduxUser } =
+    useUser();
   const [bizLogo, setBizLogo] = useState(business?.logoUrl);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<CountryProps>({
@@ -74,9 +76,18 @@ const useSettingsProfile = () => {
         logo_url,
         address,
       };
-      const { data } = await updateBusinessProfile(reqData);
-      await setReduxUserBusiness(data);
-      successToast("Business Profile Update Successful!");
+      if (isAdmin) {
+        const { data } = await updateBusinessProfile(reqData);
+        await setReduxUserBusiness(data);
+      } else {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const { business_name, ...rest } = reqData;
+        const { data } = await updateUserProfile(rest);
+        await setReduxUser(data);
+      }
+      successToast(
+        `${isAdmin ? "Business" : "User"} Profile Update Successful!`
+      );
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);

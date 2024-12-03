@@ -34,17 +34,14 @@ const useLoginPage = () => {
     try {
       const { data: response } = await login({ email, password });
 
-      const {
-        ownedBusiness,
-        token,
-        ...rest
-      } = response;
+      const { ownedBusiness, token, ...rest } = response;
 
-      if (ownedBusiness){
+      console.log(!!ownedBusiness.name);
+
+      if (!!ownedBusiness.name) {
         setRole("admin");
       } else {
         setRole("employee");
-
       }
       await setToken(token);
       await setUserSession(token, rest);

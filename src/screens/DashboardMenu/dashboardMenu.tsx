@@ -9,15 +9,25 @@ import React from "react";
 import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
 import ArrowRight from "@/assets/svg/arrow-right.svg";
+import CancelIcon from "@/assets/svg/cancel-light.svg";
 // import Image from "next/image";
 import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
+import { PFModal } from "@/components/PFModal";
 
 const DashboardMenu = () => {
-  const { business, isAdmin, pantry, navigateToPantrySettings, navigateToTeam } =
-    useDashboardMenu();
+  const {
+    business,
+    isAdmin,
+    pantry,
+    navigateToPantrySettings,
+    navigateToTeam,
+    openPantryModal,
+    closePantryModal,
+    isPantryModalOpen,
+  } = useDashboardMenu();
   return (
-    <div className="flex flex-row gap-x-6">
+    <div className="flex flex-row gap-x-6 h-full">
       {isAdmin ? (
         <>
           <div className="basis-[70%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] overflow-y-auto hide-scrollbar">
@@ -31,7 +41,9 @@ const DashboardMenu = () => {
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
               </div> */}
               <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
-                <Typography className="text-sm text-center font-medium w-[70%]">No favorites to display.</Typography>
+                <Typography className="text-sm text-center font-medium w-[70%]">
+                  No favorites to display.
+                </Typography>
               </div>
               <div className="flex flex-col gap-y-3">
                 <div className="flex flex-row items-center justify-between">
@@ -58,7 +70,7 @@ const DashboardMenu = () => {
               </div>
             </div>
           </div>
-          <div className="basis-[30%] flex flex-col justify-start gap-y-4 h-full">
+          <div className="basis-[30%] flex flex-col justify-start gap-y-4">
             <div className="flex flex-row items-center justify-between">
               <Typography className="text-xl !font-cormorant font-bold">
                 Team members (0)
@@ -98,20 +110,26 @@ const DashboardMenu = () => {
                   />
                 ))} */}
               <div className="w-full h-full bg-white rounded-lg flex items-center justify-center">
-                <Typography className="text-sm text-center font-medium">Go to your business profile to Invite Team Members to get started.</Typography>
+                <Typography className="text-sm text-center font-medium">
+                  Go to your business profile to Invite Team Members to get
+                  started.
+                </Typography>
               </div>
             </div>
           </div>
         </>
       ) : (
         <>
-          <div className="flex flex-col gap-y-3 w-full">
+          <div className="flex flex-col gap-y-3 w-full h-[calc(100vh-160px)]">
             <div className="flex flex-col gap-y-3 w-full">
               <Typography className="!font-cormorant font-bold">
                 To-dos 🌿
               </Typography>
               <div className="flex flex-row gap-x-3">
-                <button className="flex-1 flex flex-row items-start justify-between bg-white rounded-2xl p-3">
+                <button
+                  className="flex-1 flex flex-row items-start justify-between bg-white rounded-2xl p-3"
+                  onClick={navigateToPantrySettings}
+                >
                   <div className="flex flex-row gap-x-2 items-center justify-start">
                     <span className="p-3 rounded-full bg-bgColor">
                       <Cutlery />
@@ -130,7 +148,10 @@ const DashboardMenu = () => {
                     <ArrowRight className="text-xs font-medium text-orange" />
                   </Typography>
                 </button>
-                <button className="flex-1 flex flex-row items-start justify-between bg-white rounded-2xl p-3">
+                <button
+                  className="flex-1 flex flex-row items-start justify-between bg-white rounded-2xl p-3"
+                  onClick={openPantryModal}
+                >
                   <div className="flex flex-row gap-x-2 items-center justify-start">
                     <span className="p-3 rounded-full bg-bgColor">
                       <Calendar />
@@ -146,29 +167,72 @@ const DashboardMenu = () => {
                     </div>
                   </div>
                   <Typography className="flex flex-row items-center justify-center text-xs font-medium text-orange gap-x-1">
-                    Schedule schedule{" "}
+                    Setup schedule{" "}
                     <ArrowRight className="text-xs font-medium text-orange" />
                   </Typography>
                 </button>
               </div>
             </div>
-            <div className="flex flex-col gap-y-3 w-full">
+            <div className="flex flex-col gap-y-3 w-full h-full">
               <div className="flex flex-row items-center justify-between">
                 <Typography className="text-xl !font-cormorant font-bold">
                   My pantry
                 </Typography>
-                <button className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs">
+                <button
+                  className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"
+                  onClick={navigateToPantrySettings}
+                >
                   <AddIcon className="text-xs" /> Add to menu
                 </button>
               </div>
-              <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto hide-scrollbar">
+              {/* <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto hide-scrollbar">
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
+              </div> */}
+              <div className="flex-1 w-full h-full bg-white flex items-center justify-center text-center">
+                <Typography className="text-xs text-textColorGRay500">
+                  You have no pantry yet.
+                </Typography>
               </div>
             </div>
           </div>
+          <PFModal
+            isOpen={isPantryModalOpen}
+            onClose={closePantryModal}
+            className="rounded-lg max-w-[480px]"
+          >
+            <div className="flex flex-col gap-y-6">
+              <div>
+                <div className="flex flex-row items-center justify-between flex-nowrap">
+                  <Typography className="w-[90%] font-bold !font-cormorant">
+                    Meal schedule failed
+                  </Typography>
+                  <CancelIcon className="cursor-pointer" onClick={closePantryModal} />
+                </div>
+                <Typography className="w-[90%] text-xs text-textColorGray500">
+                  You can&apos;t schedule meals when there is no meal selected
+                  in your pantry. Create your pantry from the menu list of
+                  FlipCoin&apos;s pantry.
+                </Typography>
+              </div>
+              <div className="flex flex-row gap-x-3">
+                <button
+                  className="flex-1 py-[6px] px-3 border border-solid border-otpBorder text-xs font-semibold rounded-2xl"
+                  onClick={closePantryModal}
+                >
+                  No, cancel
+                </button>
+                <button
+                  className="flex-1 py-[6px] px-3 bg-orange text-white text-xs font-semibold rounded-2xl"
+                  onClick={navigateToPantrySettings}
+                >
+                  Setup my pantry
+                </button>
+              </div>
+            </div>
+          </PFModal>
         </>
       )}
     </div>
