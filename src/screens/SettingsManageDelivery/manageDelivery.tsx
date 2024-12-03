@@ -13,13 +13,17 @@ import states from "@/assets/json/nigeriaState.json";
 import CountryFlag from "react-country-flag";
 import useUser from "@/utils/useUser";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
+import { deliverySettings } from "@/service/business.service";
 
 const ManageDelivery = () => {
+  const { isAdmin, business, setReduxUserBusiness } = useUser();
   const [selectedValue, setSelectedValue] = useState<{ [key: number]: string }>(
     {}
   );
-
-  const { isAdmin, business } = useUser();
+  const [isLoading, setIsLoading] = useState(false);
+  const [address, setAddress] = useState("");
+  const [state, setState] = useState("");
+  const [country, setCountry] = useState("");
 
   const [daysOfTheWeek, setDaysOfTheWeek] = useState(
     DAYS_OF_WEEK.map((item) => ({
@@ -34,6 +38,10 @@ const ManageDelivery = () => {
       selected: false,
     }))
   );
+
+  const handleSelect = (i: number, option: any) => {
+    i === 0 ? setState(option.name) : setCountry(option.name);
+  };
 
   const handleChange = (e: any, day: any) => {
     setDaysOfTheWeek(
@@ -53,6 +61,29 @@ const ManageDelivery = () => {
     );
   };
 
+  const handleUpdateDelivery = async () => {
+    setIsLoading(true);
+    try {
+      const reqData = {
+        address,
+        state,
+        country,
+        delivery_frequency: daysOfTheWeek
+          .filter((item) => item.selected)
+          .map((item) => item.value),
+        delivery_window: squareMeals
+          .filter((item) => item.selected)
+          .map((item) => item.value),
+      };
+      const { data } = await deliverySettings(reqData);
+      setReduxUserBusiness(data);
+      console.log(data);
+    } catch (error: any) {
+      console.log(error);
+    }
+    setIsLoading(false);
+  };
+
   useEffect(() => {
     setDaysOfTheWeek(
       daysOfTheWeek.map((item) => ({
@@ -60,12 +91,15 @@ const ManageDelivery = () => {
         selected: (business?.delivery_frequency || []).includes(item.value),
       }))
     );
-        setSquareMeals(
-          squareMeals.map((item) => ({
-            ...item,
-            selected: (business?.delivery_window || []).includes(item.value),
-          }))
-        );
+    setSquareMeals(
+      squareMeals.map((item) => ({
+        ...item,
+        selected: (business?.delivery_window || []).includes(item.value),
+      }))
+    );
+    setAddress(business?.address || "");
+    setCountry(business?.country || "");
+    setState(business?.state || "");
   }, []);
 
   const DoubleDropDown = () => {
@@ -156,6 +190,8 @@ const ManageDelivery = () => {
           dialogBodyClassName={`${styles.noScrollBar}`}
           hasSearch
           options={options}
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          onSelect={(value: any, option: any) => handleSelect(i, option)}
         />
       );
     }
@@ -178,8 +214,9 @@ const ManageDelivery = () => {
           {isAdmin && (
             <div className="mt-8 w-[380px] flex flex-col gap-y-2">
               <PFTextField
-                defaultValue={business?.address}
+                value={business?.address}
                 inputClasses="text-base text-textColor"
+                onChange={(e: any) => setAddress(e.target.value)}
               />
               <div>
                 <DoubleDropDown />
@@ -227,7 +264,13 @@ const ManageDelivery = () => {
               </div>
             </div>
           </div>
-          <PFButton className="mt-8 !h-10 w-[145px]">Save changes</PFButton>
+          <PFButton
+            className="mt-8 !h-10 w-[145px]"
+            loading={isLoading}
+            onClick={handleUpdateDelivery}
+          >
+            Save changes
+          </PFButton>
         </form>
       </div>
     </div>

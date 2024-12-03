@@ -21,6 +21,7 @@ const SettingsProfile = () => {
     formInstance,
     bizLogo,
     onSubmit,
+    isLoading,
   } = useSettingsProfile();
   const { isAdmin } = useUser();
 
@@ -137,7 +138,13 @@ const SettingsProfile = () => {
               </div>
             )}
           </div>
-          <PFButton className="mt-8 !h-10 w-[145px]">Save changes</PFButton>
+          <PFButton
+            className="mt-8 !h-10 w-[145px]"
+            type="submit"
+            loading={isLoading}
+          >
+            Save changes
+          </PFButton>
         </form>
       </div>
     </div>

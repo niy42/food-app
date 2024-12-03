@@ -71,7 +71,6 @@ const useUser = () => {
       const { ownedBusiness, ...rest } = data;
       setReduxUser(rest);
       setReduxUserBusiness(ownedBusiness);
-      fetchBusinessPantry();
     } catch (error: any) {
       console.log(error);
     }
@@ -88,6 +87,9 @@ const useUser = () => {
   useEffect(() => {
     if (!user?.first_name) {
       handleFetchUser();
+    }
+    if (!pantry) {
+      fetchBusinessPantry();
     }
   }, []);
 

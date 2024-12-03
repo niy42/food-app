@@ -11,10 +11,14 @@ import {
   UpdateProfileProps,
 } from "../settings.profile.constant";
 import { useFormValidator } from "@/utils/useFormValidator";
+import { updateBusinessProfile } from "@/service/business.service";
+import { useToast } from "@/utils/useToast";
 
 const useSettingsProfile = () => {
-  const { business, user } = useUser();
+  const { successToast, errorToast } = useToast();
+  const { business, user, setReduxUserBusiness } = useUser();
   const [bizLogo, setBizLogo] = useState(business?.logoUrl);
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<CountryProps>({
     name: `${countries[0].dial}} `,
     value: countries[0].code,
@@ -49,7 +53,36 @@ const useSettingsProfile = () => {
   };
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const onSubmit = (values: UpdateProfileProps) => {};
+  const onSubmit = async (values: UpdateProfileProps) => {
+    const {
+      business_name,
+      first_name,
+      last_name,
+      email,
+      phone_no,
+      logo_url,
+      address,
+    } = values;
+    setIsLoading(true);
+    try {
+      const reqData = {
+        business_name,
+        first_name,
+        last_name,
+        email,
+        phone_no,
+        logo_url,
+        address,
+      };
+      const { data } = await updateBusinessProfile(reqData);
+      await setReduxUserBusiness(data);
+      successToast("Business Profile Update Successful!");
+    } catch (error: any) {
+      console.log(error);
+      errorToast(error.message);
+    }
+    setIsLoading(false);
+  };
 
   useEffect(() => {
     setValue("business_name", business?.name || "");
@@ -74,6 +107,7 @@ const useSettingsProfile = () => {
     formInstance,
     bizLogo,
     onSubmit,
+    isLoading,
   };
 };
 

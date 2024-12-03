@@ -6,6 +6,7 @@ import { apiMethod } from "@/constants";
 const enum url {
   root = `${API_URL}/business`,
   bizSetup = `${url.root}/setup`,
+  profile = `${url.root}/profile`,
   deliverySettings = `${url.bizSetup}/delivery`,
   notificationSettings = `${url.bizSetup}/notifications`,
   pantry = `${url.root}/pantry`,
@@ -25,6 +26,20 @@ interface NotificationSettingsProps {
   orderNotificationTime: number;
 }
 
+interface UpdateBusinessProfile {
+  first_name?: string;
+  last_name?: string;
+  email?: string;
+  business_name?: string;
+  phone_no?: string;
+  logo_url?: string;
+  address?: string;
+  state?: string;
+  country?: string;
+  delivery_frequency?: string[];
+  delivery_window?: string[];
+}
+
 export interface NewPantryProps {
   preferred_budget: "STANDARD" | "DELUXE" | "DELUXE EXTRA" | "PREMIUM";
   items: number[];
@@ -36,6 +51,10 @@ export const deliverySettings = (data: DeliverySettingsProps) => {
 
 export const createBusinessPantry = (data: NewPantryProps) => {
   return request(url.pantry, data, apiMethod.POST);
+};
+
+export const updateBusinessProfile = (data: UpdateBusinessProfile) => {
+  return request(url.profile, data, apiMethod.PATCH);
 };
 
 export const getBusinessPantry = () => {

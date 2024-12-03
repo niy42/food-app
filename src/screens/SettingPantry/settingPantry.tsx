@@ -29,6 +29,7 @@ const SettingPantry = () => {
     closeModal,
   } = useSettingPantry();
   const { isAdmin, pantry } = useUser();
+  console.log(pantry)
 
   return (
     <>

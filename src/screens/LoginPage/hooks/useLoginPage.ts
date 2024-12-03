@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useDispatch } from "react-redux";
-import { setUserData } from "@/redux/slice/user.slice";
 import { useState } from "react";
 import { useFormValidator } from "@/utils/useFormValidator";
 import {
@@ -15,11 +13,12 @@ import { login } from "@/service/admin.auth.service";
 import { setRole, setToken, setUser, setUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useToast } from "@/utils/useToast";
+import useUser from "@/utils/useUser";
 
 const useLoginPage = () => {
   const { successToast, errorToast } = useToast();
   const { handleNavigation } = usePush();
-  const reduxDispatch = useDispatch();
+  const { setReduxUserBusiness, setReduxUser } = useUser();
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -36,32 +35,10 @@ const useLoginPage = () => {
       const { data: response } = await login({ email, password });
 
       const {
-        first_name,
-        last_name,
-        phone_no,
-        email: responseEmail,
-        address,
-        allowEmailNotification,
-        allowPushNotification,
-        isActive,
-        isEmailVerified,
-        orderPausedTill,
-        token,
         ownedBusiness,
+        token,
+        ...rest
       } = response;
-
-      const userData = {
-        first_name,
-        last_name,
-        phone_no,
-        email: responseEmail,
-        address,
-        allowEmailNotification,
-        allowPushNotification,
-        isActive,
-        isEmailVerified,
-        orderPausedTill,
-      };
 
       if (ownedBusiness){
         setRole("admin");
@@ -70,9 +47,10 @@ const useLoginPage = () => {
 
       }
       await setToken(token);
-      await setUserSession(token, userData);
-      await setUser(userData);
-      reduxDispatch(setUserData(userData));
+      await setUserSession(token, rest);
+      await setUser(rest);
+      await setReduxUser(rest);
+      await setReduxUserBusiness(ownedBusiness);
       successToast("Login Successful!");
       handleNavigation(DashboardRoutes.root);
     } catch (error: any) {
