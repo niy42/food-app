@@ -25,12 +25,12 @@ export const InviteMembers = () => {
       <Typography className="font-medium text-xs text-textColorGray500 mt-2">
         Everyone is always welcome to enjoy great meals.
       </Typography>
-      <Box className="mt-14">
-        <form className="mt-8 flex flex-col gap-y-4">
+      <Box className="mt-14 sm:mt-5">
+        <form className="mt-8 sm:mt-0 flex flex-col gap-y-4">
           <MultipleSelectInput
             placeholder={`Enter team member emails and separate by pressing ‘Enter key’`}
             className="mb-10 max-h-[170px] overflow-y-auto hide-scrollbar text-sm"
-            inputClassName="text-sm"
+            inputClassName="text-sm flex-wrap"
             onChange={onChange}
           />
           <PFButton

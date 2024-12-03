@@ -97,7 +97,7 @@ export const ProfileSetup = () => {
         className="mt-8 flex flex-col gap-y-4"
         onSubmit={handleSubmit(onSubmit)}
       >
-        <Box className="flex gap-4">
+        <Box className="flex gap-4 sm:flex-col">
           <BDTextField
             name="first_name"
             control={control}

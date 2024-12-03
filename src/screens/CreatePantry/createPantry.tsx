@@ -35,7 +35,7 @@ const CreatePantry = () => {
 
   return (
     <div className="flex flex-col gap-y-5">
-      <div className="flex flex-row items-start justify-between">
+      <div className="flex flex-row sm:flex-col items-start justify-between">
         <div className="flex flex-col items-start basis-[55%] gap-y-2">
           <Typography className="!font-cormorant font-bold text-2xl">
             Create pantry
@@ -45,7 +45,7 @@ const CreatePantry = () => {
             able to select meals from the pantry you create
           </Typography>
         </div>
-        <div className="flex flex-col items-start justify-end gap-y-[6px] basis-[20%] mt-2">
+        <div className="flex flex-col items-start justify-end gap-y-[6px] basis-[20%] mt-2 sm:mt-3 sm:basis-[100%]">
           <Typography className="text-textSecondaryGrey font-medium text-xs">
             Change preferred budget
           </Typography>
@@ -79,9 +79,12 @@ const CreatePantry = () => {
           </PFBadge>
         ))}
       </div>
-      <div className="w-full flex flex-wrap gap-3 overflow-y-auto h-[calc(100vh-370px)] hide-scrollbar">
+      <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] overflow-y-auto sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-370px)] sm:h-[calc(100vh-420px)] hide-scrollbar">
         {allPantry.map((item: any, index: number) => (
-          <div className="flex flex-col basis-[23%] flex-1" key={index}>
+          <div
+            className="flex flex-col basis-[23%] sm:basis-[48%] flex-1"
+            key={index}
+          >
             <div
               className={`relative cursor-pointer ${
                 isIdPresent(item.id) && "border border-solid border-warning600"

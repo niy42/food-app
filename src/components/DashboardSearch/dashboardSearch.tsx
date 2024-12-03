@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { FC } from "react";
 import { PFModal } from "../PFModal";
 import { Typography } from "@mui/material";
@@ -5,6 +6,7 @@ import { PFMenuItem } from "../PFMenuItem/pfMenuItem";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
 import DP from "@/assets/image/dp.jpg";
 import Image from "next/image";
+import EmptyState from "@/assets/svg/searchEmpty.svg";
 
 export interface DashboardSearchProps {
   isOpen: boolean;
@@ -27,13 +29,14 @@ const DashboardSearch: FC<DashboardSearchProps> = ({ isOpen, onClose }) => {
       modalStyle={modalSx}
       className="!top-[280px] mt-2 -ml-3 w-[525px] rounded-2xl"
       disableEnforceFocus={isOpen}
+      defaultTop={false}
     >
       <div className="flex flex-col gap-y-2">
         <Typography className="text-textColorGray500 text-xs">
           Search results
         </Typography>
         <div className="flex flex-col gap-y-3">
-          {Array(6)
+          {/* {Array(6)
             .fill(null)
             .map((_, index) => (
               <PFMenuItem
@@ -50,7 +53,16 @@ const DashboardSearch: FC<DashboardSearchProps> = ({ isOpen, onClose }) => {
                 }
                 centerItem={<CancelIcon className="text-textColorGray500" />}
               />
-            ))}
+            ))} */}
+          <div className="flex flex-col gap-y-3 items-center justify-center">
+            <EmptyState className="w-[150px] h-[150px]" />
+            <Typography className="mt-1 text-lg !font-cormorant font-bold">
+              Search not found
+            </Typography>
+            <Typography className="text-xs font-medium">
+              Try entering a different input for search
+            </Typography>
+          </div>
         </div>
       </div>
     </PFModal>

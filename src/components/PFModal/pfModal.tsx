@@ -13,6 +13,7 @@ interface PFModalProps {
   width?: number | string;
   modalStyle?: React.CSSProperties;
   disableEnforceFocus?: boolean;
+  defaultTop?: boolean;
 }
 
 export const PFModal: FC<PFModalProps> = ({
@@ -22,6 +23,7 @@ export const PFModal: FC<PFModalProps> = ({
   onClose,
   modalStyle,
   disableEnforceFocus,
+  defaultTop = true,
   ...props
 }) => {
   const defaultModalStyle = {
@@ -42,7 +44,7 @@ export const PFModal: FC<PFModalProps> = ({
       <Fade in={isOpen}>
         <Box
           className={classNames(
-            "absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white shadow-lg p-4 transition-transform duration-300 ease-in-out outline-none border-none",
+            `absolute left-1/2 ${defaultTop && 'top-1/2'} transform -translate-x-1/2 -translate-y-1/2 bg-white shadow-lg p-4 transition-transform duration-300 ease-in-out outline-none border-none`,
             { "animate-slide-in": isOpen, "animate-slide-out": !isOpen },
             className
           )}

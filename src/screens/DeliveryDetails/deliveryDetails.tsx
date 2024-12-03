@@ -45,7 +45,7 @@ const DeliveryDetails = () => {
           inputClasses="h-8 text-sm"
           onChange={(e: any) => setAddress(e.target.value)}
         />
-        <div className="flex flex-row gap-x-4">
+        <div className="flex flex-row gap-x-4 sm:flex-col sm:gap-y-4">
           <PFDropdown
             options={stateOptions}
             isForm
@@ -65,7 +65,7 @@ const DeliveryDetails = () => {
       <div className="flex flex-col gap-y-3">
         <div className="flex flex-col gap-y-2">
           <Typography className="font-semibold">Delivery frequency</Typography>
-          <FormGroup className="flex flex-col !h-[150px] flex-wrap">
+          <FormGroup className="flex flex-col !h-[150px] sm:!h-[100px] flex-wrap">
             {DAYS_OF_WEEK.map((item, index) => (
               <FormControlLabel
                 key={index}
@@ -113,7 +113,7 @@ const DeliveryDetails = () => {
         </div>
       </div>
       <PFButton
-        className="mt-4 !min-h-7"
+        className="mt-4 !min-h-7 sm:hidden"
         onClick={goToDashboard}
         loading={isLoading}
       >
@@ -127,6 +127,13 @@ const DeliveryDetails = () => {
           <KeyboardBackspaceIcon className="mr-2 text-sm font-medium" />
           Back
         </Link>
+        <PFButton
+          className="mt-4 !min-h-7 hidden sm:block"
+          onClick={goToDashboard}
+          loading={isLoading}
+        >
+          Go to Dashboard
+        </PFButton>
       </div>
     </div>
   );
