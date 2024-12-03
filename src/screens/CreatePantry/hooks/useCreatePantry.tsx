@@ -80,7 +80,6 @@ return (selectedPastries || []).some((item: any) => item.id === id);
         selectedPastries.filter((pastry: any) => pastry.id !== type.id)
       );
     } else {
-      console.log([...selectedPastries, type]);
       setSelectedPastries([...selectedPastries, type]);
     }
   };

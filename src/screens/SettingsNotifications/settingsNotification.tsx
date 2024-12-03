@@ -6,8 +6,18 @@ import Check from "@/assets/svg/check.svg";
 import useSettingsNotifications from "./hooks/useSettingsNotifications";
 
 const SettingsNotification = () => {
-  const { alignDialog, offset, textFieldProps, onSelect, selectedPlan } =
-    useSettingsNotifications();
+  const {
+    alignDialog,
+    offset,
+    textFieldProps,
+    onSelect,
+    selectedPlan,
+    onPushChange,
+    onEmailChange,
+    pushValue,
+    emailValue,
+  } = useSettingsNotifications();
+
   return (
     <div className="h-full w-full bg-white rounded-2xl p-4 flex flex-col gap-y-1">
       <Typography className="font-bold !font-cormorant">
@@ -34,7 +44,7 @@ const SettingsNotification = () => {
         <FormGroup className="w-full items-center justify-start">
           <FormControlLabel
             className="ml-0 justify-between w-full"
-            control={<Switch />}
+            control={<Switch onChange={onPushChange} checked={pushValue} />}
             label="Push notifications"
             labelPlacement="start"
             sx={{
@@ -44,7 +54,7 @@ const SettingsNotification = () => {
             }}
           />
           <FormControlLabel
-            control={<Switch />}
+            control={<Switch onChange={onEmailChange} checked={emailValue} />}
             className="ml-0 justify-between w-full"
             label="Email notifications"
             labelPlacement="start"

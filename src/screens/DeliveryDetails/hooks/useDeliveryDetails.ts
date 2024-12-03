@@ -8,9 +8,11 @@ import { usePush } from "@/utils/usePush";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useState } from "react";
 import { deliverySettings } from "@/service/business.service";
+import useUser from "@/utils/useUser";
 
 export const useDeliveryDetails = () => {
   const { handleNavigation } = usePush();
+  const { setReduxUserBusiness } = useUser();
   const [address, setAddress] = useState("");
   const [state, setState] = useState("");
   const [country, setCountry] = useState("");
@@ -60,6 +62,7 @@ export const useDeliveryDetails = () => {
         delivery_window: period,
       };
       const { data } = await deliverySettings(reqData);
+      await setReduxUserBusiness(data);
       setRole("admin");
       handleNavigation(DashboardRoutes.root);
     } catch (error) {

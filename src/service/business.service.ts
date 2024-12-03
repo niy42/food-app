@@ -7,6 +7,7 @@ const enum url {
   root = `${API_URL}/business`,
   bizSetup = `${url.root}/setup`,
   deliverySettings = `${url.bizSetup}/delivery`,
+  notificationSettings = `${url.bizSetup}/notifications`,
   pantry = `${url.root}/pantry`,
 }
 
@@ -16,6 +17,12 @@ interface DeliverySettingsProps {
   country?: string;
   delivery_frequency?: string[];
   delivery_window?: string[];
+}
+
+interface NotificationSettingsProps {
+  allowEmailNotification: boolean;
+  allowPushNotification: boolean;
+  orderNotificationTime: number;
 }
 
 export interface NewPantryProps {
@@ -33,4 +40,8 @@ export const createBusinessPantry = (data: NewPantryProps) => {
 
 export const getBusinessPantry = () => {
   return request(url.pantry, {}, apiMethod.GET);
+};
+
+export const notificationSettings = (data: NotificationSettingsProps) => {
+  return request(url.notificationSettings, data, apiMethod.POST);
 };

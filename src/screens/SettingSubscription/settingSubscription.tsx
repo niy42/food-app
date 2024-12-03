@@ -7,8 +7,15 @@ import useSettingSubscription from "./hooks/useSettingSubscription";
 import Check from "@/assets/svg/check.svg";
 
 const SettingSubscription = () => {
-  const { selectedPlan, alignDialog, offset, textFieldProps, onSelect } =
-    useSettingSubscription();
+  const {
+    selectedPlan,
+    alignDialog,
+    offset,
+    textFieldProps,
+    onSelect,
+    business,
+  } = useSettingSubscription();
+
   return (
     <div className="h-full w-full bg-white rounded-2xl p-4 flex flex-col gap-y-6">
       <div className="flex items-center justify-between">
@@ -23,7 +30,7 @@ const SettingSubscription = () => {
         </div>
         <PFButton>Save changes</PFButton>
       </div>
-      <div className="flex flex-col w-[40%] gap-y-[10px]">
+      <div className="flex flex-col w-[45%] gap-y-[10px]">
         <PFDropdown
           options={options.map((item) => ({
             ...item,
@@ -41,15 +48,26 @@ const SettingSubscription = () => {
         <div className="flex flex-col w-full gap-y-1">
           <div className="flex flex-row items-center justify-between text-xs">
             <Typography className="text-xs">
-              Payment type: <span className="font-semibold">Split payment</span>
+              Payment type:{" "}
+              <span className="font-semibold">
+                {business?.management_percentage === 100 ||
+                business?.member_percentage === 100
+                  ? "Solo"
+                  : "Split"}{" "}
+                payment
+              </span>
             </Typography>
             <button className="underline">Edit payment type</button>
           </div>
           <Typography className="text-xs ml-3">
-            Management: <span className="font-medium">50%</span>
+            Management:{" "}
+            <span className="font-medium">
+              {business?.management_percentage || 0}%
+            </span>
           </Typography>
           <Typography className="text-xs ml-3">
-            Team members: <span className="font-medium">50%</span>
+            Team members:{" "}
+            <span className="font-medium">{business?.member_percentage || 0}%</span>
           </Typography>
         </div>
       </div>
@@ -58,7 +76,7 @@ const SettingSubscription = () => {
           Group payment type
         </Typography>
         <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-4 w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-460px)] overflow-y-auto hide-scrollbar">
-          {Array(5)
+          {/* {Array(5)
             .fill(null)
             .map((_, index) => (
               <div
@@ -81,7 +99,12 @@ const SettingSubscription = () => {
                   Team members: <span className="font-semibold">30%</span>
                 </Typography>
               </div>
-            ))}
+            ))} */}
+          <div className="h-full w-full flex items-center justify-center">
+            <Typography className="text-center text-xs text-textColorGray500 font-medium">
+              You have no Group payment yet.
+            </Typography>
+          </div>
         </div>
       </div>
     </div>

@@ -19,8 +19,6 @@ export const useDashboardLayout = () => {
   const searchParams = useSearchParams();
   const section = atob(searchParams.get("section") || "");
 
-  console.log(section);
-
   const openSearch = () => {
     setIsSearchOpen(true);
   };

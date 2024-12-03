@@ -1,39 +1,72 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 "use client";
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, Typography } from "@mui/material";
 import DoneIcon from "@mui/icons-material/Done";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { PFDropdown } from "@/components/PFDropdown";
 import styles from "@/screens/DashboardTeams/dashboardGlobal.module.css";
 import countries from "@/assets/json/countryCodes.json";
 import states from "@/assets/json/nigeriaState.json";
 import CountryFlag from "react-country-flag";
 import useUser from "@/utils/useUser";
+import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
 
 const ManageDelivery = () => {
   const [selectedValue, setSelectedValue] = useState<{ [key: number]: string }>(
     {}
   );
 
-  const { isAdmin } = useUser();
+  const { isAdmin, business } = useUser();
 
-  const daysOfTheWeek = [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday",
-  ];
+  const [daysOfTheWeek, setDaysOfTheWeek] = useState(
+    DAYS_OF_WEEK.map((item) => ({
+      ...item,
+      selected: false,
+    }))
+  );
 
-  const squareMeals = [
-    "Breakfast (10am - 12pm)",
-    "launch (12pm - 4pm)",
-    "Dinner (4pm - 6pm)",
-  ];
+  const [squareMeals, setSquareMeals] = useState(
+    TIME_PERIODS.map((item) => ({
+      ...item,
+      selected: false,
+    }))
+  );
+
+  const handleChange = (e: any, day: any) => {
+    setDaysOfTheWeek(
+      daysOfTheWeek.map((item) => ({
+        ...item,
+        selected: item.value == day.value ? !day.selected : item.selected,
+      }))
+    );
+  };
+
+  const handlePeriodChange = (e: any, day: any) => {
+    setSquareMeals(
+      squareMeals.map((item) => ({
+        ...item,
+        selected: item.value == day.value ? !day.selected : item.selected,
+      }))
+    );
+  };
+
+  useEffect(() => {
+    setDaysOfTheWeek(
+      daysOfTheWeek.map((item) => ({
+        ...item,
+        selected: (business?.delivery_frequency || []).includes(item.value),
+      }))
+    );
+        setSquareMeals(
+          squareMeals.map((item) => ({
+            ...item,
+            selected: (business?.delivery_window || []).includes(item.value),
+          }))
+        );
+  }, []);
 
   const DoubleDropDown = () => {
     const dropdowns = [];
@@ -44,71 +77,76 @@ const ManageDelivery = () => {
 
       i === 0
         ? (options = [
-            ...states.map((arrayValue, index) => ({
-              value: index,
-              name: arrayValue.name,
+            ...states
+              .filter((item) => item.name === "Lagos" || item.name === "Abuja")
+              .map((arrayValue, index) => ({
+                value: index,
+                name: arrayValue.name,
+                component: (
+                  <div
+                    key={index}
+                    onClick={() => {
+                      setSelectedValue((prevState) => ({
+                        ...prevState,
+                        [i]: arrayValue.name,
+                      }));
+                    }}
+                  >
+                    <span>{arrayValue.name}</span>
+                  </div>
+                ),
+                endIcon:
+                  selectedValue[i] === arrayValue.name ? (
+                    <DoneIcon className="text-sm" />
+                  ) : (
+                    <span />
+                  ),
+              })),
+          ])
+        : (options = countries
+            .filter((item) => item.dial === "+234")
+            .map((country, index) => ({
+              value: Number(country?.code),
+              name: country.name,
               component: (
-                <div
+                <Box
                   key={index}
                   onClick={() => {
                     setSelectedValue((prevState) => ({
                       ...prevState,
-                      [i]: arrayValue.name,
+                      [i]: country.name,
                     }));
                   }}
+                  className={`${styles.noScrollBar} flex gap-3 py-1 `}
                 >
-                  <span>{arrayValue.name}</span>
-                </div>
+                  <CountryFlag
+                    className="rounded-full object-cover"
+                    countryCode={country.code}
+                    svg
+                    style={{
+                      width: "1.5em",
+                      height: "1.5em",
+                    }}
+                  />
+
+                  <Typography>{country.name}</Typography>
+                </Box>
               ),
               endIcon:
-                selectedValue[i] === arrayValue.name ? (
+                selectedValue[i] === country?.name ? (
                   <DoneIcon className="text-sm" />
                 ) : (
                   <span />
                 ),
-            })),
-          ])
-        : (options = countries.map((country, index) => ({
-            value: Number(country?.code),
-            name: country.name,
-            component: (
-              <Box
-                key={index}
-                onClick={() => {
-                  setSelectedValue((prevState) => ({
-                    ...prevState,
-                    [i]: country.name,
-                  }));
-                }}
-                className={`${styles.noScrollBar} flex gap-3 py-1 `}
-              >
-                <CountryFlag
-                  className="rounded-full object-cover"
-                  countryCode={country.code}
-                  svg
-                  style={{
-                    width: "1.5em",
-                    height: "1.5em",
-                  }}
-                />
-
-                <Typography>{country.name}</Typography>
-              </Box>
-            ),
-            endIcon:
-              selectedValue[i] === country?.name ? (
-                <DoneIcon className="text-sm" />
-              ) : (
-                <span />
-              ),
-          })));
+            })));
 
       dropdowns.push(
         <PFDropdown
           key={i}
           isForm
           textFieldProps={{
-            value: selectedValue[i],
+            value:
+              i === 0 ? business?.state : business?.country || selectedValue[i],
             inputClasses: "text-base text-textColor",
           }}
           maxHeight={330}
@@ -137,15 +175,17 @@ const ManageDelivery = () => {
       </div>
       <div className="mt-8">
         <form>
-          {isAdmin && <div className="mt-8 w-[380px] flex flex-col gap-y-2">
-            <PFTextField
-              defaultValue={"23, Obafemi Awolowo Street, Maitama,"}
-              inputClasses="text-base text-textColor"
-            />
-            <div>
-              <DoubleDropDown />
+          {isAdmin && (
+            <div className="mt-8 w-[380px] flex flex-col gap-y-2">
+              <PFTextField
+                defaultValue={business?.address}
+                inputClasses="text-base text-textColor"
+              />
+              <div>
+                <DoubleDropDown />
+              </div>
             </div>
-          </div>}
+          )}
 
           <div className="grid grid-cols-2 mt-4">
             <div>
@@ -155,9 +195,13 @@ const ManageDelivery = () => {
               <div className="grid grid-cols-2 mt-4 gap-3">
                 {daysOfTheWeek.map((days, index) => (
                   <div key={index} className="flex items-center gap-3">
-                    <input type="checkbox" />
+                    <input
+                      type="checkbox"
+                      checked={days.selected}
+                      onChange={(e: any) => handleChange(e, days)}
+                    />
                     <span className="text-sm text-textColorGray900 font-jost">
-                      {days}
+                      {days.name}
                     </span>
                   </div>
                 ))}
@@ -170,9 +214,13 @@ const ManageDelivery = () => {
               <div className="grid grid-cols-1 mt-4 gap-3">
                 {squareMeals.map((squareMeal, index) => (
                   <div key={index} className="flex items-center gap-3">
-                    <input type="checkbox" />
+                    <input
+                      type="checkbox"
+                      checked={squareMeal.selected}
+                      onChange={(e: any) => handlePeriodChange(e, squareMeal)}
+                    />
                     <span className="text-sm text-textColorGray900 font-jost">
-                      {squareMeal}
+                      {squareMeal.name}
                     </span>
                   </div>
                 ))}

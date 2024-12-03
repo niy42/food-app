@@ -1,10 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NOTIFICATION_TIMING } from "../settings.notification.constant";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
+import { notificationSettings } from "@/service/business.service";
+import useUser from "@/utils/useUser";
 
 const useSettingsNotifications = () => {
+  const { setReduxUserBusiness, business } = useUser();
   const [selectedPlan, setSelectedPlan] = useState(NOTIFICATION_TIMING[0]);
+  const [pushValue, setPushValue] = useState(false);
+  const [emailValue, setEmailValue] = useState(false);
 
   const alignDialog: {
     vertical?: "top" | "bottom" | "center" | "screen";
@@ -25,11 +30,52 @@ const useSettingsNotifications = () => {
     label: "When do you want to be notified before an order takes place",
     labelOnTop: true,
     labelClassName: "text-xs text-textColorGray500 font-medium",
+    value: selectedPlan?.name,
+  };
+
+  const handleNotification = async ({
+    email,
+    push,
+  }: {
+    email: boolean;
+    push: boolean;
+  }) => {
+    try {
+      const reqData = {
+        allowEmailNotification: email,
+        allowPushNotification: push,
+        orderNotificationTime: selectedPlan.value as number,
+      };
+      const { data } = await notificationSettings(reqData);
+      setReduxUserBusiness(data);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const onSelect = (value: any, option: any) => {
     setSelectedPlan({ name: option.name, value: option.value });
   };
+
+  const onPushChange = () => {
+    handleNotification({ email: emailValue, push: !pushValue });
+    setPushValue(!pushValue);
+  };
+
+  const onEmailChange = () => {
+    handleNotification({ email: !emailValue, push: pushValue });
+    setEmailValue(!emailValue);
+  };
+
+  useEffect(() => {
+    setPushValue(!!business?.allowPushNotification);
+    setEmailValue(!!business?.allowEmailNotification);
+    setSelectedPlan(
+      NOTIFICATION_TIMING.find(
+        (item) => item.value === business?.orderNotificationTime
+      ) || NOTIFICATION_TIMING[0]
+    );
+  }, []);
 
   return {
     alignDialog,
@@ -37,6 +83,10 @@ const useSettingsNotifications = () => {
     textFieldProps,
     onSelect,
     selectedPlan,
+    onPushChange,
+    onEmailChange,
+    pushValue,
+    emailValue,
   };
 };
 

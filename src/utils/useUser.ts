@@ -86,10 +86,11 @@ const useUser = () => {
   const isEmployee = getRole() === "employee";
 
   useEffect(() => {
-    if (user.email === "" || (business && !business?.id)) {
+    if (!user?.first_name) {
       handleFetchUser();
     }
   }, []);
+
   return {
     user,
     business,

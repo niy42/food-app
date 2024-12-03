@@ -30,7 +30,7 @@ const CreatePantry = () => {
     selectedPlan,
     backLink,
     allPantry,
-    handleGoToReviewPantry
+    handleGoToReviewPantry,
   } = useCreatePantry();
 
   return (

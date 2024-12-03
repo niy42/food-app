@@ -1,172 +1,177 @@
 [
-    {
-      "name": "Abia",
-      "dial": "+234",
-      "code": "AB"
-    },
-    {
-      "name": "Adamawa",
-      "dial": "+234",
-      "code": "AD"
-    },
-    {
-      "name": "Akwa Ibom",
-      "dial": "+234",
-      "code": "AK"
-    },
-    {
-      "name": "Anambra",
-      "dial": "+234",
-      "code": "AN"
-    },
-    {
-      "name": "Bauchi",
-      "dial": "+234",
-      "code": "BA"
-    },
-    {
-      "name": "Bayelsa",
-      "dial": "+234",
-      "code": "BY"
-    },
-    {
-      "name": "Benue",
-      "dial": "+234",
-      "code": "BE"
-    },
-    {
-      "name": "Borno",
-      "dial": "+234",
-      "code": "BO"
-    },
-    {
-      "name": "Cross River",
-      "dial": "+234",
-      "code": "CR"
-    },
-    {
-      "name": "Delta",
-      "dial": "+234",
-      "code": "DE"
-    },
-    {
-      "name": "Ebonyi",
-      "dial": "+234",
-      "code": "EB"
-    },
-    {
-      "name": "Edo",
-      "dial": "+234",
-      "code": "ED"
-    },
-    {
-      "name": "Ekiti",
-      "dial": "+234",
-      "code": "EK"
-    },
-    {
-      "name": "Enugu",
-      "dial": "+234",
-      "code": "EN"
-    },
-    {
-      "name": "Gombe",
-      "dial": "+234",
-      "code": "GO"
-    },
-    {
-      "name": "Imo",
-      "dial": "+234",
-      "code": "IM"
-    },
-    {
-      "name": "Jigawa",
-      "dial": "+234",
-      "code": "JI"
-    },
-    {
-      "name": "Kaduna",
-      "dial": "+234",
-      "code": "KA"
-    },
-    {
-      "name": "Kano",
-      "dial": "+234",
-      "code": "KN"
-    },
-    {
-      "name": "Kogi",
-      "dial": "+234",
-      "code": "KO"
-    },
-    {
-      "name": "Kwara",
-      "dial": "+234",
-      "code": "KW"
-    },
-    {
-      "name": "Lagos",
-      "dial": "+234",
-      "code": "LA"
-    },
-    {
-      "name": "Nasarawa",
-      "dial": "+234",
-      "code": "NA"
-    },
-    {
-      "name": "Niger",
-      "dial": "+234",
-      "code": "NI"
-    },
-    {
-      "name": "Ogun",
-      "dial": "+234",
-      "code": "OG"
-    },
-    {
-      "name": "Ondo",
-      "dial": "+234",
-      "code": "ON"
-    },
-    {
-      "name": "Osun",
-      "dial": "+234",
-      "code": "OS"
-    },
-    {
-      "name": "Oyo",
-      "dial": "+234",
-      "code": "OY"
-    },
-    {
-      "name": "Plateau",
-      "dial": "+234",
-      "code": "PL"
-    },
-    {
-      "name": "Rivers",
-      "dial": "+234",
-      "code": "RI"
-    },
-    {
-      "name": "Sokoto",
-      "dial": "+234",
-      "code": "SO"
-    },
-    {
-      "name": "Taraba",
-      "dial": "+234",
-      "code": "TA"
-    },
-    {
-      "name": "Yobe",
-      "dial": "+234",
-      "code": "YO"
-    },
-    {
-      "name": "Zamfara",
-      "dial": "+234",
-      "code": "ZA"
-    }
-  ]
+  {
+    "name": "Abia",
+    "dial": "+234",
+    "code": "AB"
+  },
+  {
+    "name": "Abuja",
+    "dial": "+234",
+    "code": "ABJ"
+  },
+  {
+    "name": "Adamawa",
+    "dial": "+234",
+    "code": "AD"
+  },
+  {
+    "name": "Akwa Ibom",
+    "dial": "+234",
+    "code": "AK"
+  },
+  {
+    "name": "Anambra",
+    "dial": "+234",
+    "code": "AN"
+  },
+  {
+    "name": "Bauchi",
+    "dial": "+234",
+    "code": "BA"
+  },
+  {
+    "name": "Bayelsa",
+    "dial": "+234",
+    "code": "BY"
+  },
+  {
+    "name": "Benue",
+    "dial": "+234",
+    "code": "BE"
+  },
+  {
+    "name": "Borno",
+    "dial": "+234",
+    "code": "BO"
+  },
+  {
+    "name": "Cross River",
+    "dial": "+234",
+    "code": "CR"
+  },
+  {
+    "name": "Delta",
+    "dial": "+234",
+    "code": "DE"
+  },
+  {
+    "name": "Ebonyi",
+    "dial": "+234",
+    "code": "EB"
+  },
+  {
+    "name": "Edo",
+    "dial": "+234",
+    "code": "ED"
+  },
+  {
+    "name": "Ekiti",
+    "dial": "+234",
+    "code": "EK"
+  },
+  {
+    "name": "Enugu",
+    "dial": "+234",
+    "code": "EN"
+  },
+  {
+    "name": "Gombe",
+    "dial": "+234",
+    "code": "GO"
+  },
+  {
+    "name": "Imo",
+    "dial": "+234",
+    "code": "IM"
+  },
+  {
+    "name": "Jigawa",
+    "dial": "+234",
+    "code": "JI"
+  },
+  {
+    "name": "Kaduna",
+    "dial": "+234",
+    "code": "KA"
+  },
+  {
+    "name": "Kano",
+    "dial": "+234",
+    "code": "KN"
+  },
+  {
+    "name": "Kogi",
+    "dial": "+234",
+    "code": "KO"
+  },
+  {
+    "name": "Kwara",
+    "dial": "+234",
+    "code": "KW"
+  },
+  {
+    "name": "Lagos",
+    "dial": "+234",
+    "code": "LA"
+  },
+  {
+    "name": "Nasarawa",
+    "dial": "+234",
+    "code": "NA"
+  },
+  {
+    "name": "Niger",
+    "dial": "+234",
+    "code": "NI"
+  },
+  {
+    "name": "Ogun",
+    "dial": "+234",
+    "code": "OG"
+  },
+  {
+    "name": "Ondo",
+    "dial": "+234",
+    "code": "ON"
+  },
+  {
+    "name": "Osun",
+    "dial": "+234",
+    "code": "OS"
+  },
+  {
+    "name": "Oyo",
+    "dial": "+234",
+    "code": "OY"
+  },
+  {
+    "name": "Plateau",
+    "dial": "+234",
+    "code": "PL"
+  },
+  {
+    "name": "Rivers",
+    "dial": "+234",
+    "code": "RI"
+  },
+  {
+    "name": "Sokoto",
+    "dial": "+234",
+    "code": "SO"
+  },
+  {
+    "name": "Taraba",
+    "dial": "+234",
+    "code": "TA"
+  },
+  {
+    "name": "Yobe",
+    "dial": "+234",
+    "code": "YO"
+  },
+  {
+    "name": "Zamfara",
+    "dial": "+234",
+    "code": "ZA"
+  }
+]

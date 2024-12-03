@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { PFButton } from "@/components/PFButton";
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
@@ -101,7 +102,7 @@ const SettingPantry = () => {
           )}
           <RadioGroup>
             <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-292px)] overflow-y-auto hide-scrollbar">
-              {Array(6)
+              {/* {Array(6)
                 .fill(null)
                 .map((_, index) => (
                   <PFMenuItem
@@ -133,7 +134,12 @@ const SettingPantry = () => {
                     endClassName="self-start"
                     centerClassName="flex-1"
                   />
-                ))}
+                ))} */}
+                <div className="h-full w-full flex items-center justify-center">
+                  <Typography className="text-xs text-textColorGray500 font-medium">
+                    You have no Pantry Meals under this category yet.
+                  </Typography>
+                </div>
             </div>
           </RadioGroup>
         </div>

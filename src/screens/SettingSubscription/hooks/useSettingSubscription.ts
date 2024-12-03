@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
+import useUser from "@/utils/useUser";
 import { useState } from "react";
 
 const useSettingSubscription = () => {
+  const {business} = useUser();
   const [selectedPlan, setSelectedPlan] = useState(options[0]);
 
   const alignDialog: {
@@ -40,6 +42,7 @@ const useSettingSubscription = () => {
     offset,
     textFieldProps,
     onSelect,
+    business
   };
 };
 

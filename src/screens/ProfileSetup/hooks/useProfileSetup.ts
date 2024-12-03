@@ -129,7 +129,7 @@ const useProfileSetup = () => {
         last_name,
         business_name,
         logo_url: bizLogo,
-        phone_no: `${selectedCountry?.name}${phone_no}`,
+        phone_no,
       };
       const { data } = await createBusinessProfile(reqData);
       await setReduxUserBusiness(data);

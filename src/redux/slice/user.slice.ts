@@ -22,8 +22,8 @@ export interface UserBusiness {
   country?: string;
   createdAt?: string;
   deletedAt?: string;
-  delivery_frequency?: number;
-  delivery_window?: boolean;
+  delivery_frequency?: string[];
+  delivery_window?: string[];
   id?: number;
   logoUrl?: string;
   management_percentage?: number;
@@ -33,6 +33,7 @@ export interface UserBusiness {
   preferred_budget?: string;
   state?: string;
   updatedAt?: string;
+  orderNotificationTime?: any;
 }
 
 export interface UserPantry {
@@ -85,6 +86,7 @@ const userSlice = createSlice({
         first_name: "",
         last_name: "",
         phone_no: "",
+
         email: "",
         address: "",
         allowEmailNotification: false,

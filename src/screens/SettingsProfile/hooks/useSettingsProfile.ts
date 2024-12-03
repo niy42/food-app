@@ -57,6 +57,7 @@ const useSettingsProfile = () => {
     setValue("first_name", user?.first_name || "");
     setValue("last_name", user?.last_name || "");
     setValue("email", user?.email || "");
+    setValue("phone_no", user?.phone_no || "");
     if (!bizLogo) {
       setBizLogo(business?.logoUrl);
     }

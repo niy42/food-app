@@ -47,42 +47,6 @@ export const pantryCategories = [
     id: 1,
     name: "All meals",
   },
-  {
-    id: 2,
-    name: "Pasta",
-  },
-  {
-    id: 3,
-    name: "Pastries",
-  },
-  {
-    id: 4,
-    name: "Drinks",
-  },
-  {
-    id: 5,
-    name: "Salads",
-  },
-  {
-    id: 6,
-    name: "Fruits & Veggies",
-  },
-  {
-    id: 7,
-    name: "Confectionaries",
-  },
-  {
-    id: 8,
-    name: "Dinners",
-  },
-  {
-    id: 9,
-    name: "Breakfast",
-  },
-  {
-    id: 10,
-    name: "Lunch",
-  },
 ];
 
 export const pantryMeals = [
