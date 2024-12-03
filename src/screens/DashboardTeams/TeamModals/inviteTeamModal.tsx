@@ -62,8 +62,6 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
     setDummyDataItems([...dummyDataItems, newItem]);
   };
 
-  console.log(dummyDataItems);
-
   const deleteItem = (id: number) => {
     setDummyDataItems(dummyDataItems.filter((item) => item.id !== id));
     setSelectedValues((prevState) => {

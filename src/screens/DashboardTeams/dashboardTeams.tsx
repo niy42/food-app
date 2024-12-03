@@ -13,6 +13,7 @@ import PFCustomTable from "@/components/PFCustomTable/pfCustomTable";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import InviteIcon from "@/assets/svg/user-plus.svg";
 import AddIcon from "@/assets/svg/plus.svg";
+import EmptyState from "@/assets/svg/empty-orders-state.svg";
 
 interface TeamMemberOption {
   id: string;
@@ -43,6 +44,20 @@ const DashboardTeams: React.FC = () => {
     setActiveModalId(null);
     setAnchorEl(null);
   };
+
+    const tableEmptyState = (
+    <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+      <EmptyState className="h-[100px] w-[100px]"/>
+      <div className="w-[40%]">
+        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">No team member or team group</Typography>
+        <Typography className=" text-center text-xs font-medium text-textColor">You don’t have any team member or team group available yet. Click either buttons to create one</Typography>
+        <div className="flex flex-row gap-x-3 mt-2">
+          <button className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"><AddIcon />Create team group</button>
+          <button className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"><InviteIcon/>Invite team member</button>
+        </div>
+      </div>
+    </div>
+  )
 
   const teamMembersFunctionOptions: TeamMemberOption[] = [
     {
@@ -260,7 +275,7 @@ const DashboardTeams: React.FC = () => {
         </Box>
       </Box>
       <Box>
-        <PFCustomTable />
+        <PFCustomTable toggleMainModal={toggleMainModal}/>
       </Box>
     </Box>
   );

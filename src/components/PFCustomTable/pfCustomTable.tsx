@@ -20,6 +20,9 @@ import { PFDropdown } from "../PFDropdown";
 import { DropdownOptionProps } from "@/utils/interfaces";
 import { PFModal } from "../PFModal";
 import { CreateTeamModal } from "@/screens/DashboardTeams/TeamModals/createTeamModal";
+import InviteIcon from "@/assets/svg/user-plus.svg";
+import AddIcon from "@/assets/svg/plus.svg";
+import EmptyState from "@/assets/svg/empty-orders-state.svg";
 
 interface TeamMember {
   name: string;
@@ -56,7 +59,7 @@ function GroupRow({
   const [open, setOpen] = React.useState(false);
   const [options, setOptions] = React.useState<DropdownOptionProps>();
   const [activeModalId, setActiveModalId] = React.useState<string | null>(null);
- 
+
   const optionsArrayOne = [
     "View details",
     "Pause order",
@@ -98,9 +101,7 @@ function GroupRow({
         name: "group",
         value: `${index} + group`,
         component: (
-          <span
-            className="text-center text-xs font-medium text-textSecondaryGrey"
-          >
+          <span className="text-center text-xs font-medium text-textSecondaryGrey">
             {arrayValue}
             <PFModal
               id={String(index)}
@@ -311,89 +312,95 @@ function GroupRow({
   );
 }
 
-const groups: Group[] = [
-  {
-    groupName: "Management",
-    members: [
-      {
-        name: "Olivia Rhye",
-        status: "Inactive",
-        orderStatus: "Paused",
-        role: "Product Manager",
-      },
-      {
-        name: "Phoenix Baker",
-        status: "Active",
-        orderStatus: "On",
-        role: "Frontend Developer",
-      },
-      {
-        name: "Lana Steiner",
-        status: "Active",
-        orderStatus: "On",
-        role: "Backend Developer",
-      },
-      {
-        name: "Demi Wilkinson",
-        status: "Active",
-        orderStatus: "Paused",
-        role: "Fullstack Developer",
-      },
-    ],
-  },
-  {
-    groupName: "Interns",
-    members: [
-      {
-        name: "Chris Parker",
-        status: "Active",
-        orderStatus: "On",
-        role: "Intern",
-      },
-      {
-        name: "Alex Johnson",
-        status: "Inactive",
-        orderStatus: "Paused",
-        role: "Intern",
-      },
-      {
-        name: "Sam Lee",
-        status: "Active",
-        orderStatus: "On",
-        role: "Intern",
-      },
-    ],
-  },
-  {
-    groupName: "Others",
-    members: [
-      {
-        name: "Olivia Rhye",
-        status: "Inactive",
-        orderStatus: "Paused",
-        role: "Product Manager",
-      },
-      {
-        name: "Phoenix Baker",
-        status: "Active",
-        orderStatus: "On",
-        role: "Frontend Developer",
-      },
-      {
-        name: "John Doe",
-        status: "Active",
-        orderStatus: "On",
-        role: "Consultant",
-      },
-    ],
-  },
-];
+// const groups: Group[] = [
+//   {
+//     groupName: "Management",
+//     members: [
+//       {
+//         name: "Olivia Rhye",
+//         status: "Inactive",
+//         orderStatus: "Paused",
+//         role: "Product Manager",
+//       },
+//       {
+//         name: "Phoenix Baker",
+//         status: "Active",
+//         orderStatus: "On",
+//         role: "Frontend Developer",
+//       },
+//       {
+//         name: "Lana Steiner",
+//         status: "Active",
+//         orderStatus: "On",
+//         role: "Backend Developer",
+//       },
+//       {
+//         name: "Demi Wilkinson",
+//         status: "Active",
+//         orderStatus: "Paused",
+//         role: "Fullstack Developer",
+//       },
+//     ],
+//   },
+//   {
+//     groupName: "Interns",
+//     members: [
+//       {
+//         name: "Chris Parker",
+//         status: "Active",
+//         orderStatus: "On",
+//         role: "Intern",
+//       },
+//       {
+//         name: "Alex Johnson",
+//         status: "Inactive",
+//         orderStatus: "Paused",
+//         role: "Intern",
+//       },
+//       {
+//         name: "Sam Lee",
+//         status: "Active",
+//         orderStatus: "On",
+//         role: "Intern",
+//       },
+//     ],
+//   },
+//   {
+//     groupName: "Others",
+//     members: [
+//       {
+//         name: "Olivia Rhye",
+//         status: "Inactive",
+//         orderStatus: "Paused",
+//         role: "Product Manager",
+//       },
+//       {
+//         name: "Phoenix Baker",
+//         status: "Active",
+//         orderStatus: "On",
+//         role: "Frontend Developer",
+//       },
+//       {
+//         name: "John Doe",
+//         status: "Active",
+//         orderStatus: "On",
+//         role: "Consultant",
+//       },
+//     ],
+//   },
+// ];
 
-export default function PFCustomTable() {
+const groups: Group[] = [];
+
+export default function PFCustomTable({
+  toggleMainModal,
+}: {
+  toggleMainModal: (event: React.MouseEvent<HTMLSpanElement>, id: string) => void;
+}) {
   const [groupCheckboxState, setGroupCheckboxState] = React.useState<{
     [groupIndex: number]: {
-      groupChecked: boolean; 
-      memberChecked: { [memberIndex: number]: boolean }; 
+      groupChecked: boolean;
+      memberChecked: { [memberIndex: number]: boolean };
     };
   }>(() => {
     const initialState: { [groupIndex: number]: any } = {};
@@ -412,7 +419,6 @@ export default function PFCustomTable() {
     return initialState;
   });
 
- 
   const areAllGroupsChecked = Object.values(groupCheckboxState).every(
     (group) => group.groupChecked
   );
@@ -420,7 +426,6 @@ export default function PFCustomTable() {
   const isIndeterminate =
     Object.values(groupCheckboxState).some((group) => group.groupChecked) &&
     !areAllGroupsChecked;
-
 
   const handleMainHeaderCheckBox = (e: React.ChangeEvent<HTMLInputElement>) => {
     const checked = e.target.checked;
@@ -438,12 +443,10 @@ export default function PFCustomTable() {
     setGroupCheckboxState(updatedState);
   };
 
- 
   const handleGroupCheckboxChange = (groupIndex: number, checked: boolean) => {
     const updatedState = { ...groupCheckboxState };
     updatedState[groupIndex].groupChecked = checked;
 
-   
     Object.keys(updatedState[groupIndex].memberChecked).forEach(
       (memberIndex) => {
         updatedState[groupIndex].memberChecked[+memberIndex] = checked;
@@ -523,24 +526,64 @@ export default function PFCustomTable() {
         </TableHead>
 
         <TableBody>
-          {groups.map((group, groupIndex) => (
-            <>
-              <TableRow className="border-0 border-none rounded-full">
-                <TableCell
-                  className="p-0 pt-[6px]"
-                  sx={{ borderBottom: "0px" }}
+          {!!groups?.length ? (
+            groups.map((group, groupIndex) => (
+              <>
+                <TableRow className="border-0 border-none rounded-full">
+                  <TableCell
+                    className="p-0 pt-[6px]"
+                    sx={{ borderBottom: "0px" }}
+                  />
+                </TableRow>
+                <GroupRow
+                  key={groupIndex}
+                  group={group}
+                  groupIndex={groupIndex}
+                  groupState={groupCheckboxState[groupIndex]}
+                  onGroupCheckboxChange={handleGroupCheckboxChange}
+                  onMemberCheckboxChange={handleMemberCheckboxChange}
                 />
-              </TableRow>
-              <GroupRow
-                key={groupIndex}
-                group={group}
-                groupIndex={groupIndex}
-                groupState={groupCheckboxState[groupIndex]}
-                onGroupCheckboxChange={handleGroupCheckboxChange}
-                onMemberCheckboxChange={handleMemberCheckboxChange}
-              />
-            </>
-          ))}
+              </>
+            ))
+          ) : (
+            <TableRow
+              key={-1}
+              className="border-0 border-none rounded-full bg-white"
+            >
+              <TableCell colSpan={5}>
+                <div
+                  className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11"
+                >
+                  <EmptyState className="h-[100px] w-[100px]" />
+                  <div className="w-[40%]">
+                    <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                      No team member or team group
+                    </Typography>
+                    <Typography className=" text-center text-xs font-medium text-textColor">
+                      You don’t have any team member or team group available
+                      yet. Click either buttons to create one
+                    </Typography>
+                    <div className="flex flex-row gap-x-3 mt-2">
+                      <button
+                        className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"
+                        onClick={(e) => toggleMainModal(e, "2")}
+                      >
+                        <AddIcon />
+                        Create team group
+                      </button>
+                      <button
+                        className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"
+                        onClick={(e) => toggleMainModal(e, "3")}
+                      >
+                        <InviteIcon />
+                        Invite team member
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </TableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
     </TableContainer>

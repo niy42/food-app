@@ -1,15 +1,15 @@
 "use client";
 
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
-import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
+// import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
 import Link from "next/link";
 import React from "react";
-import DP from "@/assets/image/dp.jpg";
+// import DP from "@/assets/image/dp.jpg";
 import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
 import ArrowRight from "@/assets/svg/arrow-right.svg";
-import Image from "next/image";
+// import Image from "next/image";
 import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
 

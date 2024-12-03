@@ -11,7 +11,7 @@ import { PFButton } from "@/components/PFButton";
 
 const CheckOutPage = () => {
   const { isAdmin } = useUser();
-  const { headers, formatTableData, employeeFormatData, employeeHeaders } =
+  const { headers, formatTableData, employeeHeaders } =
     useCheckOutPageUtils();
   const responseData = formatTableData();
   const [stateTableData, setStateTableData] = useState(
@@ -42,7 +42,7 @@ const CheckOutPage = () => {
               <div className=" h-[70vh]">
                 <PFTable
                   className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
-                  tableData={stateTableData}
+                  // tableData={stateTableData}
                   headers={headers}
                   isCondense
                   isCollapse
@@ -78,7 +78,7 @@ const CheckOutPage = () => {
             <Box className="basis-[75%] h-[calc(100vh-230px)]">
               <PFTable
                 className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
-                tableData={employeeFormatData}
+                // tableData={employeeFormatData}
                 headers={employeeHeaders}
                 isCondense
                 isCollapse

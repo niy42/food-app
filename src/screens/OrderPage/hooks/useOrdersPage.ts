@@ -12,17 +12,17 @@ export const useOrdersPage = ({
   const filterBy = [
     {
       name: "Ongoing/Incoming",
-      value: 10,
+      value: 0,
       isFilter: false,
     },
     {
       name: "Completed",
-      value: 38,
+      value: 0,
       isFilter: false,
     },
     {
       name: "All orders",
-      value: 50,
+      value: 0,
       isFilter: true,
     },
   ];

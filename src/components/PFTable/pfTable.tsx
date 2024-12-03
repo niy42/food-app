@@ -54,6 +54,7 @@ interface TableProps {
   tableContainerClassName?: string;
   paginationRowClassName?: string;
   arialLabel?: string;
+  emptyState?: ReactNode;
 
   totalItems?: number;
   hasMore?: boolean;
@@ -104,6 +105,7 @@ export const PFTable: React.FC<TableProps> = ({
   onLoadMore,
   className,
   customCellClassName,
+  emptyState
 }) => {
   const [currentPage, setPage] = React.useState(initPage);
   const [selectedRow, setSelectedRow] = useState<number>(-1);
@@ -310,7 +312,7 @@ export const PFTable: React.FC<TableProps> = ({
                       bodyCellClassName
                     )}
                   >
-                    No data to display
+                    {emptyState || 'No data to display'}
                   </TableCell>
                 </TableRow>
               )}
