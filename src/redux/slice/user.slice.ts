@@ -41,6 +41,7 @@ export interface UserPantry {
   name?: string;
   vendor?: any;
   price?: number;
+  imageUrl?: string;
 }
 
 export interface UserStateProps {

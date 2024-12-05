@@ -6,6 +6,7 @@ import { Radio, RadioGroup, Typography } from "@mui/material";
 import React from "react";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import Review from "@/assets/image/meal-review.jpg";
+import DefaultImage from "@/assets/image/pf-default.jpg";
 import Image from "next/image";
 import useSettingPantry from "./hooks/useSettingPantry";
 import Check from "@/assets/svg/check.svg";
@@ -52,7 +53,7 @@ const SettingPantry = () => {
                 >
                   <div className="relative">
                     <Image
-                      src={Pantry}
+                      src={item?.imageUrl || DefaultImage}
                       alt="pantry-img"
                       className="w-full h-full object-cover rounded-lg"
                     />
@@ -77,7 +78,7 @@ const SettingPantry = () => {
               ))
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center bg-white">
-                <EmptyState className="w-[150px] h-[150px]"/>
+                <EmptyState className="w-[150px] h-[150px]" />
                 <Typography className="text-lg !font-cormorant font-bold items-center">
                   No meals in your pantry
                 </Typography>

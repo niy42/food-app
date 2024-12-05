@@ -32,9 +32,6 @@ const useCreatePantry = () => {
     options.find(({ value }) => value === sub)
   );
 
-  console.log(options);
-  console.log(options.find(({ value }) => value === sub));
-
   const onSelect = (value: any, option: any) => {
     setSelectedPlan({
       name: option.name,

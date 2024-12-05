@@ -24,8 +24,6 @@ const usePantryReview = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const tempSub = getTempSub();
   const selectedSub = options.find((item: any) => (item.value === tempSub));
-  console.log(selectedSub);
-  console.log(tempSub);
 
   const openModal = (item: any) => {
     setIsModalOpen(true);

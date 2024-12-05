@@ -4,7 +4,7 @@
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
 import React from "react";
-import Review from "@/assets/image/meal-review.jpg";
+import DefaultImage from "@/assets/image/pf-default.jpg";
 import Delete from "@/assets/svg/trash-2.svg";
 import Image from "next/image";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
@@ -26,6 +26,7 @@ const PantryReview = () => {
     handleNavigateToDelivery,
     isLoading,
   } = usePantryReview();
+  console.log(pantries);
 
   return (
     <div className="flex flex-col gap-y-4">
@@ -45,9 +46,11 @@ const PantryReview = () => {
             menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg !px-3"
             startItem={
               <Image
-                src={Review}
+                src={item?.imageUrl || DefaultImage}
                 alt="review-img"
                 className="w-[60px] h-[60px] object-cover rounded-sm"
+                width={100}
+                height={100}
               />
             }
             centerItem={

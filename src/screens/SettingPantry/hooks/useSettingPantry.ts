@@ -2,9 +2,11 @@
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { useState } from "react";
 import { options } from "../setting-pantry.constant";
+import useUser from "@/utils/useUser";
 
 const useSettingPantry = () => {
-  const [selectedPlan, setSelectedPlan] = useState<any>(options[0]);
+  const { business } = useUser();
+  const [selectedPlan, setSelectedPlan] = useState<any>(options.find((item) => item.value === business?.preferred_budget));
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   const openModal = () => {
