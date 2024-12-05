@@ -5,6 +5,7 @@ import { apiMethod } from "@/constants";
 const enum url {
   root = `${API_URL}/team`,
   inviteMembers = `${url.root}/invite`,
+  verifyInvite = `${url.inviteMembers}/verify`,
 }
 
 interface MemberInviteProps {
@@ -23,3 +24,8 @@ export const FetchTeamMembers = () => {
 export const inviteMembers = (data: InviteMemberRequestBody) => {
   return request(url.inviteMembers, data, apiMethod.POST);
 };
+
+export const verifyInvite = (token:string) => {
+    return request(url.verifyInvite, {token}, apiMethod.POST);
+
+}

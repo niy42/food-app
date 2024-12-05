@@ -28,13 +28,13 @@ const MealSchedule = () => {
   }));
 
   const dayTextfieldProps: PFTextFieldProps = {
-    placeholder: "Day",
+    placeholder: "Select day",
     className: "h-8 text-sm",
     inputClasses: "h-8 text-sm",
   };
 
   const timeTextfieldProps: PFTextFieldProps = {
-    placeholder: "Time",
+    placeholder: "Select time",
     className: "h-8 text-sm",
     inputClasses: "h-8 text-sm",
   };
@@ -42,7 +42,7 @@ const MealSchedule = () => {
   return (
     <div className="w-full h-full flex flex-col gap-y-6 bg-white rounded-2xl p-4">
       <div className="flex flex-row items-center justify-between">
-        <Typography className="font-bold !font-cormorant">My Pantry</Typography>
+        <Typography className="font-bold !font-cormorant">Meal Schedule</Typography>
         <PFButton>Save</PFButton>
       </div>
       <div className="flex flex-row flex-wrap gap-3">

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -49,8 +50,8 @@ const usePantryReview = () => {
           | "PREMIUM",
         items: pantries.map((item: any) => item.id),
       };
-      const { data } = await createBusinessPantry(reqData);
-      setReduxUserPantry(data);
+      await createBusinessPantry(reqData);
+      // setReduxUserPantry(data);
       handleNavigation(AuthRoutes.deliveryDetails);
       successToast("Pantry added successfully");
     } catch (error: any) {

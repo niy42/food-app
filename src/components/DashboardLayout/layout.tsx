@@ -7,7 +7,13 @@ import { PFTextField } from "../PFTextField/pfTextField";
 import { TabBar } from "../TabBar";
 import { PFDropdown } from "../PFDropdown";
 import { USERS_LOGOUT_OPTIONS } from "./dashboard.layout.constant";
-import { Box, Typography } from "@mui/material";
+import {
+  BottomNavigation,
+  BottomNavigationAction,
+  Box,
+  Paper,
+  Typography,
+} from "@mui/material";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
 import CancelLightIcon from "@/assets/svg/cancel-light.svg";
 import LogoutIcon from "@/assets/svg/log-out.svg";
@@ -30,6 +36,7 @@ import DashboardTeams from "@/screens/DashboardTeams/dashboardTeams";
 import OrderPage from "@/screens/OrderPage/orderPage";
 import CheckOutPage from "@/screens/CheckOutPage/checkOutPage";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
+import { capitalizeFirstLetters } from "@/utils/utils";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -78,7 +85,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Menu{" "}
-          <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
+          <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl sm:hidden">
             0
           </PFBadge>
         </Typography>
@@ -139,8 +146,8 @@ const Layout = ({ children }: { children?: ReactNode }) => {
 
   return (
     <>
-      <div className="py-10 px-[60px] flex flex-col gap-y-8 h-screen">
-        <div className="flex flex-row justify-between">
+      <div className="py-10 sm:py-4 px-[60px] sm:px-4 flex flex-col gap-y-8 h-screen">
+        <div className="flex flex-row justify-between sm:hidden">
           <div className="w-[125px] h-10">
             <Image
               src={Logo}
@@ -227,6 +234,45 @@ const Layout = ({ children }: { children?: ReactNode }) => {
             ))}
           {pathname.includes(DashboardRoutes.settings) && children}
         </div>
+        <Paper
+          className="hidden sm:block bg-transparent"
+          sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}
+          elevation={0}
+        >
+          <BottomNavigation
+            className="bg-transparent"
+            showLabels
+            value={value}
+            onChange={handleChange}
+          >
+            {tabOptions.map((item, index) => (
+              <BottomNavigationAction
+                icon={item.icon}
+                label={capitalizeFirstLetters(item.name)}
+                key={index}
+                sx={{
+                  "& svg": {
+                    height: "20px !important",
+                    width: "48px !important",
+                  },
+                  "span.MuiBottomNavigationAction-label": {
+                    fontSize: "16px",
+                  },
+                  "&.Mui-selected": {
+                    color: "#2e0352",
+                    "& svg": {
+                      borderRadius: "20px",
+                      display: "inline-block",
+                      backgroundColor: "#f8c189 !important",
+                      paddingLeft: "16px",
+                      paddingRight: "16px",
+                    },
+                  },
+                }}
+              />
+            ))}
+          </BottomNavigation>
+        </Paper>
       </div>
       <DashboardSearch isOpen={isSearchOpen} onClose={closeSearch} />
     </>

@@ -10,10 +10,15 @@ import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
 import ArrowRight from "@/assets/svg/arrow-right.svg";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
+import CompanyLogo from "@/assets/svg/CompanyLogo.svg";
+import Settings from "@/assets/svg/settings.svg";
 // import Image from "next/image";
 import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
 import { PFModal } from "@/components/PFModal";
+import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
+import { PFTextField } from "@/components/PFTextField/pfTextField";
+import { capitalizeFirstLetter } from "@/utils/helpers";
 
 const DashboardMenu = () => {
   const {
@@ -26,19 +31,57 @@ const DashboardMenu = () => {
     closePantryModal,
     isPantryModalOpen,
   } = useDashboardMenu();
+
+  console.log(pantry);
   return (
-    <div className="flex flex-row gap-x-6 h-full">
+    <div className="flex flex-row sm:flex-col gap-x-6 h-full">
       {isAdmin ? (
         <>
-          <div className="basis-[70%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] overflow-y-auto hide-scrollbar">
+          <div className="hidden sm:block">
+            <div className="flex flex-col gap-y-5">
+              <div className="flex flex-row items-center justify-between">
+                <div className="flex flex-row gap-x-2 items-center">
+                  <CompanyLogo className="h-10 w-10" />
+                  <div className="flex flex-col">
+                    <Typography className="text-lg !font-cormorant font-bold">
+                      FlipCoin
+                    </Typography>
+                    <Typography className="text-textColorGray500text-xs">
+                      Manage team meals
+                    </Typography>
+                  </div>
+                </div>
+                <Settings className="w-10 h-10 p-2 rounded-full border border-white border-solid" />
+              </div>
+              <div className="flex flex-row gap-x-3 items-center">
+                <PFTextField isSearch className="rounded-full" isRounded/>
+                <PFIconButton shape={ButtonShapes.rounded}>
+                  <AddIcon />
+                </PFIconButton>
+              </div>
+            </div>
+          </div>
+          <div className="basis-[70%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto hide-scrollbar">
             <Typography className="text-xl !font-cormorant font-bold">
               Team&apos;s favourites
             </Typography>
             <div className="h-full flex flex-col gap-y-[18px]">
-              {/* <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
+              {/* <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
+                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
+              </div>
+              <div className="hidden sm:block">
+                <div
+                  className="flex flex-row gap-x-5 overflow-x-scroll w-[calc(100vw-32px)]"
+                  style={{ scrollSnapType: "x mandatory" }}
+                >
+                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
+                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
+                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
+                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
+                </div>
               </div> */}
               <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
                 <Typography className="text-sm text-center font-medium w-[70%]">
@@ -48,7 +91,7 @@ const DashboardMenu = () => {
               <div className="flex flex-col gap-y-3">
                 <div className="flex flex-row items-center justify-between">
                   <Typography className="text-xl !font-cormorant font-bold">
-                    {`${business?.name}'s Pantry`}
+                    {`${capitalizeFirstLetter(business?.name)}'s Pantry`}
                   </Typography>
                   <button
                     className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"
@@ -70,7 +113,8 @@ const DashboardMenu = () => {
               </div>
             </div>
           </div>
-          <div className="basis-[30%] flex flex-col justify-start gap-y-4">
+
+          <div className="basis-[30%] flex flex-col justify-start gap-y-4 sm:hidden">
             <div className="flex flex-row items-center justify-between">
               <Typography className="text-xl !font-cormorant font-bold">
                 Team members (0)
@@ -209,7 +253,10 @@ const DashboardMenu = () => {
                   <Typography className="w-[90%] font-bold !font-cormorant">
                     Meal schedule failed
                   </Typography>
-                  <CancelIcon className="cursor-pointer" onClick={closePantryModal} />
+                  <CancelIcon
+                    className="cursor-pointer"
+                    onClick={closePantryModal}
+                  />
                 </div>
                 <Typography className="w-[90%] text-xs text-textColorGray500">
                   You can&apos;t schedule meals when there is no meal selected

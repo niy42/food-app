@@ -1,20 +1,46 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import EmployeeInviteSvg from "@/assets/svg/employeeInvite.svg";
 import CompanyLogo from "@/assets/svg/companyLogo.svg";
 import { Typography } from "@mui/material";
 import { PFButton } from "@/components/PFButton";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
+import { useSearchParams } from "next/navigation";
+import { verifyInvite } from "@/service/team.service";
+import Image from "next/image";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const EmployeeInvite = () => {
+  const [tempBusiness, setTempBusiness] = useState<any>();
+  const [isLoading, setIsLoading] = useState(false);
   const { handleNavigation } = usePush();
+  const searchParams = useSearchParams();
+  const token = searchParams.get("token") || "";
   const link = `${AuthRoutes.signup}?role=1`;
 
   const handleNavigate = () => {
     handleNavigation(link);
   };
+
+  const handleVerifyToken = async () => {
+    setIsLoading(true);
+    try {
+      const { data } = await verifyInvite(token);
+      const { business } = data;
+      setTempBusiness(business);
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+    setIsLoading(false);
+  };
+
+  useEffect(() => {
+    handleVerifyToken();
+  }, [token]);
   return (
     <div className="w-full h-full flex flex-col items-center justify-start mt-[30px]">
       <EmployeeInviteSvg className="h-[100px] w-[100px]" />
@@ -25,12 +51,26 @@ const EmployeeInvite = () => {
         You have been invited to enjoy great meals!
       </Typography>
       <div className="flex flex-row gap-x-3 my-5">
-        <CompanyLogo className="h-8 w-8" />
+        {isLoading ? (
+          <CircularProgress className="text-textColor" size={24} />
+        ) : tempBusiness?.logoUrl ? (
+          <Image
+            src={tempBusiness?.logoUrl}
+            alt="logo"
+            className="h-8 w-8 rounded-full"
+          />
+        ) : (
+          <CompanyLogo className="h-8 w-8" />
+        )}
         <Typography className="font-semibold text-textColorGray900">
-          Flipcoin
+          {!isLoading && tempBusiness?.name || ""}
         </Typography>
       </div>
-      <PFButton className="w-full" onClick={handleNavigate}>
+      <PFButton
+        className="w-full"
+        onClick={handleNavigate}
+        disabled={isLoading}
+      >
         Create account
       </PFButton>
     </div>

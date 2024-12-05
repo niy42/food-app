@@ -5,10 +5,9 @@ import { useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { useToast } from "@/utils/useToast";
 
-
 const useInviteMembers = () => {
   const { handleNavigation } = usePush();
-    const { successToast, errorToast } = useToast();
+  const { successToast, errorToast } = useToast();
   const [emails, setEmails] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -21,10 +20,9 @@ const useInviteMembers = () => {
     try {
       const invitees = emails.map((item) => ({
         email: item,
-        role: ""
-      }))
+      }));
       await inviteMembers({ invitees });
-            successToast("Member Invite Success!");
+      successToast("Member Invite Success!");
       handleNavigation(AuthRoutes.subscription);
     } catch (error: any) {
       console.log(error);
