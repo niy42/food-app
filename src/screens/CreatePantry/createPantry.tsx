@@ -5,7 +5,7 @@ import React from "react";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { Typography } from "@mui/material";
 import Image from "next/image";
-import Pantry from "@/assets/image/defaultPantry.jpg";
+import Pantry from "@/assets/image/pf-default.jpg";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFDropdown } from "@/components/PFDropdown";
@@ -97,9 +97,11 @@ const CreatePantry = () => {
                 <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-white " />
               )}
               <Image
-                src={Pantry}
+                src={item?.imageUrl || Pantry}
                 alt="pantry-img"
                 className="w-full h-full object-cover rounded-lg"
+                width={100}
+                height={100}
               />
             </div>
             <Typography className="font-medium text-sm mt-[6px]">
@@ -122,7 +124,7 @@ const CreatePantry = () => {
           Back
         </Link>
         <button
-          className=" !h-8 bg-orange py-[6px] px-3 rounded-full text-white font-semibold text-xs"
+          className="!h-8 bg-orange py-[6px] px-3 rounded-full text-white font-semibold text-xs"
           onClick={handleGoToReviewPantry}
         >
           Review pantry (

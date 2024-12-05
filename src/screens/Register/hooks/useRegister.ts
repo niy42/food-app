@@ -96,6 +96,7 @@ const useRegister = () => {
     handleNavigation,
     onSubmit,
     isLoading,
+    role
   };
 };
 

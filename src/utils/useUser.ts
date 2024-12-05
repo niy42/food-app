@@ -103,6 +103,7 @@ const useUser = () => {
     setReduxUserPantry,
     resetUserReduxData,
     pantry,
+    fetchBusinessPantry,
   };
 };
 

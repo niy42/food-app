@@ -10,15 +10,14 @@ import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
 import ArrowRight from "@/assets/svg/arrow-right.svg";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
-import CompanyLogo from "@/assets/svg/CompanyLogo.svg";
-import Settings from "@/assets/svg/settings.svg";
-// import Image from "next/image";
+import Pantry from "@/assets/image/pf-default.jpg";import Settings from "@/assets/svg/settings.svg";
 import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
 import { PFModal } from "@/components/PFModal";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { capitalizeFirstLetter } from "@/utils/helpers";
+import Image from "next/image";
 
 const DashboardMenu = () => {
   const {
@@ -41,7 +40,12 @@ const DashboardMenu = () => {
             <div className="flex flex-col gap-y-5">
               <div className="flex flex-row items-center justify-between">
                 <div className="flex flex-row gap-x-2 items-center">
-                  <CompanyLogo className="h-10 w-10" />
+                  <Image
+                    src={Pantry}
+                    alt="pantry-img"
+                    className="w-11 h-11 object-cover rounded-lg"
+                    width={100}
+                  />
                   <div className="flex flex-col">
                     <Typography className="text-lg !font-cormorant font-bold">
                       FlipCoin
@@ -54,7 +58,7 @@ const DashboardMenu = () => {
                 <Settings className="w-10 h-10 p-2 rounded-full border border-white border-solid" />
               </div>
               <div className="flex flex-row gap-x-3 items-center">
-                <PFTextField isSearch className="rounded-full" isRounded/>
+                <PFTextField isSearch className="rounded-full" isRounded />
                 <PFIconButton shape={ButtonShapes.rounded}>
                   <AddIcon />
                 </PFIconButton>

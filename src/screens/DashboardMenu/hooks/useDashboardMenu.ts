@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 
 const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
-  const { business, isAdmin, isEmployee, pantry } = useUser();
+  const { business, isAdmin, isEmployee, pantry } =
+    useUser();
   const [teamMembers, setTeamMembers] = useState([]);
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
 
@@ -20,6 +21,7 @@ const useDashboardMenu = () => {
       console.log(error);
     }
   };
+  console.log(pantry);
 
   const navigateToPantrySettings = () => {
     handleNavigation(
@@ -31,9 +33,9 @@ const useDashboardMenu = () => {
     setIsPantryModalOpen(true);
   };
 
-    const closePantryModal = () => {
-      setIsPantryModalOpen(false);
-    };
+  const closePantryModal = () => {
+    setIsPantryModalOpen(false);
+  };
 
   const navigateToTeam = appendQueryParams(DashboardRoutes.root, {
     section: btoa("team"),

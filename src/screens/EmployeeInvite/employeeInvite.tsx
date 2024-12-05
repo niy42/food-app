@@ -12,6 +12,7 @@ import { useSearchParams } from "next/navigation";
 import { verifyInvite } from "@/service/team.service";
 import Image from "next/image";
 import CircularProgress from "@mui/material/CircularProgress";
+import { capitalizeFirstLetter } from "@/utils/helpers";
 
 const EmployeeInvite = () => {
   const [tempBusiness, setTempBusiness] = useState<any>();
@@ -57,13 +58,17 @@ const EmployeeInvite = () => {
           <Image
             src={tempBusiness?.logoUrl}
             alt="logo"
+            width={32}
+            height={32}
             className="h-8 w-8 rounded-full"
           />
         ) : (
           <CompanyLogo className="h-8 w-8" />
         )}
         <Typography className="font-semibold text-textColorGray900">
-          {!isLoading && tempBusiness?.name || ""}
+          {!isLoading && tempBusiness?.name
+            ? capitalizeFirstLetter(tempBusiness?.name)
+            : ""}
         </Typography>
       </div>
       <PFButton
