@@ -55,6 +55,13 @@ const SettingLayout = () => {
   const tab = atob(searchParams.get("tab") || "");
 
   const handleChange = (event: any, newValue: any) => {
+    console.log(newValue);
+    console.log(event);
+    if (newValue === 5) {
+      const link = "https://pocketfood.io/#faqs";
+      window.open(link, "_blank");
+      return;
+    }
     setValue(newValue);
   };
 

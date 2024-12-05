@@ -174,11 +174,11 @@ const DashboardMenu = () => {
                   className="flex-1 flex flex-row items-start justify-between bg-white rounded-2xl p-3"
                   onClick={navigateToPantrySettings}
                 >
-                  <div className="flex flex-row gap-x-2 items-center justify-start">
+                  <div className="flex flex-row gap-x-2 items-start justify-start">
                     <span className="p-3 rounded-full bg-bgColor">
                       <Cutlery />
                     </span>
-                    <div className="flex flex-col items-start justify-start">
+                    <div className="flex flex-col gap-y-[7px] items-start justify-start h-full">
                       <Typography className="text-xs font-medium">
                         Create my pantry
                       </Typography>
@@ -196,11 +196,11 @@ const DashboardMenu = () => {
                   className="flex-1 flex flex-row items-start justify-between bg-white rounded-2xl p-3"
                   onClick={openPantryModal}
                 >
-                  <div className="flex flex-row gap-x-2 items-center justify-start">
+                  <div className="flex flex-row gap-x-2 items-start justify-start">
                     <span className="p-3 rounded-full bg-bgColor">
                       <Calendar />
                     </span>
-                    <div className="flex flex-col items-start justify-start">
+                    <div className="flex flex-col gap-y-[7px] items-start justify-start">
                       <Typography className="text-xs font-medium">
                         Setup a meal scehdule
                       </Typography>

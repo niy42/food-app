@@ -88,7 +88,6 @@ const useUser = () => {
     if (!user?.first_name) {
       handleFetchUser();
     }
-    console.log(pantry);
     if (!pantry) {
       fetchBusinessPantry();
     }
