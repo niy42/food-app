@@ -14,7 +14,9 @@ import FilterIcon from "@/assets/svg/filter-empty.svg";
 import InviteIcon from "@/assets/svg/user-plus.svg";
 import AddIcon from "@/assets/svg/plus.svg";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
-
+import { PFTextField } from "@/components/PFTextField/pfTextField";
+import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
+import Filter from "@/assets/svg/filter-empty.svg";
 interface TeamMemberOption {
   id: string;
   actionText: string;
@@ -45,19 +47,30 @@ const DashboardTeams: React.FC = () => {
     setAnchorEl(null);
   };
 
-    const tableEmptyState = (
+  const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-      <EmptyState className="h-[100px] w-[100px]"/>
+      <EmptyState className="h-[100px] w-[100px]" />
       <div className="w-[40%]">
-        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">No team member or team group</Typography>
-        <Typography className=" text-center text-xs font-medium text-textColor">You don’t have any team member or team group available yet. Click either buttons to create one</Typography>
+        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+          No team member or team group
+        </Typography>
+        <Typography className=" text-center text-xs font-medium text-textColor">
+          You don’t have any team member or team group available yet. Click
+          either buttons to create one
+        </Typography>
         <div className="flex flex-row gap-x-3 mt-2">
-          <button className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"><AddIcon />Create team group</button>
-          <button className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"><InviteIcon/>Invite team member</button>
+          <button className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium">
+            <AddIcon />
+            Create team group
+          </button>
+          <button className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium">
+            <InviteIcon />
+            Invite team member
+          </button>
         </div>
       </div>
     </div>
-  )
+  );
 
   const teamMembersFunctionOptions: TeamMemberOption[] = [
     {
@@ -221,11 +234,22 @@ const DashboardTeams: React.FC = () => {
 
   return (
     <Box>
-      <Box className="flex flex-row gap-x-6 justify-between mb-8">
-        <Typography className=" text-lg !font-cormorant font-bold">
-          Team members
-        </Typography>
-        <Box className="flex gap-3">
+      <Box className="flex flex-row sm:flex-col sm:gap-y-3 gap-x-6 justify-between mb-8">
+        <div className="flex flex-col sm:w-full">
+          <Typography className=" text-lg !font-cormorant font-bold">
+            Team members
+          </Typography>
+          <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
+            Manage all your orders
+          </Typography>
+        </div>
+        <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
+          <PFTextField isSearch className="rounded-full" isRounded />
+          <PFIconButton shape={ButtonShapes.rounded}>
+            <Filter className="text-white" />
+          </PFIconButton>
+        </div>
+        <Box className="flex gap-3 sm:hidden">
           {teamMembersFunctionOptions.map((item) => (
             <React.Fragment key={item.id}>
               {item.dropDown ? (
@@ -275,7 +299,39 @@ const DashboardTeams: React.FC = () => {
         </Box>
       </Box>
       <Box>
-        <PFCustomTable toggleMainModal={toggleMainModal}/>
+        <div className="hidden sm:block border-0 border-none rounded-full bg-white sm:h-[calc(100vh-220px)]">
+          <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11">
+            <EmptyState className="h-[100px] w-[100px]" />
+            <div className="w-[40%] sm:w-[90%]">
+              <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                No team member or team group
+              </Typography>
+              <Typography className=" text-center text-xs font-medium text-textColor">
+                You don’t have any team member or team group available yet.
+                Click either buttons to create one
+              </Typography>
+              <div className="flex flex-row gap-x-3 mt-2">
+                <button
+                  className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"
+                  onClick={(e) => toggleMainModal(e, "2")}
+                >
+                  <AddIcon />
+                  Create team group
+                </button>
+                <button
+                  className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"
+                  onClick={(e) => toggleMainModal(e, "3")}
+                >
+                  <InviteIcon />
+                  Invite team member
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Box>
+      <Box className="block sm:hidden">
+        <PFCustomTable toggleMainModal={toggleMainModal} />
       </Box>
     </Box>
   );

@@ -72,8 +72,8 @@ const OrderPage = () => {
   return (
     <>
       <div className="flex flex-col gap-y-3">
-        <div className="flex flex-row items-center justify-between">
-          <div className="flex flex-col">
+        <div className="flex flex-row sm:flex-col sm:gap-y-3 sm:items-start items-center justify-between">
+          <div className="flex flex-col sm:w-full">
             <Typography className="font-bold !font-cormorant">
               Orders
             </Typography>
@@ -81,10 +81,10 @@ const OrderPage = () => {
               Manage all your orders
             </Typography>
           </div>
-          <div className="flex flex-row gap-x-3 items-center">
+          <div className="flex flex-row gap-x-3 items-center sm:w-full">
             <PFTextField isSearch className="rounded-full" isRounded />
             <PFIconButton shape={ButtonShapes.rounded}>
-              <Filter />
+              <Filter className="text-white"/>
             </PFIconButton>
           </div>
           <PFDropdown
@@ -105,7 +105,7 @@ const OrderPage = () => {
         >
           <FilterCalendar />
         </PFModal>
-        <div className="flex flex-row items-start gap-x-3 text-xs">
+        <div className="flex flex-row items-start gap-x-3 text-xs sm:w-[calc(100vw-32px)] sm:overflow-x-auto">
           {filterValue.map((item, index) => (
             <button
               className={`rounded-3xl ${
@@ -129,7 +129,7 @@ const OrderPage = () => {
         </div>
         <div>
           <PFTable
-            className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
+            className="!font-jost h-[calc(100vh-250px)] overflow-y-auto sm:hidden"
             // tableData={customTableData}
             emptyState={tableEmptyState}
             headers={headers}
@@ -145,6 +145,17 @@ const OrderPage = () => {
             totalItems={tableData?.length}
             customCellClassName="text-end"
           />
+          <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-265px)]">
+          <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+            <EmptyState className="h-[100px] w-[100px]" />
+            <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+              No orders
+            </Typography>
+            <Typography className=" text-center text-xs font-medium text-textColor">
+              You don’t have any orders yet.
+            </Typography>
+          </div>
+          </div>
         </div>
       </div>
       <CancelOrderModal

@@ -555,7 +555,7 @@ export default function PFCustomTable({
                   className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11"
                 >
                   <EmptyState className="h-[100px] w-[100px]" />
-                  <div className="w-[40%]">
+                  <div className="w-[40%] sm:w-[90%]">
                     <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
                       No team member or team group
                     </Typography>
