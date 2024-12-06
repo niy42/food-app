@@ -9,8 +9,10 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useState } from "react";
 import { deliverySettings } from "@/service/business.service";
 import useUser from "@/utils/useUser";
+import { useToast } from "@/utils/useToast";
 
 export const useDeliveryDetails = () => {
+  const { infoToast } = useToast();
   const { handleNavigation } = usePush();
   const { setReduxUserBusiness } = useUser();
   const [address, setAddress] = useState("");
@@ -25,8 +27,11 @@ export const useDeliveryDetails = () => {
       name: "Abuja",
       value: "Abuja",
     },
-
-        {
+    {
+      name: "Ibadan",
+      value: "Ibadan",
+    },
+    {
       name: "Lagos",
       value: "Lagos",
     },
@@ -52,6 +57,9 @@ export const useDeliveryDetails = () => {
   };
 
   const goToDashboard = async () => {
+    if (days.length <= 1) {
+      return infoToast("Select at least one delivery day");
+    }
     setIsLoading(true);
     try {
       const reqData = {

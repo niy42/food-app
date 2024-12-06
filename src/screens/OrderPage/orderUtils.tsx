@@ -133,7 +133,7 @@ const useOrderUtils = () => {
   };
 
   const triggerFilterComponent = (
-    <button className="bg-white text-xs flex flex-row gap-x-[6px] items-center justify-center rounded-full py-[5px] px-3">
+    <button className="bg-white sm:hidden text-xs flex flex-row gap-x-[6px] items-center justify-center rounded-full py-[5px] px-3">
       <FilterAltOutlinedIcon className="text-xs" />
       Filter by
     </button>

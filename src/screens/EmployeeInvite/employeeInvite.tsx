@@ -13,6 +13,7 @@ import { verifyInvite } from "@/service/team.service";
 import Image from "next/image";
 import CircularProgress from "@mui/material/CircularProgress";
 import { capitalizeFirstLetter } from "@/utils/helpers";
+import { appendQueryParams } from "@/utils/utils";
 
 const EmployeeInvite = () => {
   const [tempBusiness, setTempBusiness] = useState<any>();
@@ -20,10 +21,10 @@ const EmployeeInvite = () => {
   const { handleNavigation } = usePush();
   const searchParams = useSearchParams();
   const token = searchParams.get("token") || "";
-  const link = `${AuthRoutes.signup}?role=1`;
 
   const handleNavigate = () => {
-    handleNavigation(link);
+    const formattedLink = appendQueryParams(AuthRoutes.signup, { role: 1, inviteToken: btoa(token) });
+    handleNavigation(formattedLink);
   };
 
   const handleVerifyToken = async () => {
@@ -42,6 +43,7 @@ const EmployeeInvite = () => {
   useEffect(() => {
     handleVerifyToken();
   }, [token]);
+
   return (
     <div className="w-full h-full flex flex-col items-center justify-start mt-[30px]">
       <EmployeeInviteSvg className="h-[100px] w-[100px]" />

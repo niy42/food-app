@@ -16,6 +16,7 @@ const enum url {
 interface RegisterRequestBody {
   email: string;
   password: string;
+  inviteToken?: string;
 }
 
 interface VerifyPasswordProps {

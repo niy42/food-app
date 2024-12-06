@@ -15,7 +15,7 @@ import useUser from "@/utils/useUser";
 import { useToast } from "@/utils/useToast";
 
 const usePantryReview = () => {
-  const { successToast, errorToast } = useToast();
+  const { successToast, errorToast, infoToast } = useToast();
   const { setReduxUserPantry } = useUser();
   const [pantries, setPantries] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -39,6 +39,9 @@ const usePantryReview = () => {
   };
 
   const handleNavigateToDelivery = async () => {
+        if (pantries.length <= 1) {
+          return infoToast("Select at least one item in your pantry");
+        }
     setIsLoading(true);
     setTempPantry(pantries);
     try {

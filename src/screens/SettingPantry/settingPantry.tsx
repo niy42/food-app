@@ -17,6 +17,7 @@ import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
 import useUser from "@/utils/useUser";
 import EmptyState from "@/assets/svg/myPantry-empty.svg";
+import { capitalizeFirstLetter } from "@/utils/helpers";
 
 const SettingPantry = () => {
   const {
@@ -30,7 +31,7 @@ const SettingPantry = () => {
     openModal,
     closeModal,
   } = useSettingPantry();
-  const { isAdmin, pantry } = useUser();
+  const { isAdmin, pantry, business } = useUser();
 
   return (
     <>
@@ -38,7 +39,7 @@ const SettingPantry = () => {
         <div className="flex flex-col gap-y-[18px] basis-[65%] bg-white rounded-2xl">
           <div className="p-4 flex flex-row items-center justify-between">
             <Typography className="font-bold !font-cormorant">
-              My Pantry
+              My pantry
             </Typography>
             <PFButton>Save {isAdmin && "changes"}</PFButton>
           </div>
@@ -91,7 +92,7 @@ const SettingPantry = () => {
         </div>
         <div className="flex flex-col gap-y-2 basis-[35%] bg-white rounded-2xl py-4 px-3">
           <Typography className="font-bold !font-cormorant">
-            Pocketfood menu
+            {`${capitalizeFirstLetter(business?.name || "")}'s`} menu
           </Typography>
           <Typography className="text-xs text-textColorGray500">
             Make edits to your pantry meals

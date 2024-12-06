@@ -43,7 +43,7 @@ const DashboardMenu = () => {
                   <Image
                     src={Pantry}
                     alt="pantry-img"
-                    className="w-11 h-11 object-cover rounded-lg"
+                    className="w-11 h-11 object-cover rounded-full"
                     width={100}
                   />
                   <div className="flex flex-col">
@@ -95,7 +95,7 @@ const DashboardMenu = () => {
               <div className="flex flex-col gap-y-3">
                 <div className="flex flex-row items-center justify-between">
                   <Typography className="text-xl !font-cormorant font-bold">
-                    {`${capitalizeFirstLetter(business?.name)}'s Pantry`}
+                    {`${capitalizeFirstLetter(business?.name || "")}'s Pantry`}
                   </Typography>
                   <button
                     className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"

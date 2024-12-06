@@ -7,6 +7,7 @@ import countries from "@/assets/json/countryCodes.json";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import {
   createBusinessProfile,
+  updateUserProfile,
   uploadPhoto,
 } from "@/service/user.profile.service";
 import { useFormValidator } from "@/utils/useFormValidator";
@@ -124,14 +125,22 @@ const useProfileSetup = () => {
     setIsLoading(true);
     const { first_name, last_name, business_name, phone_no } = values;
     try {
-      const reqData = {
+      const reqData: any = {
         first_name,
         last_name,
-        business_name,
-        logo_url: bizLogo,
         phone_no,
       };
-      const { data } = await createBusinessProfile(reqData);
+      console.log(role);
+      if (role && role === "1") {
+        reqData.photo_url = bizLogo;
+      } else {
+        reqData.business_name = business_name;
+        reqData.logo_url = bizLogo;
+      }
+      const { data } =
+        role && role === "1"
+          ? await updateUserProfile(reqData)
+          : await createBusinessProfile(reqData);
       await setReduxUserBusiness(data);
       successToast("Profile Setup Successful!");
       const link =

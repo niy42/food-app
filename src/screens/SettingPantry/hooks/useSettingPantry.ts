@@ -6,7 +6,7 @@ import useUser from "@/utils/useUser";
 
 const useSettingPantry = () => {
   const { business } = useUser();
-  const [selectedPlan, setSelectedPlan] = useState<any>(options.find((item) => item.value === business?.preferred_budget));
+  const [selectedPlan, setSelectedPlan] = useState<any>(options.find((item) => item.value === business?.preferred_budget) || options[0]);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   const openModal = () => {

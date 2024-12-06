@@ -12,6 +12,9 @@ import FilterCalendar from "@/components/FilterCalendar/filterCalendar";
 import { PFModal } from "@/components/PFModal";
 import CancelOrderModal from "@/components/CancelOrderModal/cancelOrderModal";
 import EmptyState from "@/assets/svg/orders-empty.svg";
+import Filter from "@/assets/svg/filter-empty.svg";
+import { PFTextField } from "@/components/PFTextField/pfTextField";
+import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 // import PlusIcon from "@/assets/svg/plus.svg";
 // import UserPlusIcon from "@/assets/svg/user-plus.svg";
 
@@ -50,22 +53,40 @@ const OrderPage = () => {
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-      <EmptyState className="h-[100px] w-[100px]"/>
-        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">No orders</Typography>
-        <Typography className=" text-center text-xs font-medium text-textColor">You don’t have any orders yet.</Typography>
+      <EmptyState className="h-[100px] w-[100px]" />
+      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+        No orders
+      </Typography>
+      <Typography className=" text-center text-xs font-medium text-textColor">
+        You don’t have any orders yet.
+      </Typography>
     </div>
-  )
+  );
 
   const { filterValue, onClickFilter } = useOrdersPage({
     setOngoing,
     setCompleted,
     setAll,
   });
+
   return (
     <>
       <div className="flex flex-col gap-y-3">
         <div className="flex flex-row items-center justify-between">
-          <Typography className="font-bold !font-cormorant">Orders</Typography>
+          <div className="flex flex-col">
+            <Typography className="font-bold !font-cormorant">
+              Orders
+            </Typography>
+            <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
+              Manage all your orders
+            </Typography>
+          </div>
+          <div className="flex flex-row gap-x-3 items-center">
+            <PFTextField isSearch className="rounded-full" isRounded />
+            <PFIconButton shape={ButtonShapes.rounded}>
+              <Filter />
+            </PFIconButton>
+          </div>
           <PFDropdown
             triggerComponent={triggerFilterComponent}
             options={filterDropdownOptions}

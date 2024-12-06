@@ -16,6 +16,7 @@ import {
 } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { getSettingPantry, getPantryCategory } from "@/service/pantry.service";
+import { useToast } from "@/utils/useToast";
 
 const useCreatePantry = () => {
   const searchParams = useSearchParams();
@@ -24,6 +25,7 @@ const useCreatePantry = () => {
   const tempSub = getTempSub();
   const sub = tempSub || atob(searchParams.get("sub") || "");
 
+  const { infoToast } = useToast();
   const { handleNavigation } = usePush();
   const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
@@ -102,6 +104,9 @@ return (selectedPastries || []).some((item: any) => item.id === id);
   };
 
   const handleGoToReviewPantry = () => {
+    if (selectedPastries.length <= 1) {
+      return infoToast("Select at least one item in your pantry")
+    }
     setTempPantry(selectedPastries);
     handleNavigation(AuthRoutes.reviewPantry);
   };
