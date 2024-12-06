@@ -48,7 +48,7 @@ const DashboardMenu = () => {
                   />
                   <div className="flex flex-col">
                     <Typography className="text-lg !font-cormorant font-bold">
-                      FlipCoin
+                      {capitalizeFirstLetter(business?.name || "") || ""}
                     </Typography>
                     <Typography className="text-textColorGray500text-xs">
                       Manage team meals
@@ -58,7 +58,15 @@ const DashboardMenu = () => {
                 <Settings className="w-10 h-10 p-2 rounded-full border border-white border-solid" />
               </div>
               <div className="flex flex-row gap-x-3 items-center">
-                <PFTextField isSearch className="rounded-full" isRounded />
+                <PFTextField
+                  isSearch
+                  className="rounded-full"
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: "80px !important",
+                    },
+                  }}
+                />
                 <PFIconButton shape={ButtonShapes.rounded}>
                   <AddIcon />
                 </PFIconButton>
@@ -92,10 +100,30 @@ const DashboardMenu = () => {
                   No favorites to display.
                 </Typography>
               </div>
+              <div className="hidden sm:block">
+                <div className="flex flex-col">
+                  <div className="flex flex-row items-center justify-between">
+                    <Typography className="text-xl !font-cormorant font-bold">
+                      Team members (0)
+                    </Typography>
+                    <Link
+                      href={navigateToTeam}
+                      className="font-semibold text-orange underline text-xs"
+                    >
+                      View all
+                    </Link>
+                  </div>
+                  <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
+                    <Typography className="text-sm text-center font-medium w-[70%]">
+                      No Team members to display.
+                    </Typography>
+                  </div>
+                </div>
+              </div>
               <div className="flex flex-col gap-y-3">
                 <div className="flex flex-row items-center justify-between">
                   <Typography className="text-xl !font-cormorant font-bold">
-                    {`${capitalizeFirstLetter(business?.name || "")}'s Pantry`}
+                    {`${capitalizeFirstLetter(business?.name || "")}'s pantry`}
                   </Typography>
                   <button
                     className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"

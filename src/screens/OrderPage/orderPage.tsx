@@ -82,9 +82,17 @@ const OrderPage = () => {
             </Typography>
           </div>
           <div className="flex flex-row gap-x-3 items-center sm:w-full">
-            <PFTextField isSearch className="rounded-full" isRounded />
+            <PFTextField
+              isSearch
+              className="rounded-full"
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: "80px !important",
+                },
+              }}
+            />{" "}
             <PFIconButton shape={ButtonShapes.rounded}>
-              <Filter className="text-white"/>
+              <Filter className="text-white" />
             </PFIconButton>
           </div>
           <PFDropdown
@@ -146,15 +154,15 @@ const OrderPage = () => {
             customCellClassName="text-end"
           />
           <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-265px)]">
-          <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-            <EmptyState className="h-[100px] w-[100px]" />
-            <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-              No orders
-            </Typography>
-            <Typography className=" text-center text-xs font-medium text-textColor">
-              You don’t have any orders yet.
-            </Typography>
-          </div>
+            <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+              <EmptyState className="h-[100px] w-[100px]" />
+              <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                No orders
+              </Typography>
+              <Typography className=" text-center text-xs font-medium text-textColor">
+                You don’t have any orders yet.
+              </Typography>
+            </div>
           </div>
         </div>
       </div>

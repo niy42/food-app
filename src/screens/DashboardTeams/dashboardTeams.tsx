@@ -244,7 +244,15 @@ const DashboardTeams: React.FC = () => {
           </Typography>
         </div>
         <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
-          <PFTextField isSearch className="rounded-full" isRounded />
+          <PFTextField
+            isSearch
+            className="rounded-full"
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                borderRadius: "80px !important",
+              },
+            }}
+          />{" "}
           <PFIconButton shape={ButtonShapes.rounded}>
             <Filter className="text-white" />
           </PFIconButton>
