@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
@@ -10,7 +11,8 @@ import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
 import ArrowRight from "@/assets/svg/arrow-right.svg";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
-import Pantry from "@/assets/image/pf-default.jpg";import Settings from "@/assets/svg/settings.svg";
+import Pantry from "@/assets/image/pf-default.jpg";
+import Settings from "@/assets/svg/settings.svg";
 import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
 import { PFModal } from "@/components/PFModal";
@@ -18,6 +20,7 @@ import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
+import EmptyState from "@/assets/svg/orders-empty.svg";
 
 const DashboardMenu = () => {
   const {
@@ -55,7 +58,10 @@ const DashboardMenu = () => {
                     </Typography>
                   </div>
                 </div>
-                <Settings className="w-10 h-10 p-2 rounded-full border border-white border-solid" />
+                <Settings
+                  className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                  onClick={navigateToPantrySettings}
+                />
               </div>
               <div className="flex flex-row gap-x-3 items-center">
                 <PFTextField
@@ -74,9 +80,9 @@ const DashboardMenu = () => {
             </div>
           </div>
           <div className="basis-[70%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto hide-scrollbar">
-            <Typography className="text-xl !font-cormorant font-bold">
+            {/* <Typography className="text-xl !font-cormorant font-bold">
               Team&apos;s favourites
-            </Typography>
+            </Typography> */}
             <div className="h-full flex flex-col gap-y-[18px]">
               {/* <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
@@ -94,12 +100,12 @@ const DashboardMenu = () => {
                   <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
                   <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
                 </div>
-              </div> */}
+              </div>
               <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
                 <Typography className="text-sm text-center font-medium w-[70%]">
                   No favorites to display.
                 </Typography>
-              </div>
+              </div> */}
               <div className="hidden sm:block">
                 <div className="flex flex-col">
                   <div className="flex flex-row items-center justify-between">
@@ -132,7 +138,7 @@ const DashboardMenu = () => {
                     <AddIcon className="text-xs" /> Add to menu
                   </button>
                 </div>
-                <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
+                {/* <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
                   {!!pantry?.length &&
                     pantry.map((item, index) => (
                       <PFMealDetailsCard
@@ -141,6 +147,17 @@ const DashboardMenu = () => {
                         key={index}
                       />
                     ))}
+                </div> */}
+                <div className="bg-white w-full h-[calc(100vh-200px)] rounded-lg flex items-center justify-center">
+                  <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+                    <EmptyState className="h-[100px] w-[100px]" />
+                    <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                      No Pantry yet.
+                    </Typography>
+                    <Typography className=" text-center text-xs text-textColorGray500">
+                      Go to your business profile to add items to your pantry.
+                    </Typography>
+                  </div>
                 </div>
               </div>
             </div>
@@ -185,11 +202,17 @@ const DashboardMenu = () => {
                     }
                   />
                 ))} */}
-              <div className="w-full h-full bg-white rounded-lg flex items-center justify-center">
-                <Typography className="text-sm text-center font-medium">
-                  Go to your business profile to Invite Team Members to get
-                  started.
-                </Typography>
+              <div className="sm:block sm:bg-white w-ful; h-full rounded-lg flex items-center justify-center">
+                <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+                  <EmptyState className="h-[100px] w-[100px]" />
+                  <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                    No team members yet.
+                  </Typography>
+                  <Typography className=" text-center text-xs text-textColor">
+                    Go to your business profile to Invite Team Members to get
+                    started.
+                  </Typography>
+                </div>
               </div>
             </div>
           </div>
@@ -197,13 +220,50 @@ const DashboardMenu = () => {
       ) : (
         <>
           <div className="flex flex-col gap-y-3 w-full h-[calc(100vh-160px)]">
+            <div className="hidden sm:block">
+              <div className="flex flex-col gap-y-5">
+                <div className="flex flex-row items-center justify-between">
+                  <div className="flex flex-row gap-x-2 items-center">
+                    <Image
+                      src={Pantry}
+                      alt="pantry-img"
+                      className="w-11 h-11 object-cover rounded-full"
+                      width={100}
+                    />
+                    <div className="flex flex-col">
+                      <Typography className="text-lg !font-cormorant font-bold">
+                        {capitalizeFirstLetter(business?.name || "") || ""}
+                      </Typography>
+                    </div>
+                  </div>
+                  <Settings
+                    className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                    onClick={navigateToPantrySettings}
+                  />
+                </div>
+                <div className="flex flex-row gap-x-3 items-center">
+                  <PFTextField
+                    isSearch
+                    className="rounded-full"
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "80px !important",
+                      },
+                    }}
+                  />
+                  <PFIconButton shape={ButtonShapes.rounded}>
+                    <AddIcon />
+                  </PFIconButton>
+                </div>
+              </div>
+            </div>
             <div className="flex flex-col gap-y-3 w-full">
               <Typography className="!font-cormorant font-bold">
                 To-dos 🌿
               </Typography>
               <div className="flex flex-row gap-x-3">
                 <button
-                  className="flex-1 flex flex-row items-start justify-between bg-white rounded-2xl p-3"
+                  className="flex-1 flex flex-row sm:flex-col items-start justify-between bg-white rounded-2xl p-3"
                   onClick={navigateToPantrySettings}
                 >
                   <div className="flex flex-row gap-x-2 items-start justify-start">
@@ -214,18 +274,21 @@ const DashboardMenu = () => {
                       <Typography className="text-xs font-medium">
                         Create my pantry
                       </Typography>
-                      <Typography className="text-xs text-textColorGray500">
+                      <Typography className="sm:hidden text-xs text-textColorGray500">
                         Select your meals from FlipCoin&apos;s pantry
                       </Typography>
                     </div>
                   </div>
+                  <Typography className="sm:block hidden text-left text-xs text-textColorGray500">
+                    Select your meals from FlipCoin&apos;s pantry
+                  </Typography>
                   <Typography className="flex flex-row items-center justify-center text-xs font-medium text-orange gap-x-1">
                     Create pantry{" "}
                     <ArrowRight className="text-xs font-medium text-orange" />
                   </Typography>
                 </button>
                 <button
-                  className="flex-1 flex flex-row items-start justify-between bg-white rounded-2xl p-3"
+                  className="flex-1 flex flex-row sm:flex-col items-start justify-between bg-white rounded-2xl p-3"
                   onClick={openPantryModal}
                 >
                   <div className="flex flex-row gap-x-2 items-start justify-start">
@@ -234,14 +297,18 @@ const DashboardMenu = () => {
                     </span>
                     <div className="flex flex-col gap-y-[7px] items-start justify-start">
                       <Typography className="text-xs font-medium">
-                        Setup a meal scehdule
+                        Setup a meal schedule
                       </Typography>
-                      <Typography className="text-xs text-textColorGray500">
+                      <Typography className="sm:hidden text-xs text-textColorGray500">
                         Create a meal schedule for yourself from FlipCoin&apos;s
                         pantry
                       </Typography>
                     </div>
                   </div>
+                  <Typography className="text-left sm:block hidden text-xs text-textColorGray500">
+                    Create a meal schedule for yourself from FlipCoin&apos;s
+                    pantry
+                  </Typography>
                   <Typography className="flex flex-row items-center justify-center text-xs font-medium text-orange gap-x-1">
                     Setup schedule{" "}
                     <ArrowRight className="text-xs font-medium text-orange" />
@@ -267,9 +334,13 @@ const DashboardMenu = () => {
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
                 <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
               </div> */}
-              <div className="flex-1 w-full h-full bg-white flex items-center justify-center text-center">
-                <Typography className="text-xs text-textColorGRay500">
-                  You have no pantry yet.
+              <div className="flex-1 w-full h-full bg-white flex flex-col items-center justify-center text-center">
+                <EmptyState className="h-[100px] w-[100px]" />
+                <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                  No Pantry yet.
+                </Typography>
+                <Typography className=" text-center text-xs text-textColorGray500">
+                  Go to your business profile to add items to your pantry.
                 </Typography>
               </div>
             </div>

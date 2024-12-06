@@ -3,7 +3,7 @@
 import { PFButton } from "@/components/PFButton";
 import { Typography } from "@mui/material";
 import React from "react";
-import Logo from "@/assets/svg/companyLogo.svg";
+import DefaultImg from "@/assets/image/pf-default.jpg";
 import { CountryListModal } from "@/components/CountryListModal";
 import useSettingsProfile from "./hooks/useSettingsProfile";
 import Image from "next/image";
@@ -41,15 +41,32 @@ const SettingsProfile = () => {
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-row gap-x-3">
             {bizLogo ? (
+              <>
+                <Image
+                  src={bizLogo}
+                  alt="bizLogo"
+                  className="w-11 h-11 rounded-full"
+                  width={44}
+                  height={44}
+                />
+
+                <div className="flex flex-row gap-x-3">
+                  <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
+                    Change {isAdmin ? "logo" : "picture"}
+                  </button>
+                  <button className="py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid">
+                    Remove {isAdmin ? "logo" : "picture"}
+                  </button>
+                </div>
+              </>
+            ) : (
               <Image
-                src={bizLogo}
+                src={DefaultImg}
                 alt="bizLogo"
                 className="w-11 h-11 rounded-full"
                 width={44}
                 height={44}
               />
-            ) : (
-              <Logo className="h-11 w-11" />
             )}
             <div className="flex flex-col gap-y-3 mt-[9px]">
               <Typography className="font-semibold text-textColorGray900">
@@ -57,7 +74,7 @@ const SettingsProfile = () => {
                   ? business?.name
                   : `${user?.first_name} ${user?.last_name}`}
               </Typography>
-              <div className="flex flex-row gap-x-3">
+              <div className="flex flex-row gap-x-3 sm:hidden">
                 <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
                   Change {isAdmin ? "logo" : "picture"}
                 </button>
@@ -67,7 +84,7 @@ const SettingsProfile = () => {
               </div>
             </div>
           </div>
-          <div className="mt-8 w-[380px] flex flex-col gap-y-2">
+          <div className="mt-8 w-[380px] sm:w-full flex flex-col gap-y-2">
             {isAdmin ? (
               <BDTextField
                 name="business_name"
@@ -76,7 +93,7 @@ const SettingsProfile = () => {
                 placeholder="Company Name"
               />
             ) : (
-              <div className="flex flex-row gap-x-3">
+              <div className="flex flex-row gap-x-3 sm:flex-col sm:gap-y-3">
                 <BDTextField
                   name="last_name"
                   control={control}
@@ -124,7 +141,7 @@ const SettingsProfile = () => {
               placeholder={isAdmin ? "Company address" : "Address"}
             />
             {isAdmin && (
-              <div className="flex flex-row gap-x-3">
+              <div className="flex flex-row gap-x-3 sm:flex-col sm:gap-y-3">
                 <BDTextField
                   name="first_name"
                   control={control}

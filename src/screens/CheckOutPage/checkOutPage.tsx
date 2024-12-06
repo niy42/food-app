@@ -58,7 +58,7 @@ const CheckOutPage = () => {
                 />
               </div>
             </Box>
-            <Box className="basis-[25%] h-[70vh]">
+            <Box className="basis-[25%] h-[70vh] sm:hidden">
               <div className=" h-[70vh]">
                 <PaymentCard />
               </div>
@@ -93,7 +93,7 @@ const CheckOutPage = () => {
                 customCellClassName="text-end"
               />
             </Box>
-            <Box className="basis-[25%] flex flex-col gap-y-3 h-[calc(100vh-230px)] overflow-y-auto">
+            <Box className="basis-[25%] flex flex-col gap-y-3 h-[calc(100vh-230px)] overflow-y-auto sm:hidden">
               <div className="flex flex-col gap-y-2 rounded-lg bg-white p-3">
                 <div>
                   <Typography className="text-xs text-textColorGray500">

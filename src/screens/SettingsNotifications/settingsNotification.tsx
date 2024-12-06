@@ -26,7 +26,7 @@ const SettingsNotification = () => {
       <Typography className="text-xs text-textColorGray500">
         Set when you want to receive a notification before an order
       </Typography>
-      <div className="mt-5 flex flex-col gap-y-4 w-[40%]">
+      <div className="mt-5 flex flex-col gap-y-4 w-[40%] sm:w-full">
         <PFDropdown
           options={NOTIFICATION_TIMING.map((item) => ({
             ...item,

@@ -18,19 +18,19 @@ const SettingSubscription = () => {
 
   return (
     <div className="h-full w-full bg-white rounded-2xl p-4 flex flex-col gap-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-row sm:flex-col items-center sm:items-start justify-between sm:gap-y-1">
         <div className="flex flex-col gap-y-1">
           <Typography className="font-bold !font-cormorant">
             Manage subscriptions
           </Typography>
-          <Typography className="text-xs text-textColorGray500">
+          <Typography className="text-xs text-textColorGray500 sm:hidden">
             Control how meals are subscribed for and specifically for team
             groups
           </Typography>
         </div>
-        <PFButton>Save changes</PFButton>
+        <PFButton className="sm:w-full">Save changes</PFButton>
       </div>
-      <div className="flex flex-col w-[45%] gap-y-[10px]">
+      <div className="flex flex-col w-[45%] sm:w-full gap-y-[10px] sm:mt-3">
         <PFDropdown
           options={options.map((item) => ({
             ...item,
@@ -46,7 +46,7 @@ const SettingSubscription = () => {
           value={selectedPlan}
         />
         <div className="flex flex-col w-full gap-y-1">
-          <div className="flex flex-row items-center justify-between text-xs">
+          <div className="flex flex-row sm:flex-col sm:gap-y-1 items-center justify-between text-xs sm:mb-3">
             <Typography className="text-xs">
               Payment type:{" "}
               <span className="font-semibold">
@@ -57,15 +57,15 @@ const SettingSubscription = () => {
                 payment
               </span>
             </Typography>
-            <button className="underline">Edit payment type</button>
+            <button className="underline sm:text-start sm:w-full">Edit payment type</button>
           </div>
-          <Typography className="text-xs ml-3">
+          <Typography className="text-xs ml-3 sm:ml-0">
             Management:{" "}
             <span className="font-medium">
               {business?.management_percentage || 0}%
             </span>
           </Typography>
-          <Typography className="text-xs ml-3">
+          <Typography className="text-xs ml-3 sm:ml-0">
             Team members:{" "}
             <span className="font-medium">{business?.member_percentage || 0}%</span>
           </Typography>
@@ -75,7 +75,7 @@ const SettingSubscription = () => {
         <Typography className="!font-cormorant text-xs font-bold">
           Group payment type
         </Typography>
-        <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-4 w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-460px)] overflow-y-auto hide-scrollbar">
+        <div className="sm:block grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-4 w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-460px)] overflow-y-auto hide-scrollbar">
           {/* {Array(5)
             .fill(null)
             .map((_, index) => (

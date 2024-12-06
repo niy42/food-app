@@ -29,7 +29,7 @@ const useSettingSubscription = () => {
     labelClassName: "text-xs text-textColorGray500 font-medium",
     errorText:
       "Please note that your pantry would be updated when your budget is changed",
-    errorTextClassName: "!mt-0 !text-textColorGray500 !font-light",
+    errorTextClassName: "!mt-0 !text-textColorGray500 !font-light sm:hidden",
   };
 
   const onSelect = (value: any, option: any) => {

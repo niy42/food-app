@@ -11,9 +11,10 @@ import { SETTINGS_FIELDS } from "@/constants";
 import Facebook from "@/assets/svg/social-fb.svg";
 import Linkedin from "@/assets/svg/social-in.svg";
 import Instagram from "@/assets/svg/social-ig.svg";
-import Twitter from "@/assets/svg/social-tw.svg";
+import Tiktok from "@/assets/svg/social-tt.svg";
 import useUser from "@/utils/useUser";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -61,6 +62,10 @@ const SettingLayout = () => {
       const link = "https://pocketfood.io/#faqs";
       window.open(link, "_blank");
       return;
+    } else if (newValue === 5) {
+      const link = "https://wa.me/c/2349074549181";
+      window.open(link, "_blank");
+      return;
     }
     setValue(newValue);
   };
@@ -101,7 +106,7 @@ const SettingLayout = () => {
   const filteredFields = filterSettingsFields(SETTINGS_FIELDS);
 
   return (
-    <div className="h-[calc(100vh-156px)] flex flex-row gap-x-6">
+    <div className="h-[calc(100vh-156px)] sm:w-full flex flex-row gap-x-6 sm:gap-x-2">
       <div className="h-full flex flex-col">
         <div className="flex flex-col gap-y-4">
           <Box
@@ -120,7 +125,10 @@ const SettingLayout = () => {
               onChange={handleChange}
               aria-label="Vertical tabs example"
               sx={{
-                width: "266px",
+                width: {
+                  xs: "150px",
+                  sm: "266px",
+                },
                 backgroundColor: "white",
                 borderRadius: "8px",
                 gap: "4px",
@@ -151,20 +159,29 @@ const SettingLayout = () => {
               ))}
             </Tabs>
           </Box>
-          <div className="flex flex-col gap-y-4 bg-white rounded-lg w-[266px] px-[14px] pt-[10px] pb-5">
+          <div className="flex flex-col gap-y-4 bg-white rounded-lg w-[266px] sm:w-full px-[14px] pt-[10px] pb-5">
             <Typography className="text-xs text-textSecondaryGrey">
               Connect with us on socials
             </Typography>
             <div className="flex flex-row gap-x-4">
-              <Facebook />
-              <Twitter />
-              <Instagram />
-              <Linkedin />
+              <Link href="https://www.facebook.com/TryPocketfood?mibextid=ZbWKwL">
+                <Facebook />
+              </Link>
+              <Link href="https://www.tiktok.com/@pocketfood.io?_t=8rzIlQRcRNY&_r=1">
+                <Tiktok />
+              </Link>
+              <Link href="https://www.instagram.com/pocketfood.io?igsh=Yzd3aHhxZWY1bGt3">
+                <Instagram />
+              </Link>
+              <Link href="https://www.linkedin.com/company/pocketfood/">
+                <Linkedin />
+              </Link>
             </div>
           </div>
         </div>
-        <Typography className="text-xs text-textSecondaryGrey h-full w-[266px] font-medium flex items-end">
-          &copy; Copyright 2024. Pocketfood Inc.
+        <Typography className="text-xs text-textSecondaryGrey h-full w-[266px] sm:w-[150px] font-medium flex items-end">
+          &copy; Copyright 2024.{" "}
+          <span className="inline sm:hidden">Pocketfood Inc.</span>
         </Typography>
       </div>
       <div className="w-full h-full">

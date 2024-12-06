@@ -52,7 +52,7 @@ const PaymentCard = () => {
             </Typography>
             <CashViewer
               className="text-sm font-normal"
-              amount={220000}
+              amount={0}
               valueClassName="!text-textColor"
               symbolClassName="!text-textColor"
             />
@@ -63,7 +63,7 @@ const PaymentCard = () => {
             </Typography>
             <CashViewer
               className="text-sm font-normal"
-              amount={120000}
+              amount={0}
               valueClassName="!text-textColor"
               symbolClassName="!text-textColor"
             />
@@ -74,7 +74,7 @@ const PaymentCard = () => {
             </Typography>
             <CashViewer
               className="text-sm font-normal"
-              amount={20000}
+              amount={0}
               valueClassName="!text-textColor"
               symbolClassName="!text-textColor"
             />
@@ -86,7 +86,7 @@ const PaymentCard = () => {
           </Typography>
           <CashViewer
             className="text-base font-semibold"
-            amount={120000}
+            amount={0}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />

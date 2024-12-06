@@ -36,12 +36,12 @@ const SettingPantry = () => {
   return (
     <>
       <div className="w-full h-full flex flex-row gap-x-6">
-        <div className="flex flex-col gap-y-[18px] basis-[65%] bg-white rounded-2xl">
-          <div className="p-4 flex flex-row items-center justify-between">
+        <div className="flex flex-col gap-y-[18px] basis-[65%] sm:basis-[100%] bg-white rounded-2xl">
+          <div className="p-4 flex flex-row items-center justify-between sm:flex-col sm:items-start sm:gap-y-2">
             <Typography className="font-bold !font-cormorant">
-              My pantry
+              {isAdmin ? 'Pocketfood' : 'My'} pantry
             </Typography>
-            <PFButton>Save {isAdmin && "changes"}</PFButton>
+            <PFButton className="sm:w-full">Save {isAdmin && "changes"}</PFButton>
           </div>
           <div className="flex px-5 flex-wrap gap-3 overflow-y-auto h-[calc(100vh-265px)] hide-scrollbar">
             {isAdmin && !!pantry?.length ? (
@@ -90,7 +90,7 @@ const SettingPantry = () => {
             )}
           </div>
         </div>
-        <div className="flex flex-col gap-y-2 basis-[35%] bg-white rounded-2xl py-4 px-3">
+        <div className="flex flex-col gap-y-2 basis-[35%] bg-white rounded-2xl py-4 px-3 sm:hidden">
           <Typography className="font-bold !font-cormorant">
             {`${capitalizeFirstLetter(business?.name || "")}'s`} menu
           </Typography>

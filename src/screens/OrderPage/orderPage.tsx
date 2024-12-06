@@ -77,11 +77,11 @@ const OrderPage = () => {
             <Typography className="font-bold !font-cormorant">
               Orders
             </Typography>
-            <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
+            <Typography className="hidden sm:block text-xs text-textColorGray500">
               Manage all your orders
             </Typography>
           </div>
-          <div className="flex flex-row gap-x-3 items-center sm:w-full">
+          <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
             <PFTextField
               isSearch
               className="rounded-full"
@@ -92,7 +92,7 @@ const OrderPage = () => {
               }}
             />{" "}
             <PFIconButton shape={ButtonShapes.rounded}>
-              <Filter className="text-white" />
+              <Filter className="text-textColor text-sm" />
             </PFIconButton>
           </div>
           <PFDropdown
@@ -113,10 +113,11 @@ const OrderPage = () => {
         >
           <FilterCalendar />
         </PFModal>
-        <div className="flex flex-row items-start gap-x-3 text-xs sm:w-[calc(100vw-32px)] sm:overflow-x-auto">
+        {/* sm:w-[calc(100vw-32px)] */}
+        <div className="flex flex-row items-start gap-x-3 text-xs sm:w-[calc(100vw-32px)] sm:overflow-x-auto whitespace-nowrap">
           {filterValue.map((item, index) => (
             <button
-              className={`rounded-3xl ${
+              className={`rounded-3xl flex-shrink-0 flex flex-row ${
                 item.isFilter
                   ? "bg-pfOrange !text-textSecondaryGrey"
                   : "bg-white !text-textColorGray500"
@@ -124,17 +125,18 @@ const OrderPage = () => {
               key={index}
               onClick={() => onClickFilter(item)}
             >
-              {item.name}{" "}
+              <Typography className="w-full">{item.name}</Typography>
               <span
                 className={`${
                   item.isFilter ? "bg-[#34405441]" : "bg-otpBorder"
-                }  px-2 rounded-lg h-2`}
+                } px-2 py-[2px] ml-1 rounded-lg`}
               >
                 {item.value}
               </span>
             </button>
           ))}
         </div>
+
         <div>
           <PFTable
             className="!font-jost h-[calc(100vh-250px)] overflow-y-auto sm:hidden"
@@ -159,7 +161,7 @@ const OrderPage = () => {
               <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
                 No orders
               </Typography>
-              <Typography className=" text-center text-xs font-medium text-textColor">
+              <Typography className=" text-center text-xs text-textColor">
                 You don’t have any orders yet.
               </Typography>
             </div>

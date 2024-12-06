@@ -196,7 +196,7 @@ const ManageDelivery = () => {
       );
     }
 
-    return <div className="flex flex-row gap-x-3">{dropdowns}</div>;
+    return <div className="flex flex-row gap-x-3 sm:flex-col sm:gap-y-3">{dropdowns}</div>;
   };
 
   return (
@@ -212,7 +212,7 @@ const ManageDelivery = () => {
       <div className="mt-8">
         <form>
           {isAdmin && (
-            <div className="mt-8 w-[380px] flex flex-col gap-y-2">
+            <div className="mt-8 w-[380px] sm:w-full flex flex-col gap-y-2">
               <PFTextField
                 value={business?.address}
                 inputClasses="text-base text-textColor"
@@ -224,12 +224,12 @@ const ManageDelivery = () => {
             </div>
           )}
 
-          <div className="grid grid-cols-2 mt-4">
+          <div className="grid grid-cols-2 sm:flex sm:flex-col sm:gap-y-2 mt-4 h-[calc(100vh-272px)] overflow-y-auto">
             <div>
               <Typography className="!font-cormorant font-semibold">
                 Delivery Frequency
               </Typography>
-              <div className="grid grid-cols-2 mt-4 gap-3">
+              <div className="grid grid-cols-2 sm:flex sm:flex-col mt-4 gap-3">
                 {daysOfTheWeek.map((days, index) => (
                   <div key={index} className="flex items-center gap-3">
                     <input

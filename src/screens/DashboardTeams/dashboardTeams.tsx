@@ -254,7 +254,7 @@ const DashboardTeams: React.FC = () => {
             }}
           />{" "}
           <PFIconButton shape={ButtonShapes.rounded}>
-            <Filter className="text-white" />
+            <Filter className="text-textColor text-sm" />
           </PFIconButton>
         </div>
         <Box className="flex gap-3 sm:hidden">
