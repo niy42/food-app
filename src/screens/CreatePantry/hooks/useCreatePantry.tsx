@@ -15,7 +15,7 @@ import {
   getTempPantry,
 } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { getSettingPantry, getPantryCategory } from "@/service/pantry.service";
+import { getSettingPantry, getPantryCategory, FilterPantryProps } from "@/service/pantry.service";
 import { useToast } from "@/utils/useToast";
 
 const useCreatePantry = () => {
@@ -63,10 +63,11 @@ const useCreatePantry = () => {
   const handleClickCategories = (type: { id: number; name: string }) => {
     console.log(type);
     setSelectedCategory(type);
+    handleFetchSystemPantries({...(type != pantryCategories[0] ? {category: type.name} : {})})
   };
 
   const isIdPresent = (id: number) => {
-return (selectedPastries || []).some((item: any) => item.id === id);
+    return (selectedPastries || []).some((item: any) => item.id === id);
   };
 
   const handleClickPastries = (type: {
@@ -87,9 +88,9 @@ return (selectedPastries || []).some((item: any) => item.id === id);
     }
   };
 
-  const handleFetchSystemPantries = async () => {
+  const handleFetchSystemPantries = async (props?: FilterPantryProps) => {
     try {
-      const { data } = await getSettingPantry();
+      const { data } = await getSettingPantry(props||{});
       setAllPantry(data);
     } catch (error) {
       console.log(error);

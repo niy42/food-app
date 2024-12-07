@@ -8,8 +8,10 @@ const enum url {
   pantryCategory = `${url.root}/categories`,
 }
 
-export const getSettingPantry = () => {
-  return request(url.root, {}, apiMethod.GET);
+export interface FilterPantryProps { category?: string }
+
+export const getSettingPantry = (data?: FilterPantryProps) => {
+  return request(url.root, data, apiMethod.GET);
 };
 
 export const getPantryCategory = () => {
