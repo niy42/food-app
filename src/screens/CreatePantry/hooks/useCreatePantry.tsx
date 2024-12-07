@@ -29,6 +29,7 @@ const useCreatePantry = () => {
   const { handleNavigation } = usePush();
   const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
+  const [allPantryCategories, setAllPantryCategories] = useState<any>([]);
   const [allPantry, setAllPantry] = useState<any>([]);
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
@@ -98,6 +99,7 @@ return (selectedPastries || []).some((item: any) => item.id === id);
   const handleFetchPantryCategory = async () => {
     try {
       const { data } = await getPantryCategory();
+      setAllPantryCategories([...pantryCategories, ...data])
     } catch (error) {
       console.log(error);
     }
@@ -138,6 +140,7 @@ return (selectedPastries || []).some((item: any) => item.id === id);
     isIdPresent,
     handleClickPastries,
     backLink,
+    allPantryCategories,
     allPantry,
     handleGoToReviewPantry,
   };
