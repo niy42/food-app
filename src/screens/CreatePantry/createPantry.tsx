@@ -10,7 +10,6 @@ import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFDropdown } from "@/components/PFDropdown";
 import { CashViewer } from "@/components/CashViewer";
-import { pantryCategories } from "@/constants";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import useCreatePantry from "./hooks/useCreatePantry";
 import { options } from "./create-pantry.constant";
