@@ -131,15 +131,17 @@ const DashboardMenu = () => {
                     key={index}
                     startItem={
                       <Image
-                        src={DP}
+                        src={member?.invitee?.avatarUrl || DP}
                         alt="dp"
                         className="w-9 h-9 rounded-full"
+                        width={100}
+                        height={100}
                       />
                     }
                     centerItem={
                       <div className="flex flex-col gap-y-1">
                         <Typography className="font-medium">
-                          Fatima Odili
+                          {member?.invitee.first_name} {member?.invitee.last_name}
                         </Typography>
                         <Typography className="text-textColorGray500 text-xs">
                           2 dishes
@@ -220,15 +222,17 @@ const DashboardMenu = () => {
                     key={index}
                     startItem={
                       <Image
-                        src={DP}
+                        src={member?.invitee?.avatarUrl || DP}
                         alt="dp"
                         className="w-9 h-9 rounded-full"
+                        width={100}
+                        height={100}
                       />
                     }
                     centerItem={
                       <div className="flex flex-col gap-y-1">
                         <Typography className="font-medium">
-                          Fatima Odili
+                          {member?.invitee.first_name} {member?.invitee.last_name}
                         </Typography>
                         <Typography className="text-textColorGray500 text-xs">
                           2 dishes
