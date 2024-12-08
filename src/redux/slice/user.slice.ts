@@ -50,7 +50,7 @@ export interface PantryItem {
 export interface BusinessPantry {
   id: number;
   is_favorite?: boolean;
-  pantryItem?: Array<PantryItem>;
+  pantryItem: PantryItem;
   delivery_frequency?: Array<string>;
   delivery_window?: Array<string>;
 }
@@ -58,7 +58,7 @@ export interface BusinessPantry {
 export interface UserPantry {
   id: number;
   is_favorite?: boolean;
-  pantryItem?: Array<PantryItem>;
+  pantryItem: PantryItem;
 }
 
 export interface UserStateProps {

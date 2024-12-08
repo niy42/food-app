@@ -98,9 +98,11 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           <div className="flex flex-col gap-y-3">
             <div className="flex flex-row gap-x-2">
               <Image
-                src={Product}
+                src={meal.imageUrl || Product}
                 alt="qty-image"
                 className="h-11 w-11 rounded-lg"
+                width={100}
+                height={100}
               />
               <div className="flex flex-col gap-y-1">
                 <Typography className="!font-cormorant font-semibold">
