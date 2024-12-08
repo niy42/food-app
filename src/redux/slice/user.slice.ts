@@ -36,18 +36,33 @@ export interface UserBusiness {
   orderNotificationTime?: any;
 }
 
-export interface UserPantry {
+export interface PantryItem {
   id: number;
+  bd_product_id?: number | string;
   name?: string;
   vendor?: any;
   price?: number;
   imageUrl?: string;
+  category: string;
+  price_tier?: Array<string>
+}
+
+export interface BusinessPantry {
+  id: number;
+  is_favorite?: boolean;
+  pantryItem?: Array<PantryItem>
+}
+
+export interface UserPantry {
+  id: number;
+  is_favorite?: boolean;
+  pantryItem?: Array<PantryItem>
 }
 
 export interface UserStateProps {
   user: User;
   business?: UserBusiness;
-  pantry?: UserPantry[] | null;
+  pantry?: BusinessPantry[] | UserPantry[] | null;
 }
 
 const initialState: UserStateProps = {

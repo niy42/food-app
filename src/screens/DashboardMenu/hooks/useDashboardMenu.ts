@@ -57,6 +57,8 @@ const useDashboardMenu = () => {
     openPantryModal,
     closePantryModal,
     isPantryModalOpen,
+    teamMembers,
+    setTeamMembers
   };
 };
 
