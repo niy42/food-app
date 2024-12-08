@@ -30,8 +30,8 @@ const useRegister = () => {
 
   const searchParams = useSearchParams();
   const role = searchParams.get("role");
+  const invitedEmail = atob(searchParams.get("email") || "");
   const inviteToken = atob(searchParams.get("inviteToken") || "");
-  console.log(role)
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -45,7 +45,7 @@ const useRegister = () => {
   const onSubmit = async (values: RegistrationFormFieldProps) => {
     const { email, password } = values;
     const reqData:any = {email, password};
-    if(role && parseInt(role) === 1){
+    if(role && role === "employee"){
       reqData.inviteToken = inviteToken;
     }
 
@@ -103,7 +103,8 @@ const useRegister = () => {
     handleNavigation,
     onSubmit,
     isLoading,
-    role
+    role,
+    invitedEmail
   };
 };
 

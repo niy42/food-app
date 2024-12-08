@@ -49,7 +49,7 @@ export const ProfileSetup = () => {
         Profile setup
       </Typography>
       <Typography className="font-medium text-xs text-textColorGray500 mt-2">
-        {role && role === "1"
+        {role && role === "employee"
           ? "Get yourself looking good for some nice meal"
           : "Fill in the fields to get your company profile looking great."}{" "}
         <br />
@@ -70,7 +70,7 @@ export const ProfileSetup = () => {
           <Box className="flex flex-col gap-x-1">
             <Typography className="text-textColorGray900 font-semibold">
               Upload your{" "}
-              {role && role === "1" ? "profile picture" : "company logo"}
+              {role && role === "employee" ? "profile picture" : "company logo"}
             </Typography>
             <span className="text-textColorGray500 text-xs font-normal ">
               Max size should be 5MB
@@ -111,7 +111,7 @@ export const ProfileSetup = () => {
             placeholder="Last Name"
           />
         </Box>
-        {role && role === "1" ? (
+        {role && role === "employee" ? (
           <div className="flex flex-row gap-x-3">
             <BDTextField
               name="phone_no"
@@ -182,7 +182,7 @@ export const ProfileSetup = () => {
           type="submit"
           loading={isLoading}
         >
-          {role && role === "1" ? "Proceed to Dashboard" : "Continue"}
+          {role && role === "employee" ? "Proceed to Dashboard" : "Continue"}
         </PFButton>
       </form>
       <Typography className="w-full text-center text-textColorGray500 mt-6 text-xs">

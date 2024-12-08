@@ -17,13 +17,14 @@ import { appendQueryParams } from "@/utils/utils";
 
 const EmployeeInvite = () => {
   const [tempBusiness, setTempBusiness] = useState<any>();
+  const [tempUser, setTempUser] = useState<any>();
   const [isLoading, setIsLoading] = useState(false);
   const { handleNavigation } = usePush();
   const searchParams = useSearchParams();
   const token = searchParams.get("token") || "";
 
   const handleNavigate = () => {
-    const formattedLink = appendQueryParams(AuthRoutes.signup, { role: 1, inviteToken: btoa(token) });
+    const formattedLink = appendQueryParams(AuthRoutes.signup, { role: "employee", inviteToken: btoa(token), email: btoa(tempUser?.email) });
     handleNavigation(formattedLink);
   };
 
@@ -33,6 +34,7 @@ const EmployeeInvite = () => {
       const { data } = await verifyInvite(token);
       const { business } = data;
       setTempBusiness(business);
+      setTempUser(data);
       console.log(data);
     } catch (error) {
       console.log(error);
@@ -69,7 +71,7 @@ const EmployeeInvite = () => {
         )}
         <Typography className="font-semibold text-textColorGray900">
           {!isLoading && tempBusiness?.name
-            ? capitalizeFirstLetter(tempBusiness?.name)
+            ? tempBusiness?.name
             : ""}
         </Typography>
       </div>
