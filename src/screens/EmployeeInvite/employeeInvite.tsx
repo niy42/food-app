@@ -12,7 +12,6 @@ import { useSearchParams } from "next/navigation";
 import { verifyInvite } from "@/service/team.service";
 import Image from "next/image";
 import CircularProgress from "@mui/material/CircularProgress";
-import { capitalizeFirstLetter } from "@/utils/helpers";
 import { appendQueryParams } from "@/utils/utils";
 
 const EmployeeInvite = () => {
