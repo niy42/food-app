@@ -176,7 +176,7 @@ const DashboardMenu = () => {
                     {pantry.map((item, index) => (
                         <PFMealDetailsCard
                           containerClassName="flex-1 h-[300px]"
-                          meal={item?.pantryItem}
+                          data={item}
                           key={index}
                         />
                       ))

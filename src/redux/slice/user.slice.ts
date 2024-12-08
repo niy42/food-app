@@ -44,19 +44,21 @@ export interface PantryItem {
   price?: number;
   imageUrl?: string;
   category: string;
-  price_tier?: Array<string>
+  price_tier?: Array<string>;
 }
 
 export interface BusinessPantry {
   id: number;
   is_favorite?: boolean;
-  pantryItem?: Array<PantryItem>
+  pantryItem?: Array<PantryItem>;
+  delivery_frequency?: Array<string>;
+  delivery_window?: Array<string>;
 }
 
 export interface UserPantry {
   id: number;
   is_favorite?: boolean;
-  pantryItem?: Array<PantryItem>
+  pantryItem?: Array<PantryItem>;
 }
 
 export interface UserStateProps {
