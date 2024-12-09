@@ -1,5 +1,5 @@
 import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { FetchTeamMembers } from "@/service/team.service";
+import { FetchTeamMembers, TeamMemberProps } from "@/service/team.service";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
@@ -9,7 +9,7 @@ const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, pantry } =
     useUser();
-  const [teamMembers, setTeamMembers] = useState(null);
+  const [teamMembers, setTeamMembers] = useState<TeamMemberProps[]>([]);
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
 
   const handleFetchTeamMembers = async () => {
@@ -57,6 +57,8 @@ const useDashboardMenu = () => {
     openPantryModal,
     closePantryModal,
     isPantryModalOpen,
+    teamMembers,
+    setTeamMembers
   };
 };
 

@@ -44,7 +44,7 @@ export const COUNTRY_CODES = [
 
 export const pantryCategories = [
   {
-    id: 1,
+    id: 0,
     name: "All meals",
   },
 ];

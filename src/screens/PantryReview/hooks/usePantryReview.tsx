@@ -51,7 +51,7 @@ const usePantryReview = () => {
           | "DELUXE"
           | "DELUXE EXTRA"
           | "PREMIUM",
-        items: pantries.map((item: any) => item.id),
+          pantryItemIds: pantries.map((item: any) => item.id),
       };
       await createBusinessPantry(reqData);
       // setReduxUserPantry(data);

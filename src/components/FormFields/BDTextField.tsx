@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import React from "react";
 import { Control, Controller } from "react-hook-form";
 
@@ -11,14 +14,17 @@ export interface BDTextFieldProps extends PFTextFieldProps {
   isAmount?: boolean;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any>;
+  value?: any;
 }
 
 export const BDTextField: React.FC<BDTextFieldProps> = ({
   isAmount,
   control,
   name,
+  value,
   ...props
 }) => {
+  const formattedValue=isAmount ? formatAmount(value || "") : value;
   return (
     <Controller
       name={name}
@@ -30,7 +36,7 @@ export const BDTextField: React.FC<BDTextFieldProps> = ({
         <PFTextField
           {...props}
           {...field}
-          value={isAmount ? formatAmount(value || "") : value}
+          defaultValue={formattedValue}
           onChange={(event) => {
             if (isAmount) {
               onChange(formattedAmountToNumber(event.target.value || ""));

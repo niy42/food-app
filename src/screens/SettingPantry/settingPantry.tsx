@@ -45,7 +45,7 @@ const SettingPantry = () => {
           </div>
           <div className="flex px-5 flex-wrap gap-3 overflow-y-auto h-[calc(100vh-265px)] hide-scrollbar">
             {isAdmin && !!pantry?.length ? (
-              pantry.map((item, index) => (
+              pantry.map(({pantryItem: item}, index) => (
                 <div
                   className={`flex flex-col gap-y-2 ${
                     isAdmin ? "basis-[30%]" : "basis-[48%]"
@@ -57,6 +57,8 @@ const SettingPantry = () => {
                       src={item?.imageUrl || DefaultImage}
                       alt="pantry-img"
                       className="w-full h-full object-cover rounded-lg"
+                      width={100}
+                      height={100}
                     />
                     <button
                       className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
@@ -67,10 +69,10 @@ const SettingPantry = () => {
                   </div>
                   <div className="flex flex-col gap-y-1">
                     <Typography className="text-sm font-medium">
-                      {item.name}
+                      {item?.name}
                     </Typography>
                     <CashViewer
-                      amount={item.price}
+                      amount={item?.price}
                       symbolClassName="text-textColorGray500 text-xs font-medium"
                       valueClassName="text-textColorGray500 text-xs font-medium"
                     />

@@ -42,7 +42,7 @@ interface UpdateBusinessProfile {
 
 export interface NewPantryProps {
   preferred_budget: "STANDARD" | "DELUXE" | "DELUXE EXTRA" | "PREMIUM";
-  items: number[];
+  pantryItemIds: number[];
 }
 
 export const deliverySettings = (data: DeliverySettingsProps) => {

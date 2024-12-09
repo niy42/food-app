@@ -9,12 +9,18 @@ const enum url {
   pantryCategory = `${url.root}/categories`,
 }
 
-export const getSettingPantry = (category?: string) => {
+export interface FilterPantryProps {
+  category?: string;
+}
+
+export const getSettingPantry = (data?: FilterPantryProps) => {
   let formattedUrl: string = url.root;
-  if(category){
-    formattedUrl = appendQueryParams(formattedUrl, { category });
+  if (data?.category) {
+    formattedUrl = appendQueryParams(formattedUrl, {
+      category: data?.category,
+    });
   }
-  return request(formattedUrl, {}, apiMethod.GET);
+  return request(formattedUrl, data, apiMethod.GET);
 };
 
 export const getPantryCategory = () => {

@@ -15,7 +15,7 @@ import {
   getTempPantry,
 } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { getSettingPantry, getPantryCategory } from "@/service/pantry.service";
+import { getSettingPantry, getPantryCategory, FilterPantryProps } from "@/service/pantry.service";
 import { useToast } from "@/utils/useToast";
 
 const useCreatePantry = () => {
@@ -30,6 +30,7 @@ const useCreatePantry = () => {
   const [categories, setCategories] = useState<any>([]);
   const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
+  const [allPantryCategories, setAllPantryCategories] = useState<any>([]);
   const [allPantry, setAllPantry] = useState<any>([]);
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
@@ -62,8 +63,9 @@ const useCreatePantry = () => {
 
   const handleClickCategories = (type: { id: number; name: string }) => {
     console.log(type);
-    handleFetchSystemPantries(type.name);
+    handleFetchSystemPantries({category: type.name});
     setSelectedCategory(type);
+    handleFetchSystemPantries({...(type != pantryCategories[0] ? {category: type.name} : {})})
   };
 
   const isIdPresent = (id: number) => {
@@ -88,9 +90,9 @@ const useCreatePantry = () => {
     }
   };
 
-  const handleFetchSystemPantries = async (category?: string) => {
+  const handleFetchSystemPantries = async (props?: FilterPantryProps) => {
     try {
-      const { data } = await getSettingPantry(category);
+      const { data } = await getSettingPantry(props||{});
       setAllPantry(data);
     } catch (error) {
       console.log(error);
@@ -100,13 +102,7 @@ const useCreatePantry = () => {
   const handleFetchPantryCategory = async () => {
     try {
       const { data } = await getPantryCategory();
-      setCategories([
-        ...pantryCategories,
-        ...data.map((item: string, index: number) => ({
-          id: index + 2,
-          name: item,
-        })),
-      ]);
+      setAllPantryCategories([...pantryCategories, ...data])
     } catch (error) {
       console.log(error);
     }
@@ -147,6 +143,7 @@ const useCreatePantry = () => {
     isIdPresent,
     handleClickPastries,
     backLink,
+    allPantryCategories,
     allPantry,
     handleGoToReviewPantry,
     categories,

@@ -42,7 +42,7 @@ const useProfileSetup = () => {
 
   const formInstance = useFormValidator<ProfileFieldProps>({
     validationSchema:
-      role && role === "1" ? rolesValidationSchema : validationSchema,
+      role && role === "employee" ? rolesValidationSchema : validationSchema,
     defaultValues: initialValue,
     reValidateMode: "onChange",
   });
@@ -67,7 +67,7 @@ const useProfileSetup = () => {
       const file = event.target.files[0];
       if (file) {
         formData.append("photo", file);
-        formData.append("target", role && role === "1" ? "USER" : "BUSINESS");
+        formData.append("target", role && role === "employee" ? "USER" : "BUSINESS");
         const { data } = await uploadPhoto(formData);
         setBizLogo(data.imageUrl);
         setReduxUser({ imageUrl: data.imageUrl });
@@ -131,21 +131,21 @@ const useProfileSetup = () => {
         phone_no,
       };
       console.log(role);
-      if (role && role === "1") {
+      if (role && role === "employee") {
         reqData.photo_url = bizLogo;
       } else {
         reqData.business_name = business_name;
         reqData.logo_url = bizLogo;
       }
       const { data } =
-        role && role === "1"
+        role && role === "employee"
           ? await updateUserProfile(reqData)
           : await createBusinessProfile(reqData);
       await setReduxUserBusiness(data);
       successToast("Profile Setup Successful!");
       const link =
-        role && role === "1" ? DashboardRoutes.root : AuthRoutes.inviteMembers;
-      if (role && role === "1") {
+        role && role === "employee" ? DashboardRoutes.root : AuthRoutes.inviteMembers;
+      if (role && role === "employee") {
         setRole("employee");
       }
       handleNavigation(link);

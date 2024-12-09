@@ -1,0 +1,19 @@
+on:
+  push:
+    branches:
+      - main
+      - dev
+name: 🚀 Build Test
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Commit Checkout
+        uses: actions/checkout@v2
+
+      - name: 🔨 Install Deps
+        run: npm install
+
+      - name: 🔨 Create Build
+        run: npm run build

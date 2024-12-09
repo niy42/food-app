@@ -16,12 +16,12 @@ import { PFTextField } from "../PFTextField/pfTextField";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
-  meal?: any;
+  data?: any;
 }
 
 export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   containerClassName,
-  meal
+  data
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedMeal, setSelectedMeal] = useState<any>(null);
@@ -31,6 +31,8 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     setSelectedMeal(item);
     setIsOpen(true);
   }
+  const meal = data?.pantryItem;
+
   return (
     <>
       <Card
@@ -46,14 +48,14 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               symbolClassName="font-semibold"
             />
           </Box>
-          <Box className=" absolute bottom-3 ">
-            <Box className="flex flex-row gap-x-3 items-center">
+          <Box className=" absolute bottom-3 w-full">
+            <Box className="flex flex-row justify-between gap-x-3 items-center">
               <Box className="flex flex-col gap-y-[5px]">
                 <Typography className="font-semibold text-xs">
                   {meal?.name}
                 </Typography>
                 <Typography className="text-xs text-otpBorder">
-                  Mon - Wed
+                  {data?.delivery_frequency?.length ? data?.delivery_frequency.join(', ') : `Mon - Fri`}
                 </Typography>
               </Box>
 
@@ -96,9 +98,11 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           <div className="flex flex-col gap-y-3">
             <div className="flex flex-row gap-x-2">
               <Image
-                src={Product}
+                src={meal.imageUrl || Product}
                 alt="qty-image"
                 className="h-11 w-11 rounded-lg"
+                width={100}
+                height={100}
               />
               <div className="flex flex-col gap-y-1">
                 <Typography className="!font-cormorant font-semibold">

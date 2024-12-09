@@ -9,7 +9,7 @@ import useRegister from "./hooks/useRegister";
 import { BDTextField } from "@/components/FormFields/BDTextField";
 
 export const Register = () => {
-  const { formInstance, onSubmit, isLoading, role } = useRegister();
+  const { formInstance, onSubmit, isLoading, role, invitedEmail } = useRegister();
   const { handleSubmit, control } = formInstance;
 
   return (
@@ -28,7 +28,8 @@ export const Register = () => {
           name="email"
           control={control}
           className="rounded-full text-sm"
-          placeholder={role && parseInt(role) === 1 ? "Employee email address" : "Company email address"}
+          placeholder={role && role === "employee" ? "Employee email address" : "Company email address"}
+          value={invitedEmail}
         />
         <BDTextField
           name="password"

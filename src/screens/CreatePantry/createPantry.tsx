@@ -28,6 +28,7 @@ const CreatePantry = () => {
     handleClickPastries,
     selectedPlan,
     backLink,
+    allPantryCategories,
     allPantry,
     handleGoToReviewPantry,
     categories,
@@ -65,7 +66,7 @@ const CreatePantry = () => {
         </div>
       </div>
       <div className="flex flex-row gap-x-3 w-full overflow-x-auto hide-scrollbar">
-        {categories.map((item: any, index: number) => (
+        {allPantryCategories.map((item: any, index: number) => (
           <PFBadge
             className={`py-1 px-4 rounded-[40px] cursor-pointer ${
               selectedCategory.id === item.id

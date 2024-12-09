@@ -8,6 +8,24 @@ const enum url {
   verifyInvite = `${url.inviteMembers}/verify`,
 }
 
+export interface InviteeProps {
+  id: number;
+  first_name: string;
+  last_name: string;
+  address: string;
+  email: string;
+  phone_no: string;
+  avatarUrl: string;
+}
+
+export interface TeamMemberProps {
+  id: number;
+  email: string;
+  token: string;
+  accepted: true,
+  invitee: InviteeProps
+}
+
 interface MemberInviteProps {
   email: string;
   role?: string;
