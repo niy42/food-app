@@ -31,7 +31,6 @@ const CreatePantry = () => {
     allPantryCategories,
     allPantry,
     handleGoToReviewPantry,
-    categories,
   } = useCreatePantry();
 
   return (

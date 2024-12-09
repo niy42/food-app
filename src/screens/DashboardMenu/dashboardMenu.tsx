@@ -35,7 +35,6 @@ const DashboardMenu = () => {
     teamMembers
   } = useDashboardMenu();
 
-  console.log('dmmmm',pantry);
   return (
     <div className="flex flex-row sm:flex-col gap-x-6 h-full">
       {isAdmin ? (

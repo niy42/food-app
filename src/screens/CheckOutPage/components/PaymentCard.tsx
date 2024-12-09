@@ -1,9 +1,19 @@
+"use client";
+
 import React from "react";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { Box, Typography } from "@mui/material";
 import { CashViewer } from "@/components/CashViewer";
+import useUser from "@/utils/useUser";
+import { TIME_PERIODS } from "@/constants";
+import { capitalizeFirstLetter } from "@/utils/helpers";
 
 const PaymentCard = () => {
+  const { business } = useUser();
+  const periodData = TIME_PERIODS.filter((item) =>
+    business?.delivery_window?.includes(item.value)
+  ).map((item) => item.name);
+
   return (
     <div className="container mx-auto flex flex-col gap-3 max-h-[70vh] overflow-y-auto hide-scrollbar">
       <div className="bg-white rounded-lg shadow-md p-4">
@@ -14,10 +24,7 @@ const PaymentCard = () => {
           <EditOutlinedIcon className="text-lg" />
         </div>
         <div className="text-sm text-textColor font-normal">
-          <p>
-            23, Obafemi Awolowo Street, Maitama,
-            <br /> Abuja
-          </p>
+          <p>{business?.address}</p>
         </div>
       </div>
       <div className="bg-white rounded-lg shadow-md p-4 flex flex-col gap-4">
@@ -26,22 +33,28 @@ const PaymentCard = () => {
             Order date
           </Typography>
           <p className="text-sm text-textColor font-normal">
-            Mon, 24th jun 2025
+            
           </p>
         </div>
         <div>
           <Typography className="text-xs text-textColorGray500 font-normal mb-1">
             Delivery days
           </Typography>
-          <p className="text-sm text-textColor font-normal">Mon, Wed, Fri</p>
+          <p className="text-sm text-textColor font-normal">
+            {(business?.delivery_frequency || [])
+              .map((item: string) => `${capitalizeFirstLetter(item)}`)
+              .join(", ")}
+          </p>
         </div>
         <div>
           <Typography className="text-xs text-textColorGray500 font-normal mb-1">
             Delivery window
           </Typography>
-          <p className="text-sm text-textColor font-normal">
-            Launch (12pm - 4pm)
-          </p>
+          {periodData.map((item) => (
+            <>
+              <p className="text-sm text-textColor font-normal">{item}</p>
+            </>
+          ))}
         </div>
       </div>
       <Box className="bg-white rounded-lg shadow-md p-4 ">

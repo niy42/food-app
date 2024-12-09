@@ -37,6 +37,7 @@ import OrderPage from "@/screens/OrderPage/orderPage";
 import CheckOutPage from "@/screens/CheckOutPage/checkOutPage";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
 import { capitalizeFirstLetters } from "@/utils/utils";
+import Link from "next/link";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -149,11 +150,13 @@ const Layout = ({ children }: { children?: ReactNode }) => {
       <div className="py-10 sm:py-4 px-[60px] sm:px-4 flex flex-col gap-y-8 h-screen sm:w-[100vw-32px]">
         <div className="flex flex-row justify-between sm:hidden">
           <div className="w-[125px] h-10">
+            <Link href={DashboardRoutes.root}>
             <Image
               src={Logo}
               alt="dashboard-logo"
               className="w-full h-full object-cover"
             />
+            </Link>
           </div>
           <div
             className={`min-w-[400px] ${

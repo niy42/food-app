@@ -11,8 +11,7 @@ import { PFButton } from "@/components/PFButton";
 
 const CheckOutPage = () => {
   const { isAdmin } = useUser();
-  const { headers, formatTableData, employeeHeaders } =
-    useCheckOutPageUtils();
+  const { headers, formatTableData, employeeHeaders } = useCheckOutPageUtils();
   const responseData = formatTableData();
   const [stateTableData, setStateTableData] = useState(
     responseData.slice(0, ITEMS_PER_PAGE)
@@ -35,7 +34,7 @@ const CheckOutPage = () => {
       {isAdmin ? (
         <div>
           <Typography className=" mb-4 text-lg !font-cormorant font-bold">
-            Order #00001 checkout
+            Order checkout
           </Typography>
           <div className="flex flex-row gap-x-6">
             <Box className="basis-[75%] ">
@@ -99,25 +98,19 @@ const CheckOutPage = () => {
                   <Typography className="text-xs text-textColorGray500">
                     Order date
                   </Typography>
-                  <Typography className="font-medium text-xs">
-                    --
-                  </Typography>
+                  <Typography className="font-medium text-xs">--</Typography>
                 </div>
                 <div>
                   <Typography className="text-xs text-textColorGray500">
                     Delivery days
                   </Typography>
-                  <Typography className="font-medium text-xs">
-                    --
-                  </Typography>
+                  <Typography className="font-medium text-xs">--</Typography>
                 </div>
                 <div>
                   <Typography className="text-xs text-textColorGray500">
                     Delivery window
                   </Typography>
-                  <Typography className="font-medium text-xs">
-                    --
-                  </Typography>
+                  <Typography className="font-medium text-xs">--</Typography>
                 </div>
               </div>
               <div className="flex flex-col gap-y-2 rounded-lg bg-white p-3">

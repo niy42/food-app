@@ -21,7 +21,7 @@ const ManageDelivery = () => {
     {}
   );
   const [isLoading, setIsLoading] = useState(false);
-  const [address, setAddress] = useState("");
+  const [address, setAddress] = useState(business?.address || "");
   const [state, setState] = useState("");
   const [country, setCountry] = useState("");
 
@@ -214,7 +214,7 @@ const ManageDelivery = () => {
           {isAdmin && (
             <div className="mt-8 w-[380px] sm:w-full flex flex-col gap-y-2">
               <PFTextField
-                value={business?.address}
+                value={address}
                 inputClasses="text-base text-textColor"
                 onChange={(e: any) => setAddress(e.target.value)}
               />

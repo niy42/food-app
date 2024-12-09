@@ -86,9 +86,9 @@ const useCheckOutPageUtils = () => {
         onChange={handleHeaderCheckboxChange} // Use onChange for header checkbox
         type="checkbox"
       />
-      <Typography>Name</Typography>
+      <Typography className="text-xs">Name</Typography>
     </Box>,
-    "Meals Selected(QTY)",
+    "Meals Selected(Qty)",
     "Amount paid",
     "Balance left",
     "",

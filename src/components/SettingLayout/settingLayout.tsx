@@ -62,7 +62,7 @@ const SettingLayout = () => {
       const link = "https://pocketfood.io/#faqs";
       window.open(link, "_blank");
       return;
-    } else if (newValue === 5) {
+    } else if (newValue === 6) {
       const link = "https://wa.me/c/2349074549181";
       window.open(link, "_blank");
       return;

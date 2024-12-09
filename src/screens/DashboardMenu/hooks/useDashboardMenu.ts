@@ -21,7 +21,6 @@ const useDashboardMenu = () => {
       console.log(error);
     }
   };
-  console.log(pantry);
 
   const navigateToPantrySettings = () => {
     handleNavigation(
