@@ -2,7 +2,7 @@
 "use client";
 
 import { PFButton } from "@/components/PFButton";
-import CompanyLogoIcon from "@/assets/svg/companyLogo.svg";
+import CompanyLogoIcon from "@/assets/image/pf-default.jpg";
 import { Box, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
