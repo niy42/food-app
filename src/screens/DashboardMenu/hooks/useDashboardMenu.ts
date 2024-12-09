@@ -64,9 +64,7 @@ const useDashboardMenu = () => {
     };
 
   useEffect(() => {
-    fetchPantry();
-
-    if (isAdmin && !teamMembers) {
+    if (isAdmin && !teamMembers?.length) {
       handleFetchTeamMembers();
     }
   }, []);
