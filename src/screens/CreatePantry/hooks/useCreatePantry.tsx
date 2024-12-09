@@ -27,6 +27,7 @@ const useCreatePantry = () => {
 
   const { infoToast } = useToast();
   const { handleNavigation } = usePush();
+  const [categories, setCategories] = useState<any>([]);
   const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
   const [allPantry, setAllPantry] = useState<any>([]);
@@ -61,11 +62,12 @@ const useCreatePantry = () => {
 
   const handleClickCategories = (type: { id: number; name: string }) => {
     console.log(type);
+    handleFetchSystemPantries(type.name);
     setSelectedCategory(type);
   };
 
   const isIdPresent = (id: number) => {
-return (selectedPastries || []).some((item: any) => item.id === id);
+    return (selectedPastries || []).some((item: any) => item.id === id);
   };
 
   const handleClickPastries = (type: {
@@ -86,9 +88,9 @@ return (selectedPastries || []).some((item: any) => item.id === id);
     }
   };
 
-  const handleFetchSystemPantries = async () => {
+  const handleFetchSystemPantries = async (category?: string) => {
     try {
-      const { data } = await getSettingPantry();
+      const { data } = await getSettingPantry(category);
       setAllPantry(data);
     } catch (error) {
       console.log(error);
@@ -98,6 +100,13 @@ return (selectedPastries || []).some((item: any) => item.id === id);
   const handleFetchPantryCategory = async () => {
     try {
       const { data } = await getPantryCategory();
+      setCategories([
+        ...pantryCategories,
+        ...data.map((item: string, index: number) => ({
+          id: index + 2,
+          name: item,
+        })),
+      ]);
     } catch (error) {
       console.log(error);
     }
@@ -105,7 +114,7 @@ return (selectedPastries || []).some((item: any) => item.id === id);
 
   const handleGoToReviewPantry = () => {
     if (selectedPastries.length <= 1) {
-      return infoToast("Select at least one item in your pantry")
+      return infoToast("Select at least one item in your pantry");
     }
     setTempPantry(selectedPastries);
     handleNavigation(AuthRoutes.reviewPantry);
@@ -140,6 +149,7 @@ return (selectedPastries || []).some((item: any) => item.id === id);
     backLink,
     allPantry,
     handleGoToReviewPantry,
+    categories,
   };
 };
 

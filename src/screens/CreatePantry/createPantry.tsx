@@ -10,7 +10,6 @@ import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFDropdown } from "@/components/PFDropdown";
 import { CashViewer } from "@/components/CashViewer";
-import { pantryCategories } from "@/constants";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import useCreatePantry from "./hooks/useCreatePantry";
 import { options } from "./create-pantry.constant";
@@ -31,6 +30,7 @@ const CreatePantry = () => {
     backLink,
     allPantry,
     handleGoToReviewPantry,
+    categories,
   } = useCreatePantry();
 
   return (
@@ -65,7 +65,7 @@ const CreatePantry = () => {
         </div>
       </div>
       <div className="flex flex-row gap-x-3 w-full overflow-x-auto hide-scrollbar">
-        {pantryCategories.map((item, index) => (
+        {categories.map((item: any, index: number) => (
           <PFBadge
             className={`py-1 px-4 rounded-[40px] cursor-pointer ${
               selectedCategory.id === item.id

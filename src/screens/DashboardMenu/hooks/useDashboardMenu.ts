@@ -9,7 +9,7 @@ const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, pantry } =
     useUser();
-  const [teamMembers, setTeamMembers] = useState([]);
+  const [teamMembers, setTeamMembers] = useState(null);
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
 
   const handleFetchTeamMembers = async () => {
@@ -42,7 +42,7 @@ const useDashboardMenu = () => {
   });
 
   useEffect(() => {
-    if (isAdmin && !teamMembers?.length) {
+    if (isAdmin && !teamMembers) {
       handleFetchTeamMembers();
     }
   }, []);

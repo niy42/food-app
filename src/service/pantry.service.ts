@@ -1,6 +1,7 @@
 import { request } from "./api";
 import { API_URL } from "../env";
 import { apiMethod } from "@/constants";
+import { appendQueryParams } from "@/utils/utils";
 // import { appendQueryParams } from "@/utils/utils";
 
 const enum url {
@@ -8,8 +9,12 @@ const enum url {
   pantryCategory = `${url.root}/categories`,
 }
 
-export const getSettingPantry = () => {
-  return request(url.root, {}, apiMethod.GET);
+export const getSettingPantry = (category?: string) => {
+  let formattedUrl: string = url.root;
+  if(category){
+    formattedUrl = appendQueryParams(formattedUrl, { category });
+  }
+  return request(formattedUrl, {}, apiMethod.GET);
 };
 
 export const getPantryCategory = () => {
