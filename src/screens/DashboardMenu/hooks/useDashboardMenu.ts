@@ -41,7 +41,7 @@ const useDashboardMenu = () => {
   });
 
   useEffect(() => {
-    if (isAdmin && !teamMembers) {
+    if (isAdmin && !teamMembers?.length) {
       handleFetchTeamMembers();
     }
   }, []);
