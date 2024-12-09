@@ -8,6 +8,7 @@ import PaymentCard from "./components/PaymentCard";
 import useUser from "@/utils/useUser";
 import { CashViewer } from "@/components/CashViewer";
 import { PFButton } from "@/components/PFButton";
+import EmptyState from "@/assets/svg/orders-empty.svg";
 
 const CheckOutPage = () => {
   const { isAdmin } = useUser();
@@ -24,6 +25,18 @@ const CheckOutPage = () => {
     const pageData = stateTableData.slice(startIndex, startIndex + rowsPerPage);
     setStateTableData(pageData);
   };
+
+    const tableEmptyState = (
+      <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+        <EmptyState className="h-[100px] w-[100px]" />
+        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+          No checkout
+        </Typography>
+        <Typography className=" text-center text-xs font-medium text-textColor">
+          You don’t have any order checkout yet.
+        </Typography>
+      </div>
+    );
 
   // useEffect(() => {
   //   setStateTableData(stateTableData.slice(0, ITEMS_PER_PAGE));
@@ -43,6 +56,8 @@ const CheckOutPage = () => {
                   className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
                   // tableData={stateTableData}
                   headers={headers}
+                              emptyState={tableEmptyState}
+
                   isCondense
                   isCollapse
                   isCellCustomized
