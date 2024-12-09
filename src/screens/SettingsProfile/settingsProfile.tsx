@@ -50,14 +50,14 @@ const SettingsProfile = () => {
                   height={44}
                 />
 
-                <div className="flex flex-row gap-x-3">
+                {/* <div className="flex flex-row gap-x-3">
                   <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
                     Change {isAdmin ? "logo" : "picture"}
                   </button>
                   <button className="py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid">
                     Remove {isAdmin ? "logo" : "picture"}
                   </button>
-                </div>
+                </div> */}
               </>
             ) : (
               <Image

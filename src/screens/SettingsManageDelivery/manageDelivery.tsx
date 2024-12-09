@@ -224,7 +224,7 @@ const ManageDelivery = () => {
             </div>
           )}
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-col sm:gap-y-2 mt-4 h-[calc(100vh-272px)] overflow-y-auto">
+          <div className="grid grid-cols-2 sm:flex sm:flex-col sm:gap-y-2 mt-4 h-[calc(100vh-500px)] overflow-y-auto">
             <div>
               <Typography className="!font-cormorant font-semibold">
                 Delivery Frequency
