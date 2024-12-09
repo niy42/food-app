@@ -57,7 +57,7 @@ export const useDeliveryDetails = () => {
   };
 
   const goToDashboard = async () => {
-    if (days.length <= 1) {
+    if (days.length < 1) {
       return infoToast("Select at least one delivery day");
     }
     setIsLoading(true);
