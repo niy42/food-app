@@ -139,7 +139,7 @@ const OrderPage = () => {
 
         <div>
           <PFTable
-            className="!font-jost h-[calc(100vh-250px)] overflow-y-auto sm:hidden"
+            className="!font-jost h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
             // tableData={customTableData}
             emptyState={tableEmptyState}
             headers={headers}
@@ -155,7 +155,7 @@ const OrderPage = () => {
             totalItems={tableData?.length}
             customCellClassName="text-end"
           />
-          <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-265px)]">
+          <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-320px)]">
             <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
               <EmptyState className="h-[100px] w-[100px]" />
               <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">

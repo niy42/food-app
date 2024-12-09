@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { PFButton } from "@/components/PFButton";
 import { PFDropdown } from "@/components/PFDropdown";
@@ -30,22 +31,25 @@ const SettingPantry = () => {
     isDeleteModalOpen,
     openModal,
     closeModal,
+    pantry
   } = useSettingPantry();
-  const { isAdmin, pantry, business } = useUser();
+  const { isAdmin, business } = useUser();
 
   return (
     <>
-      <div className="w-full h-full flex flex-row gap-x-6">
-        <div className="flex flex-col gap-y-[18px] basis-[65%] sm:basis-[100%] bg-white rounded-2xl">
-          <div className="p-4 flex flex-row items-center justify-between sm:flex-col sm:items-start sm:gap-y-2">
+      <div className="w-full h-full flex flex-row sm:flex-col gap-x-6 sm:gap-y-3">
+        <div className="flex flex-col gap-y-[18px] basis-[65%] sm:basis-[40%] bg-white rounded-2xl">
+          <div className="p-4 sm:p-2 flex flex-row items-center justify-between sm:items-start sm:gap-y-2">
             <Typography className="font-bold !font-cormorant">
-              {isAdmin ? 'Pocketfood' : 'My'} pantry
+              {isAdmin ? "Pocketfood" : "My"} pantry
             </Typography>
-            <PFButton className="sm:w-full">Save {isAdmin && "changes"}</PFButton>
+            <PFButton className="sm:w-[15px] sm:text-xs">
+              Save {isAdmin && "changes"}
+            </PFButton>
           </div>
-          <div className="flex px-5 flex-wrap gap-3 overflow-y-auto h-[calc(100vh-265px)] hide-scrollbar">
+          <div className="flex px-5 flex-wrap gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:h-[160px] hide-scrollbar">
             {isAdmin && !!pantry?.length ? (
-              pantry.map(({pantryItem: item}, index) => (
+              pantry.map(({ pantryItem: item }: {pantryItem: any}, index: number) => (
                 <div
                   className={`flex flex-col gap-y-2 ${
                     isAdmin ? "basis-[30%]" : "basis-[48%]"
@@ -81,18 +85,15 @@ const SettingPantry = () => {
               ))
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center bg-white">
-                <EmptyState className="w-[150px] h-[150px]" />
-                <Typography className="text-lg !font-cormorant font-bold items-center">
+                <EmptyState className="w-[150px] h-[150px] sm:w-[80px] sm:h-[80px]" />
+                <Typography className="text-lg !font-cormorant font-bold items-center sm:text-center">
                   No meals in your pantry
-                </Typography>
-                <Typography className="text-xs font-medium items-center">
-                  Create your pantry by selecting meals.
                 </Typography>
               </div>
             )}
           </div>
         </div>
-        <div className="flex flex-col gap-y-2 basis-[35%] bg-white rounded-2xl py-4 px-3 sm:hidden">
+        <div className="flex flex-col gap-y-2 basis-[35%] bg-white rounded-2xl py-4 px-3 sm:h-[200px]">
           <Typography className="font-bold !font-cormorant">
             {`${capitalizeFirstLetter(business?.name || "")}'s`} menu
           </Typography>
@@ -117,7 +118,7 @@ const SettingPantry = () => {
             />
           )}
           <RadioGroup>
-            <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-292px)] overflow-y-auto hide-scrollbar">
+            <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-292px)] sm:h-[150px] overflow-y-auto hide-scrollbar">
               {/* {Array(6)
                 .fill(null)
                 .map((_, index) => (
@@ -152,7 +153,7 @@ const SettingPantry = () => {
                   />
                 ))} */}
               <div className="h-full w-full flex items-center justify-center">
-                <Typography className="text-xs text-textColorGray500 font-medium">
+                <Typography className="text-xs text-textColorGray500 font-medium sm:text-center">
                   You have no Pantry Meals under this category yet.
                 </Typography>
               </div>

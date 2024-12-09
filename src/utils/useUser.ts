@@ -5,14 +5,11 @@ import {
   setUserData,
   UserBusiness,
   setUserBusiness,
-  UserPantry,
-  setUserPantry,
   resetUserData,
 } from "@/redux/slice/user.slice";
 import { getUserProfile } from "@/service/user.profile.service";
 import { useEffect } from "react";
 import { getRole } from "./utils";
-import { getBusinessPantry } from "@/service/business.service";
 
 export interface NewUserProps {
   first_name?: string;
@@ -21,7 +18,6 @@ export interface NewUserProps {
   email?: string;
   address?: string;
   imageUrl?: string;
-
   allowEmailNotification?: boolean;
   allowPushNotification?: boolean;
   isActive?: boolean;
@@ -31,7 +27,7 @@ export interface NewUserProps {
 
 const useUser = () => {
   const { user: userData } = useSelector((state: StateProps) => state);
-  const { user, business, pantry } = userData;
+  const { user, business } = userData;
   const reduxDispatch = useDispatch();
 
   const setReduxUser = (newUserData: NewUserProps) => {
@@ -50,19 +46,6 @@ const useUser = () => {
         ...newBusinessData,
       })
     );
-  };
-
-  const setReduxUserPantry = (newPantryData: UserPantry[]) => {
-    reduxDispatch(setUserPantry([...(pantry || []), ...newPantryData]));
-  };
-
-  const fetchBusinessPantry = async () => {
-    try {
-      const { data } = await getBusinessPantry();
-      setReduxUserPantry(data as UserPantry[]);
-    } catch (error) {
-      console.log(error);
-    }
   };
 
   const handleFetchUser = async () => {
@@ -88,10 +71,6 @@ const useUser = () => {
     if (!user?.first_name) {
       handleFetchUser();
     }
-
-    if (!pantry) {
-      fetchBusinessPantry();
-    }
   }, []);
 
   return {
@@ -101,10 +80,7 @@ const useUser = () => {
     setReduxUserBusiness,
     isAdmin,
     isEmployee,
-    setReduxUserPantry,
     resetUserReduxData,
-    pantry,
-    fetchBusinessPantry,
   };
 };
 

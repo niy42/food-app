@@ -32,7 +32,9 @@ const useSettingsProfile = () => {
     reValidateMode: "onChange",
   });
 
-  const { setValue } = formInstance;
+  const { setValue, getValues } = formInstance;
+  const formData = getValues();
+  console.log(formData);
 
   const alignDialog: { vertical: "top"; horizontal: "center" } = {
     vertical: "top",
@@ -45,7 +47,7 @@ const useSettingsProfile = () => {
   };
 
   const textFieldProps: PFTextFieldProps = {
-    className: "w-[80px] !border-0 text-xs !border-b-0",
+    className: "w-[80px] sm:w-[40px] !border-0 text-xs !border-b-0",
     inputClasses: "!border-b-0",
     variant: "standard",
   };
@@ -95,7 +97,12 @@ const useSettingsProfile = () => {
     setIsLoading(false);
   };
 
+  console.log(business)
+  console.log(user);
+
   useEffect(() => {
+    console.log('Here');
+    console.log(business?.name);
     setValue("business_name", business?.name || "");
     setValue("address", business?.address || "");
     setValue("first_name", user?.first_name || "");
@@ -105,7 +112,7 @@ const useSettingsProfile = () => {
     if (!bizLogo) {
       setBizLogo(business?.logoUrl);
     }
-  }, []);
+  }, [business, user]);
 
   return {
     alignDialog,

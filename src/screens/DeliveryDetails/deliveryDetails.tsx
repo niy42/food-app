@@ -65,7 +65,7 @@ const DeliveryDetails = () => {
       <div className="flex flex-col gap-y-3">
         <div className="flex flex-col gap-y-2">
           <Typography className="font-semibold">Delivery frequency</Typography>
-          <FormGroup className="flex flex-col !h-[150px] sm:!h-[100px] flex-wrap">
+          <FormGroup className="flex flex-col !h-[150px] sm:!h-[100px] flex-wrap"> {/*flex-row*/}
             {DAYS_OF_WEEK.map((item, index) => (
               <FormControlLabel
                 key={index}

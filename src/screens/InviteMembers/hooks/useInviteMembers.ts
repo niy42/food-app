@@ -16,6 +16,9 @@ const useInviteMembers = () => {
   };
 
   const inviteNewTeamMembers = async () => {
+    if (emails.length < 1){
+      return errorToast("Please enter an email")
+    } 
     setIsLoading(true);
     try {
       const invitees = emails.map((item) => ({

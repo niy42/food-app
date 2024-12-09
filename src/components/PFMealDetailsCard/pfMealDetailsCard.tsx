@@ -21,7 +21,7 @@ export interface PFMealDetailsCardProps {
 
 export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   containerClassName,
-  data
+  data,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedMeal, setSelectedMeal] = useState<any>(null);
@@ -30,14 +30,20 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   const openModal = (item: any) => {
     setSelectedMeal(item);
     setIsOpen(true);
-  }
+  };
   const meal = data?.pantryItem;
 
   return (
     <>
       <Card
         className={`rounded-2xl relative text-white ${styles.bg_IMG} ${containerClassName}`}
-        sx={{ maxWidth: 360, height: 400 }}
+        sx={{
+          maxWidth: 360,
+          height: 400,
+          backgroundImage: `url(${
+            meal?.imageUrl || "../../assets/image/pf-default.jpg"
+          })`,
+        }}
       >
         <CardContent className="absolute h-full w-full p-3">
           <Box className="flex justify-end w-full">
@@ -55,7 +61,9 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                   {meal?.name}
                 </Typography>
                 <Typography className="text-xs text-otpBorder">
-                  {data?.delivery_frequency?.length ? data?.delivery_frequency.join(', ') : `Mon - Fri`}
+                  {data?.delivery_frequency?.length
+                    ? data?.delivery_frequency.join(", ")
+                    : `Mon - Fri`}
                 </Typography>
               </Box>
 

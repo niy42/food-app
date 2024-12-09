@@ -26,17 +26,17 @@ const CheckOutPage = () => {
     setStateTableData(pageData);
   };
 
-    const tableEmptyState = (
-      <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-        <EmptyState className="h-[100px] w-[100px]" />
-        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-          No checkout
-        </Typography>
-        <Typography className=" text-center text-xs font-medium text-textColor">
-          You don’t have any order checkout yet.
-        </Typography>
-      </div>
-    );
+  const tableEmptyState = (
+    <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+      <EmptyState className="h-[100px] w-[100px]" />
+      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+        No checkout
+      </Typography>
+      <Typography className=" text-center text-xs font-medium text-textColor">
+        You don’t have any order checkout yet.
+      </Typography>
+    </div>
+  );
 
   // useEffect(() => {
   //   setStateTableData(stateTableData.slice(0, ITEMS_PER_PAGE));
@@ -49,15 +49,14 @@ const CheckOutPage = () => {
           <Typography className=" mb-4 text-lg !font-cormorant font-bold">
             Order checkout
           </Typography>
-          <div className="flex flex-row gap-x-6">
+          <div className="flex flex-row gap-x-6 sm:flex-col sm:h-[calc(100vh-320px)]">
             <Box className="basis-[75%] ">
               <div className=" h-[70vh]">
                 <PFTable
                   className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
                   // tableData={stateTableData}
                   headers={headers}
-                              emptyState={tableEmptyState}
-
+                  emptyState={tableEmptyState}
                   isCondense
                   isCollapse
                   isCellCustomized
@@ -72,7 +71,7 @@ const CheckOutPage = () => {
                 />
               </div>
             </Box>
-            <Box className="basis-[25%] h-[70vh] sm:hidden">
+            <Box className="basis-[25%] h-[70vh]">
               <div className=" h-[70vh]">
                 <PaymentCard />
               </div>
@@ -88,10 +87,10 @@ const CheckOutPage = () => {
             You have to make a payment for an order before your business admin
             can checkout
           </Typography>
-          <div className="flex flex-row gap-x-6">
-            <Box className="basis-[75%] h-[calc(100vh-230px)]">
+          <div className="flex flex-row gap-x-6 sm:flex-col sm:gap-y-3 sm:h-[calc(100vh-250px)]">
+            <Box className="basis-[75%] sm:basis-[50%] h-[calc(100vh-230px)] sm:h-[250px]">
               <PFTable
-                className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
+                className="!font-jost h-[calc(100vh-250px)] sm:h-[250px] overflow-y-auto"
                 // tableData={employeeFormatData}
                 headers={employeeHeaders}
                 isCondense
@@ -105,9 +104,10 @@ const CheckOutPage = () => {
                 onPageChange={onPageChange}
                 totalItems={responseData?.length}
                 customCellClassName="text-end"
+                bodyRowClassName="sm:h-[180px]"
               />
             </Box>
-            <Box className="basis-[25%] flex flex-col gap-y-3 h-[calc(100vh-230px)] overflow-y-auto sm:hidden">
+            <Box className="basis-[25%] sm:basis-[50%] flex flex-col gap-y-3 h-[calc(100vh-230px)] sm:h-[200px] overflow-y-auto">
               <div className="flex flex-col gap-y-2 rounded-lg bg-white p-3">
                 <div>
                   <Typography className="text-xs text-textColorGray500">

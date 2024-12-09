@@ -19,7 +19,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <div className="flex flex-row gap-x-[28px] px-7 py-5 sm:px-4 sm:py-4 h-screen">
+        <div className="flex flex-row gap-x-[28px] px-7 py-6 sm:px-4 sm:py-4 h-screen">
           <div
             className={`${
               isFixedWidth ? "basis-[70%]" : "basis-[45%]"

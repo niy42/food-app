@@ -40,17 +40,17 @@ const MealSchedule = () => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col gap-y-6 bg-white rounded-2xl p-4">
-      <div className="flex flex-row items-center justify-between">
+    <div className="w-full h-full flex flex-col gap-y-6 bg-white rounded-2xl p-4 sm:p-0">
+      <div className="flex flex-row items-center justify-between sm:p-2">
         <Typography className="font-bold !font-cormorant">Meal Schedule</Typography>
         <PFButton>Save</PFButton>
       </div>
-      <div className="flex flex-row flex-wrap gap-3">
+      <div className="flex flex-row flex-wrap gap-3 sm:h-[calc(100vh-262px)] sm:overflow-y-auto sm:hide-scrollbar">
         {Array(6)
           .fill(null)
           .map((_, index) => (
             <div
-              className="p-2 basis-[48%] flex flex-col gap-y-3 rounded border border-solid border-textInitialGrey"
+              className="p-2 basis-[48%] flex flex-col gap-y-3 rounded border border-solid border-textInitialGrey sm:border-0 sm:basis-[100%]"
               key={index}
             >
               <div className="flex flex-row gap-x-2">
@@ -59,7 +59,7 @@ const MealSchedule = () => {
                   alt="defaultPantry"
                   className="w-8 h-8 rounded-lg"
                 />
-                <Typography className="text-sm font-medium">
+                <Typography className="text-sm font-medium sm:text-xs sm:font-normal">
                   Party Jollof Rice with Chicken
                 </Typography>
               </div>

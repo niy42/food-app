@@ -1,13 +1,20 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { options } from "../setting-pantry.constant";
 import useUser from "@/utils/useUser";
+import { getBusinessPantry } from "@/service/business.service";
 
 const useSettingPantry = () => {
   const { business } = useUser();
-  const [selectedPlan, setSelectedPlan] = useState<any>(options.find((item) => item.value === business?.preferred_budget) || options[0]);
+  const [selectedPlan, setSelectedPlan] = useState<any>(
+    options.find((item) => item.value === business?.preferred_budget) ||
+      options[0]
+  );
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [businessPantry, setBusinessPantry] = useState<any | null>(
+    null
+  );
 
   const openModal = () => {
     setIsDeleteModalOpen(true);
@@ -42,6 +49,19 @@ const useSettingPantry = () => {
     inputClasses: "!h-8",
   };
 
+  const fetchPantry = async () => {
+    try {
+      const { data } = await getBusinessPantry();
+      setBusinessPantry(data);  
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchPantry();
+  }, []);
+
   return {
     onSelect,
     alignDialog,
@@ -52,6 +72,7 @@ const useSettingPantry = () => {
     isDeleteModalOpen,
     openModal,
     closeModal,
+    pantry: businessPantry,
   };
 };
 

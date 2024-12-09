@@ -152,6 +152,9 @@ const SettingLayout = () => {
                       color: "#2e0352 !important",
                       fontWeight: "600 !important",
                       backgroundColor: "#f2f4f7",
+                      "@media (max-width: 640px)": {
+                        overflow: "scroll",
+                      },
                     },
                   }}
                   {...a11yProps(index)}

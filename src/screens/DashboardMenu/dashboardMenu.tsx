@@ -21,6 +21,7 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
 import EmptyState from "@/assets/svg/orders-empty.svg";
+import LogoutIcon from "@/assets/svg/log-out.svg";
 
 const DashboardMenu = () => {
   const {
@@ -32,7 +33,8 @@ const DashboardMenu = () => {
     openPantryModal,
     closePantryModal,
     isPantryModalOpen,
-    teamMembers
+    teamMembers,
+    logoutUser,
   } = useDashboardMenu();
 
   return (
@@ -52,18 +54,26 @@ const DashboardMenu = () => {
                   />
                   <div className="flex flex-col">
                     <Typography className="text-lg !font-cormorant font-bold">
-                      {/* {capitalizeFirstLetter(business?.name || "") || ""} */}
-                      {business?.name || ""}
+                      {capitalizeFirstLetter(business?.name || "") || ""}
+                      {/* {business?.name || ""} */}
                     </Typography>
                     <Typography className="text-textColorGray500text-xs">
                       Manage team meals
                     </Typography>
                   </div>
                 </div>
-                <Settings
-                  className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                  onClick={navigateToPantrySettings}
-                />
+                <div className="flex flex-row gap-x-2">
+                  <Settings
+                    className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                    onClick={navigateToPantrySettings}
+                  />
+                  <button
+                    className="w-11 h-11 text-sm rounded-full border border-white border-solid flex items-center justify-center"
+                    onClick={logoutUser}
+                  >
+                    <LogoutIcon className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
               <div className="flex flex-row gap-x-3 items-center">
                 <PFTextField
@@ -123,47 +133,49 @@ const DashboardMenu = () => {
                     </Link>
                   </div>
                   <div className="flex flex-col gap-y-4 bg-white rounded-lg p-4 hide-scrollbar">
-                  {teamMembers?.length ? (teamMembers.map((member, index) => (
-                  <PFMenuItem
-                    className="p-0"
-                    menuItemClassName="flex flex-row gap-x-3 p-0"
-                    key={index}
-                    startItem={
-                      <Image
-                        src={member?.invitee?.avatarUrl || DP}
-                        alt="dp"
-                        className="w-9 h-9 rounded-full"
-                        width={100}
-                        height={100}
-                      />
-                    }
-                    centerItem={
-                      <div className="flex flex-col gap-y-1">
-                        <Typography className="font-medium">
-                          {member?.invitee.first_name} {member?.invitee.last_name}
-                        </Typography>
-                        <Typography className="text-textColorGray500 text-xs">
-                          2 dishes
+                    {teamMembers?.length ? (
+                      teamMembers.map((member, index) => (
+                        <PFMenuItem
+                          className="p-0"
+                          menuItemClassName="flex flex-row gap-x-3 p-0"
+                          key={index}
+                          startItem={
+                            <Image
+                              src={member?.invitee?.avatarUrl || DP}
+                              alt="dp"
+                              className="w-9 h-9 rounded-full"
+                              width={100}
+                              height={100}
+                            />
+                          }
+                          centerItem={
+                            <div className="flex flex-col gap-y-1">
+                              <Typography className="font-medium">
+                                {member?.invitee.first_name}{" "}
+                                {member?.invitee.last_name}
+                              </Typography>
+                              <Typography className="text-textColorGray500 text-xs">
+                                2 dishes
+                              </Typography>
+                            </div>
+                          }
+                        />
+                      ))
+                    ) : (
+                      <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
+                        <Typography className="text-sm text-center font-medium w-[70%]">
+                          No Team members to display.
                         </Typography>
                       </div>
-                    }
-                  />
-                ))) : (
-                  <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
-                    <Typography className="text-sm text-center font-medium w-[70%]">
-                      No Team members to display.
-                    </Typography>
+                    )}
                   </div>
-                  )
-                }
-                </div>
                 </div>
               </div>
               {/* DESKTOP VIEW BLOCK */}
               <div className="flex flex-col gap-y-3">
                 <div className="flex flex-row items-center justify-between">
                   <Typography className="text-xl !font-cormorant font-bold">
-                    {`${business?.name || ""}'s pantry`}
+                    {`${capitalizeFirstLetter(business?.name) || ""}'s pantry`}
                   </Typography>
                   <button
                     className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"
@@ -175,28 +187,26 @@ const DashboardMenu = () => {
                 {!!pantry?.length ? (
                   <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
                     {pantry.map((item, index) => (
-                        <PFMealDetailsCard
-                          containerClassName="flex-1 h-[300px]"
-                          data={item}
-                          key={index}
-                        />
-                      ))
-                    }
+                      <PFMealDetailsCard
+                        containerClassName="flex-1 h-[300px]"
+                        data={item}
+                        key={index}
+                      />
+                    ))}
                   </div>
-                  ) : (
-                    <div className="bg-white w-full h-[calc(100vh-200px)] rounded-lg flex items-center justify-center">
-                      <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-                        <EmptyState className="h-[100px] w-[100px]" />
-                        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                          No Pantry yet.
-                        </Typography>
-                        <Typography className=" text-center text-xs text-textColorGray500">
-                          Go to your business profile to add items to your pantry.
-                        </Typography>
-                      </div>
+                ) : (
+                  <div className="bg-white w-full h-[calc(100vh-200px)] rounded-lg flex items-center justify-center">
+                    <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+                      <EmptyState className="h-[100px] w-[100px]" />
+                      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                        No Pantry yet.
+                      </Typography>
+                      <Typography className=" text-center text-xs text-textColorGray500">
+                        Go to your business profile to add items to your pantry.
+                      </Typography>
                     </div>
-                  )
-                }
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -214,7 +224,8 @@ const DashboardMenu = () => {
               </Link>
             </div>
             <div className="flex flex-col gap-y-4 h-[calc(100vh-196px)] overflow-y-auto bg-white rounded-2xl p-4 hide-scrollbar">
-              {teamMembers?.length ? (teamMembers.map((member, index) => (
+              {teamMembers?.length ? (
+                teamMembers.map((member, index) => (
                   <PFMenuItem
                     className="p-0"
                     menuItemClassName="flex flex-row gap-x-3 p-0"
@@ -231,7 +242,8 @@ const DashboardMenu = () => {
                     centerItem={
                       <div className="flex flex-col gap-y-1">
                         <Typography className="font-medium">
-                          {member?.invitee.first_name} {member?.invitee.last_name}
+                          {member?.invitee.first_name}{" "}
+                          {member?.invitee.last_name}
                         </Typography>
                         <Typography className="text-textColorGray500 text-xs">
                           2 dishes
@@ -239,21 +251,21 @@ const DashboardMenu = () => {
                       </div>
                     }
                   />
-                ))) : (
-                  <div className="sm:block sm:bg-white w-ful; h-full rounded-lg flex items-center justify-center">
-                    <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-                      <EmptyState className="h-[100px] w-[100px]" />
-                      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                        No team members yet.
-                      </Typography>
-                      <Typography className=" text-center text-xs text-textColor">
-                        Go to your business profile to Invite Team Members to get
-                        started.
-                      </Typography>
-                    </div>
+                ))
+              ) : (
+                <div className="sm:block sm:bg-white w-ful; h-full rounded-lg flex items-center justify-center">
+                  <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+                    <EmptyState className="h-[100px] w-[100px]" />
+                    <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                      No team members yet.
+                    </Typography>
+                    <Typography className=" text-center text-xs text-textColor">
+                      Go to your business profile to Invite Team Members to get
+                      started.
+                    </Typography>
                   </div>
-                )
-              }
+                </div>
+              )}
             </div>
           </div>
         </>
@@ -276,10 +288,18 @@ const DashboardMenu = () => {
                       </Typography>
                     </div>
                   </div>
-                  <Settings
-                    className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                    onClick={navigateToPantrySettings}
-                  />
+                  <div className="flex flex-row gap-x-2">
+                    <Settings
+                      className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                      onClick={navigateToPantrySettings}
+                    />
+                    <button
+                      className="w-11 h-11 text-sm rounded-full border border-white border-solid flex items-center justify-center"
+                      onClick={logoutUser}
+                    >
+                      <LogoutIcon className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
                 <div className="flex flex-row gap-x-3 items-center">
                   <PFTextField
@@ -303,7 +323,7 @@ const DashboardMenu = () => {
               </Typography>
               <div className="flex flex-row gap-x-3">
                 <button
-                  className="flex-1 flex flex-row sm:flex-col items-start justify-between bg-white rounded-2xl p-3"
+                  className="flex-1 flex flex-row sm:flex-col sm:gap-y-2 items-start justify-between bg-white rounded-2xl p-3"
                   onClick={navigateToPantrySettings}
                 >
                   <div className="flex flex-row gap-x-2 items-start justify-start">
@@ -322,13 +342,9 @@ const DashboardMenu = () => {
                   <Typography className="sm:block hidden text-left text-xs text-textColorGray500">
                     Select your meals from FlipCoin&apos;s pantry
                   </Typography>
-                  <Typography className="flex flex-row items-center justify-center text-xs font-medium text-orange gap-x-1">
-                    Create pantry{" "}
-                    <ArrowRight className="text-xs font-medium text-orange" />
-                  </Typography>
                 </button>
                 <button
-                  className="flex-1 flex flex-row sm:flex-col items-start justify-between bg-white rounded-2xl p-3"
+                  className="flex-1 flex flex-row sm:flex-col sm:gap-y-2  items-start justify-between bg-white rounded-2xl p-3"
                   onClick={openPantryModal}
                 >
                   <div className="flex flex-row gap-x-2 items-start justify-start">
@@ -336,7 +352,7 @@ const DashboardMenu = () => {
                       <Calendar />
                     </span>
                     <div className="flex flex-col gap-y-[7px] items-start justify-start">
-                      <Typography className="text-xs font-medium">
+                      <Typography className="text-xs font-medium text-start">
                         Setup a meal schedule
                       </Typography>
                       <Typography className="sm:hidden text-xs text-textColorGray500">
@@ -348,10 +364,6 @@ const DashboardMenu = () => {
                   <Typography className="text-left sm:block hidden text-xs text-textColorGray500">
                     Create a meal schedule for yourself from FlipCoin&apos;s
                     pantry
-                  </Typography>
-                  <Typography className="flex flex-row items-center justify-center text-xs font-medium text-orange gap-x-1">
-                    Setup schedule{" "}
-                    <ArrowRight className="text-xs font-medium text-orange" />
                   </Typography>
                 </button>
               </div>

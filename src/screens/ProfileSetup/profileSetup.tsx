@@ -68,7 +68,7 @@ export const ProfileSetup = () => {
             <CompanyLogoIcon className="w-11 h-11" />
           )}
           <Box className="flex flex-col gap-x-1">
-            <Typography className="text-textColorGray900 font-semibold">
+            <Typography className="font-semibold">
               Upload your{" "}
               {role && role === "employee" ? "profile picture" : "company logo"}
             </Typography>

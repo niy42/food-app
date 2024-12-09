@@ -1,5 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { PantryItem } from "@/redux/slice/user.slice";
+import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { getBusinessPantry } from "@/service/business.service";
 import { FetchTeamMembers, TeamMemberProps } from "@/service/team.service";
+import { removeUserSession } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
@@ -7,10 +12,13 @@ import { useEffect, useState } from "react";
 
 const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
-  const { business, isAdmin, isEmployee, pantry } =
-    useUser();
+  const { business, isAdmin, isEmployee, resetUserReduxData } = useUser();
   const [teamMembers, setTeamMembers] = useState<TeamMemberProps[]>([]);
+  const [businessPantry, setBusinessPantry] = useState<
+    PantryItem[] | null
+  >(null);
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
+
 
   const handleFetchTeamMembers = async () => {
     try {
@@ -40,7 +48,24 @@ const useDashboardMenu = () => {
     section: btoa("team"),
   });
 
+  const fetchPantry = async () => {
+    try {
+      const { data } = await getBusinessPantry();
+      setBusinessPantry(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+    const logoutUser = async () => {
+      await removeUserSession();
+      await resetUserReduxData();
+      handleNavigation(AuthRoutes.login);
+    };
+
   useEffect(() => {
+    fetchPantry();
+
     if (isAdmin && !teamMembers) {
       handleFetchTeamMembers();
     }
@@ -50,14 +75,15 @@ const useDashboardMenu = () => {
     business,
     isAdmin,
     isEmployee,
-    pantry,
+    pantry: businessPantry,
     navigateToPantrySettings,
     navigateToTeam,
     openPantryModal,
     closePantryModal,
     isPantryModalOpen,
     teamMembers,
-    setTeamMembers
+    setTeamMembers,
+    logoutUser,
   };
 };
 

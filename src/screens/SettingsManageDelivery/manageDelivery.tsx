@@ -203,10 +203,10 @@ const ManageDelivery = () => {
     <div className="bg-white h-full w-full rounded-2xl p-4">
       <div className="flex flex-col gap-y-1">
         <Typography className="!font-cormorant font-semibold">
-          Profile
+          Manage delivery
         </Typography>
         <Typography className="text-xs text-textColorGray500">
-          Make edits to your profile
+          Setup your delivery details
         </Typography>
       </div>
       <div className="mt-8">
@@ -244,7 +244,7 @@ const ManageDelivery = () => {
                 ))}
               </div>
             </div>
-            <div>
+            <div className="sm:mt-10">
               <Typography className="!font-cormorant font-semibold">
                 Delivery Window
               </Typography>
