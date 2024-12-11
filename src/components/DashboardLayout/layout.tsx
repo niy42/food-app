@@ -6,7 +6,6 @@ import React, { ReactNode } from "react";
 import { PFTextField } from "../PFTextField/pfTextField";
 import { TabBar } from "../TabBar";
 import { PFDropdown } from "../PFDropdown";
-import { USERS_LOGOUT_OPTIONS } from "./dashboard.layout.constant";
 import {
   BottomNavigation,
   BottomNavigationAction,
@@ -63,7 +62,44 @@ const Layout = ({ children }: { children?: ReactNode }) => {
     closeSearch,
     logoutUser,
   } = useDashboardLayout();
-  const { isAdmin } = useUser();
+  const { isAdmin, business } = useUser();
+
+  const USERS_LOGOUT_OPTIONS = [
+    {
+      name: "business",
+      value: "business",
+      component: (
+        <Typography className="flex flex-row items-center gap-x-1 text-xs">
+          {business?.logoUrl ? (
+            <Image
+              src={business?.logoUrl || ""}
+              className="h-5 w-5 rounded-full"
+              height={20}
+              width={20}
+              alt="business-logo"
+            />
+          ) : (
+            <BizLogo className="h-5 w-5" />
+          )}
+
+          {business?.name}
+        </Typography>
+      ),
+    },
+    {
+      name: "logout",
+      value: "logout",
+      component: (
+        <Typography
+          className="flex flex-row items-center gap-x-1 text-xs"
+          onClick={() => logoutUser("employee")}
+        >
+          <LogoutIcon className="h-5 w-5" />
+          Logout
+        </Typography>
+      ),
+    },
+  ];
 
   function CustomTabPanel(props: TabPanelProps) {
     const { children, value, index, ...other } = props;
@@ -151,11 +187,11 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         <div className="flex flex-row justify-between sm:hidden">
           <div className="w-[125px] h-10">
             <Link href={DashboardRoutes.root}>
-            <Image
-              src={Logo}
-              alt="dashboard-logo"
-              className="w-full h-full object-cover"
-            />
+              <Image
+                src={Logo}
+                alt="dashboard-logo"
+                className="w-full h-full object-cover"
+              />
             </Link>
           </div>
           <div
@@ -212,13 +248,25 @@ const Layout = ({ children }: { children?: ReactNode }) => {
             {isAdmin ? (
               <button
                 className="w-11 h-11 text-sm rounded-full bg-white flex items-center justify-center"
-                onClick={logoutUser}
+                onClick={() => logoutUser()}
               >
                 <LogoutIcon className="w-4 h-4" />
               </button>
             ) : (
               <PFDropdown
-                triggerComponent={<BizLogo className="h-11 w-11" />}
+                triggerComponent={
+                  business?.logoUrl ? (
+                    <Image
+                      src={business?.logoUrl || ""}
+                      className="h-11 w-11 rounded-full"
+                      height={44}
+                      width={44}
+                      alt="business-logo"
+                    />
+                  ) : (
+                    <BizLogo className="h-11 w-11" />
+                  )
+                }
                 options={USERS_LOGOUT_OPTIONS}
                 itemClassName="!p-1 !py-2"
                 onSelect={onSelect}

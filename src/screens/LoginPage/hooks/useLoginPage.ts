@@ -34,11 +34,10 @@ const useLoginPage = () => {
     try {
       const { data: response } = await login({ email, password });
 
-      const { ownedBusiness, token, ...rest } = response;
+      const { ownedBusiness, joinedBusiness, token, ...rest } = response;
 
-      console.log(!!ownedBusiness.name);
 
-      if (!!ownedBusiness.name) {
+      if (ownedBusiness && !!ownedBusiness.name) {
         setRole("admin");
       } else {
         setRole("employee");
@@ -47,7 +46,7 @@ const useLoginPage = () => {
       await setUserSession(token, rest);
       await setUser(rest);
       await setReduxUser(rest);
-      await setReduxUserBusiness(ownedBusiness);
+      await setReduxUserBusiness(ownedBusiness || joinedBusiness);
       successToast("Login Successful!");
       handleNavigation(DashboardRoutes.root);
     } catch (error: any) {

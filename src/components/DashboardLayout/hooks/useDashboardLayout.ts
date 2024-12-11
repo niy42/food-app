@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { usePathname } from "next/navigation";
-import { removeUserSession } from "@/utils/utils";
+import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useSearchParams } from "next/navigation";
@@ -69,10 +69,15 @@ export const useDashboardLayout = () => {
     }
   }, [pathname, section]);
 
-  const logoutUser = async () => {
+  const logoutUser = async (data?: string) => {
     await removeUserSession();
     await resetUserReduxData();
-    handleNavigation(AuthRoutes.login);
+    let link:string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: 1 });
+    }
+    console.log(link)
+    handleNavigation(link);
   };
 
   return {
