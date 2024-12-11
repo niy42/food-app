@@ -22,6 +22,7 @@ import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import LogoutIcon from "@/assets/svg/log-out.svg";
+import EmptyOrdersState from "@/assets/svg/empty-orders-state.svg";
 
 const DashboardMenu = () => {
   const {
@@ -255,7 +256,7 @@ const DashboardMenu = () => {
               ) : (
                 <div className="sm:block sm:bg-white w-ful; h-full rounded-lg flex items-center justify-center">
                   <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-                    <EmptyState className="h-[100px] w-[100px]" />
+                    <EmptyOrdersState className="h-[100px] w-[100px]" />
                     <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
                       No team members yet.
                     </Typography>

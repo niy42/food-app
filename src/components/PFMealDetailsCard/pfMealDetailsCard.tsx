@@ -148,7 +148,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 setIsOpen(false);
               }}
             >
-              Add quantity
+              Add to cart
             </button>
           </div>
         </div>

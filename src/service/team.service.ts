@@ -6,6 +6,8 @@ const enum url {
   root = `${API_URL}/team`,
   inviteMembers = `${url.root}/invite`,
   verifyInvite = `${url.inviteMembers}/verify`,
+  teamGroup = `${url.root}/group`,
+  teamGroups = `${url.root}/groups`,
 }
 
 export interface InviteeProps {
@@ -22,8 +24,8 @@ export interface TeamMemberProps {
   id: number;
   email: string;
   token: string;
-  accepted: true,
-  invitee: InviteeProps
+  accepted: true;
+  invitee: InviteeProps;
 }
 
 interface MemberInviteProps {
@@ -35,6 +37,13 @@ interface InviteMemberRequestBody {
   invitees: MemberInviteProps[];
 }
 
+export interface TeamGroup {
+  name: string;
+  teamMemberIds: number[];
+  management_percentage: number;
+  member_percentage: number;
+}
+
 export const FetchTeamMembers = () => {
   return request(url.root, {}, apiMethod.GET);
 };
@@ -43,7 +52,14 @@ export const inviteMembers = (data: InviteMemberRequestBody) => {
   return request(url.inviteMembers, data, apiMethod.POST);
 };
 
-export const verifyInvite = (token:string) => {
-    return request(url.verifyInvite, {token}, apiMethod.POST);
+export const verifyInvite = (token: string) => {
+  return request(url.verifyInvite, { token }, apiMethod.POST);
+};
 
-}
+export const createTeamGroup = (data: TeamGroup) => {
+  return request(url.teamGroup, data, apiMethod.POST);
+};
+
+export const getTeamGroups = () => {
+  return request(url.teamGroups, {}, apiMethod.GET);
+};

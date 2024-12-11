@@ -1,6 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import * as React from "react";
+import React, {
+  useState,
+  useEffect,
+  Fragment,
+  ChangeEvent,
+  MouseEvent,
+} from "react";
 import IconButton from "@mui/material/IconButton";
 import Checkbox from "@mui/material/Checkbox";
 import Table from "@mui/material/Table";
@@ -27,12 +33,14 @@ import EmptyState from "@/assets/svg/empty-orders-state.svg";
 interface TeamMember {
   name: string;
   status: string;
+  isChecked?: boolean;
   orderStatus: string;
   role: string;
 }
 
 interface Group {
   groupName: string;
+  isChecked?: boolean;
   members: TeamMember[];
 }
 
@@ -56,9 +64,9 @@ function GroupRow({
     checked: boolean
   ) => void;
 }) {
-  const [open, setOpen] = React.useState(false);
-  const [options, setOptions] = React.useState<DropdownOptionProps>();
-  const [activeModalId, setActiveModalId] = React.useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const [options, setOptions] = useState<DropdownOptionProps>();
+  const [activeModalId, setActiveModalId] = useState<string | null>(null);
 
   const optionsArrayOne = [
     "View details",
@@ -123,11 +131,11 @@ function GroupRow({
   };
 
   const isIndeterminate =
-    Object.values(groupState.memberChecked).some((value) => value) &&
+    Object.values(groupState?.memberChecked || {}).some((value) => value) &&
     !groupState.groupChecked;
 
   return (
-    <React.Fragment>
+    <Fragment>
       <TableRow
         className="bg-white border-0 border-none !rounded-full"
         sx={{ borderRadius: "20% !important" }}
@@ -141,11 +149,11 @@ function GroupRow({
             className="text-xs flex flex-row items-center text-textColor font-medium"
           >
             <Checkbox
-              checked={groupState.groupChecked}
-              indeterminate={isIndeterminate}
-              onChange={(e) =>
-                onGroupCheckboxChange(groupIndex, e.target.checked)
-              }
+              checked={!!group?.isChecked}
+              // indeterminate={isIndeterminate}
+              onChange={(e) => {
+                onGroupCheckboxChange(groupIndex, e.target.checked);
+              }}
               sx={{
                 padding: 0,
                 marginRight: "8px",
@@ -208,14 +216,14 @@ function GroupRow({
                   className="text-xs flex flex-row items-center text-textColor font-medium"
                 >
                   <Checkbox
-                    checked={groupState.memberChecked[memberIndex]}
-                    onChange={(e) =>
+                    checked={!!member.isChecked}
+                    onChange={(e) => {
                       onMemberCheckboxChange(
                         groupIndex,
                         memberIndex,
                         e.target.checked
-                      )
-                    }
+                      );
+                    }}
                     sx={{
                       padding: 0,
                       marginRight: "8px",
@@ -308,7 +316,7 @@ function GroupRow({
             </TableRow>
           ))
         : null}
-    </React.Fragment>
+    </Fragment>
   );
 }
 
@@ -390,70 +398,90 @@ function GroupRow({
 //   },
 // ];
 
-const groups: Group[] = [];
+// const groups: Group[] = [];
 
 export default function PFCustomTable({
   toggleMainModal,
+  teamGroup,
 }: {
-  toggleMainModal: (event: React.MouseEvent<HTMLSpanElement>, id: string) => void;
+  toggleMainModal: (event: MouseEvent<HTMLSpanElement>, id: string) => void;
+  teamGroup?: any;
 }) {
-  const [groupCheckboxState, setGroupCheckboxState] = React.useState<{
+  // const groups: Group[] =
+  //   teamGroup && !!teamGroup?.length
+  //     ? teamGroup.map((item: any) => ({
+  //         groupName: item.name,
+  //         members: item.members.map((itemVal: any) => ({
+  //           name: `${itemVal.last_name} ${itemVal.first_name}`,
+  //           status: itemVal.isActive ? "Active" : "Inactive",
+  //           orderStatus: "On",
+  //           role: "",
+  //         })),
+  //       }))
+  //     : [];
+
+  const [groups, setGroups] = useState<any>([]);
+
+  const [groupCheckboxState, setGroupCheckboxState] = useState<{
     [groupIndex: number]: {
       groupChecked: boolean;
       memberChecked: { [memberIndex: number]: boolean };
     };
-  }>(() => {
-    const initialState: { [groupIndex: number]: any } = {};
-    groups.forEach((group, groupIndex) => {
-      initialState[groupIndex] = {
-        groupChecked: false,
-        memberChecked: group.members.reduce(
-          (acc, _, memberIndex) => ({
-            ...acc,
-            [memberIndex]: false,
-          }),
-          {}
-        ),
-      };
-    });
-    return initialState;
-  });
+  }>({});
 
-  const areAllGroupsChecked = Object.values(groupCheckboxState).every(
+  useEffect(() => {
+    if (teamGroup) {
+      const updatedGroup: any = {
+        groupName: teamGroup.name,
+        isChecked: false,
+        members: teamGroup.members.map((member: any) => ({
+          isChecked: false,
+          name: `${member.last_name} ${member.first_name}`,
+          status: member.isActive ? "Active" : "Inactive",
+          orderStatus: member.ordersPausedTill ? "Off" : "On",
+          role: "intern",
+        })),
+      };
+      setGroups([updatedGroup]);
+    } else {
+      setGroups([]);
+    }
+  }, [teamGroup]);
+
+  const areAllGroupsChecked = Object.values(groupCheckboxState || {}).every(
     (group) => group.groupChecked
   );
 
   const isIndeterminate =
-    Object.values(groupCheckboxState).some((group) => group.groupChecked) &&
-    !areAllGroupsChecked;
+    Object.values(groupCheckboxState || {}).some(
+      (group) => group.groupChecked
+    ) && !areAllGroupsChecked;
 
-  const handleMainHeaderCheckBox = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleMainHeaderCheckBox = (e: ChangeEvent<HTMLInputElement>) => {
     const checked = e.target.checked;
-    const updatedState = { ...groupCheckboxState };
-
-    Object.keys(updatedState).forEach((groupIndex) => {
-      updatedState[+groupIndex].groupChecked = checked;
-      Object.keys(updatedState[+groupIndex].memberChecked).forEach(
-        (memberIndex) => {
-          updatedState[+groupIndex].memberChecked[+memberIndex] = checked;
-        }
-      );
-    });
-
-    setGroupCheckboxState(updatedState);
+    setGroups(
+      groups.map((item: any, index: number) => ({
+        ...item,
+        isChecked: checked,
+        members: item.members.map((itemVal: any) => ({
+          ...itemVal,
+          isChecked: checked,
+        })),
+      }))
+    );
   };
 
   const handleGroupCheckboxChange = (groupIndex: number, checked: boolean) => {
-    const updatedState = { ...groupCheckboxState };
-    updatedState[groupIndex].groupChecked = checked;
-
-    Object.keys(updatedState[groupIndex].memberChecked).forEach(
-      (memberIndex) => {
-        updatedState[groupIndex].memberChecked[+memberIndex] = checked;
-      }
+    setGroups(
+      groups.map((item: any, index: number) => ({
+        ...item,
+        isChecked: index === groupIndex ? checked : item.isChecked,
+        members: item.members.map((itemVal: any) => ({
+          ...itemVal,
+          isChecked: index === groupIndex ? checked : itemVal.isChecked,
+        })),
+      }))
     );
-
-    setGroupCheckboxState(updatedState);
   };
 
   const handleMemberCheckboxChange = (
@@ -461,15 +489,28 @@ export default function PFCustomTable({
     memberIndex: number,
     checked: boolean
   ) => {
-    const updatedState = { ...groupCheckboxState };
-    updatedState[groupIndex].memberChecked[memberIndex] = checked;
-
-    const allMembersChecked = Object.values(
-      updatedState[groupIndex].memberChecked
-    ).every((value) => value);
-    updatedState[groupIndex].groupChecked = allMembersChecked;
-
-    setGroupCheckboxState(updatedState);
+    setGroups(
+      groups.map((item: any, index: number) => ({
+        ...item,
+        isChecked: item.members
+          .map((itemVal: any, itemIndex: number) => ({
+            ...itemVal,
+            isChecked: itemIndex === memberIndex ? checked : itemVal.isChecked,
+          }))
+          .every((item: any) => item.isChecked),
+        members: item.members.map((itemVal: any, itemIndex: number) => ({
+          ...itemVal,
+          isChecked: itemIndex === memberIndex ? checked : itemVal.isChecked,
+        })),
+      }))
+    );
+    // const updatedState = { ...groupCheckboxState };
+    // updatedState[groupIndex].memberChecked[memberIndex] = checked;
+    // const allMembersChecked = Object.values(
+    //   updatedState[groupIndex].memberChecked
+    // ).every((value) => value);
+    // updatedState[groupIndex].groupChecked = allMembersChecked;
+    // setGroupCheckboxState(updatedState);
   };
 
   return (
@@ -486,8 +527,8 @@ export default function PFCustomTable({
               className="text-textColorGray500 text-xs pl-4"
             >
               <Checkbox
-                checked={areAllGroupsChecked}
-                indeterminate={isIndeterminate}
+                checked={groups.every((item: any) => item.isChecked)}
+                // indeterminate={isIndeterminate}
                 onChange={handleMainHeaderCheckBox}
                 sx={{
                   padding: 0,
@@ -527,7 +568,7 @@ export default function PFCustomTable({
 
         <TableBody>
           {!!groups?.length ? (
-            groups.map((group, groupIndex) => (
+            groups.map((group: any, groupIndex: number) => (
               <>
                 <TableRow className="border-0 border-none rounded-full">
                   <TableCell
@@ -539,7 +580,7 @@ export default function PFCustomTable({
                   key={groupIndex}
                   group={group}
                   groupIndex={groupIndex}
-                  groupState={groupCheckboxState[groupIndex]}
+                  groupState={groupCheckboxState[groupIndex] || {}}
                   onGroupCheckboxChange={handleGroupCheckboxChange}
                   onMemberCheckboxChange={handleMemberCheckboxChange}
                 />
@@ -551,9 +592,7 @@ export default function PFCustomTable({
               className="border-0 border-none rounded-full bg-white"
             >
               <TableCell colSpan={5}>
-                <div
-                  className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11"
-                >
+                <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11">
                   <EmptyState className="h-[100px] w-[100px]" />
                   <div className="w-[40%] sm:w-[90%]">
                     <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">

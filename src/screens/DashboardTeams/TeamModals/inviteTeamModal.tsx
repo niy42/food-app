@@ -103,8 +103,8 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                   ...dummyDataItems,
                   {
                     ...dummyDataItems[index],
-                    name: value
-                  }
+                    name: value,
+                  },
                 ]);
               }}
             />
@@ -128,13 +128,13 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                   ...prevState,
                   [item.id]: selectedValue,
                 }));
-               setDummyDataItems([
-                 ...dummyDataItems,
-                 {
-                   ...dummyDataItems[index],
-                   name: selectedValue,
-                 },
-               ]);
+                setDummyDataItems([
+                  ...dummyDataItems,
+                  {
+                    ...dummyDataItems[index],
+                    name: selectedValue,
+                  },
+                ]);
               }}
               options={[
                 ...selectedDefaultValueArray.map((arrayValue) => ({

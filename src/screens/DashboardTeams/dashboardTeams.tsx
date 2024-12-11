@@ -17,6 +17,7 @@ import EmptyState from "@/assets/svg/empty-orders-state.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import Filter from "@/assets/svg/filter-empty.svg";
+import useDashboardTeam from "./hooks/useDashboardTeam";
 interface TeamMemberOption {
   id: string;
   actionText: string;
@@ -36,7 +37,7 @@ interface TeamMemberOption {
 const DashboardTeams: React.FC = () => {
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLSpanElement | null>(null);
-
+  const { teamGroups } = useDashboardTeam();
   const toggleMainModal = (event: MouseEvent<HTMLSpanElement>, id: string) => {
     setActiveModalId(activeModalId === id ? null : id);
     setAnchorEl(event.currentTarget);
@@ -339,7 +340,7 @@ const DashboardTeams: React.FC = () => {
         </div>
       </Box>
       <Box className="block sm:hidden">
-        <PFCustomTable toggleMainModal={toggleMainModal} />
+        <PFCustomTable toggleMainModal={toggleMainModal} teamGroup={teamGroups} />
       </Box>
     </Box>
   );

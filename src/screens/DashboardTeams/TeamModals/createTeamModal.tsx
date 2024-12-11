@@ -16,10 +16,12 @@ import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { SelectedImg } from "./inviteTeamModal";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import usePaymentType from "@/screens/PaymentType/hooks/usePaymentType";
+import useCreateTeamModal from "./hooks/useCreateTeamModal";
+import { PFButton } from "@/components/PFButton";
 
 interface NewItem {
   id: number;
-  value: string;
+  value: any;
 }
 interface CreateTeamModalProps {
   setActiveModalId: Dispatch<SetStateAction<any | null>>;
@@ -44,27 +46,28 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
   const [keepOpen, setKeepOpen] = useState(true);
   const [removeInputField, setRemoveInputField] = useState(false);
+
+  const handleClose = () => {
+    setActiveModalId(null);
+    setAnchorEl ? setAnchorEl(null) : null;
+  };
+
   const {
+    teamMembers,
+    selectedTeamMembers,
+    setSelectedTeamMembers,
+    groupName,
+    setGroupName,
     selectedSubValue,
     firstValue,
     secondValue,
     setFirstValue,
     setSecondValue,
     handleSoloPercentage,
-  } = usePaymentType();
-  const handleClose = () => {
-    setActiveModalId(null);
-    setAnchorEl ? setAnchorEl(null) : null;
-  };
-  const selectedValueArray = [
-    "Andrew James",
-    " Engineer",
-    "test Runor",
-    "Nathan ",
-    "Promise ",
-    " Operations",
-    "Others",
-  ];
+    createGroup,
+    isGroupLoading,
+  } = useCreateTeamModal();
+
   return (
     <Box className="">
       <Box className="flex justify-between items-center">
@@ -81,8 +84,14 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           e.preventDefault();
         }}
         action="submit"
+        className="h-[350px] overflow-y-auto hide-scrollbar"
       >
-        <PFTextField placeholder="Group name" className="" />
+        <PFTextField
+          placeholder="Group name"
+          className=""
+          value={groupName}
+          onChange={(e: any) => setGroupName(e.target.value)}
+        />
         <Typography className=" text-sm text-textSecondaryGrey mt-3 mb-1">
           Add Team members
         </Typography>
@@ -93,26 +102,32 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               <div
                 className={`${styles.noScrollBar} border border-solid border-slate-400 p-2 h-20 w-full rounded-lg flex flex-wrap gap-x-2 gap-y-2 overflow-y-scroll`}
               >
-                {selectedInputArray.map((itemsArray, index) => (
-                  <div className="flex gap-2 items-center py-1 px-2 bg-badgeBg rounded-full w-fit h-fit" key={index}>
-                    <PFAvatarVisual
-                      className="rounded-full border border-solid border-textColor"
-                      size={20}
-                      imageLink={TableAvatar}
-                    />
-                    <label
-                      htmlFor={itemsArray.value}
-                      className="text-sm font-light font-jost"
+                {selectedTeamMembers && !!selectedTeamMembers?.length ? (
+                  selectedTeamMembers.map((item: any, index: number) => (
+                    <div
+                      className="flex gap-2 items-center py-1 px-2 bg-badgeBg rounded-full w-fit h-fit"
+                      key={item?.id || index}
                     >
-                      {itemsArray.value}
-                    </label>
-                    <input
-                      type="text"
-                      value={itemsArray.value}
-                      className="hidden"
-                    />
-                  </div>
-                ))}
+                      <PFAvatarVisual
+                        className="rounded-full border border-solid border-textColor"
+                        size={20}
+                        imageLink={TableAvatar}
+                      />
+                      <label htmlFor={item} className="text-xs font-light">
+                        {`${item?.value?.invitee?.first_name || ""} ${
+                          item?.value?.invitee?.last_name || ""
+                        }`}
+                      </label>
+                      <input
+                        type="checkbox"
+                        checked={isChecked[item.id]}
+                        className="hidden"
+                      />
+                    </div>
+                  ))
+                ) : (
+                  <span />
+                )}
               </div>
             }
             maxHeight={330}
@@ -136,46 +151,70 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             onSelect={(e) => {
               setKeepOpen(true);
             }}
-            options={[
-              ...selectedValueArray.map((arrayValue, index) => ({
-                value: index,
-                name: arrayValue,
-                component: (
-                  <div
-                    id={String(index + 1)}
-                    className="flex justify-between items-center"
-                    onClick={(e) => {
-                      setKeepOpen(true);
-                      const newItem: NewItem = {
-                        id: index + 1,
-                        value: arrayValue,
-                      };
-                      const isInTheArray = selectedInputArray.some(
-                        (element) => element.id === index + 1
-                      );
-                      isInTheArray
-                        ? null
-                        : setSelectedInputArray([
-                            ...selectedInputArray,
-                            newItem,
-                          ]);
-                      setIsChecked(() => ({ [index + 1]: true }));
-                    }}
-                  >
-                    <div className="flex items-center gap-2">
-                      {" "}
-                      <PFAvatarVisual
-                        className="rounded-full border border-solid border-textColor"
-                        size={20}
-                        imageLink={TableAvatar}
-                      />{" "}
-                      <span>{arrayValue}</span>
-                    </div>
-                    <input checked={isChecked[index + 1]} type="checkbox" />
-                  </div>
-                ),
-              })),
-            ]}
+            options={
+              teamMembers && !!teamMembers?.length
+                ? [
+                    ...teamMembers.map((item: any) => ({
+                      value: item.id,
+                      name: item,
+                      component: (
+                        <div
+                          id={String(item.id)}
+                          className="flex justify-between items-center"
+                          onClick={(e) => {
+                            setKeepOpen(true);
+                            const newItem: any = {
+                              id: item.id,
+                              value: item,
+                            };
+                            const isInTheArray = (
+                              selectedTeamMembers || []
+                            ).some((element: any) => element.id === item.id);
+                            isInTheArray
+                              ? setSelectedTeamMembers(
+                                  [
+                                    ...(selectedTeamMembers &&
+                                    !!selectedTeamMembers?.length
+                                      ? selectedTeamMembers
+                                      : []),
+                                  ].filter((itemVal) => itemVal.id !== item.id)
+                                )
+                              : setSelectedTeamMembers([
+                                  ...(selectedTeamMembers &&
+                                  !!selectedTeamMembers?.length
+                                    ? selectedTeamMembers
+                                    : []),
+                                  newItem,
+                                ]);
+                            setIsChecked(() => ({ [item.id]: !isInTheArray }));
+                          }}
+                        >
+                          <div className="flex items-center gap-2">
+                            {" "}
+                            <PFAvatarVisual
+                              className="rounded-full border border-solid border-textColor"
+                              size={20}
+                              imageLink={TableAvatar}
+                            />{" "}
+                            {`${item.invitee.first_name} ${item.invitee.last_name}`}
+                          </div>
+                          <input
+                            checked={
+                              selectedTeamMembers &&
+                              !!selectedTeamMembers.length
+                                ? selectedTeamMembers
+                                    .map((itemVal: any) => itemVal.id)
+                                    .includes(item.id)
+                                : false
+                            }
+                            type="checkbox"
+                          />
+                        </div>
+                      ),
+                    })),
+                  ]
+                : []
+            }
           />
         ) : (
           <PFTextField
@@ -188,7 +227,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           />
         )}
 
-        {removeInputField ? (
+        {removeInputField && (
           <Box
             className="flex gap-x-6 py-4 items-center"
             onClick={() => {
@@ -199,51 +238,55 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               {" "}
               <SelectedImg />{" "}
             </Box>
-            <Typography className="text-base text-textSecondaryGrey font-semibold font-jost">
-              {selectedInputArray.length} members added
+            <Typography className="text-xs text-textSecondaryGrey font-semibold">
+              {selectedTeamMembers && !!selectedTeamMembers.length
+                ? selectedTeamMembers.length
+                : 0}{" "}
+              members added
             </Typography>
           </Box>
-        ) : (
-          <div>
-            <Typography className=" text-sm text-textSecondaryGrey mt-3 mb-1">
-              Payment Type
-            </Typography>
-            <PFDropdown
-              alignDialog={{ vertical: "top" }}
-              triggerComponent={
-                <PFTextField
-                  defaultValue={inputValues}
-                  readOnly
-                  endIcon={<KeyboardArrowDownIcon />}
-                  inputClasses="text-textColor text-base font-medium"
-                  className="mb-6"
-                />
-              }
-              dialogWidth={404}
-              itemClassName={`${styles.removePaddingSec}`}
-              options={[
-                ...menuItemSubData.map((createGroupItem) => ({
-                  value: 1,
-                  name: "Active",
-                  component: (
-                    <MenuItem
-                      className="text-textColor text-base font-medium"
-                      key={createGroupItem.id}
-                      value={createGroupItem.firstText}
-                      onClick={() => {
-                        setSelectedMenuItemSubDataId(createGroupItem.id);
-                        setInputValues(createGroupItem.firstText);
-                      }}
-                    >
-                      {createGroupItem.firstText}
-                    </MenuItem>
-                  ),
-                })),
-              ]}
-            />
+        )}
+        <div>
+          <Typography className=" text-sm text-textSecondaryGrey mt-3 mb-1">
+            Payment Type
+          </Typography>
+          <PFDropdown
+            alignDialog={{ vertical: "top" }}
+            triggerComponent={
+              <PFTextField
+                defaultValue={inputValues}
+                readOnly
+                endIcon={<KeyboardArrowDownIcon />}
+                inputClasses="text-textColor text-base font-medium"
+                className="mb-6"
+              />
+            }
+            dialogWidth={404}
+            itemClassName={`${styles.removePaddingSec}`}
+            options={[
+              ...menuItemSubData.map((createGroupItem) => ({
+                value: 1,
+                name: "Active",
+                component: (
+                  <MenuItem
+                    className="text-textColor text-xs font-medium"
+                    key={createGroupItem.id}
+                    value={createGroupItem.firstText}
+                    onClick={() => {
+                      setSelectedMenuItemSubDataId(createGroupItem.id);
+                      setInputValues(createGroupItem.firstText);
+                    }}
+                  >
+                    {createGroupItem.firstText}
+                  </MenuItem>
+                ),
+              })),
+            ]}
+          />
 
-            {selectedItem &&
-              selectedItem.splitMethodQAOptions.map((createGroupSubItem, index) => (
+          {selectedItem &&
+            selectedItem.splitMethodQAOptions.map(
+              (createGroupSubItem, index) => (
                 <RadioGroup
                   value={selectedSubValue}
                   key={createGroupSubItem.id}
@@ -254,7 +297,6 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                         {createGroupSubItem.input.radio ? (
                           <PFMenuItem
                             onClick={() =>
-                             
                               handleSoloPercentage(createGroupSubItem.id)
                             }
                             className="p-0"
@@ -265,7 +307,6 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                                   {createGroupSubItem.text}
                                 </Typography>
                                 <Radio
-                          
                                   checked={
                                     selectedSubValue === createGroupSubItem.id
                                   }
@@ -295,9 +336,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                           <PFTextField
                             endIcon={<Box className="text-xl">%</Box>}
                             type="number"
-                            value={
-                              index === 0 ? firstValue : secondValue
-                            }
+                            value={index === 0 ? firstValue : secondValue}
                             onChange={(e: any) => {
                               const value = Math.max(
                                 0,
@@ -307,28 +346,17 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                                 )
                               );
                               if (index === 0) {
-                                setFirstValue(
-                                  value === 0 ? "" : value
-                                );
-                                setSecondValue(
-                                  value === 0 ? "" : 100 - value
-                                );
+                                setFirstValue(value === 0 ? "" : value);
+                                setSecondValue(value === 0 ? "" : 100 - value);
                               } else {
-                                setSecondValue(
-                                  value === 0 ? "" : value
-                                );
-                                setFirstValue(
-                                  value === 0 ? "" : 100 - value
-                                );
+                                setSecondValue(value === 0 ? "" : value);
+                                setFirstValue(value === 0 ? "" : 100 - value);
                               }
                             }}
                             onInput={(
                               e: React.ChangeEvent<HTMLInputElement>
                             ) => {
-                              e.target.value = e.target.value.slice(
-                                0,
-                                2
-                              );
+                              e.target.value = e.target.value.slice(0, 2);
                             }}
                             className="rounded-xl border-textColorGray500"
                           />
@@ -337,12 +365,12 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                     </Box>
                   </Box>
                 </RadioGroup>
-              ))}
-            <Typography className="text-base text-textSecondaryGrey font-semibold font-jost mt-3 mb-7 ">
-              No member added
-            </Typography>
-          </div>
-        )}
+              )
+            )}
+          {/* <Typography className="text-base text-textSecondaryGrey font-semibold font-jost mt-3 mb-7 ">
+            No member added
+          </Typography> */}
+        </div>
 
         <Box className="w-full flex justify-between ">
           <button
@@ -351,9 +379,13 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           >
             Cancel
           </button>{" "}
-          <button className=" py-2 px-3 text-base text-white w-48 font-semibold rounded-full bg-orange">
+          <PFButton
+            className=" py-2 px-3 text-base text-white w-48 font-semibold rounded-full bg-orange"
+            onClick={createGroup}
+            loading={isGroupLoading}
+          >
             {buttonActionText}
-          </button>
+          </PFButton>
         </Box>
       </form>
     </Box>

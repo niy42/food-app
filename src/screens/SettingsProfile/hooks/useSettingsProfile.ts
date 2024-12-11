@@ -97,12 +97,9 @@ const useSettingsProfile = () => {
     setIsLoading(false);
   };
 
-  console.log(business)
-  console.log(user);
-
   useEffect(() => {
-    console.log('Here');
-    console.log(business?.name);
+    console.log(business);
+    console.log(user);
     setValue("business_name", business?.name || "");
     setValue("address", business?.address || "");
     setValue("first_name", user?.first_name || "");
