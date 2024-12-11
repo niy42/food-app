@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { CountryProps } from "@/screens/ProfileSetup";
 import countries from "@/assets/json/countryCodes.json";
@@ -13,10 +13,12 @@ import {
 import { useFormValidator } from "@/utils/useFormValidator";
 import { updateBusinessProfile } from "@/service/business.service";
 import { useToast } from "@/utils/useToast";
-import { updateUserProfile } from "@/service/user.profile.service";
+import { updateUserProfile, uploadPhoto } from "@/service/user.profile.service";
 
 const useSettingsProfile = () => {
   const { successToast, errorToast } = useToast();
+  const [isImageLoading, setIsImageLoading] = useState(false);
+    const fileInputRef = useRef<any | null>(null);
   const { business, user, setReduxUserBusiness, isAdmin, setReduxUser } =
     useUser();
   const [bizLogo, setBizLogo] = useState(business?.logoUrl);
@@ -32,9 +34,30 @@ const useSettingsProfile = () => {
     reValidateMode: "onChange",
   });
 
-  const { setValue, getValues } = formInstance;
-  const formData = getValues();
-  console.log(formData);
+    const handleUploadClick = () => {
+      fileInputRef?.current?.click?.();
+    };
+
+      const handleImageChange = async (event: any) => {
+        setIsImageLoading(true);
+        try {
+          const formData = new FormData();
+          const file = event.target.files[0];
+          if (file) {
+            formData.append("photo", file);
+            formData.append("target", isAdmin ? "BUSINESS" : "USER");
+            const { data } = await uploadPhoto(formData);
+            setBizLogo(data.imageUrl);
+            setReduxUser({ imageUrl: data.imageUrl });
+          }
+        } catch (error: any) {
+          console.log(error);
+          errorToast(error.message);
+        }
+        setIsImageLoading(false);
+      };
+
+  const { setValue } = formInstance;
 
   const alignDialog: { vertical: "top"; horizontal: "center" } = {
     vertical: "top",
@@ -123,6 +146,10 @@ const useSettingsProfile = () => {
     bizLogo,
     onSubmit,
     isLoading,
+    handleUploadClick,
+    handleImageChange,
+    isImageLoading,
+    fileInputRef,
   };
 };
 

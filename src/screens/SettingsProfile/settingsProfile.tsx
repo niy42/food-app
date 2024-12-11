@@ -1,14 +1,14 @@
 "use client";
 
 import { PFButton } from "@/components/PFButton";
-import { Typography } from "@mui/material";
+import { CircularProgress, Typography } from "@mui/material";
 import React from "react";
-import DefaultImg from "@/assets/image/pf-default.jpg";
 import { CountryListModal } from "@/components/CountryListModal";
 import useSettingsProfile from "./hooks/useSettingsProfile";
 import Image from "next/image";
 import { BDTextField } from "@/components/FormFields/BDTextField";
 import useUser from "@/utils/useUser";
+import BizLogo from "@/assets/svg/companyLogo.svg";
 
 const SettingsProfile = () => {
   const {
@@ -22,6 +22,10 @@ const SettingsProfile = () => {
     bizLogo,
     onSubmit,
     isLoading,
+    handleUploadClick,
+    handleImageChange,
+    isImageLoading,
+    fileInputRef,
   } = useSettingsProfile();
   const { isAdmin, user } = useUser();
 
@@ -60,13 +64,7 @@ const SettingsProfile = () => {
                 </div> */}
               </>
             ) : (
-              <Image
-                src={DefaultImg}
-                alt="bizLogo"
-                className="w-11 h-11 rounded-full"
-                width={44}
-                height={44}
-              />
+              <BizLogo className="h-11 w-11" />
             )}
             <div className="flex flex-col gap-y-3 mt-[9px]">
               <Typography className="font-semibold text-textColorGray900">
@@ -75,9 +73,30 @@ const SettingsProfile = () => {
                   : `${user?.first_name} ${user?.last_name}`}
               </Typography>
               <div className="flex flex-row gap-x-3 sm:hidden">
-                <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
+                {/* <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
                   Change {isAdmin ? "logo" : "picture"}
-                </button>
+                </button> */}
+                <div className="flex items-center justify-start mt-2">
+                  <span
+                    onClick={() => {
+                      if (!isImageLoading) handleUploadClick();
+                    }}
+                    className="cursor-pointer px-[10px] py-1 border border-gray-300 rounded-full text-xs font-semibold shadow-sm bg-white hover:bg-gray-100 focus:outline-none"
+                  >
+                    {isImageLoading ? (
+                      <CircularProgress className="text-white" size={24} />
+                    ) : (
+                      `Change ${isAdmin ? "logo" : "picture"}`
+                    )}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    ref={fileInputRef}
+                    onChange={handleImageChange}
+                    style={{ display: "none" }}
+                  />
+                </div>
                 <button className="py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid">
                   Remove {isAdmin ? "logo" : "picture"}
                 </button>

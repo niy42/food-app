@@ -2,7 +2,6 @@
 "use client";
 
 import { PFButton } from "@/components/PFButton";
-import CompanyLogoIcon from "@/assets/image/pf-default.jpg";
 import { Box, Typography } from "@mui/material";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
@@ -15,6 +14,7 @@ import Image from "next/image";
 import { appendQueryParams } from "@/utils/utils";
 import { PFDropdown } from "@/components/PFDropdown";
 import { ROLE_OPTIONS } from "./profile.setup.constant";
+import BizLogo from "@/assets/svg/companyLogo.svg";
 
 export interface CountryProps {
   name: string;
@@ -56,13 +56,17 @@ export const ProfileSetup = () => {
       </Typography>
       <Box className="mt-8">
         <Box className="flex gap-4 font-jost ">
-          <Image
-              src={bizLogo ? bizLogo : CompanyLogoIcon}
+          {bizLogo ? (
+            <Image
+              src={bizLogo}
               alt="company-logo"
               className="w-11 h-11 rounded-full"
               width={44}
               height={44}
             />
+          ) : (
+            <BizLogo className="h-11 w-11" />
+          )}
           <Box className="flex flex-col gap-x-1">
             <Typography className="font-semibold">
               Upload your{" "}
