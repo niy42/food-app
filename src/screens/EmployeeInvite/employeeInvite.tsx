@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -13,8 +14,10 @@ import { verifyInvite } from "@/service/team.service";
 import Image from "next/image";
 import CircularProgress from "@mui/material/CircularProgress";
 import { appendQueryParams } from "@/utils/utils";
+import useUser from "@/utils/useUser";
 
 const EmployeeInvite = () => {
+  const { setReduxUserBusiness, setReduxUser } = useUser();
   const [tempBusiness, setTempBusiness] = useState<any>();
   const [tempUser, setTempUser] = useState<any>();
   const [isLoading, setIsLoading] = useState(false);
@@ -23,7 +26,11 @@ const EmployeeInvite = () => {
   const token = searchParams.get("token") || "";
 
   const handleNavigate = () => {
-    const formattedLink = appendQueryParams(AuthRoutes.signup, { role: "employee", inviteToken: btoa(token), email: btoa(tempUser?.email) });
+    const formattedLink = appendQueryParams(AuthRoutes.signup, {
+      role: "employee",
+      inviteToken: btoa(token),
+      email: btoa(tempUser?.email),
+    });
     handleNavigation(formattedLink);
   };
 
@@ -31,7 +38,9 @@ const EmployeeInvite = () => {
     setIsLoading(true);
     try {
       const { data } = await verifyInvite(token);
-      const { business } = data;
+      const { token: respToken, business, ...rest } = data;
+      setReduxUserBusiness(business);
+      setReduxUser(rest);
       setTempBusiness(business);
       setTempUser(data);
       console.log(data);
@@ -69,9 +78,7 @@ const EmployeeInvite = () => {
           <CompanyLogo className="h-8 w-8" />
         )}
         <Typography className="font-semibold text-textColorGray900">
-          {!isLoading && tempBusiness?.name
-            ? tempBusiness?.name
-            : ""}
+          {!isLoading && tempBusiness?.name ? tempBusiness?.name : ""}
         </Typography>
       </div>
       <PFButton

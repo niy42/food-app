@@ -15,6 +15,7 @@ import { appendQueryParams } from "@/utils/utils";
 import { PFDropdown } from "@/components/PFDropdown";
 import { ROLE_OPTIONS } from "./profile.setup.constant";
 import BizLogo from "@/assets/svg/companyLogo.svg";
+import CircularProgress from "@mui/material/CircularProgress";
 
 export interface CountryProps {
   name: string;
@@ -39,6 +40,7 @@ export const ProfileSetup = () => {
     userTextFieldProps,
     rolesTextFieldProps,
     rolesAlignDialog,
+    isImageLoading,
   } = useProfileSetup();
 
   const { handleSubmit, control } = formInstance;
@@ -56,7 +58,9 @@ export const ProfileSetup = () => {
       </Typography>
       <Box className="mt-8">
         <Box className="flex gap-4 font-jost ">
-          {bizLogo ? (
+          {isImageLoading ? (
+            <CircularProgress className="text-textColor" size={24} />
+          ) : bizLogo ? (
             <Image
               src={bizLogo}
               alt="company-logo"

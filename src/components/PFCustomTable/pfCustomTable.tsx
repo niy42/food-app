@@ -431,18 +431,18 @@ export default function PFCustomTable({
 
   useEffect(() => {
     if (teamGroup) {
-      const updatedGroup: any = {
-        groupName: teamGroup.name,
+      const updatedGroup: any = teamGroup.map((group: any) => ({
+        groupName: group.name,
         isChecked: false,
-        members: teamGroup.members.map((member: any) => ({
+        members: group.members.map((item: any) => ({
           isChecked: false,
-          name: `${member.last_name} ${member.first_name}`,
-          status: member.isActive ? "Active" : "Inactive",
-          orderStatus: member.ordersPausedTill ? "Off" : "On",
+          name: `${item.last_name} ${item.first_name}`,
+          status: item.isActive ? "Active" : "Inactive",
+          orderStatus: item.ordersPausedTill ? "Off" : "On",
           role: "intern",
         })),
-      };
-      setGroups([updatedGroup]);
+      }));
+      setGroups(updatedGroup);
     } else {
       setGroups([]);
     }

@@ -25,6 +25,43 @@ export const formatDate = (date?: Date | null, reverse?: boolean) => {
   }
 };
 
+export const getRandomChar = (charset: string): string => {
+  return charset.charAt(Math.floor(Math.random() * charset.length));
+};
+
+export const generatePassword = (length = 10): string => {
+  if (length < 8) {
+    throw new Error("Password length must be at least 8 characters.");
+  }
+  const lowercaseChars = "abcdefghijklmnopqrstuvwxyz";
+  const uppercaseChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const numberChars = "0123456789";
+  const specialChars = "!@#$%^&*()_:+";
+
+  const allChars = lowercaseChars + uppercaseChars + numberChars + specialChars;
+
+  let password = "";
+
+  // Ensure at least one character from each character set
+  password += getRandomChar(lowercaseChars);
+  password += getRandomChar(uppercaseChars);
+  password += getRandomChar(numberChars);
+  password += getRandomChar(specialChars);
+
+  // Fill the rest of the password with random characters
+  for (let i = 0; i < length - 4; i++) {
+    password += allChars.charAt(Math.floor(Math.random() * allChars.length));
+  }
+
+  // Shuffle the password characters
+  password = password
+    .split("")
+    .sort(() => Math.random() - 0.5)
+    .join("");
+
+  return password;
+};
+
 export function formatDateWithString(dateString: string) {
   const date = new Date(dateString);
 

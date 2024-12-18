@@ -7,10 +7,12 @@ import Link from "next/link";
 import { AuthRoutes } from "@/routes/auth.routes";
 import useRegister from "./hooks/useRegister";
 import { BDTextField } from "@/components/FormFields/BDTextField";
+import { RegisterPasswordField } from "@/components/RegisterPasswordField";
 
 export const Register = () => {
-  const { formInstance, onSubmit, isLoading, role, invitedEmail } = useRegister();
-  const { handleSubmit, control } = formInstance;
+  const { formInstance, onSubmit, isLoading, role, invitedEmail } =
+    useRegister();
+  const { handleSubmit, control, setValue, clearErrors } = formInstance;
 
   return (
     <div>
@@ -18,7 +20,7 @@ export const Register = () => {
         Create an account
       </Typography>
       <Typography className="font-medium text-xs text-textColorGray500 mt-2">
-        Start ordering meals at your terms. It&apos;s that easy 🥘 
+        Start ordering meals at your terms. It&apos;s that easy 🥘
       </Typography>
       <form
         className="mt-8 flex flex-col gap-y-4"
@@ -28,10 +30,14 @@ export const Register = () => {
           name="email"
           control={control}
           className="rounded-full text-sm"
-          placeholder={role && role === "employee" ? "Employee email address" : "Company email address"}
+          placeholder={
+            role && role === "employee"
+              ? "Employee email address"
+              : "Company email address"
+          }
           value={invitedEmail}
         />
-        <BDTextField
+        {/* <BDTextField
           name="password"
           control={control}
           className="rounded-full text-sm"
@@ -44,6 +50,11 @@ export const Register = () => {
           className="rounded-full"
           placeholder="Confirm password"
           type="password"
+        /> */}
+        <RegisterPasswordField
+          control={control}
+          setValue={setValue}
+          clearErrors={clearErrors}
         />
 
         <PFButton

@@ -14,6 +14,7 @@ import Checkbox from "@/assets/svg/Checkbox.svg";
 import useCreatePantry from "./hooks/useCreatePantry";
 import { options } from "./create-pantry.constant";
 import Check from "@/assets/svg/check.svg";
+import EmptyState from "@/assets/svg/orders-empty.svg";
 
 const CreatePantry = () => {
   const {
@@ -79,42 +80,57 @@ const CreatePantry = () => {
           </PFBadge>
         ))}
       </div>
-      <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] overflow-y-auto sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-370px)] sm:h-[calc(100vh-420px)] hide-scrollbar">
-        {allPantry.map((item: any, index: number) => (
-          <div
-            className="flex flex-col basis-[23%] sm:basis-[48%] flex-1"
-            key={index}
-          >
+      {!!allPantry?.length ? (
+        <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] overflow-y-auto sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-370px)] sm:h-[calc(100vh-420px)] hide-scrollbar">
+          {allPantry.map((item: any, index: number) => (
             <div
-              className={`relative cursor-pointer ${
-                isIdPresent(item.id) && "border border-solid border-warning600"
-              } w-full h-[115px] rounded-lg`}
-              onClick={() => handleClickPastries(item)}
+              className="flex flex-col basis-[23%] sm:basis-[48%] flex-1"
+              key={index}
             >
-              {isIdPresent(item.id) ? (
-                <Checkbox className="absolute top-1 right-1 text-lg border border-solid border-white rounded-full" />
-              ) : (
-                <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-white " />
-              )}
-              <Image
-                src={item?.imageUrl || Pantry}
-                alt="pantry-img"
-                className="w-full h-full object-cover rounded-lg"
-                width={100}
-                height={100}
+              <div
+                className={`relative cursor-pointer ${
+                  isIdPresent(item.id) &&
+                  "border border-solid border-warning600"
+                } w-full h-[115px] rounded-lg`}
+                onClick={() => handleClickPastries(item)}
+              >
+                {isIdPresent(item.id) ? (
+                  <Checkbox className="absolute top-1 right-1 text-lg border border-solid border-white rounded-full" />
+                ) : (
+                  <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-white " />
+                )}
+                <Image
+                  src={item?.imageUrl || Pantry}
+                  alt="pantry-img"
+                  className="w-full h-full object-cover rounded-lg"
+                  width={100}
+                  height={100}
+                />
+              </div>
+              <Typography className="font-medium text-sm mt-[6px]">
+                {item.name}
+              </Typography>
+              <CashViewer
+                amount={item.price}
+                valueClassName="text-sm font-medium text-textColorGray500"
+                symbolClassName="text-sm font-medium text-textColorGray500 !font-jost"
               />
             </div>
-            <Typography className="font-medium text-sm mt-[6px]">
-              {item.name}
+          ))}
+        </div>
+      ) : (
+        <div className="bg-white w-full h-[calc(100vh-370px)] rounded-lg flex items-center justify-center">
+          <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+            <EmptyState className="h-[100px] w-[100px]" />
+            <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+              No Pantry yet.
             </Typography>
-            <CashViewer
-              amount={item.price}
-              valueClassName="text-sm font-medium text-textColorGray500"
-              symbolClassName="text-sm font-medium text-textColorGray500 !font-jost"
-            />
+            <Typography className=" text-center text-xs text-textColorGray500">
+              No pantry under this category yet.
+            </Typography>
           </div>
-        ))}
-      </div>
+        </div>
+      )}
       <div className="flex flex-row items-start mt-2 justify-between text-sm font-semibold">
         <Link
           href={backLink}

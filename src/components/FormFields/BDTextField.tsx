@@ -24,7 +24,6 @@ export const BDTextField: React.FC<BDTextFieldProps> = ({
   value,
   ...props
 }) => {
-  const formattedValue=isAmount ? formatAmount(value || "") : value;
   return (
     <Controller
       name={name}
@@ -36,7 +35,7 @@ export const BDTextField: React.FC<BDTextFieldProps> = ({
         <PFTextField
           {...props}
           {...field}
-          defaultValue={formattedValue}
+          defaultValue={isAmount ? formatAmount(value || "") : value}
           onChange={(event) => {
             if (isAmount) {
               onChange(formattedAmountToNumber(event.target.value || ""));

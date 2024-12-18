@@ -37,7 +37,7 @@ const useLoginPage = () => {
       const { ownedBusiness, joinedBusiness, token, ...rest } = response;
 
 
-      if (ownedBusiness && !!ownedBusiness.name) {
+      if (ownedBusiness && !!ownedBusiness.id) {
         setRole("admin");
       } else {
         setRole("employee");
