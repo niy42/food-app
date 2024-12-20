@@ -420,7 +420,7 @@ export default function PFCustomTable({
   //       }))
   //     : [];
 
-  const [groups, setGroups] = useState<any>([]);
+  const [groups, setGroups] = useState<any>(null);
 
   const [groupCheckboxState, setGroupCheckboxState] = useState<{
     [groupIndex: number]: {
@@ -428,25 +428,6 @@ export default function PFCustomTable({
       memberChecked: { [memberIndex: number]: boolean };
     };
   }>({});
-
-  useEffect(() => {
-    if (teamGroup) {
-      const updatedGroup: any = teamGroup.map((group: any) => ({
-        groupName: group.name,
-        isChecked: false,
-        members: group.members.map((item: any) => ({
-          isChecked: false,
-          name: `${item.last_name} ${item.first_name}`,
-          status: item.isActive ? "Active" : "Inactive",
-          orderStatus: item.ordersPausedTill ? "Off" : "On",
-          role: "intern",
-        })),
-      }));
-      setGroups(updatedGroup);
-    } else {
-      setGroups([]);
-    }
-  }, [teamGroup]);
 
   const areAllGroupsChecked = Object.values(groupCheckboxState || {}).every(
     (group) => group.groupChecked
@@ -512,6 +493,12 @@ export default function PFCustomTable({
     // updatedState[groupIndex].groupChecked = allMembersChecked;
     // setGroupCheckboxState(updatedState);
   };
+  
+  useEffect(() => {
+    if (!groups) {
+      setGroups(teamGroup);
+    }
+  }, [teamGroup]);
 
   return (
     <TableContainer
@@ -527,7 +514,7 @@ export default function PFCustomTable({
               className="text-textColorGray500 text-xs pl-4"
             >
               <Checkbox
-                checked={groups.every((item: any) => item.isChecked)}
+                checked={groups && groups.every((item: any) => item.isChecked)}
                 // indeterminate={isIndeterminate}
                 onChange={handleMainHeaderCheckBox}
                 sx={{
@@ -567,7 +554,7 @@ export default function PFCustomTable({
         </TableHead>
 
         <TableBody>
-          {!!groups?.length ? (
+          {groups && !!groups?.length ? (
             groups.map((group: any, groupIndex: number) => (
               <>
                 <TableRow className="border-0 border-none rounded-full">

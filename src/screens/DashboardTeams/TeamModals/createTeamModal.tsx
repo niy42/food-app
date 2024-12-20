@@ -236,7 +236,9 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           >
             <Box>
               {" "}
-              <SelectedImg />{" "}
+              {teamMembers && !!teamMembers?.length && (
+                <SelectedImg teamMembers={teamMembers} />
+              )}{" "}
             </Box>
             <Typography className="text-xs text-textSecondaryGrey font-semibold">
               {selectedTeamMembers && !!selectedTeamMembers.length

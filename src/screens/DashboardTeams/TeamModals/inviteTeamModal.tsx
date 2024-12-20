@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, Typography } from "@mui/material";
-import React, { Component, useRef, useState } from "react";
+import React from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import { Dispatch, SetStateAction } from "react";
 import { PFButton } from "@/components/PFButton";
@@ -11,33 +10,39 @@ import styles from "./teamModal.module.css";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { imgDummyData } from "@/screens/DashboardTeams/constant";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
-import { PFDropdown } from "@/components/PFDropdown";
+import { BDTextField } from "@/components/FormFields/BDTextField";
+import useInviteTeamModal from "./hooks/useInviteTeamModal";
+import { BDDropdown } from "@/components/BDDropdown/BDDropdown";
+import CircularProgress from "@mui/material/CircularProgress";
 
 interface InviteTeamModalProps {
   setActiveModalId: Dispatch<SetStateAction<any | null>>;
   setAnchorEl: Dispatch<SetStateAction<HTMLElement | null>>;
 }
-export const dummyData = [
-  { id: 1, name: "john@gmail.com", value: "john value" },
-];
+
 export const dataLength = imgDummyData.length;
-export const SelectedImg = () => {
-  const firstThreeImages = [];
-  for (let i = 0; i < 3; i++) {
-    firstThreeImages.push(imgDummyData[i]);
-  }
+export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
   return (
     <>
       <Box component="div" className="flex flex-row px-3">
         {" "}
-        {firstThreeImages.map((imgItems, index) => (
-          <PFAvatarVisual
-            key={index}
-            className="rounded-full -ml-3 border border-solid border-textColor"
-            size={35}
-            imageLink={TableAvatar}
-          />
-        ))}
+        {teamMembers.length >= 1 && teamMembers.length <= 2
+          ? teamMembers.map((_, index: number) => (
+              <PFAvatarVisual
+                key={index}
+                className="rounded-full -ml-3 border border-solid border-textColor h-8"
+                size={44}
+                imageLink={TableAvatar}
+              />
+            ))
+          : ["", "", ""].map((_, index: number) => (
+              <PFAvatarVisual
+                key={index}
+                className="rounded-full -ml-3 border border-solid border-textColor h-8"
+                size={44}
+                imageLink={TableAvatar}
+              />
+            ))}
       </Box>
     </>
   );
@@ -47,61 +52,35 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   setActiveModalId,
   setAnchorEl,
 }) => {
-  const [dummyDataItems, setDummyDataItems] = useState(dummyData);
-const [fields, setFields] = useState([""]); // Initial state with one text field
-const [inputValues, setInputValues] = useState<any>({});
-  const [selectedValues, setSelectedValues] = useState<{
-    [key: string]: string;
-  }>({});
-  // const [getSelectedInputId, setGetSelectedInputId] = useState<string | null>();
-
-  const addItem = () => {
-    setFields((prevFields) => [...prevFields, ""]);
-  };
-
-  const deleteItem = (id: number) => {
-    setFields(fields.filter((_, index) => index !== id));
-    setSelectedValues((prevState) => {
-      const { [id]: _, ...rest } = prevState;
-      return rest;
-    });
-  };
-
-  const handleInputChange = (index: number, event: any) => {
-    const { value } = event.target;
-    setInputValues((prevValues: any) => ({
-      ...prevValues,
-      [index]: value,
-    }));
-  };
+  const {
+    formInstance,
+    onSubmit,
+    fields,
+    isLoading,
+    selectedValues,
+    setSelectedValues,
+    addItem,
+    deleteItem,
+    selectedDefaultValueArray,
+    teamMembers,
+  } = useInviteTeamModal();
+  const { handleSubmit, control } = formInstance;
 
   const handleClose = () => {
     setActiveModalId(null);
     setAnchorEl(null);
   };
-  const selectedDefaultValueArray = [
-    "Product Manager",
-    "Frontend Engineer",
-    "Backend Engineer",
-    "DevOps Engineer",
-    "Desk Operator",
-    "Marketing Operations",
-    "Others",
-  ];
 
   const ModalItems = () => {
     return (
       <>
         {fields.map((item, index) => (
           <Box key={index} className="flex items-center mb-2">
-            {/* note this bug i will fix it later (value does not store when another input is added.) */}
-            <PFTextField
-              inputClasses=" !rounded-r-none"
-              value={inputValues[index] || ""}
-              onChange={(event) => handleInputChange(index, event)}
-            />
+            <BDTextField control={control} name={`invitee${index}.email`} />
             {/* note this bug i will fix it later */}
-            <PFDropdown
+            <BDDropdown
+              control={control}
+              name={`invitee${index}.role`}
               isForm
               value={selectedValues[index]}
               // value={selectedValues[item.id]}
@@ -163,22 +142,20 @@ const [inputValues, setInputValues] = useState<any>({});
       <Typography className="text-sm text-textColorGray500 mb-3">
         Everyone is always welcome to enjoy a great meal
       </Typography>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-        }}
-        action="submit"
-      >
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Box className={`${styles.noScrollBar} h-60 overflow-y-scroll `}>
           {<ModalItems />}
         </Box>
         <Box className="flex gap-x-6 py-4 items-center">
           <Box>
             {" "}
-            <SelectedImg />{" "}
+            {teamMembers && !!teamMembers?.length && (
+              <SelectedImg teamMembers={teamMembers} />
+            )}{" "}
           </Box>
           <Typography className="text-base text-textSecondaryGrey font-semibold font-jost">
-            {dataLength} members already joined
+            {teamMembers && !!teamMembers?.length ? teamMembers?.length : "No"}{" "}
+            member(s) already joined
           </Typography>
         </Box>
         <Box className="w-full flex justify-between ">
@@ -188,8 +165,15 @@ const [inputValues, setInputValues] = useState<any>({});
           >
             Cancel
           </button>{" "}
-          <button className="  py-2 px-3 text-base text-white w-48 font-semibold rounded-full bg-orange">
-            Create group
+          <button
+            className="  py-2 px-3 text-base text-white w-48 font-semibold rounded-full bg-orange"
+            type="submit"
+          >
+            {isLoading ? (
+              <CircularProgress className="text-white" size={24} />
+            ) : (
+              "Create group"
+            )}
           </button>
         </Box>
       </form>

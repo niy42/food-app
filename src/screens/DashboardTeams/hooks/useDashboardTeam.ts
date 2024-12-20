@@ -10,7 +10,18 @@ const useDashboardTeam = () => {
   const handleFetchTeamGroup = async () => {
     try {
       const { data } = await getTeamGroups();
-      setTeamGroups(data);
+      const updatedGroup: any = !!data?.length ? data.map((group: any) => ({
+        groupName: group.name,
+        isChecked: false,
+        members: group.members.map((item: any) => ({
+          isChecked: false,
+          name: `${item.last_name} ${item.first_name}`,
+          status: item.isActive ? "Active" : "Inactive",
+          orderStatus: item.ordersPausedTill ? "Off" : "On",
+          role: "intern",
+        })),
+      })) : [];
+      setTeamGroups(updatedGroup);
     } catch (error) {
       console.log(error);
     }
