@@ -47,42 +47,46 @@ const SettingPantry = () => {
               Save {isAdmin && "changes"}
             </PFButton>
           </div>
-          <div className="flex px-5 flex-wrap gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:h-[160px] hide-scrollbar">
+          <div
+            className="grid px-5 gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:h-[160px] hide-scrollbar"
+            style={{
+              gridTemplateColumns: isAdmin
+                ? "repeat(auto-fit, minmax(150px, 1fr))"
+                : "repeat(auto-fit, minmax(120px, 1fr))",
+            }}
+          >
             {isAdmin && !!pantry?.length ? (
-              pantry.map(({ pantryItem: item }: {pantryItem: any}, index: number) => (
-                <div
-                  className={`flex flex-col gap-y-2 ${
-                    isAdmin ? "basis-[30%]" : "basis-[48%]"
-                  } flex-1`}
-                  key={index}
-                >
-                  <div className="relative">
-                    <Image
-                      src={item?.imageUrl || DefaultImage}
-                      alt="pantry-img"
-                      className="w-full h-full object-cover rounded-lg"
-                      width={100}
-                      height={100}
-                    />
-                    <button
-                      className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
-                      onClick={openModal}
-                    >
-                      <DeleteIcon className="text-trashRed" />
-                    </button>
+              pantry.map(
+                ({ pantryItem: item }: { pantryItem: any }, index: number) => (
+                  <div className="flex flex-col gap-y-2" key={index}>
+                    <div className="relative aspect-square">
+                      <Image
+                        src={item?.imageUrl || DefaultImage}
+                        alt="pantry-img"
+                        className="w-full h-full object-cover rounded-lg"
+                        width={150}
+                        height={150}
+                      />
+                      <button
+                        className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
+                        onClick={openModal}
+                      >
+                        <DeleteIcon className="text-trashRed" />
+                      </button>
+                    </div>
+                    <div className="flex flex-col gap-y-1">
+                      <Typography className="text-sm font-medium">
+                        {item?.name}
+                      </Typography>
+                      <CashViewer
+                        amount={item?.price}
+                        symbolClassName="text-textColorGray500 text-xs font-medium"
+                        valueClassName="text-textColorGray500 text-xs font-medium"
+                      />
+                    </div>
                   </div>
-                  <div className="flex flex-col gap-y-1">
-                    <Typography className="text-sm font-medium">
-                      {item?.name}
-                    </Typography>
-                    <CashViewer
-                      amount={item?.price}
-                      symbolClassName="text-textColorGray500 text-xs font-medium"
-                      valueClassName="text-textColorGray500 text-xs font-medium"
-                    />
-                  </div>
-                </div>
-              ))
+                )
+              )
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center bg-white">
                 <EmptyState className="w-[150px] h-[150px] sm:w-[80px] sm:h-[80px]" />

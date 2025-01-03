@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
@@ -13,6 +14,7 @@ import ArrowRight from "@/assets/svg/arrow-right.svg";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
 import Pantry from "@/assets/image/pf-default.jpg";
 import Settings from "@/assets/svg/settings.svg";
+import PlusIcon from "@/assets/svg/plus.svg";
 import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
 import { PFModal } from "@/components/PFModal";
@@ -23,6 +25,8 @@ import Image from "next/image";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import LogoutIcon from "@/assets/svg/log-out.svg";
 import EmptyOrdersState from "@/assets/svg/empty-orders-state.svg";
+import { PFBadge } from "@/components/PFBadge/pfBadge";
+import { CashViewer } from "@/components/CashViewer";
 
 const DashboardMenu = () => {
   const {
@@ -79,6 +83,7 @@ const DashboardMenu = () => {
               <div className="flex flex-row gap-x-3 items-center">
                 <PFTextField
                   isSearch
+                  placeholder="Search pantry ot team members"
                   className="rounded-full"
                   sx={{
                     "& .MuiOutlinedInput-root": {
@@ -120,11 +125,12 @@ const DashboardMenu = () => {
                 </Typography>
               </div> */}
               {/* MOBILE VIEW BLOCK */}
-              <div className="hidden sm:block">
-                <div className="flex flex-col">
+              <div className="hidden sm:block mt-3">
+                <div className="flex flex-col gap-y-4">
                   <div className="flex flex-row items-center justify-between">
                     <Typography className="text-xl !font-cormorant font-bold">
-                      Team members ({teamMembers?.length})
+                      Team members (
+                      {!!teamMembers?.length ? teamMembers?.length : 0})
                     </Typography>
                     <Link
                       href={navigateToTeam}
@@ -133,37 +139,30 @@ const DashboardMenu = () => {
                       View all
                     </Link>
                   </div>
-                  <div className="flex flex-col gap-y-4 bg-white rounded-lg p-4 hide-scrollbar">
+                  <div className="flex flex-row gap-x-6 hide-scrollbar">
                     {teamMembers?.length ? (
                       teamMembers.map((member, index) => (
-                        <PFMenuItem
-                          className="p-0"
-                          menuItemClassName="flex flex-row gap-x-3 p-0"
-                          key={index}
-                          startItem={
+                        <div key={index} className="flex flex-col gap-y-[14px]">
+                          <span className="relative">
                             <Image
                               src={member?.invitee?.avatarUrl || DP}
                               alt="dp"
-                              className="w-9 h-9 rounded-full"
+                              className="w-12 h-12 rounded-full"
                               width={100}
                               height={100}
                             />
-                          }
-                          centerItem={
-                            <div className="flex flex-col gap-y-1">
-                              <Typography className="font-medium">
-                                {member?.invitee.first_name}{" "}
-                                {member?.invitee.last_name}
-                              </Typography>
-                              <Typography className="text-textColorGray500 text-xs">
-                                0 dishes
-                              </Typography>
-                            </div>
-                          }
-                        />
+                            <PFBadge className="absolute -bottom-1 left-[18%] text-xs bg-pfOrange px-3 rounded-2xl">
+                              0
+                            </PFBadge>
+                          </span>
+                          <Typography className="text-center text-xs">
+                            {member?.invitee.first_name}{" "}
+                            {member?.invitee.last_name}{" "}
+                          </Typography>
+                        </div>
                       ))
                     ) : (
-                      <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
+                      <div className="w-full py-11 rounded-lg flex items-center justify-center">
                         <Typography className="text-sm text-center font-medium w-[70%]">
                           No Team members to display.
                         </Typography>
@@ -186,15 +185,53 @@ const DashboardMenu = () => {
                   </button>
                 </div>
                 {!!pantry?.length ? (
-                  <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
-                    {pantry.map((item, index) => (
-                      <PFMealDetailsCard
-                        containerClassName="flex-1 h-[300px]"
-                        data={item}
-                        key={index}
-                      />
-                    ))}
-                  </div>
+                  <>
+                    {/* DESKTOP VIEW */}
+                    <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
+                      {pantry.map((item: any, index: number) => (
+                        <PFMealDetailsCard
+                          containerClassName="flex-1 h-[300px]"
+                          data={item}
+                          key={index}
+                        />
+                      ))}
+                    </div>
+                    {/* MOBILE VIEW */}
+                    <div className="hidden sm:grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((2_*_min(1fr)+_8px*2)_+_8px)]">
+                      {pantry.map((item: any, index: number) => (
+                        <div
+                          key={index}
+                          className="w-full flex flex-col gap-y-2"
+                        >
+                          <div className="relative">
+                            <Image
+                              src={item?.pantryItem?.imageUrl || DP}
+                              alt="dp"
+                              className="w-full h-auto object-cover rounded-lg"
+                              width={100}
+                              height={100}
+                            />
+                            <span className="absolute top-2 left-2">
+                              <CashViewer
+                                amount={item?.pantryItem?.price || 0}
+                                className="bg-white rounded-full px-2"
+                                valueClassName="font-semibold text-xs"
+                                symbolClassName="font-semibold text-xs"
+                                decimal={0}
+                              />
+                            </span>
+                            <button className="absolute bottom-2 right-2 bg-bgColor w-8 h-8 rounded-full flex items-center justify-center">
+                              <PlusIcon />
+                            </button>
+                          </div>
+                          <Typography className="mt-1 font-medium text-sm">
+                            {item?.pantryItem?.name || ""}
+                          </Typography>
+                          <Typography></Typography>
+                        </div>
+                      ))}
+                    </div>
+                  </>
                 ) : (
                   <div className="bg-white w-full h-[calc(100vh-200px)] rounded-lg flex items-center justify-center">
                     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">

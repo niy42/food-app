@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { PantryItem } from "@/redux/slice/user.slice";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { getBusinessPantry } from "@/service/business.service";
@@ -14,16 +13,16 @@ const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, resetUserReduxData } = useUser();
   const [teamMembers, setTeamMembers] = useState<TeamMemberProps[]>([]);
-  const [businessPantry, setBusinessPantry] = useState<
-    PantryItem[] | null
-  >(null);
+  const [businessPantry, setBusinessPantry] = useState<any | null>(
+    null
+  );
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
-
 
   const handleFetchTeamMembers = async () => {
     try {
       const { data } = await FetchTeamMembers();
-      setTeamMembers(data);
+      const { teamMembers } = data;
+      setTeamMembers(teamMembers);
       console.log(data);
     } catch (error) {
       console.log(error);
@@ -57,11 +56,11 @@ const useDashboardMenu = () => {
     }
   };
 
-    const logoutUser = async () => {
-      await removeUserSession();
-      await resetUserReduxData();
-      handleNavigation(AuthRoutes.login);
-    };
+  const logoutUser = async () => {
+    await removeUserSession();
+    await resetUserReduxData();
+    handleNavigation(AuthRoutes.login);
+  };
 
   useEffect(() => {
     if (isAdmin && !teamMembers?.length) {
