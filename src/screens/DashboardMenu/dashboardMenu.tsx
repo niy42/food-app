@@ -475,6 +475,79 @@ const DashboardMenu = () => {
           </PFModal>
         </>
       )}
+      {/* <PFModal
+        isOpen={isOpen}
+        onClose={() => {
+          setIsOpen(false);
+        }}
+        className="rounded-2xl w-[400px]"
+      >
+        <div className="flex flex-col gap-y-6">
+          <div className="flex flex-row items-start justify-between">
+            <div className="flex flex-col gap-y-1">
+              <Typography className="font-bold !font-cormorant">
+                Quantity
+              </Typography>
+              <Typography className="text-xs text-textColorGray500">
+                Add quantity of this meal
+              </Typography>
+            </div>
+            <CancelIcon
+              onClick={() => {
+                setIsOpen(false);
+              }}
+            />
+          </div>
+          <div className="flex flex-col gap-y-3">
+            <div className="flex flex-row gap-x-2">
+              <Image
+                src={meal.imageUrl || Product}
+                alt="qty-image"
+                className="h-11 w-11 rounded-lg"
+                width={100}
+                height={100}
+              />
+              <div className="flex flex-col gap-y-1">
+                <Typography className="!font-cormorant font-semibold">
+                  {selectedMeal?.name}
+                </Typography>
+                <CashViewer
+                  amount={selectedMeal?.price}
+                  valueClassName="text-textColorGray500 text-xs"
+                  symbolClassName="text-textColorGray500 text-xs"
+                />
+              </div>
+            </div>
+            <PFTextField
+              type="number"
+              endIcon={<span>Qty</span>}
+              value={value}
+              onChange={(e: any) => {
+                const value = Math.max(1, parseInt(e.target.value || "", 10));
+                setValue(value);
+              }}
+            />
+          </div>
+          <div className="flex flex-row gap-x-2">
+            <button
+              className="flex-1 border border-solid border-otpBorder rounded-full font-semibold text-xs py-[5px] px-3"
+              onClick={() => {
+                setIsOpen(false);
+              }}
+            >
+              Cancel
+            </button>
+            <button
+              className="flex-1 font-semibold text-xs text-white bg-orange rounded-full py-[5px] px-3"
+              onClick={() => {
+                setIsOpen(false);
+              }}
+            >
+              Add to checkout
+            </button>
+          </div>
+        </div>
+      </PFModal> */}
     </div>
   );
 };

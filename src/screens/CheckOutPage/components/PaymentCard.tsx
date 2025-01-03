@@ -32,9 +32,7 @@ const PaymentCard = () => {
           <Typography className="text-xs text-textColorGray500 font-normal mb-1">
             Order date
           </Typography>
-          <p className="text-sm text-textColor font-normal">
-            
-          </p>
+          <p className="text-sm text-textColor font-normal"></p>
         </div>
         <div>
           <Typography className="text-xs text-textColorGray500 font-normal mb-1">
@@ -92,8 +90,19 @@ const PaymentCard = () => {
               symbolClassName="!text-textColor"
             />
           </div>
+          <div className="hidden sm:block">
+            <Typography className="text-xs text-textColorGray500 font-normal mb-1">
+              Amount to be paid
+            </Typography>
+            <CashViewer
+              className="text-base font-semibold"
+              amount={0}
+              valueClassName="!text-textColor"
+              symbolClassName="!text-textColor"
+            />
+          </div>
         </div>
-        <div className="mt-3">
+        <div className="mt-3 sm:hidden">
           <Typography className="text-xs text-textColorGray500 font-normal mb-1">
             Amount to be paid
           </Typography>

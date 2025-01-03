@@ -49,11 +49,11 @@ const CheckOutPage = () => {
           <Typography className=" mb-4 text-lg !font-cormorant font-bold">
             Order checkout
           </Typography>
-          <div className="flex flex-row gap-x-6 sm:flex-col sm:h-[calc(100vh-320px)]">
-            <Box className="basis-[75%] ">
-              <div className=" h-[70vh]">
+          <div className="flex flex-row gap-x-6 sm:flex-col sm:h-[calc(100vh-280px)] sm:gap-y-6">
+            <Box className="basis-[75%] sm:basis-[65%]">
+              <div className=" h-[70vh] sm:h-full">
                 <PFTable
-                  className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
+                  className="!font-jost h-[calc(100vh-250px)] sm:h-full overflow-y-auto"
                   // tableData={stateTableData}
                   headers={headers}
                   emptyState={tableEmptyState}
@@ -71,8 +71,8 @@ const CheckOutPage = () => {
                 />
               </div>
             </Box>
-            <Box className="basis-[25%] h-[70vh]">
-              <div className=" h-[70vh]">
+            <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
+              <div className=" h-[70vh] sm:h-full">
                 <PaymentCard />
               </div>
             </Box>
