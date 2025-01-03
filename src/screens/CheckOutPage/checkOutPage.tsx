@@ -49,7 +49,7 @@ const CheckOutPage = () => {
           <Typography className=" mb-4 text-lg !font-cormorant font-bold">
             Order checkout
           </Typography>
-          <div className="flex flex-row gap-x-6 sm:flex-col sm:h-[calc(100vh-280px)] sm:gap-y-6">
+          <div className="flex flex-row gap-x-6 sm:flex-col sm:h-[calc(100vh-200px)] sm:overflow-y-auto sm:gap-y-6">
             <Box className="basis-[75%] sm:basis-[65%]">
               <div className=" h-[70vh] sm:h-full">
                 <PFTable

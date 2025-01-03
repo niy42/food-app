@@ -233,7 +233,7 @@ const DashboardMenu = () => {
                     </div>
                   </>
                 ) : (
-                  <div className="bg-white w-full h-[calc(100vh-200px)] rounded-lg flex items-center justify-center">
+                  <div className="bg-white w-full h-[calc(100vh-200px)] sm:h-[calc(100vh-450px)] rounded-lg flex items-center justify-center">
                     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
                       <EmptyState className="h-[100px] w-[100px]" />
                       <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
