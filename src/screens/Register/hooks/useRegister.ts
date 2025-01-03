@@ -19,7 +19,7 @@ import {
 } from "@/utils/utils";
 import { useDispatch } from "react-redux";
 import { setUserData } from "@/redux/slice/user.slice";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useToast } from "@/utils/useToast";
 import { useSearchParams } from "next/navigation";
 
@@ -40,12 +40,12 @@ const useRegister = () => {
     defaultValues: initialValue,
     reValidateMode: "onChange",
   });
-  //   const { getValues, setError, setValue } = formInstance;
+  const { setValue } = formInstance;
 
   const onSubmit = async (values: RegistrationFormFieldProps) => {
     const { email, password } = values;
-    const reqData:any = {email, password};
-    if(role && role === "employee"){
+    const reqData: any = { email, password };
+    if (role && role === "employee") {
       reqData.inviteToken = inviteToken;
     }
 
@@ -87,7 +87,7 @@ const useRegister = () => {
 
       const link = appendQueryParams(AuthRoutes.verifyEmail, {
         email: response?.email,
-        role
+        role,
       });
       successToast("Registration Successful! OTP has been sent to your mail");
       handleNavigation(link);
@@ -98,13 +98,17 @@ const useRegister = () => {
     setIsLoading(false);
   };
 
+  useEffect(() => {
+    if (invitedEmail) setValue("email", invitedEmail);
+  }, []);
+
   return {
     formInstance,
     handleNavigation,
     onSubmit,
     isLoading,
     role,
-    invitedEmail
+    invitedEmail,
   };
 };
 

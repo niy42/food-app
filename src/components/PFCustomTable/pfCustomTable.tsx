@@ -50,6 +50,12 @@ function GroupRow({
   groupState,
   onGroupCheckboxChange,
   onMemberCheckboxChange,
+  openTeamModal,
+  openInviteTeamModal,
+  closeTeamModal,
+  closeInviteTeamModal,
+  isCreateTeamModalOpen,
+  isInviteTeamModalOpen,
 }: {
   group: Group;
   groupIndex: number;
@@ -63,10 +69,16 @@ function GroupRow({
     memberIndex: number,
     checked: boolean
   ) => void;
+  openTeamModal: () => void;
+  openInviteTeamModal: () => void;
+  closeTeamModal: () => void;
+  closeInviteTeamModal: () => void;
+  isCreateTeamModalOpen: boolean;
+  isInviteTeamModalOpen: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [isEditTeamModal, setIsEditTeamModal] = useState(false);
   const [options, setOptions] = useState<DropdownOptionProps>();
-  const [activeModalId, setActiveModalId] = useState<string | null>(null);
 
   const optionsArrayOne = [
     "View details",
@@ -90,45 +102,33 @@ function GroupRow({
   } = {
     horizontal: 100,
   };
-  const handleClose = () => {
-    setActiveModalId(null);
-  };
 
-  const dropdownOptions = (status: string): DropdownOptionProps => {
-    const optionsArray = [
-      ...optionsArrayOne.map((arrayValue, index) => ({
-        name: "subGroup",
-        value: `${index} + subGroup`,
-        component: (
-          <button className="text-center text-xs font-medium text-textSecondaryGrey">
-            {arrayValue}
-          </button>
-        ),
-      })),
-      ...optionsArrayTwo.map((arrayValue, index) => ({
-        name: "group",
-        value: `${index} + group`,
-        component: (
-          <span className="text-center text-xs font-medium text-textSecondaryGrey">
-            {arrayValue}
-            <PFModal
-              id={String(index)}
-              isOpen={activeModalId === `${index} + group`}
-              onClose={() => setActiveModalId(null)}
-              className="p-4 rounded-lg w-[440px] "
-            >
-              <CreateTeamModal
-                setActiveModalId={setActiveModalId}
-                headerText="Edit group"
-                buttonActionText="Save changes"
-              />
-            </PFModal>
-          </span>
-        ),
-      })),
-    ];
-    return optionsArray.filter((options) => options.name === status);
-  };
+  const groupMembersOptionsArray = optionsArrayOne.map((arrayValue, index) => ({
+    name: arrayValue,
+    value: arrayValue,
+    component: (
+      <button
+        className="text-center text-xs font-medium text-textSecondaryGrey"
+        key={`${arrayValue}-${index}`}
+      >
+        {arrayValue}
+      </button>
+    ),
+  }));
+
+  const groupOptionsArray = optionsArrayTwo.map((arrayValue, index) => ({
+    name: arrayValue,
+    value: arrayValue,
+    component: (
+      <span
+        key={`${arrayValue}-${index}`}
+        className="text-center text-xs font-medium text-textSecondaryGrey"
+        onClick={() => setIsEditTeamModal(true)}
+      >
+        {arrayValue}
+      </span>
+    ),
+  }));
 
   const isIndeterminate =
     Object.values(groupState?.memberChecked || {}).some((value) => value) &&
@@ -171,7 +171,13 @@ function GroupRow({
             onClick={() => setOpen(!open)}
             className="text-textColor"
           >
-            {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
+            {open ? (
+              <KeyboardArrowUpIcon />
+            ) : groupIndex === 0 ? (
+              <KeyboardArrowUpIcon />
+            ) : (
+              <KeyboardArrowDownIcon />
+            )}
           </IconButton>
         </TableCell>
         <TableCell sx={{ borderBottom: "0px" }} />
@@ -183,13 +189,9 @@ function GroupRow({
         >
           <div>
             <PFDropdown
-              options={options as DropdownOptionProps<string>}
+              options={groupOptionsArray}
               triggerComponent={
-                <div
-                  onClick={() => {
-                    setOptions(dropdownOptions("group"));
-                  }}
-                >
+                <div>
                   <span className="font-extrabold"> ...</span>
                 </div>
               }
@@ -197,12 +199,11 @@ function GroupRow({
               itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
               alignDialog={alignDialog}
               offset={offset}
-              onSelect={(e) => setActiveModalId(e)}
             />
           </div>
         </TableCell>
       </TableRow>
-      {open
+      {open || groupIndex === 0
         ? group.members.map((member, memberIndex) => (
             <TableRow
               key={memberIndex}
@@ -238,7 +239,7 @@ function GroupRow({
                       size={30}
                       imageLink={TableAvatar}
                     />
-                    <Typography className="text-sm font-jost !text-textColor">
+                    <Typography className="text-sm">
                       <>{member.name}</>
                     </Typography>
                   </div>
@@ -260,9 +261,7 @@ function GroupRow({
                           : "bg-success500"
                       } h-[6px] w-[6px] rounded-full`}
                     />
-                    <span>
-                      {member.status === "Inactive" ? "Inactive" : "Active"}
-                    </span>
+                    <span>{member.status}</span>
                   </div>
                 </PFBadge>
               </TableCell>
@@ -295,16 +294,9 @@ function GroupRow({
                 {" "}
                 <div className="!h-5 !w-5">
                   <PFDropdown
-                    options={options as DropdownOptionProps<string>}
+                    options={groupMembersOptionsArray}
                     triggerComponent={
-                      <button
-                        onClick={() => {
-                          setOptions(dropdownOptions("subGroup"));
-                        }}
-                        className="font-extrabold"
-                      >
-                        ...
-                      </button>
+                      <button className="font-extrabold">...</button>
                     }
                     itemClassName="!px-0 !py-0"
                     itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
@@ -316,96 +308,37 @@ function GroupRow({
             </TableRow>
           ))
         : null}
+      <PFModal
+        isOpen={isEditTeamModal}
+        onClose={() => setIsEditTeamModal(false)}
+        className="p-4 rounded-lg w-[440px] "
+      >
+        <CreateTeamModal
+          headerText="Edit group"
+          buttonActionText="Save changes"
+          handleClose={() => setIsEditTeamModal(false)}
+        />
+      </PFModal>
     </Fragment>
   );
 }
 
-// const groups: Group[] = [
-//   {
-//     groupName: "Management",
-//     members: [
-//       {
-//         name: "Olivia Rhye",
-//         status: "Inactive",
-//         orderStatus: "Paused",
-//         role: "Product Manager",
-//       },
-//       {
-//         name: "Phoenix Baker",
-//         status: "Active",
-//         orderStatus: "On",
-//         role: "Frontend Developer",
-//       },
-//       {
-//         name: "Lana Steiner",
-//         status: "Active",
-//         orderStatus: "On",
-//         role: "Backend Developer",
-//       },
-//       {
-//         name: "Demi Wilkinson",
-//         status: "Active",
-//         orderStatus: "Paused",
-//         role: "Fullstack Developer",
-//       },
-//     ],
-//   },
-//   {
-//     groupName: "Interns",
-//     members: [
-//       {
-//         name: "Chris Parker",
-//         status: "Active",
-//         orderStatus: "On",
-//         role: "Intern",
-//       },
-//       {
-//         name: "Alex Johnson",
-//         status: "Inactive",
-//         orderStatus: "Paused",
-//         role: "Intern",
-//       },
-//       {
-//         name: "Sam Lee",
-//         status: "Active",
-//         orderStatus: "On",
-//         role: "Intern",
-//       },
-//     ],
-//   },
-//   {
-//     groupName: "Others",
-//     members: [
-//       {
-//         name: "Olivia Rhye",
-//         status: "Inactive",
-//         orderStatus: "Paused",
-//         role: "Product Manager",
-//       },
-//       {
-//         name: "Phoenix Baker",
-//         status: "Active",
-//         orderStatus: "On",
-//         role: "Frontend Developer",
-//       },
-//       {
-//         name: "John Doe",
-//         status: "Active",
-//         orderStatus: "On",
-//         role: "Consultant",
-//       },
-//     ],
-//   },
-// ];
-
-// const groups: Group[] = [];
-
 export default function PFCustomTable({
-  toggleMainModal,
   teamGroup,
+  openTeamModal,
+  openInviteTeamModal,
+  closeTeamModal,
+  closeInviteTeamModal,
+  isCreateTeamModalOpen,
+  isInviteTeamModalOpen,
 }: {
-  toggleMainModal: (event: MouseEvent<HTMLSpanElement>, id: string) => void;
   teamGroup?: any;
+  openTeamModal: () => void;
+  openInviteTeamModal: () => void;
+  closeTeamModal: () => void;
+  closeInviteTeamModal: () => void;
+  isCreateTeamModalOpen: boolean;
+  isInviteTeamModalOpen: boolean;
 }) {
   // const groups: Group[] =
   //   teamGroup && !!teamGroup?.length
@@ -493,7 +426,7 @@ export default function PFCustomTable({
     // updatedState[groupIndex].groupChecked = allMembersChecked;
     // setGroupCheckboxState(updatedState);
   };
-  
+
   useEffect(() => {
     if (!groups) {
       setGroups(teamGroup);
@@ -570,6 +503,12 @@ export default function PFCustomTable({
                   groupState={groupCheckboxState[groupIndex] || {}}
                   onGroupCheckboxChange={handleGroupCheckboxChange}
                   onMemberCheckboxChange={handleMemberCheckboxChange}
+                  openTeamModal={openTeamModal}
+                  closeTeamModal={closeTeamModal}
+                  openInviteTeamModal={openInviteTeamModal}
+                  closeInviteTeamModal={closeInviteTeamModal}
+                  isCreateTeamModalOpen={isCreateTeamModalOpen}
+                  isInviteTeamModalOpen={isInviteTeamModalOpen}
                 />
               </>
             ))
@@ -592,14 +531,14 @@ export default function PFCustomTable({
                     <div className="flex flex-row gap-x-3 mt-2">
                       <button
                         className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"
-                        onClick={(e) => toggleMainModal(e, "2")}
+                        onClick={openTeamModal}
                       >
                         <AddIcon />
                         Create team group
                       </button>
                       <button
                         className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"
-                        onClick={(e) => toggleMainModal(e, "3")}
+                        onClick={openInviteTeamModal}
                       >
                         <InviteIcon />
                         Invite team member

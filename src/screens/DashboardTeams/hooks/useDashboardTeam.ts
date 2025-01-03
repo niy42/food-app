@@ -1,41 +1,85 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { getTeamGroups } from "@/service/team.service";
+import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { useEffect, useState } from "react";
 
 const useDashboardTeam = () => {
   const [teamGroups, setTeamGroups] = useState<any>(null);
+  const [teamMembers, setTeamMembers] = useState<any[] | null>(null);
+  const [isCreateTeamModalOpen, setIsCreateTeamModalOpen] = useState(false);
+  const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
 
   const handleFetchTeamGroup = async () => {
     try {
       const { data } = await getTeamGroups();
-      const updatedGroup: any = !!data?.length ? data.map((group: any) => ({
-        groupName: group.name,
-        isChecked: false,
-        members: group.members.map((item: any) => ({
-          isChecked: false,
-          name: `${item.last_name} ${item.first_name}`,
-          status: item.isActive ? "Active" : "Inactive",
-          orderStatus: item.ordersPausedTill ? "Off" : "On",
-          role: "intern",
-        })),
-      })) : [];
+      const updatedGroup: any = !!data?.length
+        ? data.map((group: any) => ({
+            groupName: group.name,
+            isChecked: false,
+            members: group.members.map((item: any) => ({
+              isChecked: false,
+              name: `${item.last_name} ${item.first_name}`,
+              status: item.isActive ? "Active" : "Inactive",
+              orderStatus: item.ordersPausedTill ? "Off" : "On",
+              role: "intern",
+            })),
+          }))
+        : [];
       setTeamGroups(updatedGroup);
     } catch (error) {
       console.log(error);
     }
   };
 
+  const getTeamMembers = async () => {
+    try {
+      const { data } = await FetchTeamMembers();
+      setTeamMembers(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const openTeamModal = () => {
+    setIsCreateTeamModalOpen(true);
+  };
+
+  const closeTeamModal = () => {
+    setIsCreateTeamModalOpen(false);
+  };
+
+  const openInviteTeamModal = () => {
+    setIsInviteTeamModalOpen(true);
+  };
+
+  const closeInviteTeamModal = () => {
+    setIsInviteTeamModalOpen(false);
+  };
+
+  console.log(teamGroups);
+
   useEffect(() => {
     if (!teamGroups) {
       handleFetchTeamGroup();
+    }
+
+    if (!teamMembers) {
+      getTeamMembers();
     }
   }, []);
 
   return {
     teamGroups,
+    teamMembers,
+    isCreateTeamModalOpen,
+    openTeamModal,
+    closeTeamModal,
+    openInviteTeamModal,
+    closeInviteTeamModal,
+    isInviteTeamModalOpen,
   };
 };
 
 export default useDashboardTeam;
+  

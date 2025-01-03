@@ -16,8 +16,8 @@ import { BDDropdown } from "@/components/BDDropdown/BDDropdown";
 import CircularProgress from "@mui/material/CircularProgress";
 
 interface InviteTeamModalProps {
-  setActiveModalId: Dispatch<SetStateAction<any | null>>;
-  setAnchorEl: Dispatch<SetStateAction<HTMLElement | null>>;
+  teamMembers: any;
+  handleClose: () => void;
 }
 
 export const dataLength = imgDummyData.length;
@@ -49,9 +49,12 @@ export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
 };
 
 export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
-  setActiveModalId,
-  setAnchorEl,
+
+  teamMembers,
+  handleClose
 }) => {
+
+
   const {
     formInstance,
     onSubmit,
@@ -62,14 +65,8 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
     addItem,
     deleteItem,
     selectedDefaultValueArray,
-    teamMembers,
-  } = useInviteTeamModal();
+  } = useInviteTeamModal({ handleClose });
   const { handleSubmit, control } = formInstance;
-
-  const handleClose = () => {
-    setActiveModalId(null);
-    setAnchorEl(null);
-  };
 
   const ModalItems = () => {
     return (
@@ -102,6 +99,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                   // [item.id]: selectedValue,
                 }));
               }}
+              itemTextClassName="text-sm"
               options={[
                 ...selectedDefaultValueArray.map((arrayValue) => ({
                   value: arrayValue,
@@ -110,7 +108,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                     <button
                       key={index}
                       // key={item.id}
-                      className="text-start text-textColorGray900"
+                      className="text-start text-textColorGray900 text-xs font-medium"
                     >
                       {arrayValue}
                     </button>
@@ -160,6 +158,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
         </Box>
         <Box className="w-full flex justify-between ">
           <button
+            type="button"
             onClick={handleClose}
             className="bg-transparent py-2 px-3 text-base font-semibold w-48 text-black rounded-full  border-solid border border-textColorGray500"
           >

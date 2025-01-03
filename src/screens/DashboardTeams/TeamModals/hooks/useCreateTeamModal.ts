@@ -13,7 +13,6 @@ const useCreateTeamModal = () => {
   const { errorToast, successToast } = useToast();
   const [groupName, setGroupName] = useState<any>("");
   const [isGroupLoading, setIsGroupLoading] = useState<boolean>(false);
-  const [teamMembers, setTeamMembers] = useState<any>(null);
   const [selectedTeamMembers, setSelectedTeamMembers] = useState<any>(null);
   const {
     selectedSubValue,
@@ -24,27 +23,17 @@ const useCreateTeamModal = () => {
     handleSoloPercentage,
   } = usePaymentType();
 
-  const handleFetchTeamMembers = async () => {
-    try {
-      const { data } = await FetchTeamMembers();
-      setTeamMembers(data.filter((item: any) => item?.accepted));
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   const createGroup = async () => {
     if (groupName === "") {
       return errorToast("Enter Group name");
-    }
-    if (selectedTeamMembers < 1) {
-      return errorToast("Enter a Team member");
     }
     setIsGroupLoading(true);
     try {
       const reqData: TeamGroup = {
         name: groupName,
-        teamMemberIds: selectedTeamMembers.map((item: any) => item.id),
+        teamMemberIds: !!selectedTeamMembers?.length
+          ? selectedTeamMembers.map((item: any) => item.id)
+          : [],
         management_percentage:
           selectedSubValue === 0
             ? +firstValue
@@ -66,14 +55,7 @@ const useCreateTeamModal = () => {
     setIsGroupLoading(false);
   };
 
-  useEffect(() => {
-    if (!teamMembers) {
-      handleFetchTeamMembers();
-    }
-  }, []);
-
   return {
-    teamMembers,
     selectedTeamMembers,
     setSelectedTeamMembers,
     groupName,

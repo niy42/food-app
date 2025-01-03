@@ -125,7 +125,7 @@ const OrderPage = () => {
               key={index}
               onClick={() => onClickFilter(item)}
             >
-              <Typography className="w-full">{item.name}</Typography>
+              <Typography className="w-full text-xs">{item.name}</Typography>
               <span
                 className={`${
                   item.isFilter ? "bg-[#34405441]" : "bg-otpBorder"

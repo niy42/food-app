@@ -37,16 +37,16 @@ interface TeamMemberOption {
 const DashboardTeams: React.FC = () => {
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLSpanElement | null>(null);
-  const { teamGroups } = useDashboardTeam();
-  const toggleMainModal = (event: MouseEvent<HTMLSpanElement>, id: string) => {
-    setActiveModalId(activeModalId === id ? null : id);
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setActiveModalId(null);
-    setAnchorEl(null);
-  };
+  const {
+    teamGroups,
+    teamMembers,
+    openTeamModal,
+    closeTeamModal,
+    isCreateTeamModalOpen,
+    openInviteTeamModal,
+    closeInviteTeamModal,
+    isInviteTeamModalOpen,
+  } = useDashboardTeam();
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
@@ -73,161 +73,123 @@ const DashboardTeams: React.FC = () => {
     </div>
   );
 
-  const teamMembersFunctionOptions: TeamMemberOption[] = [
+  const dropdownFilterOptions = [
     {
-      id: "1",
-      actionText: "Filter By",
-      badgeClass: "bg-white",
-      badgeSvg: <FilterIcon className="text-xs" />,
-      modalValue: <Box>filter</Box>,
-      dropDown: true,
-      filterOptions: [
-        {
-          value: 1,
-          name: "Option 1",
-          component: (
-            <PFDropdown
-              itemClassName={`${styles.removePaddingSec}`}
-              alignDialog={{ vertical: "top", horizontal: "right" }}
-              offset={{ vertical: -98, horizontal: 18 }}
-              triggerComponent={
-                <Box className="flex justify-between text-textSecondaryGrey">
+      value: 1,
+      name: "Option 1",
+      component: (
+        <PFDropdown
+          itemClassName={`${styles.removePaddingSec}`}
+          alignDialog={{ vertical: "top", horizontal: "right" }}
+          offset={{ vertical: -98, horizontal: 18 }}
+          triggerComponent={
+            <Box className="flex justify-between text-textSecondaryGrey">
+              <Typography className="text-xs text-textSecondaryGrey">
+                Status
+              </Typography>
+              <ChevronRightIcon />
+            </Box>
+          }
+          options={[
+            {
+              value: 1,
+              name: "Active",
+              component: (
+                <Box className="flex gap-2 items-center">
+                  <Checkbox />
                   <Typography className="text-xs text-textSecondaryGrey">
-                    Status
+                    Active
                   </Typography>
-                  <ChevronRightIcon />
                 </Box>
-              }
-              options={[
-                {
-                  value: 1,
-                  name: "Active",
-                  component: (
-                    <Box className="flex gap-2 items-center">
-                      <Checkbox />
-                      <Typography className="text-xs text-textSecondaryGrey">
-                        Active
-                      </Typography>
-                    </Box>
-                  ),
-                },
-                {
-                  value: 2,
-                  name: "Inactive",
-                  component: (
-                    <Box className="flex gap-2 items-center">
-                      <Checkbox />
-                      <Typography className="text-xs text-textSecondaryGrey">
-                        Inactive
-                      </Typography>
-                    </Box>
-                  ),
-                },
-              ]}
-            />
-          ),
-        },
-        {
-          value: 2,
-          name: "Option 2",
-          component: (
-            <PFDropdown
-              itemClassName={`${styles.removePaddingSec}`}
-              alignDialog={{ vertical: "top", horizontal: "right" }}
-              offset={{ vertical: -60, horizontal: 18 }}
-              triggerComponent={
-                <Box className="flex justify-between text-textSecondaryGrey">
+              ),
+            },
+            {
+              value: 2,
+              name: "Inactive",
+              component: (
+                <Box className="flex gap-2 items-center">
+                  <Checkbox />
                   <Typography className="text-xs text-textSecondaryGrey">
-                    Order Status
+                    Inactive
                   </Typography>
-                  <ChevronRightIcon />
                 </Box>
-              }
-              options={[
-                {
-                  value: 1,
-                  name: "On",
-                  component: (
-                    <Box className="flex gap-2 items-center">
-                      <Checkbox />
-                      <Typography className="text-xs text-textSecondaryGrey">
-                        On
-                      </Typography>
-                    </Box>
-                  ),
-                },
-                {
-                  value: 2,
-                  name: "Paused",
-                  component: (
-                    <Box className="flex gap-2 items-center">
-                      <Checkbox />
-                      <Typography className="text-xs text-textSecondaryGrey">
-                        Paused
-                      </Typography>
-                    </Box>
-                  ),
-                },
-              ]}
-            />
-          ),
-        },
-        {
-          value: 3,
-          name: "Option 3",
-          component: (
-            <PFDropdown
-              alignDialog={{ vertical: "top", horizontal: "right" }}
-              offset={{ vertical: -195, horizontal: 18 }}
-              triggerComponent={
-                <Box className="flex justify-between text-textSecondaryGrey">
-                  <Typography className="text-xs text-textSecondaryGrey">
-                    Group
-                  </Typography>
-                  <ChevronRightIcon />
-                </Box>
-              }
-              itemClassName={`${styles.adjustPadding} text-xs text-textSecondaryGrey font-medium`}
-              dialogWidth={214}
-              options={[
-                { value: 1, name: "Engineers" },
-                { value: 2, name: "Interns" },
-                { value: 3, name: "Operations" },
-                { value: 4, name: "Clearing and Forwarding" },
-                { value: 5, name: "Logistics" },
-                { value: 6, name: "Students" },
-                { value: 7, name: "Others" },
-              ]}
-            />
-          ),
-        },
-      ],
-    },
-    {
-      id: "2",
-      actionText: "Create team groups",
-      badgeClass: "bg-pfOrange",
-      badgeSvg: <AddIcon className="text-xs" />,
-      modalClass: "p-4 rounded-lg w-[440px] ",
-      modalValue: (
-        <CreateTeamModal
-          setActiveModalId={setActiveModalId}
-          setAnchorEl={setAnchorEl}
-          headerText="Create group"
-          buttonActionText=" Create group"
+              ),
+            },
+          ]}
         />
       ),
     },
     {
-      id: "3",
-      actionText: "Invite team members",
-      badgeClass: "bg-orange text-white",
-      badgeSvg: <InviteIcon className="text-xs" />,
-      modalClass: "p-4 rounded-lg w-[440px] ",
-      modalValue: (
-        <InviteTeamModal
-          setActiveModalId={setActiveModalId}
-          setAnchorEl={setAnchorEl}
+      value: 2,
+      name: "Option 2",
+      component: (
+        <PFDropdown
+          itemClassName={`${styles.removePaddingSec}`}
+          alignDialog={{ vertical: "top", horizontal: "right" }}
+          offset={{ vertical: -60, horizontal: 18 }}
+          triggerComponent={
+            <Box className="flex justify-between text-textSecondaryGrey">
+              <Typography className="text-xs text-textSecondaryGrey">
+                Order Status
+              </Typography>
+              <ChevronRightIcon />
+            </Box>
+          }
+          options={[
+            {
+              value: 1,
+              name: "On",
+              component: (
+                <Box className="flex gap-2 items-center">
+                  <Checkbox />
+                  <Typography className="text-xs text-textSecondaryGrey">
+                    On
+                  </Typography>
+                </Box>
+              ),
+            },
+            {
+              value: 2,
+              name: "Paused",
+              component: (
+                <Box className="flex gap-2 items-center">
+                  <Checkbox />
+                  <Typography className="text-xs text-textSecondaryGrey">
+                    Paused
+                  </Typography>
+                </Box>
+              ),
+            },
+          ]}
+        />
+      ),
+    },
+    {
+      value: 3,
+      name: "Option 3",
+      component: (
+        <PFDropdown
+          alignDialog={{ vertical: "top", horizontal: "right" }}
+          offset={{ vertical: -195, horizontal: 18 }}
+          triggerComponent={
+            <Box className="flex justify-between text-textSecondaryGrey">
+              <Typography className="text-xs text-textSecondaryGrey">
+                Group
+              </Typography>
+              <ChevronRightIcon />
+            </Box>
+          }
+          itemClassName={`${styles.adjustPadding} text-xs text-textSecondaryGrey font-medium`}
+          dialogWidth={214}
+          options={[
+            { value: 1, name: "Engineers" },
+            { value: 2, name: "Interns" },
+            { value: 3, name: "Operations" },
+            { value: 4, name: "Clearing and Forwarding" },
+            { value: 5, name: "Logistics" },
+            { value: 6, name: "Students" },
+            { value: 7, name: "Others" },
+          ]}
         />
       ),
     },
@@ -259,52 +221,40 @@ const DashboardTeams: React.FC = () => {
           </PFIconButton>
         </div>
         <Box className="flex gap-3 sm:hidden">
-          {teamMembersFunctionOptions.map((item) => (
-            <React.Fragment key={item.id}>
-              {item.dropDown ? (
-                <>
-                  <PFDropdown
-                    offset={{ vertical: 8, horizontal: -40 }}
-                    triggerComponent={
-                      <PFBadge
-                        onClick={(e) => toggleMainModal(e, item.id)}
-                        className={`${item.badgeClass}  cursor-pointer rounded-full py-[5px] px-3 h-full flex items-center gap-x-[6px]`}
-                      >
-                        {item.badgeSvg}
-                        <Typography className="text-xs font-medium">
-                          {item.actionText}
-                        </Typography>
-                      </PFBadge>
-                    }
-                    options={item.filterOptions}
-                    dialogWidth={180}
-                    itemClassName={`${styles.removePadding}`}
-                  />
-                </>
-              ) : (
-                <>
-                  {" "}
-                  <PFBadge
-                    onClick={(e) => toggleMainModal(e, item.id)}
-                    className={`${item.badgeClass}  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
-                  >
-                    {item.badgeSvg}
-                    <Typography className="text-xs !font-medium">
-                      {item.actionText}
-                    </Typography>
-                  </PFBadge>
-                  <PFModal
-                    id={item.id}
-                    isOpen={activeModalId === item.id}
-                    onClose={handleClose}
-                    className={item.modalClass}
-                  >
-                    {item.modalValue}
-                  </PFModal>
-                </>
-              )}
-            </React.Fragment>
-          ))}
+          <PFDropdown
+            offset={{ vertical: 8, horizontal: -40 }}
+            triggerComponent={
+              <PFBadge
+                className={`bg-white  cursor-pointer rounded-full py-[5px] px-3 h-full flex items-center gap-x-[6px]`}
+              >
+                <FilterIcon className="text-xs" />
+                <Typography className="text-xs font-medium">
+                  Filter By
+                </Typography>
+              </PFBadge>
+            }
+            options={dropdownFilterOptions}
+            dialogWidth={180}
+            itemClassName={`${styles.removePadding}`}
+          />
+          <button
+            onClick={openTeamModal}
+            className={`bg-pfOrange  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
+          >
+            <AddIcon className="text-xs" />
+            <Typography className="text-xs !font-medium">
+              Create team groups
+            </Typography>
+          </button>
+          <button
+            onClick={openInviteTeamModal}
+            className={`bg-orange text-white  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
+          >
+            <InviteIcon className="text-xs" />
+            <Typography className="text-xs !font-medium">
+              Invite team members
+            </Typography>
+          </button>
         </Box>
       </Box>
       <Box>
@@ -322,14 +272,14 @@ const DashboardTeams: React.FC = () => {
               <div className="flex flex-row gap-x-3 mt-2">
                 <button
                   className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"
-                  onClick={(e) => toggleMainModal(e, "2")}
+                  onClick={openTeamModal}
                 >
                   <AddIcon />
                   Create team group
                 </button>
                 <button
                   className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"
-                  onClick={(e) => toggleMainModal(e, "3")}
+                  onClick={openInviteTeamModal}
                 >
                   <InviteIcon />
                   Invite team member
@@ -340,8 +290,38 @@ const DashboardTeams: React.FC = () => {
         </div>
       </Box>
       <Box className="block sm:hidden">
-        <PFCustomTable toggleMainModal={toggleMainModal} teamGroup={teamGroups} />
+        <PFCustomTable
+          openTeamModal={openTeamModal}
+          closeTeamModal={closeTeamModal}
+          teamGroup={teamGroups}
+          openInviteTeamModal={openInviteTeamModal}
+          closeInviteTeamModal={closeInviteTeamModal}
+          isCreateTeamModalOpen={isCreateTeamModalOpen}
+          isInviteTeamModalOpen={isInviteTeamModalOpen}
+        />
       </Box>
+      <PFModal
+        isOpen={isCreateTeamModalOpen}
+        onClose={closeTeamModal}
+        className="p-4 rounded-lg w-[440px]"
+      >
+        <CreateTeamModal
+          headerText="Create group"
+          buttonActionText="Create group"
+          teamMembers={teamMembers}
+          handleClose={closeInviteTeamModal}
+        />
+      </PFModal>
+      <PFModal
+        isOpen={isInviteTeamModalOpen}
+        onClose={closeInviteTeamModal}
+        className="p-4 rounded-lg w-[440px]"
+      >
+        <InviteTeamModal
+          teamMembers={teamMembers}
+          handleClose={closeInviteTeamModal}
+        />
+      </PFModal>
     </Box>
   );
 };

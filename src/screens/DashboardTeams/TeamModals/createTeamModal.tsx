@@ -24,16 +24,16 @@ interface NewItem {
   value: any;
 }
 interface CreateTeamModalProps {
-  setActiveModalId: Dispatch<SetStateAction<any | null>>;
-  setAnchorEl?: Dispatch<SetStateAction<HTMLElement | null>>;
   headerText: string;
   buttonActionText: string;
+  teamMembers?: any;
+  handleClose: () => void;
 }
 export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
-  setActiveModalId,
-  setAnchorEl,
   headerText,
   buttonActionText,
+  teamMembers,
+  handleClose,
 }) => {
   const [selectedMenuItemSubDataId, setSelectedMenuItemSubDataId] = useState<
     number | null
@@ -47,13 +47,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   const [keepOpen, setKeepOpen] = useState(true);
   const [removeInputField, setRemoveInputField] = useState(false);
 
-  const handleClose = () => {
-    setActiveModalId(null);
-    setAnchorEl ? setAnchorEl(null) : null;
-  };
-
   const {
-    teamMembers,
     selectedTeamMembers,
     setSelectedTeamMembers,
     groupName,

@@ -7,10 +7,10 @@ import {
   // validationSchema,
   InviteTeamFieldProps,
 } from "../team.constant";
-import { FetchTeamMembers, inviteMembers } from "@/service/team.service";
+import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
 
-const useInviteTeamModal = () => {
+const useInviteTeamModal = ({ handleClose }: { handleClose: () => void }) => {
   const formInstance = useFormValidator<InviteTeamFieldProps>({
     // validationSchema,
     // defaultValues: [initialValue],
@@ -18,7 +18,6 @@ const useInviteTeamModal = () => {
   });
   const { successToast, errorToast } = useToast();
   const [fields, setFields] = useState([""]);
-  const [teamMembers, setTeamMembers] = useState<any[] | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const [selectedValues, setSelectedValues] = useState<{
@@ -56,27 +55,13 @@ const useInviteTeamModal = () => {
     try {
       await inviteMembers({ invitees });
       successToast("Team Members Invited!");
+      handleClose();
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
     }
     setIsLoading(false);
   };
-
-  const getTeamMembers = async () => {
-    try {
-      const { data } = await FetchTeamMembers();
-      setTeamMembers(data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    if (!teamMembers) {
-      getTeamMembers();
-    }
-  }, []);
 
   return {
     formInstance,
@@ -88,7 +73,6 @@ const useInviteTeamModal = () => {
     addItem,
     deleteItem,
     selectedDefaultValueArray,
-    teamMembers,
   };
 };
 

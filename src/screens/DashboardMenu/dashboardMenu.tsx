@@ -156,7 +156,7 @@ const DashboardMenu = () => {
                                 {member?.invitee.last_name}
                               </Typography>
                               <Typography className="text-textColorGray500 text-xs">
-                                2 dishes
+                                0 dishes
                               </Typography>
                             </div>
                           }
@@ -247,7 +247,7 @@ const DashboardMenu = () => {
                           {member?.invitee.last_name}
                         </Typography>
                         <Typography className="text-textColorGray500 text-xs">
-                          2 dishes
+                          0 dishes
                         </Typography>
                       </div>
                     }
