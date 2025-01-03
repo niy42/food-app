@@ -171,7 +171,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
             {isLoading ? (
               <CircularProgress className="text-white" size={24} />
             ) : (
-              "Create group"
+              "Send invite"
             )}
           </button>
         </Box>
