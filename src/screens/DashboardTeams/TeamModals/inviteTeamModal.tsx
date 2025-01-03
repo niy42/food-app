@@ -30,7 +30,7 @@ export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
           ? teamMembers.map((_, index: number) => (
               <PFAvatarVisual
                 key={index}
-                className="rounded-full -ml-3 border border-solid border-textColor h-8"
+                className="rounded-full -ml-3 border border-solid border-textColor"
                 size={44}
                 imageLink={TableAvatar}
               />
@@ -38,7 +38,7 @@ export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
           : ["", "", ""].map((_, index: number) => (
               <PFAvatarVisual
                 key={index}
-                className="rounded-full -ml-3 border border-solid border-textColor h-8"
+                className="rounded-full -ml-3 border border-solid border-textColor"
                 size={44}
                 imageLink={TableAvatar}
               />
@@ -49,12 +49,9 @@ export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
 };
 
 export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
-
   teamMembers,
-  handleClose
+  handleClose,
 }) => {
-
-
   const {
     formInstance,
     onSubmit,

@@ -56,6 +56,8 @@ function GroupRow({
   closeInviteTeamModal,
   isCreateTeamModalOpen,
   isInviteTeamModalOpen,
+  isOpen,
+  onToggle,
 }: {
   group: Group;
   groupIndex: number;
@@ -75,8 +77,9 @@ function GroupRow({
   closeInviteTeamModal: () => void;
   isCreateTeamModalOpen: boolean;
   isInviteTeamModalOpen: boolean;
+  isOpen: boolean;
+  onToggle: () => void;
 }) {
-  const [open, setOpen] = useState(false);
   const [isEditTeamModal, setIsEditTeamModal] = useState(false);
   const [options, setOptions] = useState<DropdownOptionProps>();
 
@@ -168,12 +171,10 @@ function GroupRow({
           <IconButton
             aria-label="expand group"
             size="small"
-            onClick={() => setOpen(!open)}
+            onClick={onToggle}
             className="text-textColor"
           >
-            {open ? (
-              <KeyboardArrowUpIcon />
-            ) : groupIndex === 0 ? (
+            {isOpen ? (
               <KeyboardArrowUpIcon />
             ) : (
               <KeyboardArrowDownIcon />
@@ -203,7 +204,7 @@ function GroupRow({
           </div>
         </TableCell>
       </TableRow>
-      {open || groupIndex === 0
+      {isOpen
         ? group.members.map((member, memberIndex) => (
             <TableRow
               key={memberIndex}
@@ -354,6 +355,11 @@ export default function PFCustomTable({
   //     : [];
 
   const [groups, setGroups] = useState<any>(null);
+
+  const [openGroupIndex, setOpenGroupIndex] = useState<number | null>(0); 
+const handleGroupToggle = (groupIndex: number) => {
+  setOpenGroupIndex((prevIndex) => (prevIndex === groupIndex ? null : groupIndex));
+};
 
   const [groupCheckboxState, setGroupCheckboxState] = useState<{
     [groupIndex: number]: {
@@ -509,6 +515,8 @@ export default function PFCustomTable({
                   closeInviteTeamModal={closeInviteTeamModal}
                   isCreateTeamModalOpen={isCreateTeamModalOpen}
                   isInviteTeamModalOpen={isInviteTeamModalOpen}
+                  isOpen={openGroupIndex === groupIndex}
+                  onToggle={() => handleGroupToggle(groupIndex)}
                 />
               </>
             ))

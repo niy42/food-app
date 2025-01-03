@@ -48,6 +48,8 @@ const DashboardTeams: React.FC = () => {
     isInviteTeamModalOpen,
   } = useDashboardTeam();
 
+  console.log(teamMembers);
+
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
       <EmptyState className="h-[100px] w-[100px]" />
@@ -309,7 +311,7 @@ const DashboardTeams: React.FC = () => {
           headerText="Create group"
           buttonActionText="Create group"
           teamMembers={teamMembers}
-          handleClose={closeInviteTeamModal}
+          handleClose={closeTeamModal}
         />
       </PFModal>
       <PFModal

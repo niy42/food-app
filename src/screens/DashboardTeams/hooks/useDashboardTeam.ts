@@ -35,7 +35,8 @@ const useDashboardTeam = () => {
   const getTeamMembers = async () => {
     try {
       const { data } = await FetchTeamMembers();
-      setTeamMembers(data);
+      const {teamMembers: returnedTeamMembers} = data
+      setTeamMembers(returnedTeamMembers);
     } catch (error) {
       console.log(error);
     }
@@ -56,8 +57,6 @@ const useDashboardTeam = () => {
   const closeInviteTeamModal = () => {
     setIsInviteTeamModalOpen(false);
   };
-
-  console.log(teamGroups);
 
   useEffect(() => {
     if (!teamGroups) {
