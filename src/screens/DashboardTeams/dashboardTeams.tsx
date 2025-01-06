@@ -48,8 +48,6 @@ const DashboardTeams: React.FC = () => {
     isInviteTeamModalOpen,
   } = useDashboardTeam();
 
-  console.log(teamMembers);
-
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
       <EmptyState className="h-[100px] w-[100px]" />
@@ -201,8 +199,11 @@ const DashboardTeams: React.FC = () => {
     <Box>
       <Box className="flex flex-row sm:flex-col sm:gap-y-3 gap-x-6 justify-between mb-8">
         <div className="flex flex-col sm:w-full">
-          <Typography className=" text-lg !font-cormorant font-bold">
+          <Typography className="sm:hidden text-lg !font-cormorant font-bold">
             Team members
+          </Typography>
+          <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
+            Team
           </Typography>
           <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
             Manage all your orders
@@ -212,13 +213,14 @@ const DashboardTeams: React.FC = () => {
           <PFTextField
             isSearch
             className="rounded-full"
+            placeholder="Search team members"
             sx={{
               "& .MuiOutlinedInput-root": {
                 borderRadius: "80px !important",
               },
             }}
           />{" "}
-          <PFIconButton shape={ButtonShapes.rounded}>
+          <PFIconButton shape={ButtonShapes.rounded} className="bg-pfOrange">
             <Filter className="text-textColor text-sm" />
           </PFIconButton>
         </div>
@@ -260,7 +262,7 @@ const DashboardTeams: React.FC = () => {
         </Box>
       </Box>
       <Box>
-        <div className="hidden sm:block border-0 border-none rounded-full bg-white sm:h-[calc(100vh-220px)]">
+        <div className="hidden sm:block border-0 border-none rounded-full bg-white sm:h-[calc(100vh-260px)]">
           <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11">
             <EmptyState className="h-[100px] w-[100px]" />
             <div className="w-[40%] sm:w-[90%]">

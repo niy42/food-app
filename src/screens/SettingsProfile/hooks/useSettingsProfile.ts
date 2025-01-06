@@ -70,7 +70,7 @@ const useSettingsProfile = () => {
   };
 
   const textFieldProps: PFTextFieldProps = {
-    className: "w-[80px] sm:w-[40px] !border-0 text-xs !border-b-0",
+    className: "w-[80px] sm:w-[60px] !border-0 text-xs !border-b-0",
     inputClasses: "!border-b-0",
     variant: "standard",
   };

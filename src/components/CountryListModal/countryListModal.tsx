@@ -42,7 +42,7 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
     name: "+234",
     value: "NG",
     component: (
-      <Box className="flex gap-3">
+      <Box className="flex gap-3 sm:w-[400px]">
         <CountryFlag
           countryCode="NG"
           svg

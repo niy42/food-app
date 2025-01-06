@@ -197,17 +197,18 @@ const DashboardMenu = () => {
                       ))}
                     </div>
                     {/* MOBILE VIEW */}
-                    <div className="hidden sm:grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((2_*_min(1fr)+_8px*2)_+_8px)]">
+                    <div className="hidden sm:grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px]">
                       {pantry.map((item: any, index: number) => (
                         <div
                           key={index}
                           className="w-full flex flex-col gap-y-2"
                         >
-                          <div className="relative">
+                          <div className="flex-1">
+                            <div className="relative flex w-full h-[140px] flex-col">
                             <Image
                               src={item?.pantryItem?.imageUrl || DP}
                               alt="dp"
-                              className="w-full h-auto object-cover rounded-lg"
+                              className="rounded-lg object-cover w-full h-full"
                               width={100}
                               height={100}
                             />
@@ -223,6 +224,7 @@ const DashboardMenu = () => {
                             <button className="absolute bottom-2 right-2 bg-bgColor w-8 h-8 rounded-full flex items-center justify-center">
                               <PlusIcon />
                             </button>
+                            </div>
                           </div>
                           <Typography className="mt-1 font-medium text-sm">
                             {item?.pantryItem?.name || ""}

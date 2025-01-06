@@ -56,8 +56,6 @@ const SettingLayout = () => {
   const tab = atob(searchParams.get("tab") || "");
 
   const handleChange = (event: any, newValue: any) => {
-    console.log(newValue);
-    console.log(event);
     if (newValue === 5) {
       const link = "https://pocketfood.io/#faqs";
       window.open(link, "_blank");
@@ -95,13 +93,27 @@ const SettingLayout = () => {
   }, []);
 
   const filterSettingsFields = (fields: any) => {
-    return fields.filter((field: any) => {
-      if (isAdmin) {
-        return field.value !== "Meal schedule";
-      } else {
-        return field.value !== "Manage subscriptions";
-      }
-    });
+    return fields
+      .filter((field: any) => {
+        if (isAdmin) {
+          return field.value !== "Meal schedule";
+        } else {
+          return field.value !== "Manage subscriptions";
+        }
+      })
+      .map((item: any) => {
+        if (window.innerWidth < 640) {
+          if (item.value === "Manage subscriptions") {
+            return { ...item, value: "Subscription" };
+          } else if (item.value === "Manage delivery") {
+            return { ...item, value: "Delivery" };
+          } else {
+            return item;
+          }
+        } else {
+          return item;
+        }
+      });
   };
   const filteredFields = filterSettingsFields(SETTINGS_FIELDS);
 
