@@ -26,6 +26,7 @@ const SettingsProfile = () => {
     handleImageChange,
     isImageLoading,
     fileInputRef,
+    handleRemoveImage,
   } = useSettingsProfile();
   const { isAdmin, user } = useUser();
 
@@ -97,7 +98,11 @@ const SettingsProfile = () => {
                     style={{ display: "none" }}
                   />
                 </div>
-                <button className="py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid">
+                <button
+                  className="py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid"
+                  type="button"
+                  onClick={handleRemoveImage}
+                >
                   Remove {isAdmin ? "logo" : "picture"}
                 </button>
               </div>

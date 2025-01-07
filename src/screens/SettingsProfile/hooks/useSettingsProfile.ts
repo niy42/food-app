@@ -18,7 +18,7 @@ import { updateUserProfile, uploadPhoto } from "@/service/user.profile.service";
 const useSettingsProfile = () => {
   const { successToast, errorToast } = useToast();
   const [isImageLoading, setIsImageLoading] = useState(false);
-    const fileInputRef = useRef<any | null>(null);
+  const fileInputRef = useRef<any | null>(null);
   const { business, user, setReduxUserBusiness, isAdmin, setReduxUser } =
     useUser();
   const [bizLogo, setBizLogo] = useState(business?.logoUrl);
@@ -34,28 +34,45 @@ const useSettingsProfile = () => {
     reValidateMode: "onChange",
   });
 
-    const handleUploadClick = () => {
-      fileInputRef?.current?.click?.();
-    };
+  const handleUploadClick = () => {
+    fileInputRef?.current?.click?.();
+  };
 
-      const handleImageChange = async (event: any) => {
-        setIsImageLoading(true);
-        try {
-          const formData = new FormData();
-          const file = event.target.files[0];
-          if (file) {
-            formData.append("photo", file);
-            formData.append("target", isAdmin ? "BUSINESS" : "USER");
-            const { data } = await uploadPhoto(formData);
-            setBizLogo(data.imageUrl);
-            setReduxUser({ imageUrl: data.imageUrl });
-          }
-        } catch (error: any) {
-          console.log(error);
-          errorToast(error.message);
-        }
-        setIsImageLoading(false);
-      };
+  const handleImageChange = async (event: any) => {
+    setIsImageLoading(true);
+    try {
+      const formData = new FormData();
+      const file = event.target.files[0];
+      if (file) {
+        formData.append("photo", file);
+        formData.append("target", isAdmin ? "BUSINESS" : "USER");
+        const { data } = await uploadPhoto(formData);
+        setBizLogo(data.imageUrl);
+        setReduxUser({ imageUrl: data.imageUrl });
+      }
+    } catch (error: any) {
+      console.log(error);
+      errorToast(error.message);
+    }
+    setIsImageLoading(false);
+  };
+
+    const handleRemoveImage = async () => {
+    setIsImageLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append("photo", "");
+      formData.append("target", isAdmin ? "BUSINESS" : "USER");
+      const { data } = await uploadPhoto(formData);
+      console.log(data);
+      setBizLogo("");
+      setReduxUser({ imageUrl: "" });
+    } catch (error: any) {
+      console.log(error);
+      errorToast(error.message);
+    }
+    setIsImageLoading(false);
+  };
 
   const { setValue } = formInstance;
 
@@ -150,6 +167,7 @@ const useSettingsProfile = () => {
     handleImageChange,
     isImageLoading,
     fileInputRef,
+    handleRemoveImage,
   };
 };
 

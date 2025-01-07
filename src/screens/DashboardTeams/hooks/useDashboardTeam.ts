@@ -9,6 +9,12 @@ const useDashboardTeam = () => {
   const [teamMembers, setTeamMembers] = useState<any[] | null>(null);
   const [isCreateTeamModalOpen, setIsCreateTeamModalOpen] = useState(false);
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
+    const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
+
+const toggleOpenValue = (num: number) => {
+  setMobileOpenValue(num === mobileOpenValue ? null : num);
+
+}
 
   const handleFetchTeamGroup = async () => {
     try {
@@ -22,7 +28,9 @@ const useDashboardTeam = () => {
               name: `${item.last_name} ${item.first_name}`,
               status: item.isActive ? "Active" : "Inactive",
               orderStatus: item.ordersPausedTill ? "Off" : "On",
-              role: "intern",
+              role: item.role.name,
+              email: item.email,
+              image: item.avatarUrl,
             })),
           }))
         : [];
@@ -77,6 +85,8 @@ const useDashboardTeam = () => {
     openInviteTeamModal,
     closeInviteTeamModal,
     isInviteTeamModalOpen,
+    mobileOpenValue,
+    toggleOpenValue,
   };
 };
 
