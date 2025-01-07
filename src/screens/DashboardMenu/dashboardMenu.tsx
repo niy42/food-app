@@ -205,25 +205,25 @@ const DashboardMenu = () => {
                         >
                           <div className="flex-1">
                             <div className="relative flex w-full h-[140px] flex-col">
-                            <Image
-                              src={item?.pantryItem?.imageUrl || DP}
-                              alt="dp"
-                              className="rounded-lg object-cover w-full h-full"
-                              width={100}
-                              height={100}
-                            />
-                            <span className="absolute top-2 left-2">
-                              <CashViewer
-                                amount={item?.pantryItem?.price || 0}
-                                className="bg-white rounded-full px-2"
-                                valueClassName="font-semibold text-xs"
-                                symbolClassName="font-semibold text-xs"
-                                decimal={0}
+                              <Image
+                                src={item?.pantryItem?.imageUrl || DP}
+                                alt="dp"
+                                className="rounded-lg object-cover w-full h-full"
+                                width={100}
+                                height={100}
                               />
-                            </span>
-                            <button className="absolute bottom-2 right-2 bg-bgColor w-8 h-8 rounded-full flex items-center justify-center">
-                              <PlusIcon />
-                            </button>
+                              <span className="absolute top-2 left-2">
+                                <CashViewer
+                                  amount={item?.pantryItem?.price || 0}
+                                  className="bg-white rounded-full px-2"
+                                  valueClassName="font-semibold text-xs"
+                                  symbolClassName="font-semibold text-xs"
+                                  decimal={0}
+                                />
+                              </span>
+                              <button className="absolute bottom-2 right-2 bg-bgColor w-8 h-8 rounded-full flex items-center justify-center">
+                                <PlusIcon />
+                              </button>
                             </div>
                           </div>
                           <Typography className="mt-1 font-medium text-sm">
@@ -375,12 +375,12 @@ const DashboardMenu = () => {
                         Create my pantry
                       </Typography>
                       <Typography className="sm:hidden text-xs text-textColorGray500">
-                        Select your meals from FlipCoin&apos;s pantry
+                        Select your meals from {business?.name || ""} pantry
                       </Typography>
                     </div>
                   </div>
                   <Typography className="sm:block hidden text-left text-xs text-textColorGray500">
-                    Select your meals from FlipCoin&apos;s pantry
+                    Select your meals from {business?.name || ""} pantry
                   </Typography>
                 </button>
                 <button
@@ -396,13 +396,15 @@ const DashboardMenu = () => {
                         Setup a meal schedule
                       </Typography>
                       <Typography className="sm:hidden text-xs text-textColorGray500">
-                        Create a meal schedule for yourself from FlipCoin&apos;s
+                        Create a meal schedule for yourself from{" "}
+                        {business?.name || ""}
                         pantry
                       </Typography>
                     </div>
                   </div>
                   <Typography className="text-left sm:block hidden text-xs text-textColorGray500">
-                    Create a meal schedule for yourself from FlipCoin&apos;s
+                    Create a meal schedule for yourself from{" "}
+                    {business?.name || ""}
                     pantry
                   </Typography>
                 </button>
@@ -420,21 +422,29 @@ const DashboardMenu = () => {
                   <AddIcon className="text-xs" /> Add to menu
                 </button>
               </div>
-              {/* <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto hide-scrollbar">
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-              </div> */}
-              <div className="flex-1 w-full h-full bg-white flex flex-col items-center justify-center text-center">
-                <EmptyState className="h-[100px] w-[100px]" />
-                <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                  No Pantry yet.
-                </Typography>
-                <Typography className=" text-center text-xs text-textColorGray500">
-                  Go to your business profile to add items to your pantry.
-                </Typography>
-              </div>
+              <>
+                {pantry && !!pantry?.length ? (
+                  <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto hide-scrollbar">
+                    {pantry.map((item: any, index: number) => (
+                      <PFMealDetailsCard
+                        containerClassName="flex-1 h-[300px]"
+                        data={item}
+                        key={index}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex-1 w-full h-full bg-white flex flex-col items-center justify-center text-center">
+                    <EmptyState className="h-[100px] w-[100px]" />
+                    <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                      No Pantry yet.
+                    </Typography>
+                    <Typography className=" text-center text-xs text-textColorGray500">
+                      Go to your business profile to add items to your pantry.
+                    </Typography>
+                  </div>
+                )}
+              </>
             </div>
           </div>
           <PFModal
@@ -456,7 +466,7 @@ const DashboardMenu = () => {
                 <Typography className="w-[90%] text-xs text-textColorGray500">
                   You can&apos;t schedule meals when there is no meal selected
                   in your pantry. Create your pantry from the menu list of
-                  FlipCoin&apos;s pantry.
+                  {business?.name || ""} pantry.
                 </Typography>
               </div>
               <div className="flex flex-row gap-x-3">

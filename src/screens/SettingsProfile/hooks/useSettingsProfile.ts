@@ -19,8 +19,14 @@ const useSettingsProfile = () => {
   const { successToast, errorToast } = useToast();
   const [isImageLoading, setIsImageLoading] = useState(false);
   const fileInputRef = useRef<any | null>(null);
-  const { business, user, setReduxUserBusiness, isAdmin, setReduxUser } =
-    useUser();
+  const {
+    business,
+    user,
+    setReduxUserBusiness,
+    isAdmin,
+    setReduxUser,
+    handleFetchUser,
+  } = useUser();
   const [bizLogo, setBizLogo] = useState(business?.logoUrl);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<CountryProps>({
@@ -43,12 +49,22 @@ const useSettingsProfile = () => {
     try {
       const formData = new FormData();
       const file = event.target.files[0];
+      const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
       if (file) {
+        if (file.size >= MAX_FILE_SIZE) {
+          setIsImageLoading(false);
+          errorToast("File size must be less than 2MB.");
+          return;
+        }
         formData.append("photo", file);
         formData.append("target", isAdmin ? "BUSINESS" : "USER");
         const { data } = await uploadPhoto(formData);
+        if (isAdmin) {
+          setReduxUserBusiness({ logoUrl: data.imageUrl });
+        } else {
+          setReduxUser({ imageUrl: data.imageUrl });
+        }
         setBizLogo(data.imageUrl);
-        setReduxUser({ imageUrl: data.imageUrl });
       }
     } catch (error: any) {
       console.log(error);
@@ -57,16 +73,16 @@ const useSettingsProfile = () => {
     setIsImageLoading(false);
   };
 
-    const handleRemoveImage = async () => {
+  const handleRemoveImage = async () => {
     setIsImageLoading(true);
     try {
       const formData = new FormData();
       formData.append("photo", "");
       formData.append("target", isAdmin ? "BUSINESS" : "USER");
-      const { data } = await uploadPhoto(formData);
-      console.log(data);
+      await uploadPhoto(formData);
       setBizLogo("");
       setReduxUser({ imageUrl: "" });
+      handleFetchUser();
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
@@ -120,6 +136,7 @@ const useSettingsProfile = () => {
       };
       if (isAdmin) {
         const { data } = await updateBusinessProfile(reqData);
+        handleFetchUser();
         await setReduxUserBusiness(data);
       } else {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -138,8 +155,6 @@ const useSettingsProfile = () => {
   };
 
   useEffect(() => {
-    console.log(business);
-    console.log(user);
     setValue("business_name", business?.name || "");
     setValue("address", business?.address || "");
     setValue("first_name", user?.first_name || "");

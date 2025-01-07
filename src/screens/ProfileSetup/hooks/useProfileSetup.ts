@@ -65,9 +65,18 @@ const useProfileSetup = () => {
     try {
       const formData = new FormData();
       const file = event.target.files[0];
+      const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
       if (file) {
+        if (file.size >= MAX_FILE_SIZE) {
+          setIsImageLoading(false);
+          errorToast("File size must be less than 2MB.");
+          return;
+        }
         formData.append("photo", file);
-        formData.append("target", role && role === "employee" ? "USER" : "BUSINESS");
+        formData.append(
+          "target",
+          role && role === "employee" ? "USER" : "BUSINESS"
+        );
         const { data } = await uploadPhoto(formData);
         setBizLogo(data.imageUrl);
         setReduxUser({ imageUrl: data.imageUrl });
@@ -144,7 +153,9 @@ const useProfileSetup = () => {
       await setReduxUserBusiness(data);
       successToast("Profile Setup Successful!");
       const link =
-        role && role === "employee" ? DashboardRoutes.root : AuthRoutes.inviteMembers;
+        role && role === "employee"
+          ? DashboardRoutes.root
+          : AuthRoutes.inviteMembers;
       if (role && role === "employee") {
         setRole("employee");
       }

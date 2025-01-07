@@ -126,7 +126,7 @@ const CreatePantry = () => {
               No Pantry yet.
             </Typography>
             <Typography className=" text-center text-xs text-textColorGray500">
-              No pantry under this category yet.
+              No meals under this category.
             </Typography>
           </div>
         </div>

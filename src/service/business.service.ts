@@ -45,6 +45,10 @@ export interface NewPantryProps {
   pantryItemIds: number[];
 }
 
+export interface DeletePantryProps {
+  pantryItemIds: number[];
+}
+
 export const deliverySettings = (data: DeliverySettingsProps) => {
   return request(url.deliverySettings, data, apiMethod.POST);
 };
@@ -63,4 +67,8 @@ export const getBusinessPantry = () => {
 
 export const notificationSettings = (data: NotificationSettingsProps) => {
   return request(url.notificationSettings, data, apiMethod.POST);
+};
+
+export const deleteBusinessPantry = (data: DeletePantryProps) => {
+  return request(url.pantry, data, apiMethod.DELETE);
 };

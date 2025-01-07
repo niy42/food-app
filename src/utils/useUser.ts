@@ -81,6 +81,7 @@ const useUser = () => {
     isAdmin,
     isEmployee,
     resetUserReduxData,
+    handleFetchUser,
   };
 };
 

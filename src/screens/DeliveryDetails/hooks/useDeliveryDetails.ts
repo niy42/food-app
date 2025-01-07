@@ -57,8 +57,11 @@ export const useDeliveryDetails = () => {
   };
 
   const goToDashboard = async () => {
-    if (days.length < 1) {
-      return infoToast("Select at least one delivery day");
+    if (days.length < 1 || period.length < 1) {
+      return infoToast("Select at least one delivery day or delivery window");
+    }
+    if (address === "") {
+      return infoToast("Enter your address");
     }
     setIsLoading(true);
     try {

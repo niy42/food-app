@@ -9,7 +9,7 @@ import useLoginPage from "./hooks/useLoginPage";
 import { BDTextField } from "@/components/FormFields/BDTextField";
 
 const LoginPage = () => {
-  const { formInstance, onSubmit, isLoading } = useLoginPage();
+  const { formInstance, onSubmit, isLoading, isEmployee } = useLoginPage();
   const { handleSubmit, control } = formInstance;
 
   const textFieldProps: PFTextFieldProps = {
@@ -34,7 +34,7 @@ const LoginPage = () => {
         <BDTextField
           name="email"
           control={control}
-          placeholder="Company email address"
+          placeholder={isEmployee ? "Email address"  : "Company email address"}
           {...textFieldProps}
         />
         <BDTextField

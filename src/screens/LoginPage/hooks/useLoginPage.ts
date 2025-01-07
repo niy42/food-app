@@ -14,11 +14,17 @@ import { setRole, setToken, setUser, setUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useToast } from "@/utils/useToast";
 import useUser from "@/utils/useUser";
+import { useSearchParams } from "next/navigation";
 
 const useLoginPage = () => {
   const { successToast, errorToast } = useToast();
   const { handleNavigation } = usePush();
   const { setReduxUserBusiness, setReduxUser } = useUser();
+    const searchParams = useSearchParams();
+    const role = searchParams.get("role");
+
+    console.log(role);
+    const isEmployee = role === "employee";
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -61,6 +67,7 @@ const useLoginPage = () => {
     handleNavigation,
     onSubmit,
     isLoading,
+    isEmployee,
   };
 };
 

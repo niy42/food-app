@@ -29,8 +29,20 @@ const SettingsProfile = () => {
     handleRemoveImage,
   } = useSettingsProfile();
   const { isAdmin, user } = useUser();
-
   const { handleSubmit, control } = formInstance;
+  let imageDesc;
+
+  if (isAdmin) {
+    if (bizLogo) {
+      imageDesc = "Change logo";
+    } else {
+      imageDesc = "Upload business logo";
+    }
+  } else if (bizLogo) {
+    imageDesc = "Change profile picture";
+  } else {
+    imageDesc = "Upload profile picture";
+  }
 
   return (
     <div className="bg-white h-full w-full rounded-2xl p-4">
@@ -77,7 +89,7 @@ const SettingsProfile = () => {
                 {/* <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
                   Change {isAdmin ? "logo" : "picture"}
                 </button> */}
-                <div className="flex items-center justify-start mt-2">
+                <div className="flex items-center justify-start">
                   <span
                     onClick={() => {
                       if (!isImageLoading) handleUploadClick();
@@ -87,7 +99,7 @@ const SettingsProfile = () => {
                     {isImageLoading ? (
                       <CircularProgress className="text-white" size={24} />
                     ) : (
-                      `Change ${isAdmin ? "logo" : "picture"}`
+                      imageDesc
                     )}
                   </span>
                   <input

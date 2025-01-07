@@ -31,9 +31,13 @@ const SettingPantry = () => {
     isDeleteModalOpen,
     openModal,
     closeModal,
-    pantry
+    pantry,
+    openPantryModal,
+    handleDeletePantry,
+    selectedPantry,
   } = useSettingPantry();
   const { isAdmin, business } = useUser();
+  console.log(pantry);
 
   return (
     <>
@@ -51,11 +55,11 @@ const SettingPantry = () => {
             className="grid px-5 gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:h-[160px] hide-scrollbar"
             style={{
               gridTemplateColumns: isAdmin
-                ? "repeat(auto-fit, minmax(150px, 1fr))"
+                ? "repeat(auto-fit, minmax(120px, 1fr))"
                 : "repeat(auto-fit, minmax(120px, 1fr))",
             }}
           >
-            {isAdmin && !!pantry?.length ? (
+            {pantry && !!pantry?.length ? (
               pantry.map(
                 ({ pantryItem: item }: { pantryItem: any }, index: number) => (
                   <div className="flex flex-col gap-y-2" key={index}>
@@ -69,7 +73,7 @@ const SettingPantry = () => {
                       />
                       <button
                         className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
-                        onClick={openModal}
+                        onClick={() => openPantryModal(item)}
                       >
                         <DeleteIcon className="text-trashRed" />
                       </button>
@@ -157,8 +161,8 @@ const SettingPantry = () => {
                   />
                 ))} */}
               <div className="h-full w-full flex items-center justify-center">
-                <Typography className="text-xs text-textColorGray500 font-medium sm:text-center">
-                  You have no Pantry Meals under this category yet.
+                <Typography className="text-xs text-textColorGray500 font-medium text-center">
+                  No meals under this category
                 </Typography>
               </div>
             </div>
@@ -179,7 +183,7 @@ const SettingPantry = () => {
               <Typography className="text-xs text-textColorGray500">
                 Are you sure you want to remove{" "}
                 <span className="font-medium">
-                  Party Jollof rice with Chicken
+                  {selectedPantry?.name || ""}
                 </span>{" "}
                 from the pantry?
               </Typography>
@@ -189,7 +193,7 @@ const SettingPantry = () => {
           <div className="flex flex-row gap-x-2">
             <button
               className="flex-1 border border-solid border-otpBorder rounded-full font-semibold text-xs py-[5px] px-3"
-              onClick={closeModal}
+              onClick={handleDeletePantry}
             >
               Yes, remove
             </button>

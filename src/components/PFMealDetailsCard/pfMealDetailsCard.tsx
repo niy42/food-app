@@ -55,7 +55,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             />
           </Box>
           <Box className=" absolute bottom-3 w-full">
-            <Box className="flex flex-row justify-between gap-x-3 items-center">
+            <Box className="flex flex-row justify-between gap-x-3 items-center pr-3">
               <Box className="flex flex-col gap-y-[5px]">
                 <Typography className="font-semibold text-xs">
                   {meal?.name}
