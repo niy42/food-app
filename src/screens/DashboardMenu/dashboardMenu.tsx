@@ -404,8 +404,7 @@ const DashboardMenu = () => {
                   </div>
                   <Typography className="text-left sm:block hidden text-xs text-textColorGray500">
                     Create a meal schedule for yourself from{" "}
-                    {business?.name || ""}
-                    pantry
+                    {business?.name || ""} pantry
                   </Typography>
                 </button>
               </div>
@@ -424,7 +423,7 @@ const DashboardMenu = () => {
               </div>
               <>
                 {pantry && !!pantry?.length ? (
-                  <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto hide-scrollbar">
+                  <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-310px)] sm:h-[calc(100vh-430px)] overflow-y-auto hide-scrollbar">
                     {pantry.map((item: any, index: number) => (
                       <PFMealDetailsCard
                         containerClassName="flex-1 h-[300px]"
