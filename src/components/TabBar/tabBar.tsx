@@ -7,7 +7,6 @@ import Tab from "@mui/material/Tab";
 import Box from "@mui/material/Box";
 
 import { styled } from "@mui/material/styles";
-import useUser from "@/utils/useUser";
 
 export interface TabValueProps {
   name: string;
@@ -34,11 +33,6 @@ export const TabBar: React.FC<TabBarProps> = ({
   value,
   handleChange,
 }) => {
-  const { isAdmin } = useUser();
-  const newTabOptions = isAdmin
-    ? tabOptions
-    : tabOptions.filter((item) => item.name !== "team");
-
   const StyledTabs = styled((props: any) => (
     <Tabs
       {...props}
@@ -93,7 +87,7 @@ export const TabBar: React.FC<TabBarProps> = ({
           aria-label="basic tabs example"
           className="flex flex-row gap-x-3 rounded-full h-11 !min-h-11 py-[6px]"
         >
-          {newTabOptions.map((item: TabValueProps, index) => (
+          {tabOptions.map((item: TabValueProps, index) => (
             <StyledTab
               key={item.name}
               icon={item.icon}

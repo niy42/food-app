@@ -26,8 +26,7 @@ export interface NewUserProps {
 }
 
 const useUser = () => {
-  const { user: userData } = useSelector((state: StateProps) => state);
-  const { user, business } = userData;
+  const { user, business } = useSelector((state: StateProps) => state.user);
   const reduxDispatch = useDispatch();
 
   const setReduxUser = (newUserData: NewUserProps) => {

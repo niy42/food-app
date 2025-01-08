@@ -174,11 +174,7 @@ function GroupRow({
             onClick={onToggle}
             className="text-textColor"
           >
-            {isOpen ? (
-              <KeyboardArrowUpIcon />
-            ) : (
-              <KeyboardArrowDownIcon />
-            )}
+            {isOpen ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
           </IconButton>
         </TableCell>
         <TableCell sx={{ borderBottom: "0px" }} />
@@ -356,10 +352,12 @@ export default function PFCustomTable({
 
   const [groups, setGroups] = useState<any>(null);
 
-  const [openGroupIndex, setOpenGroupIndex] = useState<number | null>(0); 
-const handleGroupToggle = (groupIndex: number) => {
-  setOpenGroupIndex((prevIndex) => (prevIndex === groupIndex ? null : groupIndex));
-};
+  const [openGroupIndex, setOpenGroupIndex] = useState<number | null>(0);
+  const handleGroupToggle = (groupIndex: number) => {
+    setOpenGroupIndex((prevIndex) =>
+      prevIndex === groupIndex ? null : groupIndex
+    );
+  };
 
   const [groupCheckboxState, setGroupCheckboxState] = useState<{
     [groupIndex: number]: {
@@ -412,25 +410,18 @@ const handleGroupToggle = (groupIndex: number) => {
     setGroups(
       groups.map((item: any, index: number) => ({
         ...item,
-        isChecked: item.members
+        isChecked: item && !!item?.members?.length ? item.members
           .map((itemVal: any, itemIndex: number) => ({
             ...itemVal,
             isChecked: itemIndex === memberIndex ? checked : itemVal.isChecked,
           }))
-          .every((item: any) => item.isChecked),
+          .every((item: any) => item.isChecked) : false,
         members: item.members.map((itemVal: any, itemIndex: number) => ({
           ...itemVal,
           isChecked: itemIndex === memberIndex ? checked : itemVal.isChecked,
         })),
       }))
     );
-    // const updatedState = { ...groupCheckboxState };
-    // updatedState[groupIndex].memberChecked[memberIndex] = checked;
-    // const allMembersChecked = Object.values(
-    //   updatedState[groupIndex].memberChecked
-    // ).every((value) => value);
-    // updatedState[groupIndex].groupChecked = allMembersChecked;
-    // setGroupCheckboxState(updatedState);
   };
 
   useEffect(() => {
