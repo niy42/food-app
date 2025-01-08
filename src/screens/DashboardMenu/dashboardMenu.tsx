@@ -25,8 +25,11 @@ import Image from "next/image";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import LogoutIcon from "@/assets/svg/log-out.svg";
 import EmptyOrdersState from "@/assets/svg/empty-orders-state.svg";
+import PFLogo from "@/assets/svg/pf-logo.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
+import BizLogo from "@/assets/svg/companyLogo.svg";
+import { PFDropdown } from "@/components/PFDropdown";
 
 const DashboardMenu = () => {
   const {
@@ -42,6 +45,49 @@ const DashboardMenu = () => {
     logoutUser,
   } = useDashboardMenu();
 
+  const USERS_LOGOUT_OPTIONS = [
+    {
+      name: "business",
+      value: "business",
+      component: (
+        <Typography className="flex flex-row items-center gap-x-1 text-xs">
+          {business?.logoUrl ? (
+            <Image
+              src={business?.logoUrl || ""}
+              className="h-5 w-5 rounded-full"
+              height={20}
+              width={20}
+              alt="business-logo"
+            />
+          ) : (
+            <BizLogo className="h-5 w-5" />
+          )}
+
+          {business?.name}
+        </Typography>
+      ),
+    },
+    {
+      name: "logout",
+      value: "logout",
+      component: (
+        <Typography
+          className="flex flex-row items-center gap-x-1 text-xs"
+          onClick={() => logoutUser("employee")}
+        >
+          <LogoutIcon className="h-5 w-5" />
+          Logout
+        </Typography>
+      ),
+    },
+  ];
+
+  const onSelect = (value: any) => {
+    if (value === "logout") {
+      logoutUser();
+    }
+  };
+
   return (
     <div className="flex flex-row sm:flex-col gap-x-6 h-full">
       {isAdmin ? (
@@ -50,33 +96,24 @@ const DashboardMenu = () => {
           <div className="hidden sm:block">
             <div className="flex flex-col gap-y-5">
               <div className="flex flex-row items-center justify-between">
-                <div className="flex flex-row gap-x-2 items-center">
-                  <Image
-                    src={Pantry}
-                    alt="pantry-img"
-                    className="w-11 h-11 object-cover rounded-full"
-                    width={100}
-                  />
-                  <div className="flex flex-col">
-                    <Typography className="text-lg !font-cormorant font-bold">
-                      {capitalizeFirstLetter(business?.name || "") || ""}
-                      {/* {business?.name || ""} */}
-                    </Typography>
-                    <Typography className="text-textColorGray500text-xs">
-                      Manage team meals
-                    </Typography>
-                  </div>
-                </div>
+                <PFLogo className="h-11 w-[30vw]" />
                 <div className="flex flex-row gap-x-2">
                   <Settings
                     className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
                     onClick={navigateToPantrySettings}
                   />
-                  <button
-                    className="w-11 h-11 text-sm rounded-full border border-white border-solid flex items-center justify-center"
-                    onClick={logoutUser}
-                  >
-                    <LogoutIcon className="w-4 h-4" />
+                  <button onClick={() => logoutUser()}>
+                    {business?.logoUrl ? (
+                      <Image
+                        src={business?.logoUrl || ""}
+                        className="h-10 w-10 rounded-full"
+                        height={44}
+                        width={44}
+                        alt="business-logo"
+                      />
+                    ) : (
+                      <BizLogo className="h-10 w-10" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -315,30 +352,30 @@ const DashboardMenu = () => {
             <div className="hidden sm:block">
               <div className="flex flex-col gap-y-5">
                 <div className="flex flex-row items-center justify-between">
-                  <div className="flex flex-row gap-x-2 items-center">
-                    <Image
-                      src={Pantry}
-                      alt="pantry-img"
-                      className="w-11 h-11 object-cover rounded-full"
-                      width={100}
-                    />
-                    <div className="flex flex-col">
-                      <Typography className="text-lg !font-cormorant font-bold">
-                        {capitalizeFirstLetter(business?.name || "") || ""}
-                      </Typography>
-                    </div>
-                  </div>
+                  <PFLogo className="h-11 w-[30vw]" />
                   <div className="flex flex-row gap-x-2">
                     <Settings
                       className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
                       onClick={navigateToPantrySettings}
                     />
-                    <button
-                      className="w-11 h-11 text-sm rounded-full border border-white border-solid flex items-center justify-center"
-                      onClick={logoutUser}
-                    >
-                      <LogoutIcon className="w-4 h-4" />
-                    </button>
+                    <PFDropdown
+                      triggerComponent={
+                        business?.logoUrl ? (
+                          <Image
+                            src={business?.logoUrl || ""}
+                            className="h-10 w-10 rounded-full"
+                            height={44}
+                            width={44}
+                            alt="business-logo"
+                          />
+                        ) : (
+                          <BizLogo className="h-10 w-10" />
+                        )
+                      }
+                      options={USERS_LOGOUT_OPTIONS}
+                      itemClassName="!p-1 !py-2"
+                      onSelect={onSelect}
+                    />
                   </div>
                 </div>
                 <div className="flex flex-row gap-x-3 items-center">

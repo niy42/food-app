@@ -56,11 +56,15 @@ const useDashboardMenu = () => {
     }
   };
 
-  const logoutUser = async () => {
-    await removeUserSession();
-    await resetUserReduxData();
-    handleNavigation(AuthRoutes.login);
-  };
+    const logoutUser = async (data?: string) => {
+      await removeUserSession();
+      await resetUserReduxData();
+      let link: string = AuthRoutes.login;
+      if (data) {
+        link = appendQueryParams(AuthRoutes.login, { role: 'employee' });
+      }
+      handleNavigation(link);
+    };
 
   useEffect(() => {
     if (isAdmin && !teamMembers?.length) {
