@@ -65,6 +65,12 @@ const ManageDelivery = () => {
   };
 
   const handleUpdateDelivery = async () => {
+    if (state === "" || country === "") {
+      return errorToast("Select a state or country");
+    }
+    if (address === "") {
+      return errorToast("Enter your address");
+    }
     setIsLoading(true);
     try {
       const reqData = {
@@ -188,8 +194,7 @@ const ManageDelivery = () => {
           key={i}
           isForm
           textFieldProps={{
-            value:
-              i === 0 ? state : country || selectedValue[i],
+            value: i === 0 ? state : country || selectedValue[i],
             inputClasses: "text-base text-textColor",
           }}
           maxHeight={330}
