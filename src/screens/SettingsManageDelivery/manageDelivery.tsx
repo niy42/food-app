@@ -116,7 +116,12 @@ const ManageDelivery = () => {
       i === 0
         ? (options = [
             ...states
-              .filter((item) => item.name === "Lagos" || item.name === "Abuja")
+              .filter(
+                (item) =>
+                  item.name === "Lagos" ||
+                  item.name === "Abuja" ||
+                  item.name === "Ibadan"
+              )
               .map((arrayValue, index) => ({
                 value: index,
                 name: arrayValue.name,
@@ -184,7 +189,7 @@ const ManageDelivery = () => {
           isForm
           textFieldProps={{
             value:
-              i === 0 ? business?.state : business?.country || selectedValue[i],
+              i === 0 ? state : country || selectedValue[i],
             inputClasses: "text-base text-textColor",
           }}
           maxHeight={330}
@@ -194,8 +199,8 @@ const ManageDelivery = () => {
           dialogBodyClassName={`${styles.noScrollBar}`}
           hasSearch
           options={options}
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
           onSelect={(value: any, option: any) => handleSelect(i, option)}
+          value={i === 0 ? state : country}
         />
       );
     }
