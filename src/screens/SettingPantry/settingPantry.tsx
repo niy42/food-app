@@ -18,6 +18,7 @@ import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
 import useUser from "@/utils/useUser";
 import EmptyState from "@/assets/svg/myPantry-empty.svg";
+import OrdersEmptyState from "@/assets/svg/orders-empty.svg";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 
 const SettingPantry = () => {
@@ -37,7 +38,6 @@ const SettingPantry = () => {
     selectedPantry,
   } = useSettingPantry();
   const { isAdmin, business } = useUser();
-  console.log(pantry);
 
   return (
     <>
@@ -160,7 +160,8 @@ const SettingPantry = () => {
                     centerClassName="flex-1"
                   />
                 ))} */}
-              <div className="h-full w-full flex items-center justify-center">
+              <div className="h-full w-full flex flex-col gap-y-3 items-center justify-center">
+                <OrdersEmptyState className="w-[100px] h-[100px]" />
                 <Typography className="text-xs text-textColorGray500 font-medium text-center">
                   No meals under this category
                 </Typography>

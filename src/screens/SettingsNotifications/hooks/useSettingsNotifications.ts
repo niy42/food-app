@@ -4,12 +4,14 @@ import { NOTIFICATION_TIMING } from "../settings.notification.constant";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { notificationSettings } from "@/service/business.service";
 import useUser from "@/utils/useUser";
+import { useToast } from "@/utils/useToast";
 
 const useSettingsNotifications = () => {
   const { setReduxUserBusiness, business } = useUser();
   const [selectedPlan, setSelectedPlan] = useState(NOTIFICATION_TIMING[0]);
   const [pushValue, setPushValue] = useState(false);
   const [emailValue, setEmailValue] = useState(false);
+  const { errorToast, successToast } = useToast();
 
   const alignDialog: {
     vertical?: "top" | "bottom" | "center" | "screen";
@@ -48,8 +50,10 @@ const useSettingsNotifications = () => {
       };
       const { data } = await notificationSettings(reqData);
       setReduxUserBusiness(data);
-    } catch (error) {
+      successToast("Notification settings updated!");
+    } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
   };
 

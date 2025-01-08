@@ -14,6 +14,7 @@ import CountryFlag from "react-country-flag";
 import useUser from "@/utils/useUser";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
 import { deliverySettings } from "@/service/business.service";
+import { useToast } from "@/utils/useToast";
 
 const ManageDelivery = () => {
   const { isAdmin, business, setReduxUserBusiness } = useUser();
@@ -24,6 +25,8 @@ const ManageDelivery = () => {
   const [address, setAddress] = useState(business?.address || "");
   const [state, setState] = useState("");
   const [country, setCountry] = useState("");
+
+  const { errorToast, successToast } = useToast();
 
   const [daysOfTheWeek, setDaysOfTheWeek] = useState(
     DAYS_OF_WEEK.map((item) => ({
@@ -77,9 +80,10 @@ const ManageDelivery = () => {
       };
       const { data } = await deliverySettings(reqData);
       setReduxUserBusiness(data);
-      console.log(data);
+      successToast("Delivery details changed successfully!");
     } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
     setIsLoading(false);
   };
@@ -196,7 +200,11 @@ const ManageDelivery = () => {
       );
     }
 
-    return <div className="flex flex-row gap-x-3 sm:flex-col sm:gap-y-3">{dropdowns}</div>;
+    return (
+      <div className="flex flex-row gap-x-3 sm:flex-col sm:gap-y-3">
+        {dropdowns}
+      </div>
+    );
   };
 
   return (

@@ -8,7 +8,6 @@ import { PFDropdown } from "@/components/PFDropdown";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 
-
 const MealSchedule = () => {
   const daysValue = [
     "Monday",
@@ -51,7 +50,7 @@ const MealSchedule = () => {
         <PFButton>Save</PFButton>
       </div>
       <div className="flex flex-row flex-wrap gap-3 sm:h-[calc(100vh-262px)] sm:overflow-y-auto sm:hide-scrollbar">
-        {/* {Array(6)
+        {Array(6)
           .fill(null)
           .map((_, index) => (
             <div
@@ -81,15 +80,15 @@ const MealSchedule = () => {
                 />
               </div>
             </div>
-          ))} */}
-        <div className="bg-white w-full h-[calc(100vh-200px)] rounded-lg flex items-center justify-center">
+          ))}
+        {/* <div className="bg-white w-full h-[calc(100vh-200px)] rounded-lg flex items-center justify-center">
           <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
             <EmptyState className="h-[100px] w-[100px]" />
             <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
               No Meal schedule yet.
             </Typography>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

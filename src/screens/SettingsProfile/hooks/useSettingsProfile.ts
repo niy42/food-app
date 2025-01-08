@@ -65,6 +65,7 @@ const useSettingsProfile = () => {
           setReduxUser({ imageUrl: data.imageUrl });
         }
         setBizLogo(data.imageUrl);
+        successToast(`${isAdmin ? 'Business logo' : 'Profile picture'} uploaded successfully!`);
       }
     } catch (error: any) {
       console.log(error);
@@ -82,7 +83,11 @@ const useSettingsProfile = () => {
       await uploadPhoto(formData);
       setBizLogo("");
       setReduxUser({ imageUrl: "" });
-      handleFetchUser();
+      successToast(
+        `${
+          isAdmin ? "Business logo" : "Profile picture"
+        } removed successfully!`
+      );
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
