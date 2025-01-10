@@ -121,7 +121,7 @@ const PaymentCard: FC<PaymentCardProps> = ({ handlePay }) => {
       <div className="bg-white rounded-lg shadow-md p-4">
         <button
           className="bg-orange text-center w-full py-2 rounded-full text-white"
-          onClick={handlePay}
+          onClick={() => handlePay()}
         >
           Pay now
         </button>

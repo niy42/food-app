@@ -11,7 +11,7 @@ import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { EMPLOYEE_CHECKOUT_FIELDS } from "./checkout.constant";
 import { getBusinessOrders } from "@/service/order.service";
-import PaystackPop from "@paystack/inline-js";
+// import PaystackPop from "@paystack/inline-js";
 
 const useCheckOutPageUtils = () => {
   const [anchorPosition, setAnchorPosition] = useState<{
@@ -245,8 +245,8 @@ const useCheckOutPageUtils = () => {
   const initializeTransaction = async () => {
     try {
       console.log("Hiiiii");
-      const popup = new PaystackPop();
-      popup.resumeTransaction({ accessCode: "" });
+      // const popup = new PaystackPop();
+      // popup.resumeTransaction({ accessCode: "" });
     } catch (error) {
       console.log(error);
     }
