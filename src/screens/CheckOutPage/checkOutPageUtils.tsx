@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Typography } from "@mui/material";
 import { MEMBERS_CHECKOUT_TABLE_FIELDS } from "@/constants";
@@ -10,6 +10,9 @@ import { DropdownOptionProps } from "@/utils/interfaces";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { EMPLOYEE_CHECKOUT_FIELDS } from "./checkout.constant";
+import { getBusinessOrders } from "@/service/order.service";
+import PaystackPop from "@paystack/inline-js";
+
 const useCheckOutPageUtils = () => {
   const [anchorPosition, setAnchorPosition] = useState<{
     top?: number;
@@ -17,6 +20,7 @@ const useCheckOutPageUtils = () => {
     right?: number;
     bottom?: number;
   }>({});
+
   const triggerComponent = (
     <button className="h-5 w-5 flex items-center justify-center">...</button>
   );
@@ -225,11 +229,35 @@ const useCheckOutPageUtils = () => {
     };
   });
 
+  const fetchOrders = async () => {
+    try {
+      const { data } = await getBusinessOrders();
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchOrders();
+  }, []);
+
+  const initializeTransaction = async () => {
+    try {
+      console.log("Hiiiii");
+      const popup = new PaystackPop();
+      popup.resumeTransaction({ accessCode: "" });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return {
     headers,
     formatTableData,
     employeeFormatData,
     employeeHeaders,
+    initializeTransaction,
   };
 };
 

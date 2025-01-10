@@ -319,8 +319,8 @@ const DashboardMenu = () => {
                     centerItem={
                       <div className="flex flex-col gap-y-1">
                         <Typography className="font-medium">
-                          {member?.invitee.first_name}{" "}
-                          {member?.invitee.last_name}
+                          {member?.invitee?.first_name || ""}{" "}
+                          {member?.invitee.last_name || ""}
                         </Typography>
                         <Typography className="text-textColorGray500 text-xs">
                           0 dishes

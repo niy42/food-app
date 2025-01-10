@@ -22,7 +22,7 @@ const useDashboardMenu = () => {
     try {
       const { data } = await FetchTeamMembers();
       const { teamMembers } = data;
-      setTeamMembers(teamMembers);
+      setTeamMembers(teamMembers.filter((item: any) => !!item?.invitee));
       console.log(data);
     } catch (error) {
       console.log(error);

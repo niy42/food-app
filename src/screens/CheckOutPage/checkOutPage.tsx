@@ -12,7 +12,8 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 
 const CheckOutPage = () => {
   const { isAdmin } = useUser();
-  const { headers, formatTableData, employeeHeaders } = useCheckOutPageUtils();
+  const { headers, formatTableData, employeeHeaders, initializeTransaction } =
+    useCheckOutPageUtils();
   const responseData = formatTableData();
   const [stateTableData, setStateTableData] = useState(
     responseData.slice(0, ITEMS_PER_PAGE)
@@ -41,6 +42,8 @@ const CheckOutPage = () => {
   // useEffect(() => {
   //   setStateTableData(stateTableData.slice(0, ITEMS_PER_PAGE));
   // }, [responseData]);
+
+  console.log(stateTableData);
 
   return (
     <>
@@ -73,7 +76,7 @@ const CheckOutPage = () => {
             </Box>
             <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
               <div className=" h-[70vh] sm:h-full">
-                <PaymentCard />
+                <PaymentCard handlePay={initializeTransaction} />
               </div>
             </Box>
           </div>
@@ -161,7 +164,9 @@ const CheckOutPage = () => {
                 </div>
               </div>
               <div className="rounded-lg bg-white p-3">
-                <PFButton className="w-full">Pay now</PFButton>
+                <PFButton className="w-full" onClick={initializeTransaction}>
+                  Pay now
+                </PFButton>
               </div>
             </Box>
           </div>

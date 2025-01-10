@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { FC } from "react";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { Box, Typography } from "@mui/material";
 import { CashViewer } from "@/components/CashViewer";
@@ -8,7 +8,11 @@ import useUser from "@/utils/useUser";
 import { TIME_PERIODS } from "@/constants";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 
-const PaymentCard = () => {
+export interface PaymentCardProps {
+  handlePay: () => void;
+}
+
+const PaymentCard: FC<PaymentCardProps> = ({ handlePay }) => {
   const { business } = useUser();
   const periodData = TIME_PERIODS.filter((item) =>
     business?.delivery_window?.includes(item.value)
@@ -115,7 +119,10 @@ const PaymentCard = () => {
         </div>
       </Box>
       <div className="bg-white rounded-lg shadow-md p-4">
-        <button className="bg-orange text-center w-full py-2 rounded-full text-white">
+        <button
+          className="bg-orange text-center w-full py-2 rounded-full text-white"
+          onClick={handlePay}
+        >
           Pay now
         </button>
       </div>

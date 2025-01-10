@@ -20,6 +20,7 @@ const useSettingPantry = () => {
   const [businessPantry, setBusinessPantry] = useState<any | null>(null);
   const [selectedPantry, setSelectedPantry] = useState<any | null>(null);
 
+
   const openModal = () => {
     setIsDeleteModalOpen(true);
   };

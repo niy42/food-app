@@ -52,13 +52,7 @@ const SettingPantry = () => {
             </PFButton>
           </div>
           <div
-            className="grid px-5 gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar"
-            style={{
-              gridTemplateColumns:
-                window.innerWidth <= 640
-                  ? "repeat(auto-fit, minmax(80px, 1fr))"
-                  : "repeat(auto-fit, minmax(120px, 1fr))",
-            }}
+            className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(80px,1fr))] px-5 gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar"
           >
             {pantry && !!pantry?.length ? (
               pantry.map(

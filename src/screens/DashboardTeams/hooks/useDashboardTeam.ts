@@ -9,12 +9,11 @@ const useDashboardTeam = () => {
   const [teamMembers, setTeamMembers] = useState<any[] | null>(null);
   const [isCreateTeamModalOpen, setIsCreateTeamModalOpen] = useState(false);
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
-    const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
+  const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
 
-const toggleOpenValue = (num: number) => {
-  setMobileOpenValue(num === mobileOpenValue ? null : num);
-
-}
+  const toggleOpenValue = (num: number) => {
+    setMobileOpenValue(num === mobileOpenValue ? null : num);
+  };
 
   const handleFetchTeamGroup = async () => {
     try {
@@ -43,8 +42,10 @@ const toggleOpenValue = (num: number) => {
   const getTeamMembers = async () => {
     try {
       const { data } = await FetchTeamMembers();
-      const {teamMembers: returnedTeamMembers} = data
-      setTeamMembers(returnedTeamMembers);
+      const { teamMembers: returnedTeamMembers } = data;
+      setTeamMembers(
+        returnedTeamMembers.filter((item: any) => !!item?.invitee)
+      );
     } catch (error) {
       console.log(error);
     }
@@ -91,4 +92,3 @@ const toggleOpenValue = (num: number) => {
 };
 
 export default useDashboardTeam;
-  
