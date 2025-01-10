@@ -463,7 +463,7 @@ const DashboardMenu = () => {
                   <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-310px)] sm:h-[calc(100vh-430px)] overflow-y-auto hide-scrollbar">
                     {pantry.map((item: any, index: number) => (
                       <PFMealDetailsCard
-                        containerClassName="flex-1 h-[300px]"
+                        containerClassName="flex-1 h-[200px]"
                         data={item}
                         key={index}
                       />

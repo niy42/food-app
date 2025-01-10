@@ -42,7 +42,7 @@ const SettingPantry = () => {
   return (
     <>
       <div className="w-full h-full flex flex-row sm:flex-col gap-x-6 sm:gap-y-3">
-        <div className="flex flex-col gap-y-[18px] basis-[65%] sm:basis-[40%] bg-white rounded-2xl">
+        <div className="flex flex-col gap-y-[18px] basis-[65%] sm:basis-[50%] bg-white rounded-2xl">
           <div className="p-4 sm:p-2 flex flex-row items-center justify-between sm:items-start sm:gap-y-2">
             <Typography className="font-bold !font-cormorant">
               {isAdmin ? "Pocketfood" : "My"} pantry
@@ -52,11 +52,12 @@ const SettingPantry = () => {
             </PFButton>
           </div>
           <div
-            className="grid px-5 gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:h-[160px] hide-scrollbar"
+            className="grid px-5 gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar"
             style={{
-              gridTemplateColumns: isAdmin
-                ? "repeat(auto-fit, minmax(120px, 1fr))"
-                : "repeat(auto-fit, minmax(120px, 1fr))",
+              gridTemplateColumns:
+                window.innerWidth <= 640
+                  ? "repeat(auto-fit, minmax(80px, 1fr))"
+                  : "repeat(auto-fit, minmax(120px, 1fr))",
             }}
           >
             {pantry && !!pantry?.length ? (
@@ -101,7 +102,7 @@ const SettingPantry = () => {
             )}
           </div>
         </div>
-        <div className="flex flex-col gap-y-2 basis-[35%] bg-white rounded-2xl py-4 px-3 sm:h-[200px]">
+        <div className="flex flex-col gap-y-2 basis-[35%] sm:basis-[50%] bg-white rounded-2xl py-4 px-3">
           <Typography className="font-bold !font-cormorant">
             {`${capitalizeFirstLetter(business?.name || "")}'s`} menu
           </Typography>
