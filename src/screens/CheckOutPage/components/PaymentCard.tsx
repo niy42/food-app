@@ -7,6 +7,9 @@ import { CashViewer } from "@/components/CashViewer";
 import useUser from "@/utils/useUser";
 import { TIME_PERIODS } from "@/constants";
 import { capitalizeFirstLetter } from "@/utils/helpers";
+import { useRouter } from "next/navigation";
+import { appendQueryParams } from "@/utils/utils";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 export interface PaymentCardProps {
   handlePay: () => void;
@@ -14,9 +17,14 @@ export interface PaymentCardProps {
 
 const PaymentCard: FC<PaymentCardProps> = ({ handlePay }) => {
   const { business } = useUser();
+  const { push } = useRouter();
   const periodData = TIME_PERIODS.filter((item) =>
     business?.delivery_window?.includes(item.value)
   ).map((item) => item.name);
+
+  const handleGoToDeliverSettings = () => {
+    push(appendQueryParams(DashboardRoutes.settings, { tab: btoa("delivery") }));
+  };
 
   return (
     <div className="container mx-auto flex flex-col gap-3 max-h-[70vh] overflow-y-auto hide-scrollbar">
@@ -25,7 +33,10 @@ const PaymentCard: FC<PaymentCardProps> = ({ handlePay }) => {
           <h2 className="text-xs text-textColorGray500 font-normal">
             Delivery address
           </h2>
-          <EditOutlinedIcon className="text-lg" />
+          <EditOutlinedIcon
+            className="text-lg cursor-pointer"
+            onClick={handleGoToDeliverSettings}
+          />
         </div>
         <div className="text-sm text-textColor font-normal">
           <p>{business?.address}</p>

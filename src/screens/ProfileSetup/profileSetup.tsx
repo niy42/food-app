@@ -84,7 +84,7 @@ export const ProfileSetup = () => {
                 onClick={handleUploadClick}
                 className="px-[10px] py-1 border border-gray-300 rounded-full text-gray-700 text-xs font-semibold shadow-sm bg-white hover:bg-gray-100 focus:outline-none"
               >
-                Upload logo
+                Upload profile picture
               </button>
               <input
                 type="file"

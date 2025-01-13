@@ -110,7 +110,9 @@ const useCreatePantry = () => {
 
   const handleGoToReviewPantry = () => {
     if (selectedPastries.length <= 1) {
-      return infoToast("Select at least one item in your pantry");
+      return infoToast(
+        "Select two or more items to be added to your pantry to continue"
+      );
     }
     setTempPantry(selectedPastries);
     handleNavigation(AuthRoutes.reviewPantry);

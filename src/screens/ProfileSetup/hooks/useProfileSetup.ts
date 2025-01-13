@@ -65,11 +65,11 @@ const useProfileSetup = () => {
     try {
       const formData = new FormData();
       const file = event.target.files[0];
-      const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
+      const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB in bytes
       if (file) {
         if (file.size >= MAX_FILE_SIZE) {
           setIsImageLoading(false);
-          errorToast("File size must be less than 2MB.");
+          errorToast("File size must be less than 5MB.");
           return;
         }
         formData.append("photo", file);
