@@ -12,8 +12,13 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 
 const CheckOutPage = () => {
   const { isAdmin } = useUser();
-  const { headers, formatTableData, employeeHeaders, initializeTransaction } =
-    useCheckOutPageUtils();
+  const {
+    headers,
+    formatTableData,
+    employeeHeaders,
+    initializeTransaction,
+    setIsWindowReady,
+  } = useCheckOutPageUtils();
   const responseData = formatTableData();
   const [stateTableData, setStateTableData] = useState(
     responseData.slice(0, ITEMS_PER_PAGE)
@@ -76,7 +81,7 @@ const CheckOutPage = () => {
             </Box>
             <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
               <div className=" h-[70vh] sm:h-full">
-                <PaymentCard handlePay={() => initializeTransaction()} />
+                <PaymentCard handlePay={() => setIsWindowReady(true)} />
               </div>
             </Box>
           </div>

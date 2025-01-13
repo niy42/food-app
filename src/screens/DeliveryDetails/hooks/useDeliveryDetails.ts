@@ -83,12 +83,10 @@ export const useDeliveryDetails = () => {
   };
 
   const onSelectState = (value: string, option: any) => {
-    console.log(value, option);
     setState(option.value);
   };
 
   const onSelectCountry = (value: string, option: any) => {
-    console.log(value, option);
     setCountry(option.value);
   };
 

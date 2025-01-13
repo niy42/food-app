@@ -29,6 +29,7 @@ import { CreateTeamModal } from "@/screens/DashboardTeams/TeamModals/createTeamM
 import InviteIcon from "@/assets/svg/user-plus.svg";
 import AddIcon from "@/assets/svg/plus.svg";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
+import { Box, Skeleton } from "@mui/material";
 
 interface TeamMember {
   name: string;
@@ -58,6 +59,7 @@ function GroupRow({
   isInviteTeamModalOpen,
   isOpen,
   onToggle,
+  handleFetchTeamGroup,
 }: {
   group: Group;
   groupIndex: number;
@@ -79,6 +81,7 @@ function GroupRow({
   isInviteTeamModalOpen: boolean;
   isOpen: boolean;
   onToggle: () => void;
+  handleFetchTeamGroup: () => void;
 }) {
   const [isEditTeamModal, setIsEditTeamModal] = useState(false);
   const [options, setOptions] = useState<DropdownOptionProps>();
@@ -314,6 +317,7 @@ function GroupRow({
           headerText="Edit group"
           buttonActionText="Save changes"
           handleClose={() => setIsEditTeamModal(false)}
+          handleFetchTeamGroup={handleFetchTeamGroup}
         />
       </PFModal>
     </Fragment>
@@ -328,6 +332,8 @@ export default function PFCustomTable({
   closeInviteTeamModal,
   isCreateTeamModalOpen,
   isInviteTeamModalOpen,
+  isGroupLoading,
+  handleFetchTeamGroup,
 }: {
   teamGroup?: any;
   openTeamModal: () => void;
@@ -336,6 +342,8 @@ export default function PFCustomTable({
   closeInviteTeamModal: () => void;
   isCreateTeamModalOpen: boolean;
   isInviteTeamModalOpen: boolean;
+  isGroupLoading: boolean;
+  handleFetchTeamGroup: () => void;
 }) {
   // const groups: Group[] =
   //   teamGroup && !!teamGroup?.length
@@ -410,12 +418,16 @@ export default function PFCustomTable({
     setGroups(
       groups.map((item: any, index: number) => ({
         ...item,
-        isChecked: item && !!item?.members?.length ? item.members
-          .map((itemVal: any, itemIndex: number) => ({
-            ...itemVal,
-            isChecked: itemIndex === memberIndex ? checked : itemVal.isChecked,
-          }))
-          .every((item: any) => item.isChecked) : false,
+        isChecked:
+          item && !!item?.members?.length
+            ? item.members
+                .map((itemVal: any, itemIndex: number) => ({
+                  ...itemVal,
+                  isChecked:
+                    itemIndex === memberIndex ? checked : itemVal.isChecked,
+                }))
+                .every((item: any) => item.isChecked)
+            : false,
         members: item.members.map((itemVal: any, itemIndex: number) => ({
           ...itemVal,
           isChecked: itemIndex === memberIndex ? checked : itemVal.isChecked,
@@ -429,6 +441,8 @@ export default function PFCustomTable({
       setGroups(teamGroup);
     }
   }, [teamGroup]);
+
+  console.log(groups);
 
   return (
     <TableContainer
@@ -484,7 +498,25 @@ export default function PFCustomTable({
         </TableHead>
 
         <TableBody>
-          {groups && !!groups?.length ? (
+          {isGroupLoading ? (
+            <>
+              {[...Array(3)].map((_, i) => (
+                <TableRow
+                  key={i}
+                  className="border-0 border-none rounded-full bg-white"
+                >
+                  {[...Array(5)].map((_, j) => (
+                    <TableCell key={j}>
+                      <Skeleton variant="rounded" height={40} width="100%" />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </>
+          ) : groups &&
+            !!groups?.length &&
+            groups[0]?.members &&
+            !!groups[0]?.members?.length ? (
             groups.map((group: any, groupIndex: number) => (
               <>
                 <TableRow className="border-0 border-none rounded-full">
@@ -508,6 +540,7 @@ export default function PFCustomTable({
                   isInviteTeamModalOpen={isInviteTeamModalOpen}
                   isOpen={openGroupIndex === groupIndex}
                   onToggle={() => handleGroupToggle(groupIndex)}
+                  handleFetchTeamGroup={handleFetchTeamGroup}
                 />
               </>
             ))

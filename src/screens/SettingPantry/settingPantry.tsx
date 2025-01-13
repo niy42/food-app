@@ -36,8 +36,11 @@ const SettingPantry = () => {
     openPantryModal,
     handleDeletePantry,
     selectedPantry,
+    userPantry,
+    handleToggleMenu,
+    selectedBusinessPantry,
   } = useSettingPantry();
-  const { isAdmin, business } = useUser();
+  const { isAdmin, business, isEmployee } = useUser();
 
   return (
     <>
@@ -51,49 +54,102 @@ const SettingPantry = () => {
               Save {isAdmin && "changes"}
             </PFButton>
           </div>
-          <div
-            className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(80px,1fr))] px-5 gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar"
-          >
-            {pantry && !!pantry?.length ? (
-              pantry.map(
-                ({ pantryItem: item }: { pantryItem: any }, index: number) => (
-                  <div className="flex flex-col gap-y-2" key={index}>
-                    <div className="relative aspect-square">
-                      <Image
-                        src={item?.imageUrl || DefaultImage}
-                        alt="pantry-img"
-                        className="w-full h-full object-cover rounded-lg"
-                        width={150}
-                        height={150}
-                      />
-                      <button
-                        className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
-                        onClick={() => openPantryModal(item)}
-                      >
-                        <DeleteIcon className="text-trashRed" />
-                      </button>
-                    </div>
-                    <div className="flex flex-col gap-y-1">
-                      <Typography className="text-sm font-medium">
-                        {item?.name}
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(80px,1fr))] px-5 gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar">
+            <>
+              {isAdmin ? (
+                <>
+                  {pantry && !!pantry?.length ? (
+                    pantry.map(
+                      (
+                        { pantryItem: item }: { pantryItem: any },
+                        index: number
+                      ) => (
+                        <div className="flex flex-col gap-y-2" key={index}>
+                          <div className="relative aspect-square">
+                            <Image
+                              src={item?.imageUrl || DefaultImage}
+                              alt="pantry-img"
+                              className="w-full h-full object-cover rounded-lg"
+                              width={150}
+                              height={150}
+                            />
+                            <button
+                              className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
+                              onClick={() => openPantryModal(item)}
+                            >
+                              <DeleteIcon className="text-trashRed" />
+                            </button>
+                          </div>
+                          <div className="flex flex-col gap-y-1">
+                            <Typography className="text-sm font-medium">
+                              {item?.name}
+                            </Typography>
+                            <CashViewer
+                              amount={item?.price}
+                              symbolClassName="text-textColorGray500 text-xs font-medium"
+                              valueClassName="text-textColorGray500 text-xs font-medium"
+                            />
+                          </div>
+                        </div>
+                      )
+                    )
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-white">
+                      <EmptyState className="w-[150px] h-[150px] sm:w-[80px] sm:h-[80px]" />
+                      <Typography className="text-lg !font-cormorant font-bold items-center sm:text-center">
+                        No meals in your pantry
                       </Typography>
-                      <CashViewer
-                        amount={item?.price}
-                        symbolClassName="text-textColorGray500 text-xs font-medium"
-                        valueClassName="text-textColorGray500 text-xs font-medium"
-                      />
                     </div>
-                  </div>
-                )
-              )
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-white">
-                <EmptyState className="w-[150px] h-[150px] sm:w-[80px] sm:h-[80px]" />
-                <Typography className="text-lg !font-cormorant font-bold items-center sm:text-center">
-                  No meals in your pantry
-                </Typography>
-              </div>
-            )}
+                  )}
+                </>
+              ) : (
+                <>
+                  {userPantry && !!userPantry?.length ? (
+                    userPantry.map(
+                      (
+                        { pantryItem: item }: { pantryItem: any },
+                        index: number
+                      ) => (
+                        <div className="flex flex-col gap-y-2" key={index}>
+                          <div className="relative aspect-square">
+                            <Image
+                              src={item?.imageUrl || DefaultImage}
+                              alt="pantry-img"
+                              className="w-full h-full object-cover rounded-lg"
+                              width={150}
+                              height={150}
+                            />
+                            <button
+                              className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
+                              onClick={() => openPantryModal(item)}
+                            >
+                              <DeleteIcon className="text-trashRed" />
+                            </button>
+                          </div>
+                          <div className="flex flex-col gap-y-1">
+                            <Typography className="text-sm font-medium">
+                              {item?.name}
+                            </Typography>
+                            <CashViewer
+                              amount={item?.price}
+                              symbolClassName="text-textColorGray500 text-xs font-medium"
+                              valueClassName="text-textColorGray500 text-xs font-medium"
+                            />
+                          </div>
+                        </div>
+                      )
+                    )
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-white">
+                      <EmptyState className="w-[150px] h-[150px] sm:w-[80px] sm:h-[80px]" />
+                      <Typography className="text-lg !font-cormorant font-bold items-center sm:text-center">
+                        No meals in your pantry
+                      </Typography>
+                    </div>
+                  )}
+                </>
+              )}
+            </>
           </div>
         </div>
         <div className="flex flex-col gap-y-2 basis-[35%] sm:basis-[50%] bg-white rounded-2xl py-4 px-3">
@@ -122,29 +178,34 @@ const SettingPantry = () => {
           )}
           <RadioGroup>
             <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-292px)] sm:h-[150px] overflow-y-auto hide-scrollbar">
-              {/* {Array(6)
-                .fill(null)
-                .map((_, index) => (
+              {pantry && !!pantry?.length ? (
+                pantry.map((item: any, index: number) => (
                   <PFMenuItem
                     key={index}
                     className="!p-0"
+                    onClick={() => handleToggleMenu(item)}
                     menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg !px-2"
                     startItem={
                       <Image
-                        src={Review}
+                        src={item?.pantryItem?.imageUrl || Review}
                         alt="review-img"
                         className="!w-7 !h-7 object-cover rounded"
+                        width={100}
+                        height={100}
                       />
                     }
                     centerItem={
                       <Typography className="font-medium text-sm">
-                        Party Jollof with Chicken
+                        {item?.pantryItem?.name || ""}
                       </Typography>
                     }
                     endItem={
                       <Radio
-                        //   checked={selectedValue.id === item.id}
-                        //   onChange={() => handleRadioChange(item)}
+                        checked={
+                          !!selectedBusinessPantry
+                            .map((bizPantry: any) => bizPantry.id)
+                            .includes(item.id)
+                        }
                         checkedIcon={<Checkbox />}
                         icon={
                           <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
@@ -154,13 +215,15 @@ const SettingPantry = () => {
                     endClassName="self-start"
                     centerClassName="flex-1"
                   />
-                ))} */}
-              <div className="h-full w-full flex flex-col gap-y-3 items-center justify-center">
-                <OrdersEmptyState className="w-[100px] h-[100px]" />
-                <Typography className="text-xs text-textColorGray500 font-medium text-center">
-                  No meals under this category
-                </Typography>
-              </div>
+                ))
+              ) : (
+                <div className="h-full w-full flex flex-col gap-y-3 items-center justify-center">
+                  <OrdersEmptyState className="w-[100px] h-[100px]" />
+                  <Typography className="text-xs text-textColorGray500 font-medium text-center">
+                    No meals under this category
+                  </Typography>
+                </div>
+              )}
             </div>
           </RadioGroup>
         </div>

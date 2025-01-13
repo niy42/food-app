@@ -9,6 +9,7 @@ const useDashboardTeam = () => {
   const [teamMembers, setTeamMembers] = useState<any[] | null>(null);
   const [isCreateTeamModalOpen, setIsCreateTeamModalOpen] = useState(false);
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
+  const [isGroupLoading, setIsGroupLoading] = useState(false);
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
 
   const toggleOpenValue = (num: number) => {
@@ -16,6 +17,7 @@ const useDashboardTeam = () => {
   };
 
   const handleFetchTeamGroup = async () => {
+    setIsGroupLoading(true);
     try {
       const { data } = await getTeamGroups();
       const updatedGroup: any = !!data?.length
@@ -33,13 +35,15 @@ const useDashboardTeam = () => {
             })),
           }))
         : [];
-      setTeamGroups(updatedGroup);
+      await setTeamGroups(updatedGroup);
     } catch (error) {
       console.log(error);
     }
+    setIsGroupLoading(false);
   };
 
   const getTeamMembers = async () => {
+    setIsGroupLoading(true);
     try {
       const { data } = await FetchTeamMembers();
       const { teamMembers: returnedTeamMembers } = data;
@@ -49,6 +53,7 @@ const useDashboardTeam = () => {
     } catch (error) {
       console.log(error);
     }
+    setIsGroupLoading(false);
   };
 
   const openTeamModal = () => {
@@ -88,6 +93,8 @@ const useDashboardTeam = () => {
     isInviteTeamModalOpen,
     mobileOpenValue,
     toggleOpenValue,
+    isGroupLoading,
+    handleFetchTeamGroup,
   };
 };
 

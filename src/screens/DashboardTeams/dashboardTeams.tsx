@@ -53,6 +53,8 @@ const DashboardTeams: React.FC = () => {
     isInviteTeamModalOpen,
     mobileOpenValue,
     toggleOpenValue,
+    isGroupLoading,
+    handleFetchTeamGroup,
   } = useDashboardTeam();
 
   const tableEmptyState = (
@@ -213,7 +215,7 @@ const DashboardTeams: React.FC = () => {
             Team
           </Typography>
           <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
-            Manage all your orders
+            Manage team members
           </Typography>
         </div>
         <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
@@ -401,6 +403,8 @@ const DashboardTeams: React.FC = () => {
           closeInviteTeamModal={closeInviteTeamModal}
           isCreateTeamModalOpen={isCreateTeamModalOpen}
           isInviteTeamModalOpen={isInviteTeamModalOpen}
+          isGroupLoading={isGroupLoading}
+          handleFetchTeamGroup={handleFetchTeamGroup}
         />
       </Box>
       <PFModal
@@ -413,6 +417,7 @@ const DashboardTeams: React.FC = () => {
           buttonActionText="Create group"
           teamMembers={teamMembers}
           handleClose={closeTeamModal}
+          handleFetchTeamGroup={handleFetchTeamGroup}
         />
       </PFModal>
       <PFModal

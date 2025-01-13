@@ -43,6 +43,7 @@ const DashboardMenu = () => {
     isPantryModalOpen,
     teamMembers,
     logoutUser,
+    userPantry,
   } = useDashboardMenu();
 
   const USERS_LOGOUT_OPTIONS = [
@@ -459,9 +460,9 @@ const DashboardMenu = () => {
                 </button>
               </div>
               <>
-                {pantry && !!pantry?.length ? (
+                {userPantry && !!userPantry?.length ? (
                   <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-310px)] sm:h-[calc(100vh-430px)] overflow-y-auto hide-scrollbar">
-                    {pantry.map((item: any, index: number) => (
+                    {userPantry.map((item: any, index: number) => (
                       <PFMealDetailsCard
                         containerClassName="flex-1 h-[200px]"
                         data={item}
@@ -476,7 +477,7 @@ const DashboardMenu = () => {
                       No Pantry yet.
                     </Typography>
                     <Typography className=" text-center text-xs text-textColorGray500">
-                      Go to your business profile to add items to your pantry.
+                      Go to your user pantry to add items to your pantry.
                     </Typography>
                   </div>
                 )}

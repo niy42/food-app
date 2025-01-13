@@ -9,6 +9,7 @@ const enum url {
   userProfile = `${url.user}/profile`,
   uploadPhoto = `${API_URL}/upload-photo`,
   changePassword = `${url.user}/change-password`,
+  pantry = `${url.user}/pantry`,
 }
 
 export interface CreateBusinessProps {
@@ -34,12 +35,26 @@ export interface ChangePasswordProps {
   confirmNewPassword?: string;
 }
 
+export interface GetUserPantry {
+  category?: string;
+  favorites?: string;
+}
+
+export interface AddUserPantry {
+  preferred_budget?: string;
+  pantryItemIds: number[];
+}
+
 export const createBusinessProfile = (data: CreateBusinessProps) => {
   return request(url.businessProfile, data, apiMethod.POST);
 };
 
 export const getUserProfile = () => {
   return request(url.user, {}, apiMethod.GET);
+};
+
+export const getUserPantry = (data?: GetUserPantry) => {
+  return request(url.pantry, { ...data }, apiMethod.GET);
 };
 
 export const uploadPhoto = (data: FormData) => {
@@ -56,4 +71,8 @@ export const updateBusinessProfile = (data: CreateBusinessProps) => {
 
 export const changePassword = (data: ChangePasswordProps) => {
   return request(url.changePassword, data, apiMethod.POST);
+};
+
+export const addToUserPantry = (data: AddUserPantry) => {
+  return request(url.pantry, data, apiMethod.POST);
 };

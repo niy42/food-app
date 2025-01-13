@@ -2,13 +2,19 @@
 import { PFButton } from "@/components/PFButton";
 import { Typography } from "@mui/material";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import DefaultImage from "@/assets/image/image.png";
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import EmptyState from "@/assets/svg/orders-empty.svg";
+import { useRouter } from "next/navigation";
+import { getUserPantry } from "@/service/user.profile.service";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { appendQueryParams } from "@/utils/utils";
 
 const MealSchedule = () => {
+  const router = useRouter();
+  const [userPantry, setUserPantry] = useState([]);
   const daysValue = [
     "Monday",
     "Tuesday",
@@ -40,6 +46,20 @@ const MealSchedule = () => {
     className: "h-8 text-sm",
     inputClasses: "h-8 text-sm",
   };
+
+  const fetchUserPantry = async () => {
+    try {
+      const { data } = await getUserPantry();
+      setUserPantry(data);
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchUserPantry();
+  }, []);
 
   return (
     <div className="w-full h-full flex flex-col gap-y-6 bg-white rounded-2xl p-4 sm:p-0">

@@ -8,14 +8,14 @@ import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
 import { useEffect, useState } from "react";
+import { getUserPantry } from "@/service/user.profile.service";
 
 const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, resetUserReduxData } = useUser();
   const [teamMembers, setTeamMembers] = useState<TeamMemberProps[]>([]);
-  const [businessPantry, setBusinessPantry] = useState<any | null>(
-    null
-  );
+  const [businessPantry, setBusinessPantry] = useState<any | null>(null);
+  const [userPantry, setUserPantry] = useState<any | null>(null);
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
 
   const handleFetchTeamMembers = async () => {
@@ -56,21 +56,34 @@ const useDashboardMenu = () => {
     }
   };
 
-    const logoutUser = async (data?: string) => {
-      await removeUserSession();
-      await resetUserReduxData();
-      let link: string = AuthRoutes.login;
-      if (data) {
-        link = appendQueryParams(AuthRoutes.login, { role: 'employee' });
-      }
-      handleNavigation(link);
-    };
+  const logoutUser = async (data?: string) => {
+    await removeUserSession();
+    await resetUserReduxData();
+    let link: string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
+    }
+    handleNavigation(link);
+  };
+
+  const fetchUserPantry = async () => {
+    try {
+      const { data } = await getUserPantry();
+      setUserPantry(data);
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   useEffect(() => {
     if (isAdmin && !teamMembers?.length) {
       handleFetchTeamMembers();
+      fetchPantry();
     }
-    fetchPantry();
+    if (isEmployee) {
+      fetchUserPantry();
+    }
   }, []);
 
   return {
@@ -86,6 +99,7 @@ const useDashboardMenu = () => {
     teamMembers,
     setTeamMembers,
     logoutUser,
+    userPantry,
   };
 };
 

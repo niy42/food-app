@@ -28,12 +28,14 @@ interface CreateTeamModalProps {
   buttonActionText: string;
   teamMembers?: any;
   handleClose: () => void;
+  handleFetchTeamGroup: () => void;
 }
 export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   headerText,
   buttonActionText,
   teamMembers,
   handleClose,
+  handleFetchTeamGroup,
 }) => {
   const [selectedMenuItemSubDataId, setSelectedMenuItemSubDataId] = useState<
     number | null
@@ -60,7 +62,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     handleSoloPercentage,
     createGroup,
     isGroupLoading,
-  } = useCreateTeamModal();
+  } = useCreateTeamModal({ handleClose, handleFetchTeamGroup });
 
   return (
     <Box className="">

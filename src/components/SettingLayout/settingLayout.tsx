@@ -15,6 +15,8 @@ import Tiktok from "@/assets/svg/social-tt.svg";
 import useUser from "@/utils/useUser";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { getUserPantry } from "@/service/user.profile.service";
+import { useToast } from "@/utils/useToast";
 
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -51,11 +53,21 @@ function a11yProps(index: number) {
 
 const SettingLayout = () => {
   const [value, setValue] = useState(0);
-  const { isAdmin } = useUser();
+  const { isAdmin, isEmployee } = useUser();
+  const { infoToast } = useToast();
   const searchParams = useSearchParams();
   const tab = atob(searchParams.get("tab") || "");
 
-  const handleChange = (event: any, newValue: any) => {
+  const handleChange = async (event: any, newValue: any) => {
+    console.log(newValue);
+    if (isEmployee && event.target.textContent === "Meal schedule") {
+      const { data } = await getUserPantry();
+      console.log(data.length < 1);
+      if (data.length < 1) {
+        infoToast("Please add meals to your pantry!");
+        return setValue(1);
+      }
+    }
     if (newValue === 5) {
       const link = "https://pocketfood.io/#faqs";
       window.open(link, "_blank");
@@ -70,6 +82,7 @@ const SettingLayout = () => {
 
   useEffect(() => {
     if (tab) {
+      console.log(tab);
       switch (tab) {
         case "profile":
           setValue(0);
@@ -90,7 +103,7 @@ const SettingLayout = () => {
           break;
       }
     }
-  }, []);
+  }, [tab]);
 
   const filterSettingsFields = (fields: any) => {
     return fields

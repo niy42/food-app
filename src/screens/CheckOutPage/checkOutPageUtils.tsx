@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-"use client";
+
 import React, { useEffect, useState } from "react";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Typography } from "@mui/material";
@@ -11,7 +11,7 @@ import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { EMPLOYEE_CHECKOUT_FIELDS } from "./checkout.constant";
 import { getBusinessOrders } from "@/service/order.service";
-// import PaystackPop from "@paystack/inline-js";
+import PaystackPop from "@paystack/inline-js";
 
 const useCheckOutPageUtils = () => {
   const [anchorPosition, setAnchorPosition] = useState<{
@@ -58,6 +58,8 @@ const useCheckOutPageUtils = () => {
   //   );
 
   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
+  const [isWindowReady, setIsWindowReady] = useState<boolean>(false);
+  const [popup, setPopup] = useState<any>(null);
 
   const handleHeaderCheckboxChange = () => {
     // const allChecked = Object.values(isChecked).every(
@@ -242,11 +244,19 @@ const useCheckOutPageUtils = () => {
     fetchOrders();
   }, []);
 
+  useEffect(() => {
+    if (isWindowReady && typeof window !== "undefined") {
+      // setPopup(new PaystackPop());
+      // initializeTransaction();
+    }
+  }, [isWindowReady]);
+
   const initializeTransaction = async () => {
     try {
-      console.log("Hiiiii");
-      // const popup = new PaystackPop();
-      // popup.resumeTransaction({ accessCode: "" });
+      if (typeof window !== "undefined") {
+        // const popup = new PaystackPop();
+        // popup.resumeTransaction({ accessCode: "" });
+      }
     } catch (error) {
       console.log(error);
     }
@@ -258,6 +268,7 @@ const useCheckOutPageUtils = () => {
     employeeFormatData,
     employeeHeaders,
     initializeTransaction,
+    setIsWindowReady,
   };
 };
 

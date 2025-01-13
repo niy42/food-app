@@ -9,7 +9,13 @@ import {
 import { useToast } from "@/utils/useToast";
 import { useEffect, useState } from "react";
 
-const useCreateTeamModal = () => {
+const useCreateTeamModal = ({
+  handleClose,
+  handleFetchTeamGroup,
+}: {
+  handleClose: () => void;
+  handleFetchTeamGroup: () => void;
+}) => {
   const { errorToast, successToast } = useToast();
   const [groupName, setGroupName] = useState<any>("");
   const [isGroupLoading, setIsGroupLoading] = useState<boolean>(false);
@@ -49,6 +55,8 @@ const useCreateTeamModal = () => {
       };
       const { data } = await createTeamGroup(reqData);
       successToast("Group created successfully!");
+      await handleFetchTeamGroup();
+      handleClose();
     } catch (error: any) {
       errorToast(error.message);
     }

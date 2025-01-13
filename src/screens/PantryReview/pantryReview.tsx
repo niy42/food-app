@@ -26,7 +26,6 @@ const PantryReview = () => {
     handleNavigateToDelivery,
     isLoading,
   } = usePantryReview();
-  console.log(pantries);
 
   return (
     <div className="flex flex-col gap-y-4">
