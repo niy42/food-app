@@ -13,6 +13,10 @@ import CancelIcon from "@/assets/svg/x-cancel.svg";
 import Product from "@/assets/image/qtyImage.jpg";
 import Image from "next/image";
 import { PFTextField } from "../PFTextField/pfTextField";
+import { addToCheckout } from "@/service/order.service";
+import { useRouter } from "next/navigation";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { appendQueryParams } from "@/utils/utils";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
@@ -23,6 +27,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   containerClassName,
   data,
 }) => {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedMeal, setSelectedMeal] = useState<any>(null);
   const [value, setValue] = useState(1);
@@ -32,6 +37,22 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     setIsOpen(true);
   };
   const meal = data?.pantryItem;
+
+  const handleAddToCheckout = async () => {
+    const reqData = {
+      pantryItemId: meal.id,
+      quantity: value,
+    };
+    try {
+      await addToCheckout(reqData);
+      setIsOpen(false);
+      router.push(
+        appendQueryParams(DashboardRoutes.root, { section: btoa("checkout") })
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <>
@@ -144,9 +165,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             </button>
             <button
               className="flex-1 font-semibold text-xs text-white bg-orange rounded-full py-[5px] px-3"
-              onClick={() => {
-                setIsOpen(false);
-              }}
+              onClick={handleAddToCheckout}
             >
               Add to checkout
             </button>

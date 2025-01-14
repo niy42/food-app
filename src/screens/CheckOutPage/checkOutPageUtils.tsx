@@ -4,13 +4,13 @@
 import React, { useEffect, useState } from "react";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Typography } from "@mui/material";
-import { MEMBERS_CHECKOUT_TABLE_FIELDS } from "@/constants";
+import { ITEMS_PER_PAGE, MEMBERS_CHECKOUT_TABLE_FIELDS } from "@/constants";
 import { PFDropdown } from "@/components/PFDropdown";
 import { DropdownOptionProps } from "@/utils/interfaces";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { EMPLOYEE_CHECKOUT_FIELDS } from "./checkout.constant";
-import { getBusinessOrders } from "@/service/order.service";
+import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
 import PaystackPop from "@paystack/inline-js";
 import { PAYSTACK_PUBLIC_KEY } from "@/env";
 
@@ -21,6 +21,7 @@ const useCheckOutPageUtils = () => {
     right?: number;
     bottom?: number;
   }>({});
+  const [checkoutData, setCheckoutData] = useState([]);
 
   const triggerComponent = (
     <button className="h-5 w-5 flex items-center justify-center">...</button>
@@ -101,8 +102,14 @@ const useCheckOutPageUtils = () => {
     "",
   ];
 
-  const formatTableData = (status?: "paid" | "pending") =>
-    MEMBERS_CHECKOUT_TABLE_FIELDS.map((item) => {
+  const formatTableData = ({
+    dataItems,
+    status,
+  }: {
+    dataItems: any;
+    status?: "paid" | "pending";
+  }) => {
+    return dataItems.map((item: any) => {
       const dataStatus = status ? status : "";
       const options = dropdownOptions();
       return {
@@ -121,22 +128,23 @@ const useCheckOutPageUtils = () => {
                 className="rounded-full border border-solid border-textColor"
                 size={30}
                 imageLink={TableAvatar}
+                // imageLink={item.checkout.user.avatarUrl || TableAvatar}
               />
               <Typography className="text-sm font-jost !text-textColor">
-                {item.name}
+                {/* {`${item.checkout.user.first_name} ${item.checkout.user.last_name}`} */}
               </Typography>
             </div>
           </div>
         ),
         1: (
           <Typography className="text-xs !text-textColor">
-            {item.meal}
+            {item.meal || ""}
           </Typography>
         ),
         3: (
           <CashViewer
             className="text-xs"
-            amount={item.amountPaid}
+            amount={item.amountPaid || 0}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
@@ -144,7 +152,7 @@ const useCheckOutPageUtils = () => {
         4: (
           <CashViewer
             className="text-xs"
-            amount={item.balance}
+            amount={item.balance || 0}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
@@ -166,6 +174,7 @@ const useCheckOutPageUtils = () => {
         ),
       };
     });
+  };
 
   const employeeHeaders = [
     "Meal ordered (Qty)",
@@ -232,17 +241,18 @@ const useCheckOutPageUtils = () => {
     };
   });
 
-  const fetchOrders = async () => {
+  const fetchBusinessCheckout = async () => {
     try {
-      const { data } = await getBusinessOrders();
-      console.log(data);
+      const { data } = await fetchCheckout();
+      const filteredData = formatTableData({ dataItems: data });
+      await setCheckoutData(filteredData.slice(0, ITEMS_PER_PAGE));
     } catch (error) {
       console.log(error);
     }
   };
 
   useEffect(() => {
-    fetchOrders();
+    fetchBusinessCheckout();
   }, []);
 
   // useEffect(() => {
@@ -263,11 +273,12 @@ const useCheckOutPageUtils = () => {
 
   return {
     headers,
-    formatTableData,
     employeeFormatData,
     employeeHeaders,
     initializeTransaction,
     setIsWindowReady,
+    checkoutData,
+    setCheckoutData,
   };
 };
 

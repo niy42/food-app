@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
@@ -14,22 +14,20 @@ const CheckOutPage = () => {
   const { isAdmin } = useUser();
   const {
     headers,
-    formatTableData,
     employeeHeaders,
     initializeTransaction,
-    // setIsWindowReady,
+    checkoutData,
+    setCheckoutData,
   } = useCheckOutPageUtils();
-  const responseData = formatTableData();
-  const [stateTableData, setStateTableData] = useState(
-    responseData.slice(0, ITEMS_PER_PAGE)
-  );
+
+  console.log(checkoutData);
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
 
     const startIndex = (page - 1) * rowsPerPage;
 
-    const pageData = stateTableData.slice(startIndex, startIndex + rowsPerPage);
-    setStateTableData(pageData);
+    const pageData = checkoutData.slice(startIndex, startIndex + rowsPerPage);
+    setCheckoutData(pageData);
   };
 
   const tableEmptyState = (
@@ -44,12 +42,6 @@ const CheckOutPage = () => {
     </div>
   );
 
-  // useEffect(() => {
-  //   setStateTableData(stateTableData.slice(0, ITEMS_PER_PAGE));
-  // }, [responseData]);
-
-  console.log(stateTableData);
-
   return (
     <>
       {isAdmin ? (
@@ -62,7 +54,7 @@ const CheckOutPage = () => {
               <div className=" h-[70vh] sm:h-full">
                 <PFTable
                   className="!font-jost h-[calc(100vh-250px)] sm:h-full overflow-y-auto"
-                  // tableData={stateTableData}
+                  tableData={checkoutData}
                   headers={headers}
                   emptyState={tableEmptyState}
                   isCondense
@@ -71,10 +63,10 @@ const CheckOutPage = () => {
                   headerRowClassName="!h-6"
                   headerCellClassName="py-[6px] text-start px-4 text-xs"
                   bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
-                  hasMore={responseData?.length > ITEMS_PER_PAGE}
+                  hasMore={checkoutData?.length > ITEMS_PER_PAGE}
                   initRowsPagePage={ITEMS_PER_PAGE}
                   onPageChange={onPageChange}
-                  totalItems={responseData?.length}
+                  totalItems={checkoutData?.length}
                   customCellClassName="text-end"
                 />
               </div>
@@ -99,7 +91,7 @@ const CheckOutPage = () => {
             <Box className="basis-[75%] sm:basis-[50%] h-[calc(100vh-230px)] sm:h-[250px]">
               <PFTable
                 className="!font-jost h-[calc(100vh-250px)] sm:h-[250px] overflow-y-auto"
-                // tableData={employeeFormatData}
+                tableData={checkoutData}
                 headers={employeeHeaders}
                 isCondense
                 isCollapse
@@ -107,10 +99,10 @@ const CheckOutPage = () => {
                 headerRowClassName="!h-6"
                 headerCellClassName="py-[6px] text-start px-4 text-xs"
                 bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
-                hasMore={responseData?.length > ITEMS_PER_PAGE}
+                hasMore={checkoutData?.length > ITEMS_PER_PAGE}
                 initRowsPagePage={ITEMS_PER_PAGE}
                 onPageChange={onPageChange}
-                totalItems={responseData?.length}
+                totalItems={checkoutData?.length}
                 customCellClassName="text-end"
                 bodyRowClassName="sm:h-[180px]"
               />
