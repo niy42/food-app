@@ -193,10 +193,16 @@ const DashboardMenu = () => {
                               0
                             </PFBadge>
                           </span>
-                          <Typography className="text-center text-xs">
-                            {member?.invitee.first_name}{" "}
-                            {member?.invitee.last_name}{" "}
-                          </Typography>
+                          {member?.invitee ? (
+                            <Typography className="text-center text-xs">
+                              {member?.invitee.first_name}{" "}
+                              {member?.invitee.last_name}{" "}
+                            </Typography>
+                          ) : (
+                            <Typography className="text-center text-xs text-textColorGray500">
+                              {member?.email}
+                            </Typography>
+                          )}
                         </div>
                       ))
                     ) : (
@@ -306,7 +312,7 @@ const DashboardMenu = () => {
                 teamMembers.map((member, index) => (
                   <PFMenuItem
                     className="p-0"
-                    menuItemClassName="flex flex-row gap-x-3 p-0"
+                    menuItemClassName="flex-1 flex flex-row gap-x-3 p-0"
                     key={index}
                     startItem={
                       <Image
@@ -319,10 +325,16 @@ const DashboardMenu = () => {
                     }
                     centerItem={
                       <div className="flex flex-col gap-y-1">
-                        <Typography className="font-medium">
-                          {member?.invitee?.first_name || ""}{" "}
-                          {member?.invitee.last_name || ""}
-                        </Typography>
+                        {member?.invitee ? (
+                          <Typography className="text-center text-xs">
+                            {member?.invitee.first_name}{" "}
+                            {member?.invitee.last_name}{" "}
+                          </Typography>
+                        ) : (
+                          <Typography className="text-center text-xs text-textColorGray500 text-wrap">
+                            {member?.email}
+                          </Typography>
+                        )}
                         <Typography className="text-textColorGray500 text-xs">
                           0 dishes
                         </Typography>
