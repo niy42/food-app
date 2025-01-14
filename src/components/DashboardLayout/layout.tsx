@@ -33,10 +33,10 @@ import { PFBadge } from "../PFBadge/pfBadge";
 import DashboardMenu from "@/screens/DashboardMenu/dashboardMenu";
 import DashboardTeams from "@/screens/DashboardTeams/dashboardTeams";
 import OrderPage from "@/screens/OrderPage/orderPage";
-import CheckOutPage from "@/screens/CheckOutPage/checkOutPage";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
 import { capitalizeFirstLetters } from "@/utils/utils";
 import Link from "next/link";
+import DynamicCheckout from "@/screens/CheckOutPage/dynamicCheckout";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -167,7 +167,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         </Typography>
       ),
       icon: <Checkout className="h-3 w-3" />,
-      component: <CheckOutPage />,
+      component: <DynamicCheckout />,
     },
   ];
 
