@@ -4,12 +4,17 @@ import { useEffect, useState } from "react";
 import { options } from "../setting-pantry.constant";
 import useUser from "@/utils/useUser";
 import {
+  createBusinessPantry,
   deleteBusinessPantry,
   getBusinessPantry,
 } from "@/service/business.service";
 import { useToast } from "@/utils/useToast";
-import { addToUserPantry, getUserPantry } from "@/service/user.profile.service";
-// import { getSettingPantry } from "@/service/pantry.service";
+import {
+  addToUserPantry,
+  getUserPantry,
+  removeFromUserPantry,
+} from "@/service/user.profile.service";
+import { getSettingPantry } from "@/service/pantry.service";
 
 const useSettingPantry = () => {
   const { business, isAdmin, isEmployee } = useUser();
@@ -23,6 +28,8 @@ const useSettingPantry = () => {
   const [selectedPantry, setSelectedPantry] = useState<any | null>(null);
   const [selectedBusinessPantry, setSelectedBusinessPantry] = useState<any>([]);
   const [userPantry, setUserPantry] = useState<any | null>(null);
+  const [savedUserPantry, setSavedUserPantry] = useState<any | null>(null);
+  const [isPantryLoading, setIsPantryLoading] = useState(false);
 
   const openModal = () => {
     setIsDeleteModalOpen(true);
@@ -65,30 +72,47 @@ const useSettingPantry = () => {
   const fetchPantry = async () => {
     try {
       const { data } = await getBusinessPantry();
+      if (isAdmin) {
+        setUserPantry(data.map((item: any) => item.pantryItem));
+        setSelectedBusinessPantry(data.map((item: any) => item.pantryItem));
+        setSavedUserPantry(data.map((item: any) => item.pantryItem));
+      } else {
+        setBusinessPantry(data.map((item: any) => item.pantryItem));
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const fetchSystemPantryWithCategories = async () => {
+    try {
+      const reqData = {
+        priceTier: selectedPlan.value,
+      };
+      const { data } = await getSettingPantry(reqData);
       setBusinessPantry(data);
     } catch (error) {
       console.log(error);
     }
   };
 
-
-  // const fetchSystemPantryWithCategories = async () => {
-  //   try {
-  //     const { data } = await getSettingPantry();
-  //     console.log(data);
-  //     // setBusinessPantry(data);
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
-
   const handleDeletePantry = async () => {
     try {
       const reqData = {
         pantryItemIds: [selectedPantry.id],
       };
-      const { data } = await deleteBusinessPantry(reqData);
-      console.log(data);
+      if (isAdmin) {
+        await deleteBusinessPantry(reqData);
+        await fetchPantry();
+      } else {
+        await removeFromUserPantry(reqData);
+        await fetchUserPantry();
+      }
+      setSelectedBusinessPantry(
+        selectedBusinessPantry.filter(
+          (item: any) => item.id !== selectedPantry.id
+        )
+      );
       successToast("Pantry has been deleted!");
       closeModal();
     } catch (error: any) {
@@ -100,20 +124,33 @@ const useSettingPantry = () => {
   const fetchUserPantry = async () => {
     try {
       const { data } = await getUserPantry();
-      setUserPantry(data);
-      console.log(data);
+      setUserPantry(data.map((item: any) => item.pantryItem));
+      setSelectedBusinessPantry(data.map((item: any) => item.pantryItem));
+      setSavedUserPantry(data.map((item: any) => item.pantryItem));
     } catch (error) {
       console.log(error);
     }
   };
 
-  const handleAddToUserPantry = async (itemData: any) => {
+  const handleAddToUserPantry = async () => {
+    setIsPantryLoading(true);
     try {
-      const { data } = await addToUserPantry(itemData);
-      console.log(data);
-    } catch (error) {
+      const reqData = {
+        pantryItemIds: selectedBusinessPantry.map((item: any) => item.id),
+      };
+      if (isEmployee) {
+        await addToUserPantry(reqData);
+        await fetchUserPantry();
+      } else {
+        await createBusinessPantry(reqData);
+        await fetchPantry();
+      }
+      successToast("Meals added to your pantry successfully");
+    } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
+    setIsPantryLoading(false);
   };
 
   const handleToggleMenu = async (item: any) => {
@@ -121,16 +158,39 @@ const useSettingPantry = () => {
       const itemExists = selectedBusinessPantry?.some(
         (i: any) => i.id === item.id
       );
-      setSelectedBusinessPantry(
-        itemExists
-          ? selectedBusinessPantry?.filter((i: any) => i.id !== item.id)
-          : [...(selectedBusinessPantry || []), item]
+      const userItemExists = savedUserPantry?.some(
+        (i: any) => i.id === item.id
       );
       if (isEmployee) {
-        if (!itemExists) {
-          handleAddToUserPantry([item.id]);
-          setUserPantry([...(userPantry || []), item]);
-        }
+        setSelectedBusinessPantry(
+          userItemExists
+            ? selectedBusinessPantry
+            : itemExists
+            ? selectedBusinessPantry?.filter((i: any) => i.id !== item.id)
+            : [...(selectedBusinessPantry || []), item]
+        );
+        setUserPantry(
+          userItemExists
+            ? userPantry
+            : itemExists
+            ? userPantry?.filter((i: any) => i.id !== item.id)
+            : [...(userPantry || []), item]
+        );
+      } else {
+        setSelectedBusinessPantry(
+          userItemExists
+            ? selectedBusinessPantry
+            : itemExists
+            ? selectedBusinessPantry?.filter((i: any) => i.id !== item.id)
+            : [...(selectedBusinessPantry || []), item]
+        );
+        setUserPantry(
+          userItemExists
+            ? userPantry
+            : itemExists
+            ? userPantry?.filter((i: any) => i.id !== item.id)
+            : [...(userPantry || []), item]
+        );
       }
     } catch (error) {
       console.log(error);
@@ -139,12 +199,13 @@ const useSettingPantry = () => {
 
   useEffect(() => {
     if (isAdmin) {
+      fetchSystemPantryWithCategories();
     }
     if (isEmployee) {
       fetchUserPantry();
     }
     fetchPantry();
-  }, []);
+  }, [selectedPlan]);
 
   return {
     onSelect,
@@ -163,6 +224,8 @@ const useSettingPantry = () => {
     userPantry,
     handleToggleMenu,
     selectedBusinessPantry,
+    handleAddToUserPantry,
+    isPantryLoading,
   };
 };
 

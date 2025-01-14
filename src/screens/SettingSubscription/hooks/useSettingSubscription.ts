@@ -1,12 +1,25 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
+import { paymentSettings } from "@/service/payment.service";
+import { useToast } from "@/utils/useToast";
 import useUser from "@/utils/useUser";
 import { useState } from "react";
 
 const useSettingSubscription = () => {
-  const {business} = useUser();
+  const { business } = useUser();
   const [selectedPlan, setSelectedPlan] = useState(options[0]);
+  const { successToast, errorToast } = useToast();
+  const { setReduxUserBusiness } = useUser();
+  const [selectedValue, setSelectedValue] = useState(0);
+  const [selectedSubValue, setSelectedSubValue] = useState(0);
+  const [firstValue, setFirstValue] = useState<number | "">("");
+  const [secondValue, setSecondValue] = useState<number | "">("");
+  const [isSoloManagement, setIsSoloManagement] = useState<boolean>(false);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+
+  const openPaymentModal = () => setIsPaymentModalOpen(true);
+  const closePaymentModal = () => setIsPaymentModalOpen(false);
 
   const alignDialog: {
     vertical?: "top" | "bottom" | "center" | "screen";
@@ -36,13 +49,56 @@ const useSettingSubscription = () => {
     setSelectedPlan({ name: option.name, value: option.value });
   };
 
+  const handleSoloPercentage = (id: number) => {
+    setFirstValue("");
+    setSecondValue("");
+    setSelectedSubValue(id);
+    setIsSoloManagement(id === 1);
+  };
+
+  const handlePayment = async () => {
+    if (selectedValue === 0 && selectedSubValue === 0) return;
+    try {
+      const reqData = {
+        management_percentage:
+          selectedValue === 1 ? Number(firstValue) : isSoloManagement ? 100 : 0,
+        member_percentage:
+          selectedValue === 1
+            ? Number(secondValue)
+            : isSoloManagement
+            ? 0
+            : 100,
+      };
+      const { data: responseData } = await paymentSettings(reqData);
+      setReduxUserBusiness(responseData);
+      closePaymentModal();
+      successToast("Payment Setup Successful!");
+    } catch (error: any) {
+      console.log(error);
+      errorToast(error.message);
+    }
+  };
+
   return {
     selectedPlan,
     alignDialog,
     offset,
     textFieldProps,
     onSelect,
-    business
+    business,
+    selectedValue,
+    setSelectedValue,
+    selectedSubValue,
+    setSelectedSubValue,
+    firstValue,
+    secondValue,
+    setFirstValue,
+    setSecondValue,
+    handleSoloPercentage,
+    handlePayment,
+    openPaymentModal,
+    closePaymentModal,
+    isPaymentModalOpen,
   };
 };
 

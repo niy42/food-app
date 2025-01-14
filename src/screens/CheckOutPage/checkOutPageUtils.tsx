@@ -244,12 +244,12 @@ const useCheckOutPageUtils = () => {
     fetchOrders();
   }, []);
 
-  useEffect(() => {
-    if (isWindowReady && typeof window !== "undefined") {
-      // setPopup(new PaystackPop());
-      // initializeTransaction();
-    }
-  }, [isWindowReady]);
+  // useEffect(() => {
+  //   if (isWindowReady && typeof window !== "undefined") {
+  //     setPopup(new PaystackPop());
+  //     initializeTransaction();
+  //   }
+  // }, [isWindowReady]);
 
   const initializeTransaction = async () => {
     try {

@@ -17,7 +17,7 @@ const CheckOutPage = () => {
     formatTableData,
     employeeHeaders,
     initializeTransaction,
-    setIsWindowReady,
+    // setIsWindowReady,
   } = useCheckOutPageUtils();
   const responseData = formatTableData();
   const [stateTableData, setStateTableData] = useState(
@@ -81,7 +81,7 @@ const CheckOutPage = () => {
             </Box>
             <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
               <div className=" h-[70vh] sm:h-full">
-                <PaymentCard handlePay={() => setIsWindowReady(true)} />
+                <PaymentCard handlePay={initializeTransaction} />
               </div>
             </Box>
           </div>

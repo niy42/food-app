@@ -39,6 +39,8 @@ const SettingPantry = () => {
     userPantry,
     handleToggleMenu,
     selectedBusinessPantry,
+    handleAddToUserPantry,
+    isPantryLoading,
   } = useSettingPantry();
   const { isAdmin, business, isEmployee } = useUser();
 
@@ -48,113 +50,74 @@ const SettingPantry = () => {
         <div className="flex flex-col gap-y-[18px] basis-[65%] sm:basis-[50%] bg-white rounded-2xl">
           <div className="p-4 sm:p-2 flex flex-row items-center justify-between sm:items-start sm:gap-y-2">
             <Typography className="font-bold !font-cormorant">
-              {isAdmin ? "Pocketfood" : "My"} pantry
+              {/* {isAdmin ? "Pocketfood" : "My"} pantry */}
+              {isAdmin
+                ? `${capitalizeFirstLetter(business?.name || "")}'s menu`
+                : "My pantry"}
             </Typography>
-            <PFButton className="sm:w-[15px] sm:text-xs">
+            <PFButton
+              className="sm:w-[15px] sm:text-xs"
+              onClick={handleAddToUserPantry}
+              loading={isPantryLoading}
+            >
               Save {isAdmin && "changes"}
             </PFButton>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(80px,1fr))] px-5 gap-3 overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar">
-            <>
-              {isAdmin ? (
+          <>
+            {userPantry && !!userPantry?.length ? (
+              <div className="px-5 grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar">
                 <>
-                  {pantry && !!pantry?.length ? (
-                    pantry.map(
-                      (
-                        { pantryItem: item }: { pantryItem: any },
-                        index: number
-                      ) => (
-                        <div className="flex flex-col gap-y-2" key={index}>
-                          <div className="relative aspect-square">
-                            <Image
-                              src={item?.imageUrl || DefaultImage}
-                              alt="pantry-img"
-                              className="w-full h-full object-cover rounded-lg"
-                              width={150}
-                              height={150}
-                            />
-                            <button
-                              className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
-                              onClick={() => openPantryModal(item)}
-                            >
-                              <DeleteIcon className="text-trashRed" />
-                            </button>
-                          </div>
-                          <div className="flex flex-col gap-y-1">
-                            <Typography className="text-sm font-medium">
-                              {item?.name}
-                            </Typography>
-                            <CashViewer
-                              amount={item?.price}
-                              symbolClassName="text-textColorGray500 text-xs font-medium"
-                              valueClassName="text-textColorGray500 text-xs font-medium"
-                            />
-                          </div>
+                  {userPantry.map(
+                    (
+                      item:any,
+                      index: number
+                    ) => (
+                      <div className="flex flex-col gap-y-2" key={index}>
+                        <div className="relative aspect-square">
+                          <Image
+                            src={item?.imageUrl || DefaultImage}
+                            alt="pantry-img"
+                            className="w-full h-full object-cover rounded-lg"
+                            width={150}
+                            height={150}
+                          />
+                          <button
+                            className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
+                            onClick={() => openPantryModal(item)}
+                          >
+                            <DeleteIcon className="text-trashRed" />
+                          </button>
                         </div>
-                      )
+                        <div className="flex flex-col gap-y-1">
+                          <Typography className="text-sm font-medium">
+                            {item?.name}
+                          </Typography>
+                          <CashViewer
+                            amount={item?.price}
+                            symbolClassName="text-textColorGray500 text-xs font-medium"
+                            valueClassName="text-textColorGray500 text-xs font-medium"
+                          />
+                        </div>
+                      </div>
                     )
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-white">
-                      <EmptyState className="w-[150px] h-[150px] sm:w-[80px] sm:h-[80px]" />
-                      <Typography className="text-lg !font-cormorant font-bold items-center sm:text-center">
-                        No meals in your pantry
-                      </Typography>
-                    </div>
                   )}
                 </>
-              ) : (
-                <>
-                  {userPantry && !!userPantry?.length ? (
-                    userPantry.map(
-                      (
-                        { pantryItem: item }: { pantryItem: any },
-                        index: number
-                      ) => (
-                        <div className="flex flex-col gap-y-2" key={index}>
-                          <div className="relative aspect-square">
-                            <Image
-                              src={item?.imageUrl || DefaultImage}
-                              alt="pantry-img"
-                              className="w-full h-full object-cover rounded-lg"
-                              width={150}
-                              height={150}
-                            />
-                            <button
-                              className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
-                              onClick={() => openPantryModal(item)}
-                            >
-                              <DeleteIcon className="text-trashRed" />
-                            </button>
-                          </div>
-                          <div className="flex flex-col gap-y-1">
-                            <Typography className="text-sm font-medium">
-                              {item?.name}
-                            </Typography>
-                            <CashViewer
-                              amount={item?.price}
-                              symbolClassName="text-textColorGray500 text-xs font-medium"
-                              valueClassName="text-textColorGray500 text-xs font-medium"
-                            />
-                          </div>
-                        </div>
-                      )
-                    )
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-white">
-                      <EmptyState className="w-[150px] h-[150px] sm:w-[80px] sm:h-[80px]" />
-                      <Typography className="text-lg !font-cormorant font-bold items-center sm:text-center">
-                        No meals in your pantry
-                      </Typography>
-                    </div>
-                  )}
-                </>
-              )}
-            </>
-          </div>
+              </div>
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center bg-white">
+                <EmptyState className="w-[150px] h-[150px] sm:w-[80px] sm:h-[80px]" />
+                <Typography className="text-lg !font-cormorant font-bold items-center sm:text-center">
+                  No meals in your pantry
+                </Typography>
+              </div>
+            )}
+          </>
         </div>
         <div className="flex flex-col gap-y-2 basis-[35%] sm:basis-[50%] bg-white rounded-2xl py-4 px-3">
           <Typography className="font-bold !font-cormorant">
-            {`${capitalizeFirstLetter(business?.name || "")}'s`} menu
+            {isAdmin
+              ? "Pocketfood pantry"
+              : `${capitalizeFirstLetter(business?.name || "")}'s menu`}
           </Typography>
           <Typography className="text-xs text-textColorGray500">
             Make edits to your pantry meals
@@ -187,7 +150,7 @@ const SettingPantry = () => {
                     menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg !px-2"
                     startItem={
                       <Image
-                        src={item?.pantryItem?.imageUrl || Review}
+                        src={item?.imageUrl || Review}
                         alt="review-img"
                         className="!w-7 !h-7 object-cover rounded"
                         width={100}
@@ -196,7 +159,7 @@ const SettingPantry = () => {
                     }
                     centerItem={
                       <Typography className="font-medium text-sm">
-                        {item?.pantryItem?.name || ""}
+                        {item?.name || ""}
                       </Typography>
                     }
                     endItem={

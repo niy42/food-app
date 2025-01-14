@@ -76,3 +76,7 @@ export const changePassword = (data: ChangePasswordProps) => {
 export const addToUserPantry = (data: AddUserPantry) => {
   return request(url.pantry, data, apiMethod.POST);
 };
+
+export const removeFromUserPantry = (data: AddUserPantry) => {
+  return request(url.pantry, data, apiMethod.DELETE);
+};

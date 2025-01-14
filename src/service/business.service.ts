@@ -41,7 +41,7 @@ interface UpdateBusinessProfile {
 }
 
 export interface NewPantryProps {
-  preferred_budget: "STANDARD" | "DELUXE" | "DELUXE EXTRA" | "PREMIUM";
+  preferred_budget?: "STANDARD" | "DELUXE" | "DELUXE EXTRA" | "PREMIUM";
   pantryItemIds: number[];
 }
 
