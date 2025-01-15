@@ -10,7 +10,11 @@ import { DropdownOptionProps } from "@/utils/interfaces";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { EMPLOYEE_CHECKOUT_FIELDS } from "./checkout.constant";
-import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
+import {
+  fetchCheckout,
+  getBusinessOrders,
+  initializeOrderPayment,
+} from "@/service/order.service";
 import PaystackPop from "@paystack/inline-js";
 import { PAYSTACK_PUBLIC_KEY } from "@/env";
 
@@ -127,18 +131,17 @@ const useCheckOutPageUtils = () => {
               <PFAvatarVisual
                 className="rounded-full border border-solid border-textColor"
                 size={30}
-                imageLink={TableAvatar}
-                // imageLink={item.checkout.user.avatarUrl || TableAvatar}
+                imageLink={item.checkout.user.avatarUrl || TableAvatar}
               />
               <Typography className="text-sm font-jost !text-textColor">
-                {/* {`${item.checkout.user.first_name} ${item.checkout.user.last_name}`} */}
+                {`${item.checkout.user.first_name} ${item.checkout.user.last_name}`}
               </Typography>
             </div>
           </div>
         ),
         1: (
           <Typography className="text-xs !text-textColor">
-            {item.meal || ""}
+            {item.pantryItem.name || ""}
           </Typography>
         ),
         3: (
@@ -152,7 +155,7 @@ const useCheckOutPageUtils = () => {
         4: (
           <CashViewer
             className="text-xs"
-            amount={item.balance || 0}
+            amount={item.pantryItem.price || 0}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
@@ -264,6 +267,8 @@ const useCheckOutPageUtils = () => {
 
   const initializeTransaction = async () => {
     try {
+      const { data } = await initializeOrderPayment();
+      console.log(data);
       const popup = new PaystackPop();
       popup.resumeTransaction({ accessCode: "" });
     } catch (error) {

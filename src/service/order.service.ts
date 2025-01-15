@@ -9,7 +9,7 @@ const enum url {
   cart = `${API_URL}/cart`,
   addCheckout = `${url.cart}/add`,
   removeCheckout = `${url.cart}/remove`,
-  initializePayment = `${url.checkout}/initiate`,
+  initializePayment = `${url.checkout}`,
   verifyPayment = `${url.checkout}/verify`,
 }
 
@@ -20,10 +20,6 @@ interface AddCheckoutProps {
 
 interface RemoveCheckoutProps {
   pantryItemId: number;
-}
-
-interface InitializeOrderProps {
-  orderId: number;
 }
 
 interface VerifyOrderProps {
@@ -46,8 +42,8 @@ export const fetchCheckout = () => {
   return request(url.cart, {}, apiMethod.GET);
 };
 
-export const initializeOrderPayment = (data: InitializeOrderProps) => {
-  return request(url.initializePayment, data, apiMethod.POST);
+export const initializeOrderPayment = () => {
+  return request(url.initializePayment, {}, apiMethod.POST);
 };
 
 export const verifyOrderPayment = (data: VerifyOrderProps) => {
