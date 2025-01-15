@@ -8,6 +8,8 @@ const enum url {
   verifyInvite = `${url.inviteMembers}/verify`,
   teamGroup = `${url.root}/group`,
   teamGroups = `${url.root}/groups`,
+  removeMembers = `${url.teamGroup}/remove-members`,
+  removeMemberFromBusiness = `${url.root}/remove-member`,
 }
 
 export interface InviteeProps {
@@ -44,6 +46,15 @@ export interface TeamGroup {
   member_percentage: number;
 }
 
+export interface RemoveMembers {
+  groupId: number;
+  teamMemberIds: number[];
+}
+
+export interface RemoveMemberFromBusiness {
+  teamMemberId: number;
+}
+
 export const FetchTeamMembers = () => {
   return request(url.root, {}, apiMethod.GET);
 };
@@ -62,4 +73,12 @@ export const createTeamGroup = (data: TeamGroup) => {
 
 export const getTeamGroups = () => {
   return request(url.teamGroups, {}, apiMethod.GET);
+};
+
+export const removeMemberFromGroup = (data: RemoveMembers) => {
+  return request(url.removeMembers, data, apiMethod.POST);
+};
+
+export const removeMemberFromBusiness = (data: RemoveMemberFromBusiness) => {
+  return request(url.removeMemberFromBusiness, data, apiMethod.POST);
 };

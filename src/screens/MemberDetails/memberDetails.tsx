@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-"use client"
+"use client";
 import React from "react";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import ProfileCard from "./component/profileCard";
@@ -8,13 +8,11 @@ import Link from "next/link";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
 import useMemberDetailsUtils from "./memberDetailsUtils";
+import { appendQueryParams } from "@/utils/utils";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 function MemberDetails() {
-  const {
-    headers,
-    tableData,
-    
-  } = useMemberDetailsUtils();
+  const { headers, tableData } = useMemberDetailsUtils();
   // const [customTableData, setTableData] = useState(
   //   tableData.slice(0, ITEMS_PER_PAGE)
   // );
@@ -31,12 +29,16 @@ function MemberDetails() {
   //   setTableData(tableData.slice(0, ITEMS_PER_PAGE));
   // }, [tableData]);
 
-
   return (
     <div className="flex flex-row gap-x-6">
       <Box className="basis-[25%] h-[70vh]">
         <Typography className="mb-4">
-          <Link href={""} className=" text-textColor flex gap-2 items-center">
+          <Link
+            href={appendQueryParams(DashboardRoutes.root, {
+              section: btoa("team"),
+            })}
+            className=" text-textColor flex gap-2 items-center"
+          >
             <KeyboardBackspaceIcon className="text-sm" />
             <span className="text-lg !font-cormorant font-bold">Back</span>
           </Link>

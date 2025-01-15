@@ -20,7 +20,6 @@ const CheckOutPage = () => {
     setCheckoutData,
   } = useCheckOutPageUtils();
 
-  console.log(checkoutData);
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
 

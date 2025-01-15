@@ -24,6 +24,7 @@ const useDashboardTeam = () => {
         ? data.map((group: any) => ({
             groupName: group.name,
             isChecked: false,
+            id: group.id,
             members: group.members.map((item: any) => ({
               isChecked: false,
               name: `${item.last_name} ${item.first_name}`,
@@ -32,7 +33,7 @@ const useDashboardTeam = () => {
               role: item.role.name,
               email: item.email,
               image: item.avatarUrl,
-              id: item.id
+              id: item.id,
             })),
           }))
         : [];

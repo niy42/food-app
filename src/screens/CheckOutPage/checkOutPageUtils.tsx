@@ -14,18 +14,15 @@ import {
   fetchCheckout,
   getBusinessOrders,
   initializeOrderPayment,
+  verifyOrderPayment,
 } from "@/service/order.service";
 import PaystackPop from "@paystack/inline-js";
-import { PAYSTACK_PUBLIC_KEY } from "@/env";
+import { useToast } from "@/utils/useToast";
 
 const useCheckOutPageUtils = () => {
-  const [anchorPosition, setAnchorPosition] = useState<{
-    top?: number;
-    left?: number;
-    right?: number;
-    bottom?: number;
-  }>({});
+  const { successToast } = useToast();
   const [checkoutData, setCheckoutData] = useState([]);
+  const popup = new PaystackPop();
 
   const triggerComponent = (
     <button className="h-5 w-5 flex items-center justify-center">...</button>
@@ -64,8 +61,6 @@ const useCheckOutPageUtils = () => {
   //   );
 
   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
-  const [isWindowReady, setIsWindowReady] = useState<boolean>(false);
-  const [popup, setPopup] = useState<any>(null);
 
   const handleHeaderCheckboxChange = () => {
     // const allChecked = Object.values(isChecked).every(
@@ -269,9 +264,10 @@ const useCheckOutPageUtils = () => {
     try {
       const { data } = await initializeOrderPayment();
       const { access_code, reference } = data.data;
-      console.log(access_code);
-      const popup = new PaystackPop();
-      popup.resumeTransaction(access_code);
+      await popup.resumeTransaction(access_code);
+      // const {data: verifyData} = await verifyOrderPayment({ reference });
+      // console.log(verifyData);
+      // successToast("Payments Successful!");
     } catch (error) {
       console.log(error);
     }
@@ -282,7 +278,6 @@ const useCheckOutPageUtils = () => {
     employeeFormatData,
     employeeHeaders,
     initializeTransaction,
-    setIsWindowReady,
     checkoutData,
     setCheckoutData,
   };

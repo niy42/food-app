@@ -31,6 +31,11 @@ import AddIcon from "@/assets/svg/plus.svg";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
 import { Box, Skeleton } from "@mui/material";
 import useCustomTableActions from "./useCustomTableActions";
+import PauseOrderModal from "./Modals/PauseOrderModal/pauseOrderModal";
+import MoveTeamMember from "./Modals/MoveTeamMember/moveTeamMember";
+import RemoveTeamMember from "./Modals/RemoveTeamMember/removeTeamMember";
+import MakeMembersInactive from "./Modals/MakeMembersInactive/makeMembersInactive";
+import RemoveFromTeam from "./Modals/RemoveFromTeam/removeFromTeam";
 
 interface TeamMember {
   name: string;
@@ -86,7 +91,21 @@ function GroupRow({
 }) {
   const [isEditTeamModal, setIsEditTeamModal] = useState(false);
   const [options, setOptions] = useState<DropdownOptionProps>();
-  const { groupMembersOptionsArray } = useCustomTableActions();
+  const {
+    groupMembersOptionsArray,
+    isPauseOrderOpen,
+    closePauseOrderModal,
+    selectedMember,
+    selectedGroup,
+    isMoveMemberOpen,
+    closeMoveMemberModal,
+    isRemoveMemberOpen,
+    closeRemoveMemberModal,
+    isMakeMemberInactiveOpen,
+    closeMakeMemberInactiveModal,
+    isRemoveFromTeamOpen,
+    closeRemoveFromTeamModal,
+  } = useCustomTableActions();
 
   const optionsArrayTwo = ["Edit group", "Delete group"];
   const alignDialog: {
@@ -186,7 +205,10 @@ function GroupRow({
       </TableRow>
       {isOpen
         ? group.members.map((member, memberIndex) => {
-          const memberDropdownOptions = groupMembersOptionsArray(member);
+            const memberDropdownOptions = groupMembersOptionsArray(
+              member,
+              group
+            );
             return (
               <TableRow
                 key={memberIndex}
@@ -304,6 +326,32 @@ function GroupRow({
           handleFetchTeamGroup={handleFetchTeamGroup}
         />
       </PFModal>
+      <PauseOrderModal
+        isOpen={isPauseOrderOpen}
+        handleClose={closePauseOrderModal}
+        member={selectedMember}
+      />
+      <MoveTeamMember
+        isOpen={isMoveMemberOpen}
+        handleClose={closeMoveMemberModal}
+        member={selectedMember}
+      />
+      <RemoveTeamMember
+        isOpen={isRemoveMemberOpen}
+        handleClose={closeRemoveMemberModal}
+        member={selectedMember}
+        group={selectedGroup}
+      />
+      <MakeMembersInactive
+        isOpen={isMakeMemberInactiveOpen}
+        handleClose={closeMakeMemberInactiveModal}
+        member={selectedMember}
+      />
+      <RemoveFromTeam
+        isOpen={isRemoveFromTeamOpen}
+        handleClose={closeRemoveFromTeamModal}
+        member={selectedMember}
+      />
     </Fragment>
   );
 }

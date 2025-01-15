@@ -205,232 +205,236 @@ const DashboardTeams: React.FC = () => {
   ];
 
   return (
-    <Box>
-      <Box className="flex flex-row sm:flex-col sm:gap-y-3 gap-x-6 justify-between mb-8">
-        <div className="flex flex-col sm:w-full">
-          <Typography className="sm:hidden text-lg !font-cormorant font-bold">
-            Team members
-          </Typography>
-          <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
-            Team
-          </Typography>
-          <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
-            Manage team members
-          </Typography>
-        </div>
-        <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
-          <PFTextField
-            isSearch
-            className="rounded-full"
-            placeholder="Search team members"
-            sx={{
-              "& .MuiOutlinedInput-root": {
-                borderRadius: "80px !important",
-              },
-            }}
-          />{" "}
-          <PFIconButton shape={ButtonShapes.rounded} className="bg-pfOrange">
-            <Filter className="text-textColor text-sm" />
-          </PFIconButton>
-        </div>
-        <Box className="flex gap-3 sm:hidden">
-          <PFDropdown
-            offset={{ vertical: 8, horizontal: -40 }}
-            triggerComponent={
-              <PFBadge
-                className={`bg-white  cursor-pointer rounded-full py-[5px] px-3 h-full flex items-center gap-x-[6px]`}
-              >
-                <FilterIcon className="text-xs" />
-                <Typography className="text-xs font-medium">
-                  Filter By
-                </Typography>
-              </PFBadge>
-            }
-            options={dropdownFilterOptions}
-            dialogWidth={180}
-            itemClassName={`${styles.removePadding}`}
-          />
-          <button
-            onClick={openTeamModal}
-            className={`bg-pfOrange  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
-          >
-            <AddIcon className="text-xs" />
-            <Typography className="text-xs !font-medium">
-              Create team groups
-            </Typography>
-          </button>
-          <button
-            onClick={openInviteTeamModal}
-            className={`bg-orange text-white  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
-          >
-            <InviteIcon className="text-xs" />
-            <Typography className="text-xs !font-medium">
-              Invite team members
-            </Typography>
-          </button>
-        </Box>
-      </Box>
-      {/* MOBILE VIEW BLOCK */}
+    <>
       <Box>
-        <div className="hidden sm:block border-0 border-none sm:bg-transparent sm:h-[calc(100vh-260px)] sm:overflow-y-auto">
-          {teamGroups && !!teamGroups?.length ? (
-            <div className="flex flex-col gap-y-3">
-              {teamGroups.map((item: any, index: number) => (
-                <div key={index}>
-                  <div className="flex flex-col">
-                    <div className="rounded-lg flex flex-row items-center justify-between px-4 py-3 bg-white">
-                      <div className="flex flex-row items-center gap-x-4">
-                        <Typography className="font-medium">
-                          {item?.groupName || ""}
-                        </Typography>
-                        <Typography className="rounded-2xl bg-tabBadge px-2 py-1 text-textSecondaryGrey font-medium text-xs">
-                          {item?.members && !!item?.members?.length
-                            ? item?.members?.length
-                            : 0}
-                        </Typography>
-                        <button onClick={() => toggleOpenValue(index)}>
-                          {mobileOpenValue === index ? (
-                            <KeyboardArrowUpIcon />
-                          ) : (
-                            <KeyboardArrowDownIcon />
-                          )}
-                        </button>
+        <Box className="flex flex-row sm:flex-col sm:gap-y-3 gap-x-6 justify-between mb-8">
+          <div className="flex flex-col sm:w-full">
+            <Typography className="sm:hidden text-lg !font-cormorant font-bold">
+              Team members
+            </Typography>
+            <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
+              Team
+            </Typography>
+            <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
+              Manage team members
+            </Typography>
+          </div>
+          <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
+            <PFTextField
+              isSearch
+              className="rounded-full"
+              placeholder="Search team members"
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: "80px !important",
+                },
+              }}
+            />{" "}
+            <PFIconButton shape={ButtonShapes.rounded} className="bg-pfOrange">
+              <Filter className="text-textColor text-sm" />
+            </PFIconButton>
+          </div>
+          <Box className="flex gap-3 sm:hidden">
+            <PFDropdown
+              offset={{ vertical: 8, horizontal: -40 }}
+              triggerComponent={
+                <PFBadge
+                  className={`bg-white  cursor-pointer rounded-full py-[5px] px-3 h-full flex items-center gap-x-[6px]`}
+                >
+                  <FilterIcon className="text-xs" />
+                  <Typography className="text-xs font-medium">
+                    Filter By
+                  </Typography>
+                </PFBadge>
+              }
+              options={dropdownFilterOptions}
+              dialogWidth={180}
+              itemClassName={`${styles.removePadding}`}
+            />
+            <button
+              onClick={openTeamModal}
+              className={`bg-pfOrange  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
+            >
+              <AddIcon className="text-xs" />
+              <Typography className="text-xs !font-medium">
+                Create team groups
+              </Typography>
+            </button>
+            <button
+              onClick={openInviteTeamModal}
+              className={`bg-orange text-white  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
+            >
+              <InviteIcon className="text-xs" />
+              <Typography className="text-xs !font-medium">
+                Invite team members
+              </Typography>
+            </button>
+          </Box>
+        </Box>
+        {/* MOBILE VIEW BLOCK */}
+        <Box>
+          <div className="hidden sm:block border-0 border-none sm:bg-transparent sm:h-[calc(100vh-260px)] sm:overflow-y-auto">
+            {teamGroups && !!teamGroups?.length ? (
+              <div className="flex flex-col gap-y-3">
+                {teamGroups.map((item: any, index: number) => (
+                  <div key={index}>
+                    <div className="flex flex-col">
+                      <div className="rounded-lg flex flex-row items-center justify-between px-4 py-3 bg-white">
+                        <div className="flex flex-row items-center gap-x-4">
+                          <Typography className="font-medium">
+                            {item?.groupName || ""}
+                          </Typography>
+                          <Typography className="rounded-2xl bg-tabBadge px-2 py-1 text-textSecondaryGrey font-medium text-xs">
+                            {item?.members && !!item?.members?.length
+                              ? item?.members?.length
+                              : 0}
+                          </Typography>
+                          <button onClick={() => toggleOpenValue(index)}>
+                            {mobileOpenValue === index ? (
+                              <KeyboardArrowUpIcon />
+                            ) : (
+                              <KeyboardArrowDownIcon />
+                            )}
+                          </button>
+                        </div>
+                        <OptionsIcon />
                       </div>
-                      <OptionsIcon />
                     </div>
-                  </div>
-                  {mobileOpenValue === index &&
-                    item?.members &&
-                    !!item?.members?.length &&
-                    item?.members.map((itemMembers: any, itemIndex: number) => (
-                      <div
-                        key={itemIndex}
-                        className="p-4 flex flex-col gap-y-7 bg-white border-t border- border-solid"
-                      >
-                        <div className="flex flex-row items-center justify-between">
-                          <div className="flex flex-row gap-x-2">
-                            <Image
-                              src={itemMembers?.image || DP}
-                              alt="member-pic"
-                              className="w-10 h-10 rounded-full"
-                              width={100}
-                              height={100}
-                            />
-                            <div className="flex flex-col">
-                              <Typography className="font-medium">
-                                {itemMembers?.name || ""}
+                    {mobileOpenValue === index &&
+                      item?.members &&
+                      !!item?.members?.length &&
+                      item?.members.map(
+                        (itemMembers: any, itemIndex: number) => (
+                          <div
+                            key={itemIndex}
+                            className="p-4 flex flex-col gap-y-7 bg-white border-t border- border-solid"
+                          >
+                            <div className="flex flex-row items-center justify-between">
+                              <div className="flex flex-row gap-x-2">
+                                <Image
+                                  src={itemMembers?.image || DP}
+                                  alt="member-pic"
+                                  className="w-10 h-10 rounded-full"
+                                  width={100}
+                                  height={100}
+                                />
+                                <div className="flex flex-col">
+                                  <Typography className="font-medium">
+                                    {itemMembers?.name || ""}
+                                  </Typography>
+                                  <Typography className="text-xs text-textColorGray500">
+                                    {itemMembers?.email || ""}
+                                  </Typography>
+                                </div>
+                              </div>
+                              <OptionsIcon />
+                            </div>
+                            <div className="flex flex-row items-center justify-between">
+                              <Typography className="rounded-2xl px-3 py-1 bg-tabBadge font-medium text-sm">
+                                {itemMembers?.role || ""}
                               </Typography>
-                              <Typography className="text-xs text-textColorGray500">
-                                {itemMembers?.email || ""}
+                              <Typography
+                                className={`rounded-2xl px-3 py-1 ${
+                                  itemMembers.status === "Active"
+                                    ? "bg-success50"
+                                    : "bg-error50"
+                                } text-sm flex flex-row gap-x-2 items-center justify-start`}
+                              >
+                                {" "}
+                                <div
+                                  className={`${
+                                    itemMembers.status === "Active"
+                                      ? "bg-success500"
+                                      : "bg-error500"
+                                  } rounded-full w-2 h-2`}
+                                />{" "}
+                                <span
+                                  className={`${
+                                    itemMembers.status === "Active"
+                                      ? "!text-success700"
+                                      : "!text-error700"
+                                  }`}
+                                >
+                                  {itemMembers.status}
+                                </span>
                               </Typography>
                             </div>
                           </div>
-                          <OptionsIcon />
-                        </div>
-                        <div className="flex flex-row items-center justify-between">
-                          <Typography className="rounded-2xl px-3 py-1 bg-tabBadge font-medium text-sm">
-                            {itemMembers?.role || ""}
-                          </Typography>
-                          <Typography
-                            className={`rounded-2xl px-3 py-1 ${
-                              itemMembers.status === "Active"
-                                ? "bg-success50"
-                                : "bg-error50"
-                            } text-sm flex flex-row gap-x-2 items-center justify-start`}
-                          >
-                            {" "}
-                            <div
-                              className={`${
-                                itemMembers.status === "Active"
-                                  ? "bg-success500"
-                                  : "bg-error500"
-                              } rounded-full w-2 h-2`}
-                            />{" "}
-                            <span
-                              className={`${
-                                itemMembers.status === "Active"
-                                  ? "!text-success700"
-                                  : "!text-error700"
-                              }`}
-                            >
-                              {itemMembers.status}
-                            </span>
-                          </Typography>
-                        </div>
-                      </div>
-                    ))}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11">
-              <EmptyState className="h-[100px] w-[100px]" />
-              <div className="w-[40%] sm:w-[90%]">
-                <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                  No team member or team group
-                </Typography>
-                <Typography className=" text-center text-xs font-medium text-textColor">
-                  You don’t have any team member or team group available yet.
-                  Click either buttons to create one
-                </Typography>
-                <div className="flex flex-row gap-x-3 mt-2">
-                  <button
-                    className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"
-                    onClick={openTeamModal}
-                  >
-                    <AddIcon />
-                    Create team group
-                  </button>
-                  <button
-                    className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"
-                    onClick={openInviteTeamModal}
-                  >
-                    <InviteIcon />
-                    Invite team member
-                  </button>
+                        )
+                      )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11">
+                <EmptyState className="h-[100px] w-[100px]" />
+                <div className="w-[40%] sm:w-[90%]">
+                  <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                    No team member or team group
+                  </Typography>
+                  <Typography className=" text-center text-xs font-medium text-textColor">
+                    You don’t have any team member or team group available yet.
+                    Click either buttons to create one
+                  </Typography>
+                  <div className="flex flex-row gap-x-3 mt-2">
+                    <button
+                      className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"
+                      onClick={openTeamModal}
+                    >
+                      <AddIcon />
+                      Create team group
+                    </button>
+                    <button
+                      className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"
+                      onClick={openInviteTeamModal}
+                    >
+                      <InviteIcon />
+                      Invite team member
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        </Box>
+        <Box className="block sm:hidden">
+          <PFCustomTable
+            openTeamModal={openTeamModal}
+            closeTeamModal={closeTeamModal}
+            teamGroup={teamGroups}
+            openInviteTeamModal={openInviteTeamModal}
+            closeInviteTeamModal={closeInviteTeamModal}
+            isCreateTeamModalOpen={isCreateTeamModalOpen}
+            isInviteTeamModalOpen={isInviteTeamModalOpen}
+            isGroupLoading={isGroupLoading}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+          />
+        </Box>
+        <PFModal
+          isOpen={isCreateTeamModalOpen}
+          onClose={closeTeamModal}
+          className="p-4 rounded-lg w-[440px]"
+        >
+          <CreateTeamModal
+            headerText="Create group"
+            buttonActionText="Create group"
+            teamMembers={teamMembers}
+            handleClose={closeTeamModal}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+          />
+        </PFModal>
+        <PFModal
+          isOpen={isInviteTeamModalOpen}
+          onClose={closeInviteTeamModal}
+          className="p-4 rounded-lg w-[440px]"
+        >
+          <InviteTeamModal
+            teamMembers={teamMembers}
+            handleClose={closeInviteTeamModal}
+          />
+        </PFModal>
       </Box>
-      <Box className="block sm:hidden">
-        <PFCustomTable
-          openTeamModal={openTeamModal}
-          closeTeamModal={closeTeamModal}
-          teamGroup={teamGroups}
-          openInviteTeamModal={openInviteTeamModal}
-          closeInviteTeamModal={closeInviteTeamModal}
-          isCreateTeamModalOpen={isCreateTeamModalOpen}
-          isInviteTeamModalOpen={isInviteTeamModalOpen}
-          isGroupLoading={isGroupLoading}
-          handleFetchTeamGroup={handleFetchTeamGroup}
-        />
-      </Box>
-      <PFModal
-        isOpen={isCreateTeamModalOpen}
-        onClose={closeTeamModal}
-        className="p-4 rounded-lg w-[440px]"
-      >
-        <CreateTeamModal
-          headerText="Create group"
-          buttonActionText="Create group"
-          teamMembers={teamMembers}
-          handleClose={closeTeamModal}
-          handleFetchTeamGroup={handleFetchTeamGroup}
-        />
-      </PFModal>
-      <PFModal
-        isOpen={isInviteTeamModalOpen}
-        onClose={closeInviteTeamModal}
-        className="p-4 rounded-lg w-[440px]"
-      >
-        <InviteTeamModal
-          teamMembers={teamMembers}
-          handleClose={closeInviteTeamModal}
-        />
-      </PFModal>
-    </Box>
+    </>
   );
 };
 
