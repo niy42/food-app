@@ -141,7 +141,7 @@ const useCheckOutPageUtils = () => {
         ),
         1: (
           <Typography className="text-xs !text-textColor">
-            {item.pantryItem.name || ""}
+            {`${item.pantryItem.name || ""} (${item.quantity})`}
           </Typography>
         ),
         3: (
@@ -155,7 +155,7 @@ const useCheckOutPageUtils = () => {
         4: (
           <CashViewer
             className="text-xs"
-            amount={item.pantryItem.price || 0}
+            amount={(item.pantryItem.price*item.quantity) || 0}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
