@@ -155,7 +155,7 @@ const useCheckOutPageUtils = () => {
         4: (
           <CashViewer
             className="text-xs"
-            amount={(item.pantryItem.price*item.quantity) || 0}
+            amount={item.pantryItem.price * item.quantity || 0}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
@@ -268,9 +268,10 @@ const useCheckOutPageUtils = () => {
   const initializeTransaction = async () => {
     try {
       const { data } = await initializeOrderPayment();
-      console.log(data);
+      const { access_code, reference } = data.data;
+      console.log(access_code);
       const popup = new PaystackPop();
-      popup.resumeTransaction({ accessCode: "" });
+      popup.resumeTransaction(access_code);
     } catch (error) {
       console.log(error);
     }

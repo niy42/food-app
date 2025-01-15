@@ -30,6 +30,7 @@ import InviteIcon from "@/assets/svg/user-plus.svg";
 import AddIcon from "@/assets/svg/plus.svg";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
 import { Box, Skeleton } from "@mui/material";
+import useCustomTableActions from "./useCustomTableActions";
 
 interface TeamMember {
   name: string;
@@ -85,15 +86,8 @@ function GroupRow({
 }) {
   const [isEditTeamModal, setIsEditTeamModal] = useState(false);
   const [options, setOptions] = useState<DropdownOptionProps>();
+  const { groupMembersOptionsArray } = useCustomTableActions();
 
-  const optionsArrayOne = [
-    "View details",
-    "Pause order",
-    "Move to another group",
-    "Remove from group",
-    "Make inactive",
-    "Remove team member",
-  ];
   const optionsArrayTwo = ["Edit group", "Delete group"];
   const alignDialog: {
     vertical?: "top" | "bottom" | "center" | "screen";
@@ -108,19 +102,6 @@ function GroupRow({
   } = {
     horizontal: 100,
   };
-
-  const groupMembersOptionsArray = optionsArrayOne.map((arrayValue, index) => ({
-    name: arrayValue,
-    value: arrayValue,
-    component: (
-      <button
-        className="text-center text-xs font-medium text-textSecondaryGrey"
-        key={`${arrayValue}-${index}`}
-      >
-        {arrayValue}
-      </button>
-    ),
-  }));
 
   const groupOptionsArray = optionsArrayTwo.map((arrayValue, index) => ({
     name: arrayValue,
@@ -204,109 +185,112 @@ function GroupRow({
         </TableCell>
       </TableRow>
       {isOpen
-        ? group.members.map((member, memberIndex) => (
-            <TableRow
-              key={memberIndex}
-              className={`bg-white ${
-                memberIndex === 0 && "border-t border-solid border-otpBorder"
-              }`}
-            >
-              <TableCell className="p-1 pl-8 ">
-                <Typography
-                  component="div"
-                  className="text-xs flex flex-row items-center text-textColor font-medium"
-                >
-                  <Checkbox
-                    checked={!!member.isChecked}
-                    onChange={(e) => {
-                      onMemberCheckboxChange(
-                        groupIndex,
-                        memberIndex,
-                        e.target.checked
-                      );
-                    }}
-                    sx={{
-                      padding: 0,
-                      marginRight: "8px",
-                      "& .MuiSvgIcon-root": {
-                        fontSize: 16,
-                      },
-                    }}
-                  />
-                  <div className="flex gap-2 items-center">
-                    <PFAvatarVisual
-                      className="rounded-full border border-solid border-textColor"
-                      size={30}
-                      imageLink={TableAvatar}
+        ? group.members.map((member, memberIndex) => {
+          const memberDropdownOptions = groupMembersOptionsArray(member);
+            return (
+              <TableRow
+                key={memberIndex}
+                className={`bg-white ${
+                  memberIndex === 0 && "border-t border-solid border-otpBorder"
+                }`}
+              >
+                <TableCell className="p-1 pl-8 ">
+                  <Typography
+                    component="div"
+                    className="text-xs flex flex-row items-center text-textColor font-medium"
+                  >
+                    <Checkbox
+                      checked={!!member.isChecked}
+                      onChange={(e) => {
+                        onMemberCheckboxChange(
+                          groupIndex,
+                          memberIndex,
+                          e.target.checked
+                        );
+                      }}
+                      sx={{
+                        padding: 0,
+                        marginRight: "8px",
+                        "& .MuiSvgIcon-root": {
+                          fontSize: 16,
+                        },
+                      }}
                     />
-                    <Typography className="text-sm">
-                      <>{member.name}</>
-                    </Typography>
-                  </div>
-                </Typography>
-              </TableCell>
-              <TableCell className="text-center">
-                <PFBadge
-                  className={`${
-                    member.status === "Inactive"
-                      ? "bg-warning50 text-warning700"
-                      : "bg-success50 text-success700"
-                  }   rounded-full font-medium`}
-                >
-                  <div className="flex items-center px-2 gap-x-2">
-                    <span
-                      className={`${
-                        member.status === "Inactive"
-                          ? "bg-warning500"
-                          : "bg-success500"
-                      } h-[6px] w-[6px] rounded-full`}
+                    <div className="flex gap-2 items-center">
+                      <PFAvatarVisual
+                        className="rounded-full border border-solid border-textColor"
+                        size={30}
+                        imageLink={TableAvatar}
+                      />
+                      <Typography className="text-sm">
+                        <>{member.name}</>
+                      </Typography>
+                    </div>
+                  </Typography>
+                </TableCell>
+                <TableCell className="text-center">
+                  <PFBadge
+                    className={`${
+                      member.status === "Inactive"
+                        ? "bg-warning50 text-warning700"
+                        : "bg-success50 text-success700"
+                    }   rounded-full font-medium`}
+                  >
+                    <div className="flex items-center px-2 gap-x-2">
+                      <span
+                        className={`${
+                          member.status === "Inactive"
+                            ? "bg-warning500"
+                            : "bg-success500"
+                        } h-[6px] w-[6px] rounded-full`}
+                      />
+                      <span>{member.status}</span>
+                    </div>
+                  </PFBadge>
+                </TableCell>
+                <TableCell className="text-center">
+                  <PFBadge
+                    className={`${
+                      member.orderStatus === "Paused"
+                        ? "bg-warning50 text-warning700"
+                        : "bg-success50 text-success700"
+                    } rounded-full font-medium`}
+                  >
+                    <div className="flex items-center px-2 gap-x-2">
+                      <span
+                        className={`${
+                          member.orderStatus === "Paused"
+                            ? "bg-warning500"
+                            : "bg-success500"
+                        } h-[6px] w-[6px] rounded-full`}
+                      />
+                      <span>
+                        {member.orderStatus === "Paused" ? "Paused" : "On"}
+                      </span>
+                    </div>
+                  </PFBadge>
+                </TableCell>
+                <TableCell className="text-textColor text-center">
+                  {member.role}
+                </TableCell>
+                <TableCell className="font-extrabold">
+                  {" "}
+                  <div className="!h-5 !w-5">
+                    <PFDropdown
+                      options={memberDropdownOptions}
+                      triggerComponent={
+                        <button className="font-extrabold">...</button>
+                      }
+                      itemClassName="!px-0 !py-0"
+                      itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+                      alignDialog={alignDialog}
+                      offset={offset}
                     />
-                    <span>{member.status}</span>
                   </div>
-                </PFBadge>
-              </TableCell>
-              <TableCell className="text-center">
-                <PFBadge
-                  className={`${
-                    member.orderStatus === "Paused"
-                      ? "bg-warning50 text-warning700"
-                      : "bg-success50 text-success700"
-                  } rounded-full font-medium`}
-                >
-                  <div className="flex items-center px-2 gap-x-2">
-                    <span
-                      className={`${
-                        member.orderStatus === "Paused"
-                          ? "bg-warning500"
-                          : "bg-success500"
-                      } h-[6px] w-[6px] rounded-full`}
-                    />
-                    <span>
-                      {member.orderStatus === "Paused" ? "Paused" : "On"}
-                    </span>
-                  </div>
-                </PFBadge>
-              </TableCell>
-              <TableCell className="text-textColor text-center">
-                {member.role}
-              </TableCell>
-              <TableCell className="font-extrabold">
-                {" "}
-                <div className="!h-5 !w-5">
-                  <PFDropdown
-                    options={groupMembersOptionsArray}
-                    triggerComponent={
-                      <button className="font-extrabold">...</button>
-                    }
-                    itemClassName="!px-0 !py-0"
-                    itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
-                    alignDialog={alignDialog}
-                    offset={offset}
-                  />
-                </div>
-              </TableCell>
-            </TableRow>
-          ))
+                </TableCell>
+              </TableRow>
+            );
+          })
         : null}
       <PFModal
         isOpen={isEditTeamModal}
@@ -441,8 +425,6 @@ export default function PFCustomTable({
       setGroups(teamGroup);
     }
   }, [teamGroup]);
-
-  console.log(groups);
 
   return (
     <TableContainer

@@ -32,6 +32,7 @@ const useDashboardTeam = () => {
               role: item.role.name,
               email: item.email,
               image: item.avatarUrl,
+              id: item.id
             })),
           }))
         : [];
