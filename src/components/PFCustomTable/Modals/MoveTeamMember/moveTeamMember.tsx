@@ -5,16 +5,29 @@ import React from "react";
 import CloseIcon from "@/assets/svg/cancel-light.svg";
 import { PFButton } from "@/components/PFButton";
 import { PFDropdown } from "@/components/PFDropdown";
+import useMoveTeamMember from "./hooks/useMoveTeamMember";
 
 const MoveTeamMember = ({
   isOpen,
   handleClose,
   member,
+  groups,
 }: {
   isOpen: boolean;
   handleClose: () => void;
   member: any;
+  groups: any;
 }) => {
+  const {
+    groupsOptions,
+    handleGroupSelect,
+    isLoading,
+    handleMoveToAnotherGroup,
+  } = useMoveTeamMember({
+    groups,
+    member,
+    handleClose,
+  });
   return (
     <PFModal isOpen={isOpen} onClose={handleClose}>
       <div className="flex flex-col gap-y-6">
@@ -30,7 +43,13 @@ const MoveTeamMember = ({
           </div>
           <CloseIcon onClick={handleClose} className="cursor-pointer" />
         </div>
-        <PFDropdown options={[]} isForm />
+        <PFDropdown
+          options={groupsOptions}
+          isForm
+          hasSearch
+          itemTextClassName="!font-medium"
+          onSelect={handleGroupSelect}
+        />
         <div className="flex flex-row gap-x-2">
           <PFButton
             variant="outlined"
@@ -39,7 +58,13 @@ const MoveTeamMember = ({
           >
             No, cancel
           </PFButton>
-          <PFButton className="flex-1">Move team members</PFButton>
+          <PFButton
+            className="flex-1"
+            loading={isLoading}
+            onClick={handleMoveToAnotherGroup}
+          >
+            Move team members
+          </PFButton>
         </div>
       </div>
     </PFModal>

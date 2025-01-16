@@ -11,8 +11,8 @@ import useMemberDetailsUtils from "./memberDetailsUtils";
 import { appendQueryParams } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 
-function MemberDetails() {
-  const { headers, tableData } = useMemberDetailsUtils();
+function MemberDetails({ id }: { id: string }) {
+  const { headers, tableData } = useMemberDetailsUtils({ id: parseInt(id || "") });
   // const [customTableData, setTableData] = useState(
   //   tableData.slice(0, ITEMS_PER_PAGE)
   // );

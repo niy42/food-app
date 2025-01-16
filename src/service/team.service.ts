@@ -8,6 +8,8 @@ const enum url {
   verifyInvite = `${url.inviteMembers}/verify`,
   teamGroup = `${url.root}/group`,
   teamGroups = `${url.root}/groups`,
+  teamMember = `${url.root}/member`,
+  addMembers = `${url.teamGroup}/add-members`,
   removeMembers = `${url.teamGroup}/remove-members`,
   removeMemberFromBusiness = `${url.root}/remove-member`,
 }
@@ -79,6 +81,14 @@ export const removeMemberFromGroup = (data: RemoveMembers) => {
   return request(url.removeMembers, data, apiMethod.POST);
 };
 
+export const addMemberToGroup = (data: RemoveMembers) => {
+  return request(url.addMembers, data, apiMethod.POST);
+};
+
 export const removeMemberFromBusiness = (data: RemoveMemberFromBusiness) => {
-  return request(url.removeMemberFromBusiness, data, apiMethod.POST);
+  return request(url.removeMemberFromBusiness, data, apiMethod.DELETE);
+};
+
+export const FetchTeamMembersById = (data: {id: number}) => {
+  return request(url.teamMember, data, apiMethod.GET);
 };

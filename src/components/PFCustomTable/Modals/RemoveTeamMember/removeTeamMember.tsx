@@ -21,7 +21,6 @@ const RemoveTeamMember = ({
   const [isLoading, setIsLoading] = useState(false);
   const { successToast, errorToast } = useToast();
 
-  console.log(group);
   const handleRemoveTeamMember = async () => {
     setIsLoading(true);
     try {

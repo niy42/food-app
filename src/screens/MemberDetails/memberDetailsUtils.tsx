@@ -7,8 +7,13 @@ import { CashViewer } from "@/components/CashViewer";
 import { Box, Typography } from "@mui/material";
 import { ITEMS_PER_PAGE, MEMBERS_DETAILS_TABLE_FIELDS } from "@/constants";
 import Checkbox from "@mui/material/Checkbox";
+import { FetchTeamMembersById } from "@/service/team.service";
 
-const useMemberDetailsUtils = () => {
+const useMemberDetailsUtils = ({
+  id,
+}: {
+  id: number;
+}) => {
   //   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>(
   //     MEMBERS_DETAILS_TABLE_FIELDS.reduce((acc, _, ) => {
   //       acc[_.id] = false; // Initialize all checkboxes to false
@@ -68,10 +73,7 @@ const useMemberDetailsUtils = () => {
               onChange={() => handleCheckboxChange(item.id)}
               type="checkbox"
             /> */}
-            <Checkbox
-              checked={yes}
-              onChange={() => setYes(!yes)}
-            />
+            <Checkbox checked={yes} onChange={() => setYes(!yes)} />
             <Typography className="text-xs !text-textColor">
               {item.date}
             </Typography>
@@ -109,8 +111,7 @@ const useMemberDetailsUtils = () => {
       };
     });
 
-    
-    const [stateTableData, setStateTableData] = useState(
+  const [stateTableData, setStateTableData] = useState(
     formatTableData().slice(0, ITEMS_PER_PAGE)
   );
   console.log(stateTableData);
@@ -126,6 +127,17 @@ const useMemberDetailsUtils = () => {
   const setAll = () => {
     setStateTableData(formatTableData());
   };
+
+  const handleFetchTeamMember = async () => {
+    try {
+      const { data } = await FetchTeamMembersById({ id });
+      console.log(data);
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    handleFetchTeamMember();
+  }, []);
 
   return {
     headers,

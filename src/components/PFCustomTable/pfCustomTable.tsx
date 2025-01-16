@@ -66,8 +66,10 @@ function GroupRow({
   isOpen,
   onToggle,
   handleFetchTeamGroup,
+  allGroup,
 }: {
   group: Group;
+  allGroup?: Group[];
   groupIndex: number;
   groupState: {
     groupChecked: boolean;
@@ -335,6 +337,7 @@ function GroupRow({
         isOpen={isMoveMemberOpen}
         handleClose={closeMoveMemberModal}
         member={selectedMember}
+        groups={allGroup}
       />
       <RemoveTeamMember
         isOpen={isRemoveMemberOpen}
@@ -571,6 +574,7 @@ export default function PFCustomTable({
                   isOpen={openGroupIndex === groupIndex}
                   onToggle={() => handleGroupToggle(groupIndex)}
                   handleFetchTeamGroup={handleFetchTeamGroup}
+                  allGroup={groups}
                 />
               </>
             ))
