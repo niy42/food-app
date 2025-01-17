@@ -275,7 +275,7 @@ function GroupRow({
                 <TableCell className="text-center">
                   <PFBadge
                     className={`${
-                      member.orderStatus === "Paused"
+                      member.orderStatus === "Off"
                         ? "bg-warning50 text-warning700"
                         : "bg-success50 text-success700"
                     } rounded-full font-medium`}
@@ -283,13 +283,13 @@ function GroupRow({
                     <div className="flex items-center px-2 gap-x-2">
                       <span
                         className={`${
-                          member.orderStatus === "Paused"
+                          member.orderStatus === "Off"
                             ? "bg-warning500"
                             : "bg-success500"
                         } h-[6px] w-[6px] rounded-full`}
                       />
                       <span>
-                        {member.orderStatus === "Paused" ? "Paused" : "On"}
+                        {member.orderStatus === "Off" ? "Paused" : "On"}
                       </span>
                     </div>
                   </PFBadge>
@@ -332,28 +332,33 @@ function GroupRow({
         isOpen={isPauseOrderOpen}
         handleClose={closePauseOrderModal}
         member={selectedMember}
+        handleFetchTeamGroup={handleFetchTeamGroup}
       />
       <MoveTeamMember
         isOpen={isMoveMemberOpen}
         handleClose={closeMoveMemberModal}
         member={selectedMember}
         groups={allGroup}
+        handleFetchTeamGroup={handleFetchTeamGroup}
       />
       <RemoveTeamMember
         isOpen={isRemoveMemberOpen}
         handleClose={closeRemoveMemberModal}
         member={selectedMember}
         group={selectedGroup}
+        handleFetchTeamGroup={handleFetchTeamGroup}
       />
       <MakeMembersInactive
         isOpen={isMakeMemberInactiveOpen}
         handleClose={closeMakeMemberInactiveModal}
         member={selectedMember}
+        // handleFetchTeamGroup={handleFetchTeamGroup}
       />
       <RemoveFromTeam
         isOpen={isRemoveFromTeamOpen}
         handleClose={closeRemoveFromTeamModal}
         member={selectedMember}
+        handleFetchTeamGroup={handleFetchTeamGroup}
       />
     </Fragment>
   );

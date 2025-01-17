@@ -12,9 +12,11 @@ const RemoveTeamMember = ({
   handleClose,
   member,
   group,
+  handleFetchTeamGroup,
 }: {
   isOpen: boolean;
   handleClose: () => void;
+  handleFetchTeamGroup: () => void;
   member: any;
   group: any;
 }) => {
@@ -31,6 +33,7 @@ const RemoveTeamMember = ({
       console.log(reqData);
       await removeMemberFromGroup(reqData);
       successToast(`Team Member removed from ${group.groupName || ""}`);
+      await handleFetchTeamGroup();
       handleClose();
     } catch (error: any) {
       console.log(error);

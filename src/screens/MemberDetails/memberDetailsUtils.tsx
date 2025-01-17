@@ -9,11 +9,7 @@ import { ITEMS_PER_PAGE, MEMBERS_DETAILS_TABLE_FIELDS } from "@/constants";
 import Checkbox from "@mui/material/Checkbox";
 import { FetchTeamMembersById } from "@/service/team.service";
 
-const useMemberDetailsUtils = ({
-  id,
-}: {
-  id: number;
-}) => {
+const useMemberDetailsUtils = ({ id }: { id: number }) => {
   //   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>(
   //     MEMBERS_DETAILS_TABLE_FIELDS.reduce((acc, _, ) => {
   //       acc[_.id] = false; // Initialize all checkboxes to false
@@ -22,6 +18,7 @@ const useMemberDetailsUtils = ({
   //   );
 
   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
+  const [teamMember, setTeamMember] = useState(null);
 
   const handleHeaderCheckboxChange = () => {
     // const allChecked = Object.values(isChecked).every(
@@ -114,7 +111,6 @@ const useMemberDetailsUtils = ({
   const [stateTableData, setStateTableData] = useState(
     formatTableData().slice(0, ITEMS_PER_PAGE)
   );
-  console.log(stateTableData);
 
   const setOngoing = () => {
     setStateTableData(formatTableData("ongoing"));
@@ -130,8 +126,8 @@ const useMemberDetailsUtils = ({
 
   const handleFetchTeamMember = async () => {
     try {
-      const { data } = await FetchTeamMembersById({ id });
-      console.log(data);
+      const { data } = await FetchTeamMembersById({ teamMemberId: id });
+      setTeamMember(data);
     } catch (error) {}
   };
 
@@ -145,6 +141,7 @@ const useMemberDetailsUtils = ({
     setOngoing,
     setCompleted,
     setAll,
+    teamMember,
   };
 };
 

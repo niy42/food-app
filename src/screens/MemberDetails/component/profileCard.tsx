@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { Box } from "@mui/material";
-import styles from "./profileCard.module.css"
+import styles from "./profileCard.module.css";
 
-const ProfileCard = () => {
+const ProfileCard = ({ teamMember }: { teamMember: any }) => {
   const orderRecord = [
     {
       id: 1,
@@ -44,35 +45,39 @@ const ProfileCard = () => {
     },
   ];
   return (
-    <div className={`${styles.noScrollBar} min-w-96 overflow-x-scroll h-full p-4 bg-purple-50 rounded-lg shadow-md`}>
+    <div
+      className={`${styles.noScrollBar} min-w-96 overflow-x-scroll h-full p-4 bg-white rounded-lg shadow-md`}
+    >
       <div className="flex items-center mb-4">
         <PFAvatarVisual
           className=" rounded-full"
           size={48}
-          imageLink={TableAvatar}
+          imageLink={teamMember?.invitee?.avatarUrl || TableAvatar}
         />
         <div className="ml-4">
-          <h2 className="text-lg font-semibold">Olivia Rhye</h2>
-          <p className="text-sm text-gray-500">oliviarhye@mail.com</p>
+          <h2 className="text-lg font-semibold">{`${
+            teamMember?.invitee?.first_name || ""
+          } ${teamMember?.invitee?.last_name || ""}`}</h2>
+          <p className="text-sm text-gray-500">{teamMember?.email || ""}</p>
         </div>
       </div>
 
       <Box className="grid grid-cols-2 gap-x-6">
         <Box className="flex flex-col gap-3">
           <div className="flex flex-col">
-            <span className=" text-xs text-textColorGray500 font-normal font-jost">
+            <span className=" text-xs text-textColorGray500 font-normal">
               Phone number
             </span>
-            <span className="text-textColor text-sm font-medium font-jost">
-              0801 234 5678
+            <span className="text-textColor text-sm font-medium">
+              {teamMember?.invitee?.phone_no || ""}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className=" text-xs text-textColorGray500 font-normal font-jost">
+            <span className=" text-xs text-textColorGray500 font-normal">
               Status
             </span>
-            <span className="text-textColor text-sm font-medium font-jost">
-              Active
+            <span className="text-textColor text-sm font-medium">
+              {teamMember?.role?.isActive ? "Active" : "Inactive"}
             </span>
           </div>
         </Box>
@@ -83,7 +88,7 @@ const ProfileCard = () => {
               Role
             </span>
             <span className="text-textColor text-sm font-medium font-jost">
-              Product Manager
+              {teamMember?.role?.name || ""}
             </span>
           </div>
           <div className="flex flex-col">
@@ -91,7 +96,7 @@ const ProfileCard = () => {
               Order status
             </span>
             <span className="text-textColor text-sm font-medium font-jost">
-              On
+              {teamMember?.role?.orderPausedTill ? "On" : "Paused"}
             </span>
           </div>
         </Box>
@@ -112,7 +117,6 @@ const ProfileCard = () => {
             </p>
           </div>
         ))}
-
       </Box>
     </div>
   );

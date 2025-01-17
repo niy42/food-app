@@ -12,8 +12,10 @@ const MoveTeamMember = ({
   handleClose,
   member,
   groups,
+  handleFetchTeamGroup,
 }: {
   isOpen: boolean;
+  handleFetchTeamGroup: () => void;
   handleClose: () => void;
   member: any;
   groups: any;
@@ -27,6 +29,7 @@ const MoveTeamMember = ({
     groups,
     member,
     handleClose,
+    handleFetchTeamGroup,
   });
   return (
     <PFModal isOpen={isOpen} onClose={handleClose}>

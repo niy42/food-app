@@ -9,9 +9,11 @@ const MakeMembersInactive = ({
   isOpen,
   handleClose,
   member,
+  // handleFetchTeamGroup,
 }: {
   isOpen: boolean;
   handleClose: () => void;
+  // handleFetchTeamGroup: () => void;
   member: any;
 }) => {
   return (

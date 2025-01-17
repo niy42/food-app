@@ -29,7 +29,7 @@ const useDashboardTeam = () => {
               isChecked: false,
               name: `${item.last_name} ${item.first_name}`,
               status: item.isActive ? "Active" : "Inactive",
-              orderStatus: item.ordersPausedTill ? "Off" : "On",
+              orderStatus: !!item.orderPausedTill ? "Off" : "On",
               role: item.role.name,
               email: item.email,
               image: item.avatarUrl,

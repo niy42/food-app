@@ -12,7 +12,9 @@ import { appendQueryParams } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 function MemberDetails({ id }: { id: string }) {
-  const { headers, tableData } = useMemberDetailsUtils({ id: parseInt(id || "") });
+  const { headers, tableData, teamMember } = useMemberDetailsUtils({
+    id: parseInt(id || ""),
+  });
   // const [customTableData, setTableData] = useState(
   //   tableData.slice(0, ITEMS_PER_PAGE)
   // );
@@ -44,7 +46,7 @@ function MemberDetails({ id }: { id: string }) {
           </Link>
         </Typography>
         <div className=" h-[70vh]">
-          <ProfileCard />
+          <ProfileCard teamMember={teamMember} />
         </div>
       </Box>
       <Box className="basis-[75%] ">

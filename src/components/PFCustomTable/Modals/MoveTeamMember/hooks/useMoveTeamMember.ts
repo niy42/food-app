@@ -7,10 +7,12 @@ const useMoveTeamMember = ({
   groups,
   member,
   handleClose,
+  handleFetchTeamGroup,
 }: {
   groups: any;
   member: any;
   handleClose: () => void;
+  handleFetchTeamGroup: () => void;
 }) => {
   const { successToast, errorToast } = useToast();
   const [selectedGroup, setSelectedGroup] = useState();
@@ -35,6 +37,7 @@ const useMoveTeamMember = ({
       const { data } = await addMemberToGroup(reqData);
       console.log(data);
       successToast("Member moved successfully");
+      await handleFetchTeamGroup();
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
