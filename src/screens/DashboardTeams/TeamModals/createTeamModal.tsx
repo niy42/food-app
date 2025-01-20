@@ -26,6 +26,7 @@ interface CreateTeamModalProps {
   teamMembers?: any;
   handleClose: () => void;
   handleFetchTeamGroup: () => void;
+  selectedGroup?: any;
 }
 export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   headerText,
@@ -33,18 +34,13 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   teamMembers,
   handleClose,
   handleFetchTeamGroup,
+  selectedGroup,
 }) => {
-  const [selectedMenuItemSubDataId, setSelectedMenuItemSubDataId] = useState<
-    number | null
-  >(0);
   const [selectedInputArray, setSelectedInputArray] = useState<NewItem[]>([]);
   const [inputValues, setInputValues] = useState<string>("Select");
-  const selectedItem = menuItemSubData.find(
-    (item) => item.id === selectedMenuItemSubDataId
-  );
+
   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
   const [keepOpen, setKeepOpen] = useState(true);
-  const [removeInputField, setRemoveInputField] = useState(false);
 
   const {
     selectedTeamMembers,
@@ -59,7 +55,13 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     handleSoloPercentage,
     createGroup,
     isGroupLoading,
-  } = useCreateTeamModal({ handleClose, handleFetchTeamGroup });
+    removeInputField,
+    setRemoveInputField,
+    selectedMenuItemSubDataId,
+    setSelectedMenuItemSubDataId,
+    selectedItem,
+    setSelectedItem,
+  } = useCreateTeamModal({ handleClose, handleFetchTeamGroup, selectedGroup });
 
   const SelectedImg = () => {
     return (
@@ -147,9 +149,11 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                         imageLink={item?.value?.invitee?.avatarUrl || DP}
                       />
                       <label htmlFor={item} className="text-xs font-light">
-                        {`${item?.value?.invitee?.first_name || ""} ${
-                          item?.value?.invitee?.last_name || ""
-                        }`}
+                        {selectedGroup
+                          ? item.name
+                          : `${item?.value?.invitee?.first_name || ""} ${
+                              item?.value?.invitee?.last_name || ""
+                            }`}
                       </label>
                       <input
                         type="checkbox"
@@ -309,6 +313,11 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                     value={createGroupItem.firstText}
                     onClick={() => {
                       setSelectedMenuItemSubDataId(createGroupItem.id);
+                      setSelectedItem(
+                        menuItemSubData.find(
+                          (item) => item.id === createGroupItem.id
+                        )
+                      );
                       setInputValues(createGroupItem.firstText);
                     }}
                   >

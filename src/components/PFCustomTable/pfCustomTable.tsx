@@ -94,8 +94,6 @@ function GroupRow({
   onToggle: () => void;
   handleFetchTeamGroup: () => void;
 }) {
-  const [isEditTeamModal, setIsEditTeamModal] = useState(false);
-  const [options, setOptions] = useState<DropdownOptionProps>();
   const {
     groupMembersOptionsArray,
     isPauseOrderOpen,
@@ -114,40 +112,13 @@ function GroupRow({
     closeMakeMemberActiveModal,
     isActivateOrderOpen,
     closeActivateOrderModal,
+    alignDialog,
+    offset,
+    groupOptionsArray,
+    isEditTeamModal,
+    setIsEditTeamModal,
+    handleClickGroup,
   } = useCustomTableActions();
-
-  const optionsArrayTwo = ["Edit group", "Delete group"];
-  const alignDialog: {
-    vertical?: "top" | "bottom" | "center" | "screen";
-    horizontal?: "left" | "right" | "center" | "screen";
-  } = {
-    vertical: "bottom",
-    horizontal: "right",
-  };
-  const offset: {
-    vertical?: number;
-    horizontal?: number;
-  } = {
-    horizontal: 100,
-  };
-
-  const groupOptionsArray = optionsArrayTwo.map((arrayValue, index) => ({
-    name: arrayValue,
-    value: arrayValue,
-    component: (
-      <span
-        key={`${arrayValue}-${index}`}
-        className="text-center text-xs font-medium text-textSecondaryGrey"
-        onClick={() => setIsEditTeamModal(true)}
-      >
-        {arrayValue}
-      </span>
-    ),
-  }));
-
-  const isIndeterminate =
-    Object.values(groupState?.memberChecked || {}).some((value) => value) &&
-    !groupState.groupChecked;
 
   return (
     <Fragment>
@@ -200,9 +171,9 @@ function GroupRow({
             <PFDropdown
               options={groupOptionsArray}
               triggerComponent={
-                <div>
+                <button onClick={() => handleClickGroup(group)}>
                   <span className="font-extrabold"> ...</span>
-                </div>
+                </button>
               }
               itemClassName="!px-0 !py-0"
               itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
@@ -333,6 +304,7 @@ function GroupRow({
           buttonActionText="Save changes"
           handleClose={() => setIsEditTeamModal(false)}
           handleFetchTeamGroup={handleFetchTeamGroup}
+          selectedGroup={selectedGroup}
         />
       </PFModal>
       <PauseOrderModal

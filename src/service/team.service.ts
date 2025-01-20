@@ -49,6 +49,7 @@ export interface TeamGroup {
   teamMemberIds: number[];
   management_percentage: number;
   member_percentage: number;
+  groupId?: number;
 }
 
 export interface RemoveMembers {
@@ -65,8 +66,16 @@ export interface PauseOrderProps {
   pauseOrderTill?: string;
 }
 
-export const FetchTeamMembers = () => {
-  return request(url.root, {}, apiMethod.GET);
+export interface FetchTeamProps {
+  groupId?: number | string;
+  status?: "ACTIVE" | "INACTIVE";
+  orderStatus?: "ACTIVE" | "PAUSED";
+  page?: number;
+  limit?: number;
+}
+
+export const FetchTeamMembers = (data: FetchTeamProps) => {
+  return request(url.root, data, apiMethod.GET);
 };
 
 export const inviteMembers = (data: InviteMemberRequestBody) => {
@@ -79,6 +88,10 @@ export const verifyInvite = (token: string) => {
 
 export const createTeamGroup = (data: TeamGroup) => {
   return request(url.teamGroup, data, apiMethod.POST);
+};
+
+export const updateTeamGroup = (data: TeamGroup) => {
+  return request(url.teamGroup, data, apiMethod.PATCH);
 };
 
 export const getTeamGroups = () => {

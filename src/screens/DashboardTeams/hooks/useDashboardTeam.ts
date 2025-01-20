@@ -25,6 +25,8 @@ const useDashboardTeam = () => {
             groupName: group.name,
             isChecked: false,
             id: group.id,
+            management_percentage: group.management_percentage,
+            member_percentage: group.member_percentage,
             members: group.members.map((item: any) => ({
               isChecked: false,
               name: `${item.last_name} ${item.first_name}`,
@@ -47,7 +49,7 @@ const useDashboardTeam = () => {
   const getTeamMembers = async () => {
     setIsGroupLoading(true);
     try {
-      const { data } = await FetchTeamMembers();
+      const { data } = await FetchTeamMembers({});
       const { teamMembers: returnedTeamMembers } = data;
       setTeamMembers(
         returnedTeamMembers.filter((item: any) => !!item?.invitee)
