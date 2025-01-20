@@ -18,6 +18,7 @@ import {
 } from "@/service/order.service";
 import PaystackPop from "@paystack/inline-js";
 import { useToast } from "@/utils/useToast";
+import DP from "@/assets/image/user-default.png";
 
 const useCheckOutPageUtils = () => {
   const { successToast } = useToast();
@@ -126,7 +127,7 @@ const useCheckOutPageUtils = () => {
               <PFAvatarVisual
                 className="rounded-full border border-solid border-textColor"
                 size={30}
-                imageLink={item.checkout.user.avatarUrl || TableAvatar}
+                imageLink={item.checkout.user.avatarUrl || DP}
               />
               <Typography className="text-sm font-jost !text-textColor">
                 {`${item.checkout.user.first_name} ${item.checkout.user.last_name}`}

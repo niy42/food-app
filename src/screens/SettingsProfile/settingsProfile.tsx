@@ -8,7 +8,8 @@ import useSettingsProfile from "./hooks/useSettingsProfile";
 import Image from "next/image";
 import { BDTextField } from "@/components/FormFields/BDTextField";
 import useUser from "@/utils/useUser";
-import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
+import DP from "@/assets/image/user-default.png";
 
 const SettingsProfile = () => {
   const {
@@ -77,7 +78,19 @@ const SettingsProfile = () => {
                 </div> */}
               </>
             ) : (
-              <BizLogo className="h-11 w-11" />
+              <>
+                {isAdmin ? (
+                  <BizLogo className="h-11 w-11" />
+                ) : (
+                  <Image
+                    src={DP}
+                    alt="bizLogo"
+                    className="w-11 h-11 rounded-full"
+                    width={44}
+                    height={44}
+                  />
+                )}
+              </>
             )}
             <div className="flex flex-col gap-y-3 mt-[9px]">
               <Typography className="font-semibold text-textColorGray900">

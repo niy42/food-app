@@ -19,7 +19,6 @@ import Typography from "@mui/material/Typography";
 import Paper from "@mui/material/Paper";
 import KeyboardArrowUpIcon from "@/assets/svg/chevron-up.svg";
 import KeyboardArrowDownIcon from "@/assets/svg/dropdown-chevron-down.svg";
-import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFBadge } from "../PFBadge/pfBadge";
 import { PFAvatarVisual } from "../PFAvatarVisual";
 import { PFDropdown } from "../PFDropdown";
@@ -38,6 +37,7 @@ import MakeMembersInactive from "./Modals/MakeMembersInactive/makeMembersInactiv
 import RemoveFromTeam from "./Modals/RemoveFromTeam/removeFromTeam";
 import MakeMembersActive from "./Modals/MakeMembersActive/makeMembersActive";
 import ActivateOrderModal from "./Modals/ActivateOrderModal/activateOrderModal";
+import DP from "@/assets/image/user-default.png";
 
 interface TeamMember {
   name: string;
@@ -45,6 +45,7 @@ interface TeamMember {
   isChecked?: boolean;
   orderStatus: string;
   role: string;
+  avatarUrl?: string;
 }
 
 interface Group {
@@ -250,7 +251,7 @@ function GroupRow({
                       <PFAvatarVisual
                         className="rounded-full border border-solid border-textColor"
                         size={30}
-                        imageLink={TableAvatar}
+                        imageLink={member?.avatarUrl || DP}
                       />
                       <Typography className="text-sm">
                         <>{member.name}</>
@@ -557,9 +558,7 @@ export default function PFCustomTable({
               ))}
             </>
           ) : groups &&
-            !!groups?.length &&
-            groups[0]?.members &&
-            !!groups[0]?.members?.length ? (
+            !!groups?.length ? (
             groups.map((group: any, groupIndex: number) => (
               <>
                 <TableRow className="border-0 border-none rounded-full">

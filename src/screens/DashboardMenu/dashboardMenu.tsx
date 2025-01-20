@@ -7,7 +7,7 @@ import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
 import Link from "next/link";
 import React from "react";
-import DP from "@/assets/image/dp.jpg";
+import DP from "@/assets/image/user-default.png";
 import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
 import ArrowRight from "@/assets/svg/arrow-right.svg";
@@ -349,6 +349,7 @@ const DashboardMenu = () => {
                     <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
                       No team members yet.
                     </Typography>
+
                     <Typography className=" text-center text-xs text-textColor">
                       Go to your business profile to Invite Team Members to get
                       started.

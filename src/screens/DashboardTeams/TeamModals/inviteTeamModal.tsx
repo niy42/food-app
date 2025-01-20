@@ -9,7 +9,7 @@ import AddIcon from "@mui/icons-material/Add";
 import styles from "./teamModal.module.css";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { imgDummyData } from "@/screens/DashboardTeams/constant";
-import TableAvatar from "@/assets/image/tableAvatar.jpg";
+import DP from "@/assets/image/user-default.png";
 import { BDTextField } from "@/components/FormFields/BDTextField";
 import useInviteTeamModal from "./hooks/useInviteTeamModal";
 import { BDDropdown } from "@/components/BDDropdown/BDDropdown";
@@ -26,23 +26,31 @@ export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
     <>
       <Box component="div" className="flex flex-row px-3">
         {" "}
-        {teamMembers.length >= 1 && teamMembers.length <= 2
-          ? teamMembers.map((_, index: number) => (
-              <PFAvatarVisual
-                key={index}
-                className="rounded-full -ml-3 border border-solid border-textColor"
-                size={44}
-                imageLink={TableAvatar}
-              />
-            ))
-          : ["", "", ""].map((_, index: number) => (
-              <PFAvatarVisual
-                key={index}
-                className="rounded-full -ml-3 border border-solid border-textColor"
-                size={44}
-                imageLink={TableAvatar}
-              />
-            ))}
+        {teamMembers.length === 1 ? (
+          <PFAvatarVisual
+            className="rounded-full border border-solid border-textColor w-11 h-11"
+            size={44}
+            imageLink={teamMembers[0]?.invitee?.avatarUrl || DP}
+          />
+        ) : teamMembers.length >= 1 && teamMembers.length <= 2 ? (
+          teamMembers.map((member, index: number) => (
+            <PFAvatarVisual
+              key={index}
+              className="rounded-full -ml-3 border border-solid border-textColor"
+              size={44}
+              imageLink={member?.invitee?.avatarUrl || DP}
+            />
+          ))
+        ) : (
+          ["", "", ""].map((_, index: number) => (
+            <PFAvatarVisual
+              key={index}
+              className="rounded-full -ml-3 border border-solid border-textColor"
+              size={44}
+              imageLink={DP}
+            />
+          ))
+        )}
       </Box>
     </>
   );
@@ -120,7 +128,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
           onClick={addItem}
           className="bg-transparent text-black text-base font-semibold"
         >
-          Add role <AddIcon />
+          Add employee <AddIcon />
         </PFButton>
       </>
     );

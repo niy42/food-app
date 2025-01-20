@@ -23,7 +23,7 @@ import KeyboardArrowUpIcon from "@/assets/svg/chevron-up.svg";
 import KeyboardArrowDownIcon from "@/assets/svg/dropdown-chevron-down.svg";
 import OptionsIcon from "@/assets/svg/optionsIcon.svg";
 import Image from "next/image";
-import DP from "@/assets/image/dp.jpg";
+import DP from "@/assets/image/user-default.png";
 
 interface TeamMemberOption {
   id: string;

@@ -7,17 +7,14 @@ import React, { useState } from "react";
 import { menuItemSubData } from "../../PaymentType";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import CloseIcon from "@mui/icons-material/Close";
-import { Dispatch, SetStateAction } from "react";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { PFDropdown } from "@/components/PFDropdown";
 import styles from "./teamModal.module.css";
-import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
-import { SelectedImg } from "./inviteTeamModal";
 import Checkbox from "@/assets/svg/Checkbox.svg";
-import usePaymentType from "@/screens/PaymentType/hooks/usePaymentType";
 import useCreateTeamModal from "./hooks/useCreateTeamModal";
 import { PFButton } from "@/components/PFButton";
+import DP from "@/assets/image/user-default.png";
 
 interface NewItem {
   id: number;
@@ -64,6 +61,42 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     isGroupLoading,
   } = useCreateTeamModal({ handleClose, handleFetchTeamGroup });
 
+  const SelectedImg = () => {
+    return (
+      <>
+        <Box component="div" className="flex flex-row px-3">
+          {" "}
+          {selectedTeamMembers.length === 1 ? (
+            <PFAvatarVisual
+              className="rounded-full border border-solid border-textColor w-11 h-11"
+              size={44}
+              imageLink={selectedTeamMembers[0]?.invitee?.avatarUrl || DP}
+            />
+          ) : selectedTeamMembers.length >= 1 &&
+            selectedTeamMembers.length <= 2 ? (
+            selectedTeamMembers.map((member: any, index: number) => (
+              <PFAvatarVisual
+                key={index}
+                className="rounded-full -ml-3 border border-solid border-textColor w-11 h-11"
+                size={44}
+                imageLink={member?.invitee?.avatarUrl || DP}
+              />
+            ))
+          ) : (
+            ["", "", ""].map((_, index: number) => (
+              <PFAvatarVisual
+                key={index}
+                className="rounded-full -ml-3 border border-solid border-textColor"
+                size={44}
+                imageLink={DP}
+              />
+            ))
+          )}
+        </Box>
+      </>
+    );
+  };
+
   return (
     <Box className="">
       <Box className="flex justify-between items-center">
@@ -107,7 +140,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                       <PFAvatarVisual
                         className="rounded-full border border-solid border-textColor"
                         size={20}
-                        imageLink={TableAvatar}
+                        imageLink={DP}
                       />
                       <label htmlFor={item} className="text-xs font-light">
                         {`${item?.value?.invitee?.first_name || ""} ${
@@ -190,7 +223,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                             <PFAvatarVisual
                               className="rounded-full border border-solid border-textColor"
                               size={20}
-                              imageLink={TableAvatar}
+                              imageLink={DP}
                             />{" "}
                             {`${item.invitee.first_name} ${item.invitee.last_name}`}
                           </div>
@@ -232,8 +265,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           >
             <Box>
               {" "}
-              {teamMembers && !!teamMembers?.length && (
-                <SelectedImg teamMembers={teamMembers} />
+              {selectedTeamMembers && !!selectedTeamMembers?.length && (
+                <SelectedImg />
               )}{" "}
             </Box>
             <Typography className="text-xs text-textSecondaryGrey font-semibold">
