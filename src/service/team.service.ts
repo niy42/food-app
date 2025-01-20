@@ -13,6 +13,8 @@ const enum url {
   removeMembers = `${url.teamGroup}/remove-members`,
   removeMemberFromBusiness = `${url.root}/remove-member`,
   pauseOrder = `${url.root}/pause-member`,
+  unPauseOrder = `${url.root}/unpause-member`,
+  toggleActive = `${url.teamMember}/toggle-active`,
 }
 
 export interface InviteeProps {
@@ -60,7 +62,7 @@ export interface RemoveMemberFromBusiness {
 
 export interface PauseOrderProps {
   teamMemberId: number;
-  pauseOrderTill: string;
+  pauseOrderTill?: string;
 }
 
 export const FetchTeamMembers = () => {
@@ -101,4 +103,12 @@ export const FetchTeamMembersById = (data: { teamMemberId: number }) => {
 
 export const pauseMemberOrders = (data: PauseOrderProps) => {
   return request(url.pauseOrder, data, apiMethod.POST);
+};
+
+export const unPauseMemberOrders = (data: PauseOrderProps) => {
+  return request(url.unPauseOrder, data, apiMethod.POST);
+};
+
+export const toggleMemberActive = (data: PauseOrderProps) => {
+  return request(url.toggleActive, data, apiMethod.POST);
 };

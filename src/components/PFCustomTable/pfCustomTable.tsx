@@ -36,6 +36,8 @@ import MoveTeamMember from "./Modals/MoveTeamMember/moveTeamMember";
 import RemoveTeamMember from "./Modals/RemoveTeamMember/removeTeamMember";
 import MakeMembersInactive from "./Modals/MakeMembersInactive/makeMembersInactive";
 import RemoveFromTeam from "./Modals/RemoveFromTeam/removeFromTeam";
+import MakeMembersActive from "./Modals/MakeMembersActive/makeMembersActive";
+import ActivateOrderModal from "./Modals/ActivateOrderModal/activateOrderModal";
 
 interface TeamMember {
   name: string;
@@ -107,6 +109,10 @@ function GroupRow({
     closeMakeMemberInactiveModal,
     isRemoveFromTeamOpen,
     closeRemoveFromTeamModal,
+    isMakeMemberActiveOpen,
+    closeMakeMemberActiveModal,
+    isActivateOrderOpen,
+    closeActivateOrderModal,
   } = useCustomTableActions();
 
   const optionsArrayTwo = ["Edit group", "Delete group"];
@@ -334,6 +340,12 @@ function GroupRow({
         member={selectedMember}
         handleFetchTeamGroup={handleFetchTeamGroup}
       />
+      <ActivateOrderModal
+        isOpen={isActivateOrderOpen}
+        handleClose={closeActivateOrderModal}
+        member={selectedMember}
+        handleFetchTeamGroup={handleFetchTeamGroup}
+      />
       <MoveTeamMember
         isOpen={isMoveMemberOpen}
         handleClose={closeMoveMemberModal}
@@ -352,7 +364,13 @@ function GroupRow({
         isOpen={isMakeMemberInactiveOpen}
         handleClose={closeMakeMemberInactiveModal}
         member={selectedMember}
-        // handleFetchTeamGroup={handleFetchTeamGroup}
+        handleFetchTeamGroup={handleFetchTeamGroup}
+      />
+      <MakeMembersActive
+        isOpen={isMakeMemberActiveOpen}
+        handleClose={closeMakeMemberActiveModal}
+        member={selectedMember}
+        handleFetchTeamGroup={handleFetchTeamGroup}
       />
       <RemoveFromTeam
         isOpen={isRemoveFromTeamOpen}
@@ -385,18 +403,6 @@ export default function PFCustomTable({
   isGroupLoading: boolean;
   handleFetchTeamGroup: () => void;
 }) {
-  // const groups: Group[] =
-  //   teamGroup && !!teamGroup?.length
-  //     ? teamGroup.map((item: any) => ({
-  //         groupName: item.name,
-  //         members: item.members.map((itemVal: any) => ({
-  //           name: `${itemVal.last_name} ${itemVal.first_name}`,
-  //           status: itemVal.isActive ? "Active" : "Inactive",
-  //           orderStatus: "On",
-  //           role: "",
-  //         })),
-  //       }))
-  //     : [];
 
   const [groups, setGroups] = useState<any>(null);
 
@@ -477,9 +483,8 @@ export default function PFCustomTable({
   };
 
   useEffect(() => {
-    if (!groups) {
-      setGroups(teamGroup);
-    }
+    setGroups(teamGroup);
+
   }, [teamGroup]);
 
   return (

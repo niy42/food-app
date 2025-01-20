@@ -10,11 +10,13 @@ const useCustomTableActions = () => {
 
   // ======== MODALS STATE ================ //
   const [isPauseOrderOpen, setIsPauseOrderOpen] = useState(false);
+  const [isActivateOrderOpen, setIsActivateOrderOpen] = useState(false);
   const [isMoveMemberOpen, setIsMoveMemberOpen] = useState(false);
   const [isRemoveMemberOpen, setIsRemoveMemberOpen] = useState(false);
   const [isRemoveFromTeamOpen, setIsRemoveFromTeamOpen] = useState(false);
   const [isMakeMemberInactiveOpen, setIsMakeMemberInactiveOpen] =
     useState(false);
+  const [isMakeMemberActiveOpen, setIsMakeMemberActiveOpen] = useState(false);
 
   // ======== HANDLE OPEN & CLOSE MODALS ================ //
   const openPauseOrderModal = () => {
@@ -22,6 +24,13 @@ const useCustomTableActions = () => {
   };
   const closePauseOrderModal = () => {
     setIsPauseOrderOpen(false);
+  };
+
+  const openActivateOrderModal = () => {
+    setIsActivateOrderOpen(true);
+  };
+  const closeActivateOrderModal = () => {
+    setIsActivateOrderOpen(false);
   };
 
   const openMoveMemberModal = () => {
@@ -52,59 +61,86 @@ const useCustomTableActions = () => {
     setIsMakeMemberInactiveOpen(false);
   };
 
+  const openMakeMemberActiveModal = () => {
+    setIsMakeMemberActiveOpen(true);
+  };
+  const closeMakeMemberActiveModal = () => {
+    setIsMakeMemberActiveOpen(false);
+  };
+
   const handleViewDetails = (data: any) => {
     setSelectedMember(data);
-    console.log("Viewing details...", data);
     push(`${DashboardRoutes.teams}/${data.id}`);
   };
 
   const handlePauseOrder = (data: any) => {
     setSelectedMember(data);
-    console.log("Pausing order...", data);
     openPauseOrderModal();
+  };
+
+  const handleActivateOrder = (data: any) => {
+    setSelectedMember(data);
+    openActivateOrderModal();
   };
 
   const handleMoveToGroup = (data: any) => {
     setSelectedMember(data);
-    console.log("Moving to another group...", data);
     openMoveMemberModal();
   };
 
   const handleRemoveFromGroup = (data: any, group: any) => {
     setSelectedMember(data);
     setSelectedGroup(group);
-    console.log("Removing from group...", data);
     openRemoveMemberModal();
   };
 
   const handleMakeInactive = (data: any) => {
     setSelectedMember(data);
-    console.log("Making inactive...", data);
     openMakeMemberInactiveModal();
+  };
+
+  const handleMakeActive = (data: any) => {
+    setSelectedMember(data);
+    openMakeMemberActiveModal();
   };
 
   const handleRemoveTeamMember = (data: any) => {
     setSelectedMember(data);
-    console.log("Removing team member...", data);
     openRemoveFromTeamModal();
   };
 
-  const optionsArrayOne = [
-    "View details",
-    "Pause order",
-    "Move to another group",
-    "Remove from group",
-    "Make inactive",
-    "Remove team member",
-  ];
+  const optionsArrayOneFunc = (member: any) => {
+    const memberStatus =
+      member.status === "Active" ? "Make inactive" : "Make Active";
+    const memberOrderStatus =
+      member.orderStatus === "On" ? "Pause order" : "Activate Orders";
+    return [
+      "View details",
+      memberOrderStatus,
+      "Move to another group",
+      "Remove from group",
+      memberStatus,
+      "Remove team member",
+    ];
+  };
 
-  const actions: any = {
-    "View details": handleViewDetails,
-    "Pause order": handlePauseOrder,
-    "Move to another group": handleMoveToGroup,
-    "Remove from group": handleRemoveFromGroup,
-    "Make inactive": handleMakeInactive,
-    "Remove team member": handleRemoveTeamMember,
+  const actionsFunc: any = (member: any) => {
+    const memberStatus =
+      member.status === "Active"
+        ? { "Make inactive": handleMakeInactive }
+        : { "Make Active": handleMakeActive };
+    const memberOrderStatus =
+      member.orderStatus === "On"
+        ? { "Pause order": handlePauseOrder }
+        : { "Activate Orders": handleActivateOrder };
+    return {
+      "View details": handleViewDetails,
+      ...{ ...memberOrderStatus },
+      "Move to another group": handleMoveToGroup,
+      "Remove from group": handleRemoveFromGroup,
+      ...{ ...memberStatus },
+      "Remove team member": handleRemoveTeamMember,
+    };
   };
 
   const groupMembersOptionsArray: (
@@ -115,19 +151,22 @@ const useCustomTableActions = () => {
     value: string;
     component: React.JSX.Element;
   }[] = (data: any, group) => {
-    return optionsArrayOne.map((arrayValue, index) => ({
-      name: arrayValue,
-      value: arrayValue,
-      component: (
-        <button
-          className="text-center text-xs font-medium text-textSecondaryGrey"
-          key={`${arrayValue}-${index}`}
-          onClick={() => actions[arrayValue](data, group)}
-        >
-          {arrayValue}
-        </button>
-      ),
-    }));
+    const actions = actionsFunc(data);
+    return optionsArrayOneFunc(data).map((arrayValue, index) => {
+      return {
+        name: arrayValue,
+        value: arrayValue,
+        component: (
+          <button
+            className="text-center text-xs font-medium text-textSecondaryGrey"
+            key={`${arrayValue}-${index}`}
+            onClick={() => actions[arrayValue](data, group)}
+          >
+            {arrayValue}
+          </button>
+        ),
+      };
+    });
   };
 
   return {
@@ -144,6 +183,10 @@ const useCustomTableActions = () => {
     closeMakeMemberInactiveModal,
     isRemoveFromTeamOpen,
     closeRemoveFromTeamModal,
+    isMakeMemberActiveOpen,
+    closeMakeMemberActiveModal,
+    isActivateOrderOpen,
+    closeActivateOrderModal,
   };
 };
 

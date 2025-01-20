@@ -1,21 +1,43 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFModal } from "@/components/PFModal";
 import { Typography } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import CloseIcon from "@/assets/svg/cancel-light.svg";
 import { PFButton } from "@/components/PFButton";
+import { useToast } from "@/utils/useToast";
+import { toggleMemberActive } from "@/service/team.service";
 
 const MakeMembersInactive = ({
   isOpen,
   handleClose,
   member,
-  // handleFetchTeamGroup,
+  handleFetchTeamGroup,
 }: {
   isOpen: boolean;
   handleClose: () => void;
-  // handleFetchTeamGroup: () => void;
+  handleFetchTeamGroup: () => void;
   member: any;
 }) => {
+  const { successToast, errorToast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleInactivateMembers = async () => {
+    setIsLoading(true);
+    try {
+      const reqData = {
+        teamMemberId: member.id,
+      };
+      await toggleMemberActive(reqData);
+      console.log("Run Reload!!");
+      await handleFetchTeamGroup();
+      successToast("Member status deactivated");
+      handleClose();
+    } catch (error: any) {
+      console.log(error);
+      errorToast(error.message);
+    }
+    setIsLoading(false);
+  };
   return (
     <PFModal isOpen={isOpen} onClose={handleClose}>
       <div className="flex flex-col gap-y-6">
@@ -35,6 +57,8 @@ const MakeMembersInactive = ({
           <PFButton
             variant="outlined"
             className="flex-1 bg-transparent border border-solid border-otpBorder text-textSecondaryGrey"
+            onClick={handleInactivateMembers}
+            loading={isLoading}
           >
             Yes, make inactive
           </PFButton>
