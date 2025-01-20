@@ -38,6 +38,7 @@ import RemoveFromTeam from "./Modals/RemoveFromTeam/removeFromTeam";
 import MakeMembersActive from "./Modals/MakeMembersActive/makeMembersActive";
 import ActivateOrderModal from "./Modals/ActivateOrderModal/activateOrderModal";
 import DP from "@/assets/image/user-default.png";
+import DeleteGroupModal from "./Modals/DeleteGroupModal/deleteGroupModal";
 
 interface TeamMember {
   name: string;
@@ -118,6 +119,8 @@ function GroupRow({
     isEditTeamModal,
     setIsEditTeamModal,
     handleClickGroup,
+    isDeleteTeamModal,
+    setIsDeleteTeamModal,
   } = useCustomTableActions();
 
   return (
@@ -311,6 +314,12 @@ function GroupRow({
         isOpen={isPauseOrderOpen}
         handleClose={closePauseOrderModal}
         member={selectedMember}
+        handleFetchTeamGroup={handleFetchTeamGroup}
+      />
+      <DeleteGroupModal
+        isOpen={isDeleteTeamModal}
+        handleClose={() => setIsDeleteTeamModal(false)}
+        group={selectedGroup}
         handleFetchTeamGroup={handleFetchTeamGroup}
       />
       <ActivateOrderModal

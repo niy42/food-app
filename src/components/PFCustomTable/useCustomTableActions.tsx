@@ -7,7 +7,8 @@ const useCustomTableActions = () => {
   const { push } = useRouter();
   const [selectedMember, setSelectedMember] = useState(null);
   const [selectedGroup, setSelectedGroup] = useState(null);
-    const [isEditTeamModal, setIsEditTeamModal] = useState(false);
+  const [isEditTeamModal, setIsEditTeamModal] = useState(false);
+  const [isDeleteTeamModal, setIsDeleteTeamModal] = useState(false);
 
   // ======== MODALS STATE ================ //
   const [isPauseOrderOpen, setIsPauseOrderOpen] = useState(false);
@@ -170,38 +171,44 @@ const useCustomTableActions = () => {
     });
   };
 
-    const optionsArrayTwo = ["Edit group", "Delete group"];
-    const alignDialog: {
-      vertical?: "top" | "bottom" | "center" | "screen";
-      horizontal?: "left" | "right" | "center" | "screen";
-    } = {
-      vertical: "bottom",
-      horizontal: "right",
-    };
-    const offset: {
-      vertical?: number;
-      horizontal?: number;
-    } = {
-      horizontal: 100,
-    };
+  const optionsArrayTwo = ["Edit group", "Delete group"];
+  const optionsActionsFunc: any = {
+    "Edit group": () => setIsEditTeamModal(true),
+    "Delete group": () => setIsDeleteTeamModal(true),
+  };
+  const alignDialog: {
+    vertical?: "top" | "bottom" | "center" | "screen";
+    horizontal?: "left" | "right" | "center" | "screen";
+  } = {
+    vertical: "bottom",
+    horizontal: "right",
+  };
+  const offset: {
+    vertical?: number;
+    horizontal?: number;
+  } = {
+    horizontal: 100,
+  };
 
-    const groupOptionsArray = optionsArrayTwo.map((arrayValue, index) => ({
+  const groupOptionsArray = optionsArrayTwo.map((arrayValue, index) => {
+    return {
       name: arrayValue,
       value: arrayValue,
       component: (
         <span
           key={`${arrayValue}-${index}`}
           className="text-center text-xs font-medium text-textSecondaryGrey"
-          onClick={() => setIsEditTeamModal(true)}
+          onClick={() => optionsActionsFunc[arrayValue]()}
         >
           {arrayValue}
         </span>
       ),
-    }));
+    };
+  });
 
-    const handleClickGroup = (item: any) => {
-      setSelectedGroup(item);
-    } 
+  const handleClickGroup = (item: any) => {
+    setSelectedGroup(item);
+  };
 
   return {
     groupMembersOptionsArray,
@@ -227,6 +234,8 @@ const useCustomTableActions = () => {
     isEditTeamModal,
     setIsEditTeamModal,
     handleClickGroup,
+    isDeleteTeamModal,
+    setIsDeleteTeamModal,
   };
 };
 

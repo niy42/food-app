@@ -125,3 +125,7 @@ export const unPauseMemberOrders = (data: PauseOrderProps) => {
 export const toggleMemberActive = (data: PauseOrderProps) => {
   return request(url.toggleActive, data, apiMethod.POST);
 };
+
+export const deleteGroup = (data: {groupId: number}) => {
+  return request(url.teamGroup, data, apiMethod.DELETE);
+}
