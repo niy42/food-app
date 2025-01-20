@@ -23,7 +23,10 @@ import DP from "@/assets/image/user-default.png";
 const useCheckOutPageUtils = () => {
   const { successToast } = useToast();
   const [checkoutData, setCheckoutData] = useState([]);
+  const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const popup = new PaystackPop();
+
+  console.log(checkoutTotalAmount);
 
   const triggerComponent = (
     <button className="h-5 w-5 flex items-center justify-center">...</button>
@@ -243,6 +246,12 @@ const useCheckOutPageUtils = () => {
   const fetchBusinessCheckout = async () => {
     try {
       const { data } = await fetchCheckout();
+      console.log(data);
+      const totalAmount = await data.reduce((total: any, item: any) => {
+        const subTotal = item.pantryItem.price * item.quantity;
+        return total + subTotal
+      }, 0);
+      setCheckoutTotalAmount(totalAmount);
       const filteredData = formatTableData({ dataItems: data });
       await setCheckoutData(filteredData.slice(0, ITEMS_PER_PAGE));
     } catch (error) {
@@ -281,6 +290,7 @@ const useCheckOutPageUtils = () => {
     initializeTransaction,
     checkoutData,
     setCheckoutData,
+    checkoutTotalAmount,
   };
 };
 

@@ -18,6 +18,7 @@ const CheckOutPage = () => {
     initializeTransaction,
     checkoutData,
     setCheckoutData,
+    checkoutTotalAmount,
   } = useCheckOutPageUtils();
 
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
@@ -72,7 +73,10 @@ const CheckOutPage = () => {
             </Box>
             <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
               <div className=" h-[70vh] sm:h-full">
-                <PaymentCard handlePay={initializeTransaction} />
+                <PaymentCard
+                  handlePay={initializeTransaction}
+                  totalAmount={checkoutTotalAmount}
+                />
               </div>
             </Box>
           </div>

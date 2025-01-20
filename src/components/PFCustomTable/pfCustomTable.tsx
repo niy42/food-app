@@ -45,7 +45,7 @@ interface TeamMember {
   isChecked?: boolean;
   orderStatus: string;
   role: string;
-  avatarUrl?: string;
+  image?: string;
 }
 
 interface Group {
@@ -251,7 +251,7 @@ function GroupRow({
                       <PFAvatarVisual
                         className="rounded-full border border-solid border-textColor"
                         size={30}
-                        imageLink={member?.avatarUrl || DP}
+                        imageLink={member?.image || DP}
                       />
                       <Typography className="text-sm">
                         <>{member.name}</>
@@ -404,7 +404,6 @@ export default function PFCustomTable({
   isGroupLoading: boolean;
   handleFetchTeamGroup: () => void;
 }) {
-
   const [groups, setGroups] = useState<any>(null);
 
   const [openGroupIndex, setOpenGroupIndex] = useState<number | null>(0);
@@ -485,7 +484,6 @@ export default function PFCustomTable({
 
   useEffect(() => {
     setGroups(teamGroup);
-
   }, [teamGroup]);
 
   return (
@@ -557,8 +555,7 @@ export default function PFCustomTable({
                 </TableRow>
               ))}
             </>
-          ) : groups &&
-            !!groups?.length ? (
+          ) : groups && !!groups?.length ? (
             groups.map((group: any, groupIndex: number) => (
               <>
                 <TableRow className="border-0 border-none rounded-full">

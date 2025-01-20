@@ -13,9 +13,10 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 export interface PaymentCardProps {
   handlePay: () => void;
+  totalAmount: number;
 }
 
-const PaymentCard: FC<PaymentCardProps> = ({ handlePay }) => {
+const PaymentCard: FC<PaymentCardProps> = ({ handlePay, totalAmount }) => {
   const { business } = useUser();
   const { push } = useRouter();
   const periodData = TIME_PERIODS.filter((item) =>
@@ -23,7 +24,9 @@ const PaymentCard: FC<PaymentCardProps> = ({ handlePay }) => {
   ).map((item) => item.name);
 
   const handleGoToDeliverSettings = () => {
-    push(appendQueryParams(DashboardRoutes.settings, { tab: btoa("delivery") }));
+    push(
+      appendQueryParams(DashboardRoutes.settings, { tab: btoa("delivery") })
+    );
   };
 
   return (
@@ -78,7 +81,7 @@ const PaymentCard: FC<PaymentCardProps> = ({ handlePay }) => {
             </Typography>
             <CashViewer
               className="text-sm font-normal"
-              amount={0}
+              amount={totalAmount}
               valueClassName="!text-textColor"
               symbolClassName="!text-textColor"
             />
@@ -111,7 +114,7 @@ const PaymentCard: FC<PaymentCardProps> = ({ handlePay }) => {
             </Typography>
             <CashViewer
               className="text-base font-semibold"
-              amount={0}
+              amount={totalAmount}
               valueClassName="!text-textColor"
               symbolClassName="!text-textColor"
             />
@@ -123,7 +126,7 @@ const PaymentCard: FC<PaymentCardProps> = ({ handlePay }) => {
           </Typography>
           <CashViewer
             className="text-base font-semibold"
-            amount={0}
+            amount={totalAmount}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />

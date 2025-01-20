@@ -22,6 +22,7 @@ interface InviteTeamModalProps {
 
 export const dataLength = imgDummyData.length;
 export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
+  console.log(teamMembers);
   return (
     <>
       <Box component="div" className="flex flex-row px-3">
@@ -42,14 +43,16 @@ export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
             />
           ))
         ) : (
-          ["", "", ""].map((_, index: number) => (
-            <PFAvatarVisual
-              key={index}
-              className="rounded-full -ml-3 border border-solid border-textColor"
-              size={44}
-              imageLink={DP}
-            />
-          ))
+          teamMembers
+            .slice(0, 3)
+            .map((member, index: number) => (
+              <PFAvatarVisual
+                key={index}
+                className="rounded-full -ml-3 border border-solid border-textColor"
+                size={44}
+                imageLink={member?.invitee?.avatarUrl || DP}
+              />
+            ))
         )}
       </Box>
     </>

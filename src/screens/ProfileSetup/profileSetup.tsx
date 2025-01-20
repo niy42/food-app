@@ -14,8 +14,9 @@ import Image from "next/image";
 import { appendQueryParams } from "@/utils/utils";
 import { PFDropdown } from "@/components/PFDropdown";
 import { ROLE_OPTIONS } from "./profile.setup.constant";
-import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
 import CircularProgress from "@mui/material/CircularProgress";
+import DP from "@/assets/image/user-default.png";
 
 export interface CountryProps {
   name: string;
@@ -69,7 +70,19 @@ export const ProfileSetup = () => {
               height={44}
             />
           ) : (
-            <BizLogo className="h-11 w-11" />
+            <>
+              {role && role === "employee" ? (
+                <Image
+                  src={DP}
+                  alt="employee-profile"
+                  className="w-11 h-11 rounded-full"
+                  width={44}
+                  height={44}
+                />
+              ) : (
+                <BizLogo className="h-11 w-11" />
+              )}
+            </>
           )}
           <Box className="flex flex-col gap-x-1">
             <Typography className="font-semibold">
