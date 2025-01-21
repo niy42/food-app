@@ -408,6 +408,7 @@ const DashboardTeams: React.FC = () => {
             isInviteTeamModalOpen={isInviteTeamModalOpen}
             isGroupLoading={isGroupLoading}
             handleFetchTeamGroup={handleFetchTeamGroup}
+            teamMembers={teamMembers}
           />
         </Box>
         <PFModal

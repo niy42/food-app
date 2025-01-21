@@ -15,7 +15,11 @@ import {
   getTempPantry,
 } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { getSettingPantry, getPantryCategory, FilterPantryProps } from "@/service/pantry.service";
+import {
+  getSettingPantry,
+  getPantryCategory,
+  FilterPantryProps,
+} from "@/service/pantry.service";
 import { useToast } from "@/utils/useToast";
 
 const useCreatePantry = () => {
@@ -36,11 +40,14 @@ const useCreatePantry = () => {
     options.find(({ value }) => value === sub)
   );
 
-  const onSelect = (value: any, option: any) => {
+  const onSelect = async (value: any, option: any) => {
     setSelectedPlan({
       name: option.name,
       value: option.value,
     });
+    console.log(option);
+    const { data } = await getSettingPantry({ priceTier: option.value });
+    setAllPantry([...allPantry, ...data]);
   };
 
   const alignDialog: {
@@ -61,11 +68,15 @@ const useCreatePantry = () => {
     inputClasses: "!h-8",
   };
 
-  const handleClickCategories = (type: { id: number; name: string }) => {
+  const handleClickCategories = async (type: { id: number; name: string }) => {
     console.log(type);
-    handleFetchSystemPantries({category: type.name});
+    handleFetchSystemPantries();
+    const { data } = await getSettingPantry({ category: type.name });
+    setAllPantry([...allPantry, ...data]);
     setSelectedCategory(type);
-    handleFetchSystemPantries({...(type != pantryCategories[0] ? {category: type.name} : {})})
+    handleFetchSystemPantries({
+      ...(type != pantryCategories[0] ? { category: type.name } : {}),
+    });
   };
 
   const isIdPresent = (id: number) => {
@@ -92,7 +103,9 @@ const useCreatePantry = () => {
 
   const handleFetchSystemPantries = async (props?: FilterPantryProps) => {
     try {
-      const { data } = await getSettingPantry(props||{});
+      const { data } = await getSettingPantry(
+        { priceTier: selectedPlan.value, ...props }
+      );
       setAllPantry(data);
     } catch (error) {
       console.log(error);
@@ -102,7 +115,7 @@ const useCreatePantry = () => {
   const handleFetchPantryCategory = async () => {
     try {
       const { data } = await getPantryCategory();
-      setAllPantryCategories([...pantryCategories, ...data])
+      setAllPantryCategories([...pantryCategories, ...data]);
     } catch (error) {
       console.log(error);
     }

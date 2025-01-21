@@ -2,13 +2,14 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
-import { ITEMS_PER_PAGE } from "@/constants";
+import { ITEMS_PER_PAGE, TIME_PERIODS } from "@/constants";
 import useCheckOutPageUtils from "./checkOutPageUtils";
 import PaymentCard from "./components/PaymentCard";
 import useUser from "@/utils/useUser";
 import { CashViewer } from "@/components/CashViewer";
 import { PFButton } from "@/components/PFButton";
 import EmptyState from "@/assets/svg/orders-empty.svg";
+import { capitalizeFirstLetter } from "@/utils/helpers";
 
 const CheckOutPage = () => {
   const { isAdmin } = useUser();
@@ -29,6 +30,12 @@ const CheckOutPage = () => {
     const pageData = checkoutData.slice(startIndex, startIndex + rowsPerPage);
     setCheckoutData(pageData);
   };
+
+  const { business } = useUser();
+
+  const periodData = TIME_PERIODS.filter((item) =>
+    business?.delivery_window?.includes(item.value)
+  ).map((item) => item.name);
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
@@ -122,13 +129,23 @@ const CheckOutPage = () => {
                   <Typography className="text-xs text-textColorGray500">
                     Delivery days
                   </Typography>
-                  <Typography className="font-medium text-xs">--</Typography>
+                  <Typography className="font-medium text-xs">
+                    {(business?.delivery_frequency || [])
+                      .map((item: string) => `${capitalizeFirstLetter(item)}`)
+                      .join(", ")}
+                  </Typography>
                 </div>
                 <div>
                   <Typography className="text-xs text-textColorGray500">
                     Delivery window
                   </Typography>
-                  <Typography className="font-medium text-xs">--</Typography>
+                  {periodData.map((item) => (
+                    <>
+                      <p className="text-sm text-textColor font-normal">
+                        {item}
+                      </p>
+                    </>
+                  ))}
                 </div>
               </div>
               <div className="flex flex-col gap-y-2 rounded-lg bg-white p-3">
@@ -137,7 +154,7 @@ const CheckOutPage = () => {
                     Total amount
                   </Typography>
                   <CashViewer
-                    amount={0}
+                    amount={checkoutTotalAmount}
                     valueClassName="font-medium text-xs text-textColor"
                     symbolClassName="font-medium text-xs text-textColor"
                   />
@@ -157,7 +174,7 @@ const CheckOutPage = () => {
                     Balance due
                   </Typography>
                   <CashViewer
-                    amount={0}
+                    amount={checkoutTotalAmount}
                     valueClassName="font-medium text-textColor"
                     symbolClassName="font-medium text-textColor"
                   />

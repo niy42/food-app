@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { usePathname } from "next/navigation";
-import { appendQueryParams, removeUserSession } from "@/utils/utils";
+import { appendQueryParams, getRole, removeUserSession } from "@/utils/utils";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useSearchParams } from "next/navigation";
@@ -22,6 +22,8 @@ export const useDashboardLayout = () => {
   const openSearch = () => {
     setIsSearchOpen(true);
   };
+
+  const isEmployee = getRole() === "employee";
 
   const closeSearch = () => {
     setIsSearchOpen(false);
@@ -61,7 +63,11 @@ export const useDashboardLayout = () => {
           setValue(2);
           break;
         case "checkout":
-          setValue(3);
+          if (isEmployee) {
+            setValue(2);
+          } else {
+            setValue(3);
+          }
           break;
         default:
           break;
@@ -72,11 +78,11 @@ export const useDashboardLayout = () => {
   const logoutUser = async (data?: string) => {
     await removeUserSession();
     await resetUserReduxData();
-    let link:string = AuthRoutes.login;
+    let link: string = AuthRoutes.login;
     if (data) {
       link = appendQueryParams(AuthRoutes.login, { role: 1 });
     }
-    console.log(link)
+    console.log(link);
     handleNavigation(link);
   };
 

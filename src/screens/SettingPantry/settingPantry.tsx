@@ -65,7 +65,7 @@ const SettingPantry = () => {
           </div>
           <>
             {userPantry && !!userPantry?.length ? (
-              <div className="px-5 grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar">
+              <div className="px-5 grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc(3_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar">
                 <>
                   {userPantry.map(
                     (

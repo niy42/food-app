@@ -127,6 +127,7 @@ const SettingsProfile = () => {
                   className="py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid"
                   type="button"
                   onClick={handleRemoveImage}
+                  disabled={!!bizLogo}
                 >
                   Remove {isAdmin ? "logo" : "picture"}
                 </button>

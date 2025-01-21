@@ -71,6 +71,7 @@ function GroupRow({
   onToggle,
   handleFetchTeamGroup,
   allGroup,
+  teamMembers,
 }: {
   group: Group;
   allGroup?: Group[];
@@ -94,6 +95,7 @@ function GroupRow({
   isOpen: boolean;
   onToggle: () => void;
   handleFetchTeamGroup: () => void;
+  teamMembers?: any;
 }) {
   const {
     groupMembersOptionsArray,
@@ -308,6 +310,7 @@ function GroupRow({
           handleClose={() => setIsEditTeamModal(false)}
           handleFetchTeamGroup={handleFetchTeamGroup}
           selectedGroup={selectedGroup}
+          teamMembers={teamMembers}
         />
       </PFModal>
       <PauseOrderModal
@@ -374,8 +377,10 @@ export default function PFCustomTable({
   isInviteTeamModalOpen,
   isGroupLoading,
   handleFetchTeamGroup,
+  teamMembers,
 }: {
   teamGroup?: any;
+  teamMembers?: any;
   openTeamModal: () => void;
   openInviteTeamModal: () => void;
   closeTeamModal: () => void;
@@ -562,6 +567,7 @@ export default function PFCustomTable({
                   onToggle={() => handleGroupToggle(groupIndex)}
                   handleFetchTeamGroup={handleFetchTeamGroup}
                   allGroup={groups}
+                  teamMembers={teamMembers}
                 />
               </>
             ))

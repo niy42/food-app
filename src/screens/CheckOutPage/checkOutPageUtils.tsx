@@ -26,8 +26,6 @@ const useCheckOutPageUtils = () => {
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const popup = new PaystackPop();
 
-  console.log(checkoutTotalAmount);
-
   const triggerComponent = (
     <button className="h-5 w-5 flex items-center justify-center">...</button>
   );

@@ -63,6 +63,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     setSelectedItem,
   } = useCreateTeamModal({ handleClose, handleFetchTeamGroup, selectedGroup });
 
+  console.log(teamMembers);
+
   const SelectedImg = () => {
     return (
       <>

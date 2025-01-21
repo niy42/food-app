@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { getBusinessOrders } from "@/service/order.service";
+import { useEffect, useState } from "react";
 
 export const useOrdersPage = ({
   setOngoing,
@@ -48,6 +49,20 @@ export const useOrdersPage = ({
       setAll?.();
     }
   };
+
+  const handleFetchOrders = async () => {
+    try {
+      const { data } = await getBusinessOrders();
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    handleFetchOrders();
+  }, []);
+
   return {
     filterValue,
     onClickFilter,
