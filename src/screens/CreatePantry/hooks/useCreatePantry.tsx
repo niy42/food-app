@@ -45,9 +45,9 @@ const useCreatePantry = () => {
       name: option.name,
       value: option.value,
     });
-    console.log(option);
-    const { data } = await getSettingPantry({ priceTier: option.value });
-    setAllPantry([...allPantry, ...data]);
+    await handleFetchSystemPantries({
+      priceTier: option.value,
+    });
   };
 
   const alignDialog: {
@@ -69,11 +69,7 @@ const useCreatePantry = () => {
   };
 
   const handleClickCategories = async (type: { id: number; name: string }) => {
-    console.log(type);
-    handleFetchSystemPantries();
-    const { data } = await getSettingPantry({ category: type.name });
-    setAllPantry([...allPantry, ...data]);
-    setSelectedCategory(type);
+    await setSelectedCategory(type);
     handleFetchSystemPantries({
       ...(type != pantryCategories[0] ? { category: type.name } : {}),
     });
@@ -103,10 +99,21 @@ const useCreatePantry = () => {
 
   const handleFetchSystemPantries = async (props?: FilterPantryProps) => {
     try {
-      const { data } = await getSettingPantry(
-        { priceTier: selectedPlan.value, ...props }
+      const { data } = await getSettingPantry({
+        priceTier: selectedPlan.value,
+        category:
+          selectedCategory && selectedCategory.name !== "All meals"
+            ? selectedCategory.name
+            : "",
+        ...props,
+      });
+
+      const newData = data.filter(
+        (pantryItem: any) =>
+          !allPantry.some((appItem: any) => appItem.id === pantryItem.id)
       );
-      setAllPantry(data);
+
+      setAllPantry([...allPantry, ...newData]);
     } catch (error) {
       console.log(error);
     }
