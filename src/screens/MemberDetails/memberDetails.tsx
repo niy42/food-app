@@ -56,7 +56,7 @@ function MemberDetails({ id }: { id: string }) {
         <div className=" h-[70vh]">
           <PFTable
             className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
-            tableData={tableData}
+            // tableData={tableData}
             headers={headers}
             isCondense
             isCollapse

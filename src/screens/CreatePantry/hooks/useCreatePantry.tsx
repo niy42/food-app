@@ -83,17 +83,22 @@ const useCreatePantry = () => {
     id: number;
     name: string;
     amount: number;
+    isActive: boolean;
   }) => {
-    const exists = selectedPastries.some(
-      (pastry: any) => pastry.id === type.id
-    );
-
-    if (exists) {
-      setSelectedPastries(
-        selectedPastries.filter((pastry: any) => pastry.id !== type.id)
+    if (type.isActive) {
+      const exists = selectedPastries.some(
+        (pastry: any) => pastry.id === type.id
       );
+
+      if (exists) {
+        setSelectedPastries(
+          selectedPastries.filter((pastry: any) => pastry.id !== type.id)
+        );
+      } else {
+        setSelectedPastries([...selectedPastries, type]);
+      }
     } else {
-      setSelectedPastries([...selectedPastries, type]);
+      return;
     }
   };
 
@@ -107,6 +112,7 @@ const useCreatePantry = () => {
             : "",
         ...props,
       });
+      console.log("System Pantry", data);
 
       const newData = data.filter(
         (pantryItem: any) =>

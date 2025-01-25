@@ -6,44 +6,44 @@ import { Box } from "@mui/material";
 import styles from "./profileCard.module.css";
 
 const ProfileCard = ({ teamMember }: { teamMember: any }) => {
-  const orderRecord = [
-    {
-      id: 1,
-      day: "MONDAY",
-      food: "Jollof Rice and Beef",
-      drink: "Fruit Salad",
-    },
-    {
-      id: 2,
-      day: " WEDNESDAY",
-      food: "Stir-fry Spaghetti",
-      drink: "Fruit Salad",
-    },
-    {
-      id: 3,
-      day: " MONDAY",
-      food: "Jollof Rice and Beef",
-      drink: "Fruit Salad",
-    },
-    {
-      id: 4,
-      day: " TUESDAY",
-      food: "Stir-fry Spaghetti",
-      drink: "Fruit Salad",
-    },
-    {
-      id: 5,
-      day: " THURSDAY",
-      food: "Jollof Rice and Beef",
-      drink: "Fruit Salad",
-    },
-    {
-      id: 6,
-      day: " TUESDAY",
-      food: "Stir-fry Spaghetti",
-      drink: "Fruit Salad",
-    },
-  ];
+  // const orderRecord = [
+  //   {
+  //     id: 1,
+  //     day: "MONDAY",
+  //     food: "Jollof Rice and Beef",
+  //     drink: "Fruit Salad",
+  //   },
+  //   {
+  //     id: 2,
+  //     day: " WEDNESDAY",
+  //     food: "Stir-fry Spaghetti",
+  //     drink: "Fruit Salad",
+  //   },
+  //   {
+  //     id: 3,
+  //     day: " MONDAY",
+  //     food: "Jollof Rice and Beef",
+  //     drink: "Fruit Salad",
+  //   },
+  //   {
+  //     id: 4,
+  //     day: " TUESDAY",
+  //     food: "Stir-fry Spaghetti",
+  //     drink: "Fruit Salad",
+  //   },
+  //   {
+  //     id: 5,
+  //     day: " THURSDAY",
+  //     food: "Jollof Rice and Beef",
+  //     drink: "Fruit Salad",
+  //   },
+  //   {
+  //     id: 6,
+  //     day: " TUESDAY",
+  //     food: "Stir-fry Spaghetti",
+  //     drink: "Fruit Salad",
+  //   },
+  // ];
   return (
     <div
       className={`${styles.noScrollBar} min-w-96 overflow-x-scroll h-full p-4 bg-white rounded-lg shadow-md`}
@@ -101,7 +101,7 @@ const ProfileCard = ({ teamMember }: { teamMember: any }) => {
           </div>
         </Box>
 
-        <h3 className="text-lg font-cormorant font-semibold mb-5 mt-4 col-span-2">
+        {/* <h3 className="text-lg font-cormorant font-semibold mb-5 mt-4 col-span-2">
           Meal schedule
         </h3>
         {orderRecord.map((items) => (
@@ -116,7 +116,7 @@ const ProfileCard = ({ teamMember }: { teamMember: any }) => {
               {items.drink}
             </p>
           </div>
-        ))}
+        ))} */}
       </Box>
     </div>
   );

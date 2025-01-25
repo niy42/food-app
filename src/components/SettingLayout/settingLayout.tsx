@@ -111,7 +111,10 @@ const SettingLayout = () => {
         if (isAdmin) {
           return field.value !== "Meal schedule";
         } else {
-          return field.value !== "Manage subscriptions";
+          return (
+            field.value !== "Manage subscriptions" &&
+            field.value !== "Manage delivery"
+          );
         }
       })
       .map((item: any) => {

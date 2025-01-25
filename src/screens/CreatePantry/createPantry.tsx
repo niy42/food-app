@@ -101,19 +101,26 @@ const CreatePantry = () => {
                 )}
                 <Image
                   src={item?.imageUrl || Pantry}
+                  // src={Pantry}
                   alt="pantry-img"
-                  className="w-full h-full object-cover rounded-lg"
+                  className={`w-full h-full object-cover rounded-lg ${
+                    !item?.isActive && "opacity-60 cursor-not-allowed"
+                  }`}
                   width={100}
                   height={100}
                 />
               </div>
-              <Typography className="font-medium text-sm mt-[6px]">
+              <Typography
+                className={`font-medium text-sm mt-[6px] ${
+                  !item?.isActive && "text-textColorGray500"
+                }`}
+              >
                 {item.name}
               </Typography>
               <CashViewer
                 amount={item.price}
                 valueClassName="text-sm font-medium text-textColorGray500"
-                symbolClassName="text-sm font-medium text-textColorGray500 !font-jost"
+                symbolClassName="text-sm font-medium text-textColorGray500"
               />
             </div>
           ))}

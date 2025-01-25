@@ -26,8 +26,19 @@ const nextConfig = {
         port: "",
         pathname: "/v0/b/zippypay-test.appspot.com/o/**",
       },
+      {
+        protocol: "https",
+        hostname: "branddrive-assets.s3.us-east-2.amazonaws.com",
+        port: "",
+      },
+      {
+        protocol: "https",
+        hostname: "branddrive-assets.s3.us-east-2.amazonaws.com.Pocketfood",
+        port: "",
+        pathname: "/product-images/**",
+      },
     ],
-    domains: ["encrypted-tbn0.gstatic.com"],
+    // domains: ["encrypted-tbn0.gstatic.com"],
   },
   async redirects() {
     return [

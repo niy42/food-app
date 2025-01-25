@@ -10,6 +10,7 @@ const enum url {
   uploadPhoto = `${API_URL}/upload-photo`,
   changePassword = `${url.user}/change-password`,
   pantry = `${url.user}/pantry`,
+  schedulePantry = `${url.pantry}/schedule`,
 }
 
 export interface CreateBusinessProps {
@@ -43,6 +44,16 @@ export interface GetUserPantry {
 export interface AddUserPantry {
   preferred_budget?: string;
   pantryItemIds: number[];
+}
+
+export interface SchedulePantry {
+  id: number;
+  delivery_frequency: string[];
+  delivery_window: string[];
+}
+
+export interface ScheduleUserPantry {
+  userPantry: SchedulePantry[];
 }
 
 export const createBusinessProfile = (data: CreateBusinessProps) => {
@@ -79,4 +90,8 @@ export const addToUserPantry = (data: AddUserPantry) => {
 
 export const removeFromUserPantry = (data: AddUserPantry) => {
   return request(url.pantry, data, apiMethod.DELETE);
+};
+
+export const scheduleUserPantry = (data: ScheduleUserPantry) => {
+  return request(url.schedulePantry, data, apiMethod.POST);
 };

@@ -14,9 +14,7 @@ import Product from "@/assets/image/qtyImage.jpg";
 import Image from "next/image";
 import { PFTextField } from "../PFTextField/pfTextField";
 import { addToCheckout } from "@/service/order.service";
-import { useRouter } from "next/navigation";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { appendQueryParams } from "@/utils/utils";
+import { useToast } from "@/utils/useToast";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
@@ -27,14 +25,18 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   containerClassName,
   data,
 }) => {
-  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedMeal, setSelectedMeal] = useState<any>(null);
   const [value, setValue] = useState(1);
+  const { successToast } = useToast();
 
   const openModal = (item: any) => {
-    setSelectedMeal(item);
-    setIsOpen(true);
+    if (!meal?.isActive) {
+      return;
+    } else {
+      setSelectedMeal(item);
+      setIsOpen(true);
+    }
   };
   const meal = data?.pantryItem;
 
@@ -46,9 +48,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     try {
       await addToCheckout(reqData);
       setIsOpen(false);
-      router.push(
-        appendQueryParams(DashboardRoutes.root, { section: btoa("checkout") })
-      );
+      successToast("Meal added to checkout!");
     } catch (error) {
       console.log(error);
     }
@@ -57,7 +57,11 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   return (
     <>
       <Card
-        className={`rounded-2xl relative text-white ${styles.bg_IMG} ${containerClassName}`}
+        className={`rounded-2xl relative text-white ${
+          styles.bg_IMG
+        } ${containerClassName} ${
+          !meal?.isActive && "opacity-60 cursor-not-allowed"
+        }`}
         sx={{
           maxWidth: 360,
           height: 400,
@@ -88,14 +92,16 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 </Typography>
               </Box>
 
-              <CardActionArea
-                className="basis-[15%] mr-3 rounded-full"
-                onClick={() => openModal(meal)}
-              >
-                <Box className="bg-orange rounded-full h-9 w-9 flex items-center justify-center">
-                  <AddIcon className="" />
-                </Box>
-              </CardActionArea>
+              {meal?.isActive && (
+                <CardActionArea
+                  className="basis-[15%] mr-3 rounded-full"
+                  onClick={() => openModal(meal)}
+                >
+                  <Box className="bg-orange rounded-full h-9 w-9 flex items-center justify-center">
+                    <AddIcon className="" />
+                  </Box>
+                </CardActionArea>
+              )}
             </Box>
           </Box>
         </CardContent>
@@ -127,7 +133,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           <div className="flex flex-col gap-y-3">
             <div className="flex flex-row gap-x-2">
               <Image
-                src={meal.imageUrl || Product}
+                src={meal?.imageUrl || Product}
                 alt="qty-image"
                 className="h-11 w-11 rounded-lg"
                 width={100}

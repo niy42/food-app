@@ -19,3 +19,5 @@ export const getSettingPantry = (data?: FilterPantryProps) => {
 export const getPantryCategory = () => {
   return request(url.pantryCategory, {}, apiMethod.GET);
 };
+
+

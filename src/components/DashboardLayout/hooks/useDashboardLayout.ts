@@ -8,13 +8,21 @@ import { appendQueryParams, getRole, removeUserSession } from "@/utils/utils";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useSearchParams } from "next/navigation";
+import { FetchTeamMembers } from "@/service/team.service";
+import { getUserPantry } from "@/service/user.profile.service";
+import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
+import { getBusinessPantry } from "@/service/business.service";
 
 export const useDashboardLayout = () => {
-  const { resetUserReduxData } = useUser();
+  const { resetUserReduxData, isAdmin } = useUser();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { handleNavigation } = usePush();
   const pathname = usePathname();
   const [value, setValue] = useState<number | boolean>(0);
+  const [userPantry, setUserPantry] = useState(0);
+  const [teamMember, setTeamMember] = useState(0);
+  const [userOrder, setUserOrder] = useState(0);
+  const [userCheckout, setUserCheckout] = useState(0);
 
   const searchParams = useSearchParams();
   const section = atob(searchParams.get("section") || "");
@@ -75,6 +83,52 @@ export const useDashboardLayout = () => {
     }
   }, [pathname, section]);
 
+  const handleFetchUserPantry = async () => {
+    try {
+      if (isAdmin) {
+        const { data } = await getBusinessPantry();
+        setUserPantry(data?.length || 0);
+      } else {
+        const { data } = await getUserPantry({});
+        setUserPantry(data?.length || 0);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const handleFetchTeamMember = async () => {
+    try {
+      const { data } = await FetchTeamMembers({});
+      const { teamMembers } = data;
+      setTeamMember(teamMembers?.length || 0);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const handleFetchUserOrders = async () => {
+    try {
+      const { data } = await getBusinessOrders();
+      setUserOrder(data?.length || 0);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const handleFetchCheckout = async () => {
+    try {
+      const { data } = await fetchCheckout();
+      setUserCheckout(data?.length || 0);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    handleFetchUserPantry();
+    handleFetchTeamMember();
+    handleFetchUserOrders();
+    handleFetchCheckout();
+  }, []);
+
   const logoutUser = async (data?: string) => {
     await removeUserSession();
     await resetUserReduxData();
@@ -97,5 +151,9 @@ export const useDashboardLayout = () => {
     pathname,
     gotoSettings,
     logoutUser,
+    userPantry,
+    teamMember,
+    userOrder,
+    userCheckout,
   };
 };

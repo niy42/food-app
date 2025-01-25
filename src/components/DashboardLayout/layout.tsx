@@ -61,6 +61,10 @@ const Layout = ({ children }: { children?: ReactNode }) => {
     isSearchOpen,
     closeSearch,
     logoutUser,
+    userPantry,
+    teamMember,
+    userOrder,
+    userCheckout,
   } = useDashboardLayout();
   const { isAdmin, business } = useUser();
 
@@ -123,7 +127,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Menu{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl sm:hidden">
-            0
+            {userPantry}
           </PFBadge>
         </Typography>
       ),
@@ -136,7 +140,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Orders{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            0
+            {userOrder}
           </PFBadge>
         </Typography>
       ),
@@ -149,7 +153,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Teams{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            0
+            {teamMember}
           </PFBadge>
         </Typography>
       ),
@@ -162,7 +166,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Checkout{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            0
+            {userCheckout}
           </PFBadge>
         </Typography>
       ),
