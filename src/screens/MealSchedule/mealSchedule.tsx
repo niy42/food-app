@@ -18,12 +18,14 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { appendQueryParams } from "@/utils/utils";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
 import { capitalizeFirstLetter } from "@/utils/helpers";
+import { useToast } from "@/utils/useToast";
 
 const MealSchedule = () => {
   const router = useRouter();
   const [userPantry, setUserPantry] = useState([]);
   const [mealSchedule, setMealSchedule] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const { successToast, errorToast } = useToast();
 
   const daysValue = [
     "Monday",
@@ -124,9 +126,11 @@ const MealSchedule = () => {
       const reqData: ScheduleUserPantry = {
         userPantry: mealSchedule,
       };
-      const { data } = await scheduleUserPantry(reqData);
+      await scheduleUserPantry(reqData);
+      successToast("Meal schedule updated!!");
     } catch (error: any) {
-      console.log(error)
+      console.log(error);
+      errorToast(error.message);
     }
     setIsLoading(false);
   };

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import React from "react";
 import { Box, Typography } from "@mui/material";
@@ -10,6 +11,16 @@ import { CashViewer } from "@/components/CashViewer";
 import { PFButton } from "@/components/PFButton";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import { capitalizeFirstLetter } from "@/utils/helpers";
+import Image from "next/image";
+import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
+import { PFTextField } from "@/components/PFTextField/pfTextField";
+import PFLogo from "@/assets/svg/pf-logo.svg";
+import Settings from "@/assets/svg/settings.svg";
+import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
+import AddIcon from "@mui/icons-material/Add";
+import { PFDropdown } from "@/components/PFDropdown";
+import BizLogo from "@/assets/svg/companyLogo.svg";
+
 
 const CheckOutPage = () => {
   const { isAdmin } = useUser();
@@ -20,6 +31,8 @@ const CheckOutPage = () => {
     checkoutData,
     setCheckoutData,
     checkoutTotalAmount,
+    navigateToPantrySettings,
+    logoutUser,
   } = useCheckOutPageUtils();
 
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
@@ -48,6 +61,12 @@ const CheckOutPage = () => {
       </Typography>
     </div>
   );
+
+    const onSelect = (value: any) => {
+      if (value === "logout") {
+        logoutUser();
+      }
+    };
 
   return (
     <>
@@ -90,10 +109,50 @@ const CheckOutPage = () => {
         </div>
       ) : (
         <div>
-          <Typography className="text-lg !font-cormorant font-bold">
-            Checkout
-          </Typography>
-          <Typography className="text-xs p-2 bg-yellowInfo rounded-lg mb-3">
+          <div className="flex flex-col gap-y-5">
+            <div className="hidden sm:flex flex-row items-center justify-between">
+              <PFLogo className="h-11 w-[30vw]" />
+              <div className="flex flex-row gap-x-2">
+                <Settings
+                  className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                  onClick={navigateToPantrySettings}
+                />
+                <PFDropdown
+                  triggerComponent={
+                    business?.logoUrl ? (
+                      <Image
+                        src={business?.logoUrl || ""}
+                        className="h-10 w-10 rounded-full"
+                        height={44}
+                        width={44}
+                        alt="business-logo"
+                      />
+                    ) : (
+                      <BizLogo className="h-10 w-10" />
+                    )
+                  }
+                  options={USERS_LOGOUT_OPTIONS}
+                  itemClassName="!p-1 !py-2"
+                  onSelect={onSelect}
+                />
+              </div>
+            </div>
+            <div className="flex flex-row gap-x-3 items-center">
+              <PFTextField
+                isSearch
+                className="rounded-full"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "80px !important",
+                  },
+                }}
+              />
+              <PFIconButton shape={ButtonShapes.rounded}>
+                <AddIcon />
+              </PFIconButton>
+            </div>
+          </div>
+          <Typography className="text-xs p-2 bg-yellowInfo rounded-lg my-3">
             You have to make a payment for an order before your business admin
             can checkout
           </Typography>
@@ -114,7 +173,7 @@ const CheckOutPage = () => {
                 onPageChange={onPageChange}
                 totalItems={checkoutData?.length}
                 customCellClassName="text-end"
-                bodyRowClassName="sm:h-[180px]"
+                // bodyRowClassName="sm:h-[180px]"
               />
             </Box>
             <Box className="basis-[25%] sm:basis-[50%] flex flex-col gap-y-3 h-[calc(100vh-230px)] sm:h-[200px] overflow-y-auto">

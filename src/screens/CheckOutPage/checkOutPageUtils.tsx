@@ -19,9 +19,16 @@ import {
 import PaystackPop from "@paystack/inline-js";
 import { useToast } from "@/utils/useToast";
 import DP from "@/assets/image/user-default.png";
+import useUser from "@/utils/useUser";
+import { appendQueryParams, removeUserSession } from "@/utils/utils";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { usePush } from "@/utils/usePush";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 const useCheckOutPageUtils = () => {
   const { successToast } = useToast();
+  const { isEmployee, resetUserReduxData } = useUser();
+  const { handleNavigation } = usePush();
   const [checkoutData, setCheckoutData] = useState([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const popup = new PaystackPop();
@@ -94,6 +101,7 @@ const useCheckOutPageUtils = () => {
         // checked={Object.values(isChecked).some((value) => value === true)} // Check if any are checked
         onChange={handleHeaderCheckboxChange} // Use onChange for header checkbox
         type="checkbox"
+        className="sm:hidden"
       />
       <Typography className="text-xs font-medium">Name</Typography>
     </Box>,
@@ -117,6 +125,7 @@ const useCheckOutPageUtils = () => {
         0: (
           <div key={item.id} className="flex gap-2 items-center">
             <input
+              className="sm:hidden"
               id={String(item.id)}
               // checked={isChecked[item.id]}
               onChange={(e) => {
@@ -125,18 +134,35 @@ const useCheckOutPageUtils = () => {
               type="checkbox"
             />
             <div className="flex gap-2 items-center">
-              <PFAvatarVisual
-                className="rounded-full border border-solid border-textColor"
-                size={30}
-                imageLink={item.checkout.user.avatarUrl || DP}
-              />
-              <Typography className="text-sm font-jost !text-textColor">
-                {`${item.checkout.user.first_name} ${item.checkout.user.last_name}`}
-              </Typography>
+              {!isEmployee && (
+                <PFAvatarVisual
+                  className="rounded-full border border-solid border-textColor"
+                  size={30}
+                  imageLink={item.checkout.user.avatarUrl || DP}
+                />
+              )}
+              {isEmployee ? (
+                <div>
+                  <Typography className="text-sm !text-textColor">
+                    {`${item?.pantryItem?.name || ""} (${item?.quantity})`}
+                  </Typography>
+                </div>
+              ) : (
+                <Typography className="text-sm !text-textColor">
+                  {`${item.checkout.user.first_name} ${item.checkout.user.last_name}`}
+                </Typography>
+              )}
             </div>
           </div>
         ),
-        1: (
+        1: isEmployee ? (
+          <CashViewer
+            className="text-xs"
+            amount={item.pantryItem.price * item.quantity || 0}
+            valueClassName="!text-textColor"
+            symbolClassName="!text-textColor"
+          />
+        ) : (
           <Typography className="text-xs !text-textColor">
             {`${item.pantryItem.name || ""} (${item.quantity})`}
           </Typography>
@@ -247,7 +273,7 @@ const useCheckOutPageUtils = () => {
       console.log(data);
       const totalAmount = await data.reduce((total: any, item: any) => {
         const subTotal = item.pantryItem.price * item.quantity;
-        return total + subTotal
+        return total + subTotal;
       }, 0);
       setCheckoutTotalAmount(totalAmount);
       const filteredData = formatTableData({ dataItems: data });
@@ -281,6 +307,22 @@ const useCheckOutPageUtils = () => {
     }
   };
 
+    const navigateToPantrySettings = () => {
+    handleNavigation(
+      appendQueryParams(DashboardRoutes.settings, { tab: btoa("pantry") })
+    );
+  };
+
+    const logoutUser = async (data?: string) => {
+      await removeUserSession();
+      await resetUserReduxData();
+      let link: string = AuthRoutes.login;
+      if (data) {
+        link = appendQueryParams(AuthRoutes.login, { role: "employee" });
+      }
+      handleNavigation(link);
+    };
+
   return {
     headers,
     employeeFormatData,
@@ -289,6 +331,8 @@ const useCheckOutPageUtils = () => {
     checkoutData,
     setCheckoutData,
     checkoutTotalAmount,
+    navigateToPantrySettings,
+    logoutUser,
   };
 };
 
