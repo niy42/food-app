@@ -17,7 +17,7 @@ export interface NewUserProps {
   phone_no?: string;
   email?: string;
   address?: string;
-  imageUrl?: string;
+  avatarUrl?: string;
   allowEmailNotification?: boolean;
   allowPushNotification?: boolean;
   isActive?: boolean;

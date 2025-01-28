@@ -44,6 +44,7 @@ const DashboardMenu = () => {
     teamMembers,
     logoutUser,
     userPantry,
+    navigateToSettings,
   } = useDashboardMenu();
 
   const USERS_LOGOUT_OPTIONS = [
@@ -101,7 +102,7 @@ const DashboardMenu = () => {
                 <div className="flex flex-row gap-x-2">
                   <Settings
                     className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                    onClick={navigateToPantrySettings}
+                    onClick={navigateToSettings}
                   />
                   <button onClick={() => logoutUser()}>
                     {business?.logoUrl ? (
@@ -370,7 +371,7 @@ const DashboardMenu = () => {
                   <div className="flex flex-row gap-x-2">
                     <Settings
                       className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                      onClick={navigateToPantrySettings}
+                      onClick={navigateToSettings}
                     />
                     <PFDropdown
                       triggerComponent={

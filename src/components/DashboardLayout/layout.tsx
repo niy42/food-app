@@ -16,7 +16,7 @@ import {
 import CancelIcon from "@/assets/svg/x-cancel.svg";
 import CancelLightIcon from "@/assets/svg/cancel-light.svg";
 import LogoutIcon from "@/assets/svg/log-out.svg";
-import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
 import Menu from "@/assets/svg/menu.svg";
 import Orders from "@/assets/svg/shopping-cart-grey.svg";
 import Team from "@/assets/svg/team.svg";

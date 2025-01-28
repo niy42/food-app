@@ -68,15 +68,6 @@ const SettingsProfile = () => {
                   width={44}
                   height={44}
                 />
-
-                {/* <div className="flex flex-row gap-x-3">
-                  <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
-                    Change {isAdmin ? "logo" : "picture"}
-                  </button>
-                  <button className="py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid">
-                    Remove {isAdmin ? "logo" : "picture"}
-                  </button>
-                </div> */}
               </>
             ) : (
               <>
@@ -99,10 +90,7 @@ const SettingsProfile = () => {
                   ? business?.name
                   : `${user?.first_name} ${user?.last_name}`}
               </Typography>
-              <div className="flex flex-row gap-x-3 sm:hidden">
-                {/* <button className="py-1 px-[10px] rounded-full bg-pfOrange font-semibold text-xs">
-                  Change {isAdmin ? "logo" : "picture"}
-                </button> */}
+              <div className="flex flex-row gap-x-3">
                 <div className="flex items-center justify-start">
                   <span
                     onClick={() => {

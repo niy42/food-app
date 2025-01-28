@@ -27,7 +27,9 @@ const useSettingsProfile = () => {
     setReduxUser,
     handleFetchUser,
   } = useUser();
-  const [bizLogo, setBizLogo] = useState(business?.logoUrl);
+  const [bizLogo, setBizLogo] = useState(
+    isAdmin ? business?.logoUrl : user.avatarUrl
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<CountryProps>({
     name: `${countries[0].dial}} `,
@@ -62,10 +64,14 @@ const useSettingsProfile = () => {
         if (isAdmin) {
           setReduxUserBusiness({ logoUrl: data.imageUrl });
         } else {
-          setReduxUser({ imageUrl: data.imageUrl });
+          setReduxUser({ avatarUrl: data.imageUrl });
         }
         setBizLogo(data.imageUrl);
-        successToast(`${isAdmin ? 'Business logo' : 'Profile picture'} uploaded successfully!`);
+        successToast(
+          `${
+            isAdmin ? "Business logo" : "Profile picture"
+          } uploaded successfully!`
+        );
       }
     } catch (error: any) {
       console.log(error);
@@ -82,11 +88,9 @@ const useSettingsProfile = () => {
       formData.append("target", isAdmin ? "BUSINESS" : "USER");
       await uploadPhoto(formData);
       setBizLogo("");
-      setReduxUser({ imageUrl: "" });
+      setReduxUser({ avatarUrl: "" });
       successToast(
-        `${
-          isAdmin ? "Business logo" : "Profile picture"
-        } removed successfully!`
+        `${isAdmin ? "Business logo" : "Profile picture"} removed successfully!`
       );
     } catch (error: any) {
       console.log(error);
@@ -160,6 +164,7 @@ const useSettingsProfile = () => {
   };
 
   useEffect(() => {
+    console.log(user);
     setValue("business_name", business?.name || "");
     setValue("address", business?.address || "");
     setValue("first_name", user?.first_name || "");
@@ -167,7 +172,7 @@ const useSettingsProfile = () => {
     setValue("email", user?.email || "");
     setValue("phone_no", user?.phone_no || "");
     if (!bizLogo) {
-      setBizLogo(business?.logoUrl);
+      setBizLogo(isAdmin ? business?.logoUrl : user.avatarUrl);
     }
   }, [business, user]);
 

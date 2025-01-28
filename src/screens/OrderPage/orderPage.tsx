@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
@@ -15,8 +16,15 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 import Filter from "@/assets/svg/filter-empty.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
-// import PlusIcon from "@/assets/svg/plus.svg";
-// import UserPlusIcon from "@/assets/svg/user-plus.svg";
+import PFLogo from "@/assets/svg/pf-logo.svg";
+import Settings from "@/assets/svg/settings.svg";
+import Image from "next/image";
+import BizLogo from "@/assets/svg/companyLogo.svg";
+import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
+import useUser from "@/utils/useUser";
+import { appendQueryParams, removeUserSession } from "@/utils/utils";
+import { AuthRoutes } from "@/routes/auth.routes";
+import { usePush } from "@/utils/usePush";
 
 const OrderPage = () => {
   const {
@@ -33,11 +41,14 @@ const OrderPage = () => {
     setAll,
     onCloseCancelOrder,
     isCancelOrderOpen,
+    navigateToSettings,
   } = useOrderUtils();
   const { top, left, right, bottom } = anchorPosition;
   const [customTableData, setTableData] = useState(
     tableData.slice(0, ITEMS_PER_PAGE)
   );
+  const { business, resetUserReduxData } = useUser();
+  const { handleNavigation } = usePush();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
 
@@ -45,6 +56,22 @@ const OrderPage = () => {
 
     const pageData = tableData.slice(startIndex, startIndex + rowsPerPage);
     setTableData(pageData);
+  };
+
+  const logoutUser = async (data?: string) => {
+    await removeUserSession();
+    await resetUserReduxData();
+    let link: string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
+    }
+    handleNavigation(link);
+  };
+
+  const onSelect = (value: any) => {
+    if (value === "logout") {
+      logoutUser();
+    }
   };
 
   useEffect(() => {
@@ -73,13 +100,40 @@ const OrderPage = () => {
     <>
       <div className="flex flex-col gap-y-3">
         <div className="flex flex-row sm:flex-col sm:gap-y-3 sm:items-start items-center justify-between">
-          <div className="flex flex-col sm:w-full">
+          <div className="flex flex-col sm:hidden">
             <Typography className="font-bold !font-cormorant">
               Orders
             </Typography>
             <Typography className="hidden sm:block text-xs text-textColorGray500">
               Manage all your orders
             </Typography>
+          </div>
+          <div className="hidden sm:flex flex-row w-full items-center justify-between">
+            <PFLogo className="h-11 w-[30vw]" />
+            <div className="flex flex-row gap-x-2">
+              <Settings
+                className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                onClick={navigateToSettings}
+              />
+              <PFDropdown
+                triggerComponent={
+                  business?.logoUrl ? (
+                    <Image
+                      src={business?.logoUrl || ""}
+                      className="h-10 w-10 rounded-full"
+                      height={44}
+                      width={44}
+                      alt="business-logo"
+                    />
+                  ) : (
+                    <BizLogo className="h-10 w-10" />
+                  )
+                }
+                options={USERS_LOGOUT_OPTIONS}
+                itemClassName="!p-1 !py-2"
+                onSelect={onSelect}
+              />
+            </div>
           </div>
           <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
             <PFTextField

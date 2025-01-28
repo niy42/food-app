@@ -12,7 +12,7 @@ export interface User {
   isActive?: boolean;
   isEmailVerified?: boolean;
   orderPausedTill?: boolean;
-  imageUrl?: string;
+  avatarUrl?: string;
 }
 
 export interface UserBusiness {

@@ -37,6 +37,10 @@ const useDashboardMenu = () => {
     );
   };
 
+  const navigateToSettings = () => {
+    handleNavigation(DashboardRoutes.settings);
+  };
+
   const openPantryModal = () => {
     setIsPantryModalOpen(true);
   };
@@ -102,6 +106,7 @@ const useDashboardMenu = () => {
     setTeamMembers,
     logoutUser,
     userPantry,
+    navigateToSettings,
   };
 };
 

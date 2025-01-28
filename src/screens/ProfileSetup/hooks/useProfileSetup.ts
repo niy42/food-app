@@ -79,7 +79,7 @@ const useProfileSetup = () => {
         );
         const { data } = await uploadPhoto(formData);
         setBizLogo(data.imageUrl);
-        setReduxUser({ imageUrl: data.imageUrl });
+        setReduxUser({ avatarUrl: data.imageUrl });
       }
     } catch (error: any) {
       console.log(error);

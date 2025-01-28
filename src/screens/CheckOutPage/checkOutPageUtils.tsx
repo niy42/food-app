@@ -124,15 +124,17 @@ const useCheckOutPageUtils = () => {
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center">
-            <input
-              className="sm:hidden"
-              id={String(item.id)}
-              // checked={isChecked[item.id]}
-              onChange={(e) => {
-                console.log(e.target.value);
-              }}
-              type="checkbox"
-            />
+            {!isEmployee && (
+              <input
+                className="sm:hidden"
+                id={String(item.id)}
+                // checked={isChecked[item.id]}
+                onChange={(e) => {
+                  console.log(e.target.value);
+                }}
+                type="checkbox"
+              />
+            )}
             <div className="flex gap-2 items-center">
               {!isEmployee && (
                 <PFAvatarVisual
@@ -307,21 +309,19 @@ const useCheckOutPageUtils = () => {
     }
   };
 
-    const navigateToPantrySettings = () => {
-    handleNavigation(
-      appendQueryParams(DashboardRoutes.settings, { tab: btoa("pantry") })
-    );
-  };
-
-    const logoutUser = async (data?: string) => {
-      await removeUserSession();
-      await resetUserReduxData();
-      let link: string = AuthRoutes.login;
-      if (data) {
-        link = appendQueryParams(AuthRoutes.login, { role: "employee" });
-      }
-      handleNavigation(link);
+    const navigateToSettings = () => {
+      handleNavigation(DashboardRoutes.settings);
     };
+
+  const logoutUser = async (data?: string) => {
+    await removeUserSession();
+    await resetUserReduxData();
+    let link: string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
+    }
+    handleNavigation(link);
+  };
 
   return {
     headers,
@@ -331,8 +331,8 @@ const useCheckOutPageUtils = () => {
     checkoutData,
     setCheckoutData,
     checkoutTotalAmount,
-    navigateToPantrySettings,
     logoutUser,
+    navigateToSettings,
   };
 };
 

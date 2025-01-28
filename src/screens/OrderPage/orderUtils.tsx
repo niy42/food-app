@@ -325,6 +325,10 @@ const useOrderUtils = () => {
     setStateTableData(isAdmin ? formatTableData() : employeeFormatTableData());
   };
 
+        const navigateToSettings = () => {
+          handleNavigation(DashboardRoutes.settings);
+        };
+
   return {
     headers: isAdmin ? headers : employeeHeaders,
     tableData: stateTableData,
@@ -341,6 +345,7 @@ const useOrderUtils = () => {
     onCloseCancelOrder,
     onOpenCancelOrder,
     isCancelOrderOpen,
+    navigateToSettings,
   };
 };
 

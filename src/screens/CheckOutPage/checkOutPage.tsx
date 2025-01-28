@@ -31,8 +31,8 @@ const CheckOutPage = () => {
     checkoutData,
     setCheckoutData,
     checkoutTotalAmount,
-    navigateToPantrySettings,
     logoutUser,
+    navigateToSettings,
   } = useCheckOutPageUtils();
 
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
@@ -115,7 +115,7 @@ const CheckOutPage = () => {
               <div className="flex flex-row gap-x-2">
                 <Settings
                   className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                  onClick={navigateToPantrySettings}
+                  onClick={navigateToSettings}
                 />
                 <PFDropdown
                   triggerComponent={
@@ -137,7 +137,7 @@ const CheckOutPage = () => {
                 />
               </div>
             </div>
-            <div className="flex flex-row gap-x-3 items-center">
+            <div className="hidden sm:flex flex-row gap-x-3 items-center">
               <PFTextField
                 isSearch
                 className="rounded-full"
