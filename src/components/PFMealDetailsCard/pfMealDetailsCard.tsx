@@ -72,12 +72,18 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       >
         <CardContent className="absolute h-full w-full p-3">
           <Box className="flex justify-end w-full">
-            <CashViewer
-              amount={meal?.price}
-              className="bg-white text-textColor text-xs py-1 px-2 rounded-full"
-              valueClassName="font-semibold"
-              symbolClassName="font-semibold"
-            />
+            {meal?.isActive ? (
+              <CashViewer
+                amount={meal?.price}
+                className="bg-white text-textColor text-xs py-1 px-2 rounded-full"
+                valueClassName="font-semibold"
+                symbolClassName="font-semibold"
+              />
+            ) : (
+              <Typography className="font-semibold bg-white text-error700 text-xs py-1 px-2 rounded-full">
+                Inactive
+              </Typography>
+            )}
           </Box>
           <Box className=" absolute bottom-3 w-full">
             <Box className="flex flex-row justify-between gap-x-3 items-center pr-3">

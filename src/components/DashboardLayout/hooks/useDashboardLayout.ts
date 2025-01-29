@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -8,21 +9,24 @@ import { appendQueryParams, getRole, removeUserSession } from "@/utils/utils";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useSearchParams } from "next/navigation";
-import { FetchTeamMembers } from "@/service/team.service";
-import { getUserPantry } from "@/service/user.profile.service";
-import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
-import { getBusinessPantry } from "@/service/business.service";
+import useInitialLoad from "@/utils/useInitialLoad";
 
 export const useDashboardLayout = () => {
-  const { resetUserReduxData, isAdmin } = useUser();
+  const { resetUserReduxData } = useUser();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { handleNavigation } = usePush();
   const pathname = usePathname();
+  const {
+    handleFetchUserPantry,
+    handleFetchTeamMember,
+    handleFetchUserOrders,
+    handleFetchCheckout,
+  } = useInitialLoad();
   const [value, setValue] = useState<number | boolean>(0);
-  const [userPantry, setUserPantry] = useState(0);
-  const [teamMember, setTeamMember] = useState(0);
-  const [userOrder, setUserOrder] = useState(0);
-  const [userCheckout, setUserCheckout] = useState(0);
+  const [userPantry, setUserPantry] = useState<any>();
+  const [teamMember, setTeamMember] = useState<any>();
+  const [userOrder, setUserOrder] = useState<any>();
+  const [userCheckout, setUserCheckout] = useState<any>();
 
   const searchParams = useSearchParams();
   const section = atob(searchParams.get("section") || "");
@@ -83,50 +87,11 @@ export const useDashboardLayout = () => {
     }
   }, [pathname, section]);
 
-  const handleFetchUserPantry = async () => {
-    try {
-      if (isAdmin) {
-        const { data } = await getBusinessPantry();
-        setUserPantry(data?.length || 0);
-      } else {
-        const { data } = await getUserPantry({});
-        setUserPantry(data?.length || 0);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-  const handleFetchTeamMember = async () => {
-    try {
-      const { data } = await FetchTeamMembers({});
-      const { teamMembers } = data;
-      setTeamMember(teamMembers?.length || 0);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-  const handleFetchUserOrders = async () => {
-    try {
-      const { data } = await getBusinessOrders();
-      setUserOrder(data?.length || 0);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-  const handleFetchCheckout = async () => {
-    try {
-      const { data } = await fetchCheckout();
-      setUserCheckout(data?.length || 0);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   useEffect(() => {
-    handleFetchUserPantry();
-    handleFetchTeamMember();
-    handleFetchUserOrders();
-    handleFetchCheckout();
+    handleFetchUserPantry(setUserPantry);
+    handleFetchTeamMember(setTeamMember);
+    handleFetchUserOrders(setUserOrder);
+    handleFetchCheckout(setUserCheckout);
   }, []);
 
   const logoutUser = async (data?: string) => {
@@ -151,9 +116,9 @@ export const useDashboardLayout = () => {
     pathname,
     gotoSettings,
     logoutUser,
-    userPantry,
-    teamMember,
-    userOrder,
-    userCheckout,
+    userPantry: userPantry?.length || 0,
+    teamMember: teamMember?.length || 0,
+    userOrder: userOrder?.length || 0,
+    userCheckout: userCheckout?.length || 0,
   };
 };

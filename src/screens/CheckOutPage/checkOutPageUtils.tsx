@@ -3,7 +3,7 @@
 
 import React, { useEffect, useState } from "react";
 import { CashViewer } from "@/components/CashViewer";
-import { Box, Typography } from "@mui/material";
+import { Box, Checkbox, Typography } from "@mui/material";
 import { ITEMS_PER_PAGE, MEMBERS_CHECKOUT_TABLE_FIELDS } from "@/constants";
 import { PFDropdown } from "@/components/PFDropdown";
 import { DropdownOptionProps } from "@/utils/interfaces";
@@ -24,14 +24,18 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { truncateText } from "@/utils/helpers";
 
 const useCheckOutPageUtils = () => {
   const { successToast } = useToast();
   const { isEmployee, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
   const [checkoutData, setCheckoutData] = useState([]);
+  const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const popup = new PaystackPop();
+
+  const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;
 
   const triggerComponent = (
     <button className="h-5 w-5 flex items-center justify-center">...</button>
@@ -62,46 +66,44 @@ const useCheckOutPageUtils = () => {
     },
   ];
 
-  //   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>(
-  //     MEMBERS_DETAILS_TABLE_FIELDS.reduce((acc, _, ) => {
-  //       acc[_.id] = false; // Initialize all checkboxes to false
-  //       return acc;
-  //     }, {} as { [key: number]: boolean })
-  //   );
+  const allChecked =
+    !!allCheckoutData?.length &&
+    allCheckoutData.every((checkedItem: any) => checkedItem.checked);
 
-  const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
-
-  const handleHeaderCheckboxChange = () => {
-    // const allChecked = Object.values(isChecked).every(
-    //   (value) => value === true
-    // );
-    // const newCheckedState = MEMBERS_DETAILS_TABLE_FIELDS.reduce(
-    //   (acc, _, index) => {
-    //     acc[index + 1] = !allChecked; // Toggle all checkboxes
-    //     return acc;
-    //   },
-    //   {} as { [key: number]: boolean }
-    // );
-    // setIsChecked(newCheckedState);
-    // console.log(Object.values(isChecked).some((value) => value === true))
+  // Handle toggling the main checkbox
+  const handleToggleAll = () => {
+    console.log(allCheckoutData);
+    setAllCheckoutData(
+      allCheckoutData.map((item: any) => ({ ...item, checked: !allChecked }))
+    );
   };
 
-  const handleCheckboxChange = (id: number) => {
-    const newCheckedState = {
-      ...isChecked,
-      [id]: !isChecked[id], // Toggle the clicked checkbox
-    };
-    setIsChecked(newCheckedState);
-    console.log(isChecked[id]);
+  // Handle individual checkbox change
+  const handleToggleItem = (id: number) => {
+    console.log(allCheckoutData);
+    console.log(
+      allCheckoutData.map(
+        (item: any) => ({
+          ...item,
+          checked: item.id === id ? !item.checked : item.checked,
+        })
+        // item.id === id ? { ...item, checked: !item.checked } : item
+      )
+    );
+    setAllCheckoutData(
+      allCheckoutData.map((item: any) =>
+        item.id === id ? { ...item, checked: !item.checked } : item
+      )
+    );
   };
 
   const headers = [
     <Box className="flex gap-1 items-center" key={0}>
       <input
-        // checked={Object.values(isChecked).some((value) => value === true)} // Check if any are checked
-        onChange={handleHeaderCheckboxChange} // Use onChange for header checkbox
+        checked={allChecked}
+        onChange={(e) => handleToggleAll()}
         type="checkbox"
-        className="sm:hidden"
+        className={`${isEmployee && "sm:hidden"}`}
       />
       <Typography className="text-xs font-medium">Name</Typography>
     </Box>,
@@ -124,25 +126,13 @@ const useCheckOutPageUtils = () => {
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center">
-            {!isEmployee && (
-              <input
-                className="sm:hidden"
-                id={String(item.id)}
-                // checked={isChecked[item.id]}
-                onChange={(e) => {
-                  console.log(e.target.value);
-                }}
-                type="checkbox"
-              />
-            )}
+            <input
+              className={`sm:hidden ${isEmployee && allChecked && "sm:block"}`}
+              id={String(item.id)}
+              checked={allChecked}
+              type="checkbox"
+            />
             <div className="flex gap-2 items-center">
-              {!isEmployee && (
-                <PFAvatarVisual
-                  className="rounded-full border border-solid border-textColor"
-                  size={30}
-                  imageLink={item.checkout.user.avatarUrl || DP}
-                />
-              )}
               {isEmployee ? (
                 <div>
                   <Typography className="text-sm !text-textColor">
@@ -150,9 +140,16 @@ const useCheckOutPageUtils = () => {
                   </Typography>
                 </div>
               ) : (
-                <Typography className="text-sm !text-textColor">
-                  {`${item.checkout.user.first_name} ${item.checkout.user.last_name}`}
-                </Typography>
+                <>
+                  <PFAvatarVisual
+                    className="rounded-full border border-solid border-textColor sm:hidden"
+                    size={30}
+                    imageLink={item.checkout.user.avatarUrl || DP}
+                  />
+                  <Typography className="text-sm !text-textColor sm:truncate sm:w-[50px]">
+                    {`${item.checkout.user.first_name} ${item.checkout.user.last_name}`}
+                  </Typography>
+                </>
               )}
             </div>
           </div>
@@ -278,8 +275,15 @@ const useCheckOutPageUtils = () => {
         return total + subTotal;
       }, 0);
       setCheckoutTotalAmount(totalAmount);
-      const filteredData = formatTableData({ dataItems: data });
-      await setCheckoutData(filteredData.slice(0, ITEMS_PER_PAGE));
+      const checkedFormatData = data.map((item: any) => ({
+        ...item,
+        checked: false,
+      }));
+      const filteredData = formatTableData({
+        dataItems: checkedFormatData,
+      });
+      setAllCheckoutData(checkedFormatData);
+      await setCheckoutData(filteredData.slice(0, itemsPage));
     } catch (error) {
       console.log(error);
     }
@@ -309,9 +313,9 @@ const useCheckOutPageUtils = () => {
     }
   };
 
-    const navigateToSettings = () => {
-      handleNavigation(DashboardRoutes.settings);
-    };
+  const navigateToSettings = () => {
+    handleNavigation(DashboardRoutes.settings);
+  };
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -333,6 +337,8 @@ const useCheckOutPageUtils = () => {
     checkoutTotalAmount,
     logoutUser,
     navigateToSettings,
+    itemsPage,
+    allCheckoutData,
   };
 };
 

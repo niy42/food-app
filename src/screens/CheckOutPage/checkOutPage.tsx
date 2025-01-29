@@ -3,7 +3,7 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
-import { ITEMS_PER_PAGE, TIME_PERIODS } from "@/constants";
+import { TIME_PERIODS } from "@/constants";
 import useCheckOutPageUtils from "./checkOutPageUtils";
 import PaymentCard from "./components/PaymentCard";
 import useUser from "@/utils/useUser";
@@ -21,7 +21,6 @@ import AddIcon from "@mui/icons-material/Add";
 import { PFDropdown } from "@/components/PFDropdown";
 import BizLogo from "@/assets/svg/companyLogo.svg";
 
-
 const CheckOutPage = () => {
   const { isAdmin } = useUser();
   const {
@@ -33,13 +32,13 @@ const CheckOutPage = () => {
     checkoutTotalAmount,
     logoutUser,
     navigateToSettings,
+    itemsPage,
+    allCheckoutData,
   } = useCheckOutPageUtils();
 
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
-
     const startIndex = (page - 1) * rowsPerPage;
-
     const pageData = checkoutData.slice(startIndex, startIndex + rowsPerPage);
     setCheckoutData(pageData);
   };
@@ -62,11 +61,13 @@ const CheckOutPage = () => {
     </div>
   );
 
-    const onSelect = (value: any) => {
-      if (value === "logout") {
-        logoutUser();
-      }
-    };
+  const onSelect = (value: any) => {
+    if (value === "logout") {
+      logoutUser();
+    }
+  };
+
+  console.log(checkoutData?.length > itemsPage);
 
   return (
     <>
@@ -89,10 +90,10 @@ const CheckOutPage = () => {
                   headerRowClassName="!h-6"
                   headerCellClassName="py-[6px] text-start px-4 text-xs"
                   bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
-                  hasMore={checkoutData?.length > ITEMS_PER_PAGE}
-                  initRowsPagePage={ITEMS_PER_PAGE}
+                  hasMore={checkoutData?.length > itemsPage}
+                  initRowsPagePage={itemsPage}
                   onPageChange={onPageChange}
-                  totalItems={checkoutData?.length}
+                  totalItems={allCheckoutData?.length}
                   customCellClassName="text-end"
                 />
               </div>
@@ -168,8 +169,8 @@ const CheckOutPage = () => {
                 headerRowClassName="!h-6"
                 headerCellClassName="py-[6px] text-start px-4 text-xs"
                 bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
-                hasMore={checkoutData?.length > ITEMS_PER_PAGE}
-                initRowsPagePage={ITEMS_PER_PAGE}
+                hasMore={checkoutData?.length > itemsPage}
+                initRowsPagePage={itemsPage}
                 onPageChange={onPageChange}
                 totalItems={checkoutData?.length}
                 customCellClassName="text-end"

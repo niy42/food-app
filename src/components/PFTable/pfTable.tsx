@@ -105,7 +105,7 @@ export const PFTable: React.FC<TableProps> = ({
   onLoadMore,
   className,
   customCellClassName,
-  emptyState
+  emptyState,
 }) => {
   const [currentPage, setPage] = React.useState(initPage);
   const [selectedRow, setSelectedRow] = useState<number>(-1);
@@ -113,7 +113,10 @@ export const PFTable: React.FC<TableProps> = ({
   const [rowsPerPage, setRowsPerPage] = useState(
     initRowsPagePage || rowsPerPageList?.[0]
   );
-
+  console.log(tableData.length);
+  console.log(totalItems);
+  console.log(rowsPerPage);
+  console.log(Math.ceil((totalItems || tableData.length) / rowsPerPage));
   const handlePageChange = useCallback(
     (_: React.ChangeEvent<unknown>, page: number) => {
       if (page > currentPage && hasMore) {
@@ -159,7 +162,7 @@ export const PFTable: React.FC<TableProps> = ({
         "!bg-skyblue text-dark  !w-10":
           item.type !== "previous" && item.type !== "next" && !item.selected,
       })}
-  />
+    />
   );
 
   const handlePrevPage = (value: number) => {
@@ -170,11 +173,10 @@ export const PFTable: React.FC<TableProps> = ({
   };
 
   const handleNextPage = (value: number) => {
-    if (
-      totalItems &&
-      totalItems > 0 &&
-      (value) * rowsPerPage <= totalItems
-    ) {
+    console.log(value);
+    console.log(totalItems);
+    console.log(rowsPerPage);
+    if (totalItems && totalItems > 0 && value * rowsPerPage <= totalItems) {
       setPage(value);
       onPageChange?.({ page: value + 1, rowsPerPage });
     }
@@ -312,7 +314,7 @@ export const PFTable: React.FC<TableProps> = ({
                       bodyCellClassName
                     )}
                   >
-                    {emptyState || 'No data to display'}
+                    {emptyState || "No data to display"}
                   </TableCell>
                 </TableRow>
               )}
