@@ -60,7 +60,7 @@ const useCreateTeamModal = ({
         reqData.groupId = selectedGroup.id;
         await updateTeamGroup(reqData);
       } else {
-        createTeamGroup(reqData);
+        await createTeamGroup(reqData);
       }
       successToast("Group created successfully!");
       await handleFetchTeamGroup();

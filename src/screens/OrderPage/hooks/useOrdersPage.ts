@@ -1,4 +1,4 @@
-import { getBusinessOrders } from "@/service/order.service";
+import useInitialLoad from "@/utils/useInitialLoad";
 import { useEffect, useState } from "react";
 
 export const useOrdersPage = ({
@@ -10,6 +10,10 @@ export const useOrdersPage = ({
   setCompleted?: () => void;
   setAll?: () => void;
 }) => {
+  const [allOrders, setAllOrders] = useState(null);
+  const { handleFetchUserOrders } = useInitialLoad({
+    setUserTabOrder: setAllOrders,
+  });
   const filterBy = [
     {
       name: "Ongoing/Incoming",
@@ -52,7 +56,7 @@ export const useOrdersPage = ({
 
   const handleFetchOrders = async () => {
     try {
-      const { data } = await getBusinessOrders();
+      const data = await handleFetchUserOrders();
       console.log(data);
     } catch (error) {
       console.log(error);
@@ -66,6 +70,6 @@ export const useOrdersPage = ({
   return {
     filterValue,
     onClickFilter,
-    
+    allOrders,
   };
 };

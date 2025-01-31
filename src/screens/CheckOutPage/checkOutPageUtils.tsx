@@ -14,6 +14,7 @@ import {
   fetchCheckout,
   getBusinessOrders,
   initializeOrderPayment,
+  removeFromCheckout,
   verifyOrderPayment,
 } from "@/service/order.service";
 import PaystackPop from "@paystack/inline-js";
@@ -27,7 +28,7 @@ import { AuthRoutes } from "@/routes/auth.routes";
 import { truncateText } from "@/utils/helpers";
 
 const useCheckOutPageUtils = () => {
-  const { successToast } = useToast();
+  const { successToast, errorToast } = useToast();
   const { isEmployee, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
   const [checkoutData, setCheckoutData] = useState([]);
@@ -53,6 +54,7 @@ const useCheckOutPageUtils = () => {
   } = {
     horizontal: -80,
   };
+
   const dropdownOptions = () => [
     {
       name: "Remove Order",
@@ -82,13 +84,10 @@ const useCheckOutPageUtils = () => {
   const handleToggleItem = (id: number) => {
     console.log(allCheckoutData);
     console.log(
-      allCheckoutData.map(
-        (item: any) => ({
-          ...item,
-          checked: item.id === id ? !item.checked : item.checked,
-        })
-        // item.id === id ? { ...item, checked: !item.checked } : item
-      )
+      allCheckoutData.map((item: any) => ({
+        ...item,
+        checked: item.id === id ? !item.checked : item.checked,
+      }))
     );
     setAllCheckoutData(
       allCheckoutData.map((item: any) =>
@@ -194,6 +193,7 @@ const useCheckOutPageUtils = () => {
               itemTextClassName=" ml-4 !py-[5px]"
               alignDialog={alignDialog}
               offset={offset}
+              onSelect={() => handleRemoveFromCheckout(item)}
             />
           </div>
         ),
@@ -303,13 +303,13 @@ const useCheckOutPageUtils = () => {
   const initializeTransaction = async () => {
     try {
       const { data } = await initializeOrderPayment();
-      const { access_code, reference } = data.data;
+      console.log(data);
+      const { access_code, reference } = data;
       await popup.resumeTransaction(access_code);
-      // const {data: verifyData} = await verifyOrderPayment({ reference });
-      // console.log(verifyData);
       // successToast("Payments Successful!");
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
   };
 
@@ -325,6 +325,20 @@ const useCheckOutPageUtils = () => {
       link = appendQueryParams(AuthRoutes.login, { role: "employee" });
     }
     handleNavigation(link);
+  };
+
+  const handleRemoveFromCheckout = async (item: any) => {
+    try {
+      console.log(item);
+      const reqData = {
+        pantryItemId: item?.pantryItem?.id || 0,
+        checkoutItemId: item?.id || 0,
+      };
+      await removeFromCheckout(reqData);
+      successToast("Item removed from Cart");
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return {

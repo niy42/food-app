@@ -16,17 +16,26 @@ export const useDashboardLayout = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { handleNavigation } = usePush();
   const pathname = usePathname();
+  const [userTabPantry, setUserTabPantry] = useState<any>([]);
+  const [teamTabGroup, setTeamTabGroup] = useState<any>([]);
+  const [userTabOrder, setUserTabOrder] = useState<any>([]);
+  const [userTabCheckout, setUserTabCheckout] = useState<any>([]);
+
   const {
     handleFetchUserPantry,
     handleFetchTeamMember,
     handleFetchUserOrders,
     handleFetchCheckout,
-  } = useInitialLoad();
+    handleFetchTeamGroups,
+  } = useInitialLoad({
+    setUserTabPantry,
+    setTeamTabGroup,
+    setUserTabOrder,
+    setUserTabCheckout,
+  });
   const [value, setValue] = useState<number | boolean>(0);
-  const [userPantry, setUserPantry] = useState<any>();
-  const [teamMember, setTeamMember] = useState<any>();
-  const [userOrder, setUserOrder] = useState<any>();
-  const [userCheckout, setUserCheckout] = useState<any>();
+
+  console.log("Team Tab Group", teamTabGroup);
 
   const searchParams = useSearchParams();
   const section = atob(searchParams.get("section") || "");
@@ -88,10 +97,11 @@ export const useDashboardLayout = () => {
   }, [pathname, section]);
 
   useEffect(() => {
-    handleFetchUserPantry(setUserPantry);
-    handleFetchTeamMember(setTeamMember);
-    handleFetchUserOrders(setUserOrder);
-    handleFetchCheckout(setUserCheckout);
+    handleFetchUserPantry();
+    handleFetchTeamMember();
+    handleFetchTeamGroups();
+    handleFetchUserOrders();
+    handleFetchCheckout();
   }, []);
 
   const logoutUser = async (data?: string) => {
@@ -101,7 +111,6 @@ export const useDashboardLayout = () => {
     if (data) {
       link = appendQueryParams(AuthRoutes.login, { role: 1 });
     }
-    console.log(link);
     handleNavigation(link);
   };
 
@@ -116,9 +125,9 @@ export const useDashboardLayout = () => {
     pathname,
     gotoSettings,
     logoutUser,
-    userPantry: userPantry?.length || 0,
-    teamMember: teamMember?.length || 0,
-    userOrder: userOrder?.length || 0,
-    userCheckout: userCheckout?.length || 0,
+    userPantry: userTabPantry?.length || 0,
+    teamMember: teamTabGroup?.length || 0,
+    userOrder: userTabOrder?.length || 0,
+    userCheckout: userTabCheckout?.length || 0,
   };
 };

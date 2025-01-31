@@ -20,6 +20,7 @@ interface AddCheckoutProps {
 
 interface RemoveCheckoutProps {
   pantryItemId: number;
+  checkoutItemId: number;
 }
 
 interface VerifyOrderProps {

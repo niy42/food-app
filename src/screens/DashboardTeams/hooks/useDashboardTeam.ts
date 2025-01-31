@@ -1,8 +1,8 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { useEffect, useState } from "react";
+import useInitialLoad from "@/utils/useInitialLoad";
 
 const useDashboardTeam = () => {
   const [teamGroups, setTeamGroups] = useState<any>(null);
@@ -11,6 +11,7 @@ const useDashboardTeam = () => {
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
   const [isGroupLoading, setIsGroupLoading] = useState(false);
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
+  const { handleFetchTeamGroups, handleFetchTeamMember } = useInitialLoad({});
 
   const toggleOpenValue = (num: number) => {
     setMobileOpenValue(num === mobileOpenValue ? null : num);
@@ -19,7 +20,8 @@ const useDashboardTeam = () => {
   const handleFetchTeamGroup = async () => {
     setIsGroupLoading(true);
     try {
-      const { data } = await getTeamGroups();
+      console.log("Running Fetch team groups");
+      const data = await handleFetchTeamGroups();
       const updatedGroup: any = !!data?.length
         ? data.map((group: any) => ({
             groupName: group.name,
@@ -49,7 +51,7 @@ const useDashboardTeam = () => {
   const getTeamMembers = async () => {
     setIsGroupLoading(true);
     try {
-      const { data } = await FetchTeamMembers({});
+      const data = await handleFetchTeamMember();
       const { teamMembers: returnedTeamMembers } = data;
       setTeamMembers(
         returnedTeamMembers.filter((item: any) => !!item?.invitee)

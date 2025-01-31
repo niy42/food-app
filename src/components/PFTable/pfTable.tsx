@@ -113,10 +113,6 @@ export const PFTable: React.FC<TableProps> = ({
   const [rowsPerPage, setRowsPerPage] = useState(
     initRowsPagePage || rowsPerPageList?.[0]
   );
-  console.log(tableData.length);
-  console.log(totalItems);
-  console.log(rowsPerPage);
-  console.log(Math.ceil((totalItems || tableData.length) / rowsPerPage));
   const handlePageChange = useCallback(
     (_: React.ChangeEvent<unknown>, page: number) => {
       if (page > currentPage && hasMore) {
@@ -173,9 +169,6 @@ export const PFTable: React.FC<TableProps> = ({
   };
 
   const handleNextPage = (value: number) => {
-    console.log(value);
-    console.log(totalItems);
-    console.log(rowsPerPage);
     if (totalItems && totalItems > 0 && value * rowsPerPage <= totalItems) {
       setPage(value);
       onPageChange?.({ page: value + 1, rowsPerPage });

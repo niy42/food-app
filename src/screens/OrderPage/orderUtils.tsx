@@ -325,9 +325,9 @@ const useOrderUtils = () => {
     setStateTableData(isAdmin ? formatTableData() : employeeFormatTableData());
   };
 
-        const navigateToSettings = () => {
-          handleNavigation(DashboardRoutes.settings);
-        };
+  const navigateToSettings = () => {
+    handleNavigation(DashboardRoutes.settings);
+  };
 
   return {
     headers: isAdmin ? headers : employeeHeaders,

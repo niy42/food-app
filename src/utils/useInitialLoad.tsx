@@ -3,54 +3,71 @@ import { Dispatch, SetStateAction } from "react";
 import useUser from "./useUser";
 import { getBusinessPantry } from "@/service/business.service";
 import { getUserPantry } from "@/service/user.profile.service";
-import { FetchTeamMembers } from "@/service/team.service";
+import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
 
-const useInitialLoad = () => {
+const useInitialLoad = ({
+  setUserTabPantry,
+  setTeamTabGroup,
+  setUserTabOrder,
+  setUserTabCheckout,
+  setTeamTabMember,
+}: {
+  setUserTabPantry?: Dispatch<SetStateAction<any>>;
+  setTeamTabGroup?: Dispatch<SetStateAction<any>>;
+  setUserTabOrder?: Dispatch<SetStateAction<any>>;
+  setUserTabCheckout?: Dispatch<SetStateAction<any>>;
+  setTeamTabMember?: Dispatch<SetStateAction<any>>;
+}) => {
   const { isAdmin } = useUser();
 
-  const handleFetchUserPantry = async (
-    setUserPantry: Dispatch<SetStateAction<any>>
-  ) => {
+  const handleFetchUserPantry = async () => {
     try {
-      if (isAdmin) {
-        const { data } = await getBusinessPantry();
-        setUserPantry(data);
-      } else {
-        const { data } = await getUserPantry({});
-        setUserPantry(data);
-      }
+      const { data } = isAdmin
+        ? await getBusinessPantry()
+        : await getUserPantry({});
+      setUserTabPantry?.(data);
+      return data;
     } catch (error) {
       console.log(error);
     }
   };
-  const handleFetchTeamMember = async (
-    setTeamMember: Dispatch<SetStateAction<any>>
-  ) => {
+
+  const handleFetchTeamMember = async () => {
     try {
       const { data } = await FetchTeamMembers({});
-      const { teamMembers } = data;
-      setTeamMember(teamMembers);
+      setTeamTabMember?.(data.teamMembers);
+      return data;
     } catch (error) {
       console.log(error);
     }
   };
-  const handleFetchUserOrders = async (
-    setUserOrder: Dispatch<SetStateAction<any>>
-  ) => {
+
+  const handleFetchTeamGroups = async () => {
+    try {
+      const { data } = await getTeamGroups();
+      setTeamTabGroup?.(data);
+      return data;
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleFetchUserOrders = async () => {
     try {
       const { data } = await getBusinessOrders();
-      setUserOrder(data);
+      setUserTabOrder?.(data);
+      return data;
     } catch (error) {
       console.log(error);
     }
   };
-  const handleFetchCheckout = async (
-    setUserCheckout: Dispatch<SetStateAction<any>>
-  ) => {
+
+  const handleFetchCheckout = async () => {
     try {
       const { data } = await fetchCheckout();
-      setUserCheckout(data);
+      setUserTabCheckout?.(data);
+      return data;
     } catch (error) {
       console.log(error);
     }
@@ -61,6 +78,7 @@ const useInitialLoad = () => {
     handleFetchTeamMember,
     handleFetchUserOrders,
     handleFetchCheckout,
+    handleFetchTeamGroups,
   };
 };
 
