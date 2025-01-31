@@ -242,7 +242,7 @@ const DashboardMenu = () => {
                       ))}
                     </div>
                     {/* MOBILE VIEW */}
-                    <div className="hidden sm:grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px]">
+                    <div className="hidden sm:grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] sm:h-[400px] overflow-y-auto">
                       {pantry.map((item: any, index: number) => (
                         <div
                           key={index}
