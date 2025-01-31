@@ -293,13 +293,6 @@ const useCheckOutPageUtils = () => {
     fetchBusinessCheckout();
   }, []);
 
-  // useEffect(() => {
-  //   if (isWindowReady && typeof window !== "undefined") {
-  //     setPopup(new PaystackPop());
-  //     initializeTransaction();
-  //   }
-  // }, [isWindowReady]);
-
   const initializeTransaction = async () => {
     try {
       const { data } = await initializeOrderPayment();
@@ -336,8 +329,9 @@ const useCheckOutPageUtils = () => {
       };
       await removeFromCheckout(reqData);
       successToast("Item removed from Cart");
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
+      errorToast(error.message);
     }
   };
 

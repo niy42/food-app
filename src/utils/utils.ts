@@ -23,7 +23,7 @@ export function getToken() {
 }
 
 export function getUser() {
-  const userStr = sessionStorage.getItem("vacInUser");
+  const userStr = sessionStorage.getItem("pfUser");
   if (userStr) return JSON.parse(userStr);
   else return null;
 }

@@ -20,11 +20,12 @@ const useLoginPage = () => {
   const { successToast, errorToast } = useToast();
   const { handleNavigation } = usePush();
   const { setReduxUserBusiness, setReduxUser } = useUser();
-    const searchParams = useSearchParams();
-    const role = searchParams.get("role");
+  const searchParams = useSearchParams();
+  const role = searchParams.get("role");
+  const redirect = searchParams.get("redirect");
 
-    console.log(role);
-    const isEmployee = role === "employee";
+  console.log(role);
+  const isEmployee = role === "employee";
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -42,7 +43,6 @@ const useLoginPage = () => {
 
       const { ownedBusiness, joinedBusiness, token, ...rest } = response;
 
-
       if (ownedBusiness && !!ownedBusiness.id) {
         setRole("admin");
       } else {
@@ -54,7 +54,11 @@ const useLoginPage = () => {
       await setReduxUser(rest);
       await setReduxUserBusiness(ownedBusiness || joinedBusiness);
       successToast("Login Successful!");
-      handleNavigation(DashboardRoutes.root);
+      if (redirect) {
+        handleNavigation(atob(redirect));
+      } else {
+        handleNavigation(DashboardRoutes.root);
+      }
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);

@@ -409,11 +409,11 @@ const DashboardMenu = () => {
                 </div>
               </div>
             </div>
-            <div className="flex flex-col gap-y-3 w-full">
-              <Typography className="!font-cormorant font-bold">
-                To-dos 🌿
-              </Typography>
-              {!!!userPantry?.length && (
+            {!!!userPantry?.length && (
+              <div className="flex flex-col gap-y-3 w-full">
+                <Typography className="!font-cormorant font-bold">
+                  To-dos 🌿
+                </Typography>
                 <div className="flex flex-row gap-x-3">
                   <button
                     className="flex-1 flex flex-row sm:flex-col sm:gap-y-2 items-start justify-between bg-white rounded-2xl p-3"
@@ -461,8 +461,8 @@ const DashboardMenu = () => {
                     </Typography>
                   </button>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
             <div className="flex flex-col gap-y-3 w-full h-full">
               <div className="flex flex-row items-center justify-between">
                 <Typography className="text-xl !font-cormorant font-bold">

@@ -14,7 +14,7 @@ export enum AuthRoutes {
   profileSetup = `${AuthRoutes.root}/profile-setup`,
   inviteMembers = `${AuthRoutes.root}/invite-members`,
   paymentType = `${AuthRoutes.root}/payment-type`,
-  paymentMethod = `${AuthRoutes.root}/payment-method`,
+paymentMethod = `${AuthRoutes.root}/payment-method`,
   deliveryDetails = `${AuthRoutes.root}/delivery-details`,
   subscription = `${AuthRoutes.root}/subscription`,
   employeeInvite = `${AuthRoutes.user}/invite`,
