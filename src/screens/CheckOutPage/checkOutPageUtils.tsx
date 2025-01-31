@@ -26,6 +26,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { truncateText } from "@/utils/helpers";
+import useInitialLoad from "@/utils/useInitialLoad";
 
 const useCheckOutPageUtils = () => {
   const { successToast, errorToast } = useToast();
@@ -34,6 +35,7 @@ const useCheckOutPageUtils = () => {
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
+  const { handleFetchCheckout } = useInitialLoad({});
   const popup = new PaystackPop();
 
   const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;
@@ -268,7 +270,7 @@ const useCheckOutPageUtils = () => {
 
   const fetchBusinessCheckout = async () => {
     try {
-      const { data } = await fetchCheckout();
+      const { data } = await handleFetchCheckout();
       console.log(data);
       const totalAmount = await data.reduce((total: any, item: any) => {
         const subTotal = item.pantryItem.price * item.quantity;
@@ -299,7 +301,6 @@ const useCheckOutPageUtils = () => {
       console.log(data);
       const { access_code, reference } = data;
       await popup.resumeTransaction(access_code);
-      // successToast("Payments Successful!");
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
@@ -329,6 +330,7 @@ const useCheckOutPageUtils = () => {
       };
       await removeFromCheckout(reqData);
       successToast("Item removed from Cart");
+      await fetchBusinessCheckout();
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
