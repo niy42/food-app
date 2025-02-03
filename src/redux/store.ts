@@ -15,6 +15,12 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 // Create the Redux store using the persisted reducer
 export const store = configureStore({
   reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ["persist/PERSIST"],
+      },
+    }),
 });
 
 // Create the persistor object

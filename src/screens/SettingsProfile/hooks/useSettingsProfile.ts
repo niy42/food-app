@@ -164,7 +164,6 @@ const useSettingsProfile = () => {
   };
 
   useEffect(() => {
-    console.log(user);
     setValue("business_name", business?.name || "");
     setValue("address", business?.address || "");
     setValue("first_name", user?.first_name || "");
