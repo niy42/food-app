@@ -28,7 +28,7 @@ import EmptyOrdersState from "@/assets/svg/empty-orders-state.svg";
 import PFLogo from "@/assets/svg/pf-logo.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
-import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
 
 const DashboardMenu = () => {
@@ -409,7 +409,7 @@ const DashboardMenu = () => {
                 </div>
               </div>
             </div>
-            {!!!userPantry?.length && (
+            {!userPantry && !!!userPantry?.length && (
               <div className="flex flex-col gap-y-3 w-full">
                 <Typography className="!font-cormorant font-bold">
                   To-dos 🌿

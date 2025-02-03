@@ -67,7 +67,7 @@ const CheckOutPage = () => {
     }
   };
 
-  console.log(checkoutData?.length > itemsPage);
+  console.log(checkoutData);
 
   return (
     <>
@@ -189,7 +189,7 @@ const CheckOutPage = () => {
                   <Typography className="text-xs text-textColorGray500">
                     Delivery days
                   </Typography>
-                  <Typography className="font-medium text-xs">
+                  <Typography className="font-medium text-xs sm:mt-1">
                     {(business?.delivery_frequency || [])
                       .map((item: string) => `${capitalizeFirstLetter(item)}`)
                       .join(", ")}
@@ -199,12 +199,12 @@ const CheckOutPage = () => {
                   <Typography className="text-xs text-textColorGray500">
                     Delivery window
                   </Typography>
-                  {periodData.map((item) => (
-                    <>
-                      <p className="text-sm text-textColor font-normal">
+                  {periodData.map((item, index) => (
+                    <div key={index} className="sm:mt-1">
+                      <p className="text-sm text-textColor font-medium">
                         {item}
                       </p>
-                    </>
+                    </div>
                   ))}
                 </div>
               </div>

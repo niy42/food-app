@@ -136,7 +136,10 @@ const useCheckOutPageUtils = () => {
               {isEmployee ? (
                 <div>
                   <Typography className="text-sm !text-textColor">
-                    {`${item?.pantryItem?.name || ""} (${item?.quantity})`}
+                    <span className="block sm:truncate sm:w-[50px]">
+                      {`${item?.pantryItem?.name || ""}`}
+                    </span>
+                    <span>({item?.quantity})</span>
                   </Typography>
                 </div>
               ) : (
@@ -210,66 +213,9 @@ const useCheckOutPageUtils = () => {
     "",
   ];
 
-  const employeeFormatData = EMPLOYEE_CHECKOUT_FIELDS.map((items, index) => {
-    const options = dropdownOptions();
-    return {
-      0: (
-        <div key={`products-${index}`}>
-          {items.products.map((title, titleIndex) => (
-            <Typography
-              key={`product-${index}-${titleIndex}`}
-              className="text-xs text-textColor"
-            >
-              {title}
-            </Typography>
-          ))}
-        </div>
-      ),
-      1: (
-        <CashViewer
-          key={`totalAmount-${index}`}
-          amount={items.totalAmount}
-          valueClassName="text-xs text-textColor"
-          symbolClassName="text-xs text-textColor"
-        />
-      ),
-      2: (
-        <CashViewer
-          key={`mgtPay-${index}`}
-          amount={items.mgtPay}
-          valueClassName="text-xs text-textColor"
-          symbolClassName="text-xs text-textColor"
-        />
-      ),
-      3: (
-        <CashViewer
-          key={`balance-${index}`}
-          amount={items.balance}
-          valueClassName="text-xs text-textColor"
-          symbolClassName="text-xs text-textColor"
-        />
-      ),
-      4: (
-        <div className="!h-5 !w-5">
-          <PFDropdown
-            options={options as DropdownOptionProps<string>}
-            dialogWidth={160}
-            dialogBodyClassName="!flex !justify-center text-center"
-            dialogClassName=" text-center"
-            triggerComponent={triggerComponent}
-            itemClassName="  !px-0 !py-0"
-            itemTextClassName=" ml-4 !py-[5px]"
-            alignDialog={alignDialog}
-            offset={offset}
-          />
-        </div>
-      ),
-    };
-  });
-
   const fetchBusinessCheckout = async () => {
     try {
-      const { data } = await handleFetchCheckout();
+      const data = await handleFetchCheckout();
       console.log(data);
       const totalAmount = await data.reduce((total: any, item: any) => {
         const subTotal = item.pantryItem.price * item.quantity;
@@ -338,7 +284,6 @@ const useCheckOutPageUtils = () => {
 
   return {
     headers,
-    employeeFormatData,
     employeeHeaders,
     initializeTransaction,
     checkoutData,
