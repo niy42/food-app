@@ -3,7 +3,7 @@
 "use client";
 
 import { Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { Dispatch, useEffect, useState } from "react";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
 import { useOrdersPage } from "./hooks/useOrdersPage";
@@ -26,7 +26,11 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
 
-const OrderPage = () => {
+const OrderPage = ({
+  setUserTabOrder,
+}: {
+  setUserTabOrder: Dispatch<any>;
+}) => {
   const {
     headers,
     tableData,
@@ -94,6 +98,7 @@ const OrderPage = () => {
     setOngoing,
     setCompleted,
     setAll,
+    setUserTabOrder,
   });
 
   return (

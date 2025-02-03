@@ -4,6 +4,11 @@ import { ReactNode, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { appendQueryParams, getToken, getUser } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { Provider } from "react-redux";
+import { persistor, store } from "@/redux/store";
+import { PersistGate } from "redux-persist/integration/react";
+import { PFToast } from "../PFToast";
+import Layout from "../DashboardLayout/layout";
 
 interface AuthGuardProps {
   children: ReactNode;
@@ -42,7 +47,14 @@ const AuthGuard = (props: AuthGuardProps) => {
     [pathname]
   );
 
-  return <>{children}</>;
+  return (
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <Layout>{children}</Layout>
+        <PFToast />
+      </PersistGate>
+    </Provider>
+  );
 };
 
 export default AuthGuard;

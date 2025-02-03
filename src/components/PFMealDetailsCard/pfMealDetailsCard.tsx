@@ -1,8 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { FC, useState } from "react";
-import { Box, CardActionArea, Typography } from "@mui/material";
+import { FC, useState, Dispatch } from "react";
+import {
+  Box,
+  CardActionArea,
+  CircularProgress,
+  Typography,
+} from "@mui/material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import styles from "./pfMediaDetailsCard.module.css";
@@ -19,13 +24,16 @@ import { useToast } from "@/utils/useToast";
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
   data?: any;
+  setUserTabCheckout: Dispatch<any>;
 }
 
 export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   containerClassName,
   data,
+  setUserTabCheckout,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedMeal, setSelectedMeal] = useState<any>(null);
   const [value, setValue] = useState(1);
   const { successToast } = useToast();
@@ -41,6 +49,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   const meal = data?.pantryItem;
 
   const handleAddToCheckout = async () => {
+    setIsLoading(true);
     const reqData = {
       pantryItemId: meal.id,
       quantity: value,
@@ -48,10 +57,13 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     try {
       await addToCheckout(reqData);
       setIsOpen(false);
+      setUserTabCheckout((prev: number) => prev + 1);
+
       successToast("Meal added to checkout!");
     } catch (error) {
       console.log(error);
     }
+    setIsLoading(false);
   };
 
   return (
@@ -179,7 +191,11 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               className="flex-1 font-semibold text-xs text-white bg-orange rounded-full py-[5px] px-3"
               onClick={handleAddToCheckout}
             >
-              Add to checkout
+              {isLoading ? (
+                <CircularProgress className="text-white" size={24} />
+              ) : (
+                "Add to checkout"
+              )}
             </button>
           </div>
         </div>

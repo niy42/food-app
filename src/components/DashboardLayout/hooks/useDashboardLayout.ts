@@ -9,30 +9,73 @@ import { appendQueryParams, getRole, removeUserSession } from "@/utils/utils";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useSearchParams } from "next/navigation";
-import useInitialLoad from "@/utils/useInitialLoad";
+import { getBusinessPantry } from "@/service/business.service";
+import { getUserPantry } from "@/service/user.profile.service";
+import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
+import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
 
 export const useDashboardLayout = () => {
   const { resetUserReduxData } = useUser();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { handleNavigation } = usePush();
   const pathname = usePathname();
-  const [userTabPantry, setUserTabPantry] = useState<any>([]);
-  const [teamTabGroup, setTeamTabGroup] = useState<any>([]);
-  const [userTabOrder, setUserTabOrder] = useState<any>([]);
-  const [userTabCheckout, setUserTabCheckout] = useState<any>([]);
+  const [userTabPantry, setUserTabPantry] = useState<any>(0);
+  const [teamTabGroup, setTeamTabGroup] = useState<any>(0);
+  const [userTabOrder, setUserTabOrder] = useState<any>(0);
+  const [userTabCheckout, setUserTabCheckout] = useState<any>(0);
 
-  const {
-    handleFetchUserPantry,
-    handleFetchTeamMember,
-    handleFetchUserOrders,
-    handleFetchCheckout,
-    handleFetchTeamGroups,
-  } = useInitialLoad({
-    setUserTabPantry,
-    setTeamTabGroup,
-    setUserTabOrder,
-    setUserTabCheckout,
-  });
+  const { isAdmin } = useUser();
+
+  const handleFetchUserPantry = async () => {
+    try {
+      const { data } = isAdmin
+        ? await getBusinessPantry()
+        : await getUserPantry({});
+      setUserTabPantry(data.length);
+      return data;
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleFetchTeamMember = async () => {
+    try {
+      const { data } = await FetchTeamMembers({});
+      return data;
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleFetchTeamGroups = async () => {
+    try {
+      const { data } = await getTeamGroups();
+      setTeamTabGroup(data.length);
+      return data;
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleFetchUserOrders = async () => {
+    try {
+      const { data } = await getBusinessOrders();
+      setUserTabOrder(data.length);
+      return data;
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleFetchCheckout = async () => {
+    try {
+      const { data } = await fetchCheckout();
+      setUserTabCheckout(data.length);
+      return data;
+    } catch (error) {
+      console.log(error);
+    }
+  };
   const [value, setValue] = useState<number | boolean>(0);
 
   console.log("Team Tab Group", teamTabGroup);
@@ -125,9 +168,13 @@ export const useDashboardLayout = () => {
     pathname,
     gotoSettings,
     logoutUser,
-    userPantry: userTabPantry?.length || 0,
-    teamMember: teamTabGroup?.length || 0,
-    userOrder: userTabOrder?.length || 0,
-    userCheckout: userTabCheckout?.length || 0,
+    userPantry: userTabPantry,
+    teamMember: teamTabGroup,
+    userOrder: userTabOrder,
+    userCheckout: userTabCheckout,
+    setUserTabPantry,
+    setTeamTabGroup,
+    setUserTabOrder,
+    setUserTabCheckout,
   };
 };

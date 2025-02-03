@@ -6,7 +6,7 @@ import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsC
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
 import Link from "next/link";
-import React from "react";
+import React, { Dispatch } from "react";
 import DP from "@/assets/image/user-default.png";
 import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
@@ -31,7 +31,13 @@ import { CashViewer } from "@/components/CashViewer";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
 
-const DashboardMenu = () => {
+const DashboardMenu = ({
+  setUserTabPantry,
+  setUserTabCheckout,
+}: {
+  setUserTabPantry: Dispatch<any>;
+  setUserTabCheckout: Dispatch<any>;
+}) => {
   const {
     business,
     isAdmin,
@@ -45,7 +51,9 @@ const DashboardMenu = () => {
     logoutUser,
     userPantry,
     navigateToSettings,
-  } = useDashboardMenu();
+  } = useDashboardMenu({
+    setUserTabPantry,
+  });
 
   const USERS_LOGOUT_OPTIONS = [
     {
@@ -238,6 +246,7 @@ const DashboardMenu = () => {
                           containerClassName="flex-1 h-[300px]"
                           data={item}
                           key={index}
+                          setUserTabCheckout={setUserTabCheckout}
                         />
                       ))}
                     </div>
@@ -483,6 +492,7 @@ const DashboardMenu = () => {
                         containerClassName="flex-1 h-[200px]"
                         data={item}
                         key={index}
+                        setUserTabCheckout={setUserTabCheckout}
                       />
                     ))}
                   </div>
