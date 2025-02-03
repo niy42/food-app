@@ -66,7 +66,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           maxWidth: 360,
           height: 400,
           backgroundImage: `url(${
-            meal?.imageUrl || "../../assets/image/pf-default.jpg"
+            encodeURI(meal?.imageUrl) || "../../assets/image/pf-default.jpg"
           })`,
         }}
       >

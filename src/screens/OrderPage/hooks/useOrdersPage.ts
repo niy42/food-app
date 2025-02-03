@@ -1,4 +1,4 @@
-import useInitialLoad from "@/utils/useInitialLoad";
+import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
 import { useEffect, useState } from "react";
 
 export const useOrdersPage = ({
@@ -11,9 +11,7 @@ export const useOrdersPage = ({
   setAll?: () => void;
 }) => {
   const [allOrders, setAllOrders] = useState(null);
-  const { handleFetchUserOrders } = useInitialLoad({
-    setUserTabOrder: setAllOrders,
-  });
+  const { handleFetchUserOrders } = useDashboardLayout();
   const filterBy = [
     {
       name: "Ongoing/Incoming",
@@ -57,6 +55,7 @@ export const useOrdersPage = ({
   const handleFetchOrders = async () => {
     try {
       const data = await handleFetchUserOrders();
+      setAllOrders(data);
       console.log(data);
     } catch (error) {
       console.log(error);

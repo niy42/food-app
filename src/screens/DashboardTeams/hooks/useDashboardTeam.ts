@@ -1,8 +1,8 @@
 "use client";
 
+import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
-import useInitialLoad from "@/utils/useInitialLoad";
 
 const useDashboardTeam = () => {
   const [teamGroups, setTeamGroups] = useState<any>(null);
@@ -11,7 +11,7 @@ const useDashboardTeam = () => {
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
   const [isGroupLoading, setIsGroupLoading] = useState(false);
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
-  const { handleFetchTeamGroups, handleFetchTeamMember } = useInitialLoad({});
+  const { handleFetchTeamGroups, handleFetchTeamMember } = useDashboardLayout();
 
   const toggleOpenValue = (num: number) => {
     setMobileOpenValue(num === mobileOpenValue ? null : num);

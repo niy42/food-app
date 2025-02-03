@@ -25,7 +25,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { truncateText } from "@/utils/helpers";
-import useInitialLoad from "@/utils/useInitialLoad";
+import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
 
 const useCheckOutPageUtils = () => {
   const { successToast, errorToast } = useToast();
@@ -34,7 +34,7 @@ const useCheckOutPageUtils = () => {
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
-  const { handleFetchCheckout } = useInitialLoad({});
+  const { handleFetchCheckout } = useDashboardLayout();
   const popup = new PaystackPop();
 
   const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;

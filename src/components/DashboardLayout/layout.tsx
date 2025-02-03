@@ -68,6 +68,8 @@ const Layout = ({ children }: { children?: ReactNode }) => {
   } = useDashboardLayout();
   const { isAdmin, business } = useUser();
 
+  console.log(userPantry);
+
   const USERS_LOGOUT_OPTIONS = [
     {
       name: "business",

@@ -11,3 +11,15 @@
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 51.94%, #330453 94.19%);
 }
 
+      /*// className={`rounded-2xl relative text-white ${
+      //   styles.bg_IMG
+      // } ${containerClassName} ${
+      //   !meal?.isActive && "opacity-60 cursor-not-allowed"
+      // }`}
+      // sx={{
+      //   maxWidth: 360,
+      //   height: 400,
+      //   backgroundImage: `url(${
+      //     meal?.imageUrl || "../../assets/image/pf-default.jpg"
+      //   })`,
+      // }} */
