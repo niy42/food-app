@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Dispatch } from "react";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Checkbox, Typography } from "@mui/material";
 import { ITEMS_PER_PAGE, MEMBERS_CHECKOUT_TABLE_FIELDS } from "@/constants";
@@ -11,10 +11,8 @@ import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { EMPLOYEE_CHECKOUT_FIELDS } from "./checkout.constant";
 import {
   fetchCheckout,
-  getBusinessOrders,
   initializeOrderPayment,
   removeFromCheckout,
-  verifyOrderPayment,
 } from "@/service/order.service";
 import PaystackPop from "@paystack/inline-js";
 import { useToast } from "@/utils/useToast";
@@ -24,17 +22,18 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { truncateText } from "@/utils/helpers";
-import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
 
-const useCheckOutPageUtils = () => {
+const useCheckOutPageUtils = ({
+  setUserTabCheckout,
+}: {
+  setUserTabCheckout: Dispatch<any>;
+}) => {
   const { successToast, errorToast } = useToast();
   const { isEmployee, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
-  const { handleFetchCheckout } = useDashboardLayout();
   const popup = new PaystackPop();
 
   const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;
@@ -215,8 +214,11 @@ const useCheckOutPageUtils = () => {
 
   const fetchBusinessCheckout = async () => {
     try {
-      const data = await handleFetchCheckout();
+      const {data} = await fetchCheckout();
+      console.log(setUserTabCheckout);
       console.log(data);
+      console.log(data.length);
+      setUserTabCheckout(data.length);
       const totalAmount = await data.reduce((total: any, item: any) => {
         const subTotal = item.pantryItem.price * item.quantity;
         return total + subTotal;

@@ -5,7 +5,7 @@ import ChevronRightIcon from "@/assets/svg/chevron-right.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
 import { Box, Checkbox, Typography } from "@mui/material";
-import React, { useState, MouseEvent, ReactNode } from "react";
+import React, { useState, MouseEvent, ReactNode, Dispatch } from "react";
 import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
 import { PFDropdown } from "@/components/PFDropdown";
@@ -41,7 +41,11 @@ interface TeamMemberOption {
   }>;
 }
 
-const DashboardTeams: React.FC = () => {
+const DashboardTeams = ({
+  setTeamTabGroup,
+}: {
+  setTeamTabGroup: Dispatch<any>;
+}) => {
   const {
     teamGroups,
     teamMembers,
@@ -55,7 +59,9 @@ const DashboardTeams: React.FC = () => {
     toggleOpenValue,
     isGroupLoading,
     handleFetchTeamGroup,
-  } = useDashboardTeam();
+  } = useDashboardTeam({
+    setTeamTabGroup,
+  });
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">

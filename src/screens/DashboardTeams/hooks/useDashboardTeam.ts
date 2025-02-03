@@ -1,17 +1,20 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useState } from "react";
+import { useEffect, useState, Dispatch } from "react";
+import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 
-const useDashboardTeam = () => {
+const useDashboardTeam = ({
+  setTeamTabGroup,
+}: {
+  setTeamTabGroup: Dispatch<any>;
+}) => {
   const [teamGroups, setTeamGroups] = useState<any>(null);
   const [teamMembers, setTeamMembers] = useState<any[] | null>(null);
   const [isCreateTeamModalOpen, setIsCreateTeamModalOpen] = useState(false);
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
   const [isGroupLoading, setIsGroupLoading] = useState(false);
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
-  const { handleFetchTeamGroups, handleFetchTeamMember } = useDashboardLayout();
 
   const toggleOpenValue = (num: number) => {
     setMobileOpenValue(num === mobileOpenValue ? null : num);
@@ -20,8 +23,7 @@ const useDashboardTeam = () => {
   const handleFetchTeamGroup = async () => {
     setIsGroupLoading(true);
     try {
-      console.log("Running Fetch team groups");
-      const data = await handleFetchTeamGroups();
+      const {data} = await getTeamGroups();
       const updatedGroup: any = !!data?.length
         ? data.map((group: any) => ({
             groupName: group.name,
@@ -42,6 +44,7 @@ const useDashboardTeam = () => {
           }))
         : [];
       await setTeamGroups(updatedGroup);
+      setTeamTabGroup(data.length);
     } catch (error) {
       console.log(error);
     }
@@ -51,7 +54,7 @@ const useDashboardTeam = () => {
   const getTeamMembers = async () => {
     setIsGroupLoading(true);
     try {
-      const data = await handleFetchTeamMember();
+      const data = await FetchTeamMembers({});
       const { teamMembers: returnedTeamMembers } = data;
       setTeamMembers(
         returnedTeamMembers.filter((item: any) => !!item?.invitee)

@@ -51,7 +51,7 @@ export interface TabValueProps {
   component?: React.ReactNode;
 }
 
-const Layout = ({ children }: { children?: ReactNode }) => {
+const Layout = ({ children }: { children: ReactNode }) => {
   const {
     value,
     handleChange,
@@ -65,10 +65,12 @@ const Layout = ({ children }: { children?: ReactNode }) => {
     teamMember,
     userOrder,
     userCheckout,
+    setUserTabPantry,
+    setTeamTabGroup,
+    setUserTabOrder,
+    setUserTabCheckout,
   } = useDashboardLayout();
   const { isAdmin, business } = useUser();
-
-  console.log(userPantry);
 
   const USERS_LOGOUT_OPTIONS = [
     {
@@ -134,7 +136,12 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         </Typography>
       ),
       icon: <Menu className="h-3 w-3" />,
-      component: <DashboardMenu />,
+      component: (
+        <DashboardMenu
+          setUserTabPantry={setUserTabPantry}
+          setUserTabCheckout={setUserTabCheckout}
+        />
+      ),
     },
     {
       name: "orders",
@@ -147,7 +154,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         </Typography>
       ),
       icon: <Orders className="h-3 w-3" />,
-      component: <OrderPage />,
+      component: <OrderPage setUserTabOrder={setUserTabOrder} />,
     },
     {
       name: "team",
@@ -160,7 +167,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         </Typography>
       ),
       icon: <Team className="h-3 w-3" />,
-      component: <DashboardTeams />,
+      component: <DashboardTeams setTeamTabGroup={setTeamTabGroup} />,
     },
     {
       name: "checkout",
@@ -173,7 +180,7 @@ const Layout = ({ children }: { children?: ReactNode }) => {
         </Typography>
       ),
       icon: <Checkout className="h-3 w-3" />,
-      component: <DynamicCheckout />,
+      component: <DynamicCheckout setUserTabCheckout={setUserTabCheckout} />,
     },
   ];
 

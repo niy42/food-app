@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React from "react";
+import React, { Dispatch } from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
 import { TIME_PERIODS } from "@/constants";
@@ -21,7 +21,11 @@ import AddIcon from "@mui/icons-material/Add";
 import { PFDropdown } from "@/components/PFDropdown";
 import BizLogo from "@/assets/svg/companyLogo.svg";
 
-const CheckOutPage = () => {
+const CheckOutPage = ({
+  setUserTabCheckout,
+}: {
+  setUserTabCheckout: Dispatch<any>;
+}) => {
   const { isAdmin } = useUser();
   const {
     headers,
@@ -34,7 +38,9 @@ const CheckOutPage = () => {
     navigateToSettings,
     itemsPage,
     allCheckoutData,
-  } = useCheckOutPageUtils();
+  } = useCheckOutPageUtils({
+    setUserTabCheckout,
+  });
 
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;

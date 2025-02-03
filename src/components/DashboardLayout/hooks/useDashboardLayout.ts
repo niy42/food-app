@@ -19,10 +19,10 @@ export const useDashboardLayout = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { handleNavigation } = usePush();
   const pathname = usePathname();
-  const [userTabPantry, setUserTabPantry] = useState<any>([]);
-  const [teamTabGroup, setTeamTabGroup] = useState<any>([]);
-  const [userTabOrder, setUserTabOrder] = useState<any>([]);
-  const [userTabCheckout, setUserTabCheckout] = useState<any>([]);
+  const [userTabPantry, setUserTabPantry] = useState<any>(0);
+  const [teamTabGroup, setTeamTabGroup] = useState<any>(0);
+  const [userTabOrder, setUserTabOrder] = useState<any>(0);
+  const [userTabCheckout, setUserTabCheckout] = useState<any>(0);
 
   const { isAdmin } = useUser();
 
@@ -31,7 +31,7 @@ export const useDashboardLayout = () => {
       const { data } = isAdmin
         ? await getBusinessPantry()
         : await getUserPantry({});
-      setUserTabPantry(data);
+      setUserTabPantry(data.length);
       return data;
     } catch (error) {
       console.log(error);
@@ -50,7 +50,7 @@ export const useDashboardLayout = () => {
   const handleFetchTeamGroups = async () => {
     try {
       const { data } = await getTeamGroups();
-      setTeamTabGroup(data);
+      setTeamTabGroup(data.length);
       return data;
     } catch (error) {
       console.log(error);
@@ -60,7 +60,7 @@ export const useDashboardLayout = () => {
   const handleFetchUserOrders = async () => {
     try {
       const { data } = await getBusinessOrders();
-      setUserTabOrder(data);
+      setUserTabOrder(data.length);
       return data;
     } catch (error) {
       console.log(error);
@@ -70,7 +70,7 @@ export const useDashboardLayout = () => {
   const handleFetchCheckout = async () => {
     try {
       const { data } = await fetchCheckout();
-      setUserTabCheckout(data);
+      setUserTabCheckout(data.length);
       return data;
     } catch (error) {
       console.log(error);
@@ -140,13 +140,11 @@ export const useDashboardLayout = () => {
   }, [pathname, section]);
 
   useEffect(() => {
-    if (!userTabPantry || !teamTabGroup || !userTabOrder || !userTabCheckout) {
-      handleFetchUserPantry();
-      handleFetchTeamMember();
-      handleFetchTeamGroups();
-      handleFetchUserOrders();
-      handleFetchCheckout();
-    }
+    handleFetchUserPantry();
+    handleFetchTeamMember();
+    handleFetchTeamGroups();
+    handleFetchUserOrders();
+    handleFetchCheckout();
   }, []);
 
   const logoutUser = async (data?: string) => {
@@ -159,8 +157,6 @@ export const useDashboardLayout = () => {
     handleNavigation(link);
   };
 
-  console.log(userTabPantry);
-
   return {
     isSearchOpen,
     openSearch,
@@ -172,14 +168,13 @@ export const useDashboardLayout = () => {
     pathname,
     gotoSettings,
     logoutUser,
-    userPantry: userTabPantry?.length || 0,
-    teamMember: teamTabGroup?.length || 0,
-    userOrder: userTabOrder?.length || 0,
-    userCheckout: userTabCheckout?.length || 0,
-    handleFetchUserPantry,
-    handleFetchTeamMember,
-    handleFetchUserOrders,
-    handleFetchCheckout,
-    handleFetchTeamGroups,
+    userPantry: userTabPantry,
+    teamMember: teamTabGroup,
+    userOrder: userTabOrder,
+    userCheckout: userTabCheckout,
+    setUserTabPantry,
+    setTeamTabGroup,
+    setUserTabOrder,
+    setUserTabCheckout,
   };
 };

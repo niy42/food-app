@@ -1,17 +1,19 @@
-import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
-import { useEffect, useState } from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { getBusinessOrders } from "@/service/order.service";
+import { useEffect, useState, Dispatch } from "react";
 
 export const useOrdersPage = ({
   setOngoing,
   setCompleted,
   setAll,
+  setUserTabOrder,
 }: {
   setOngoing?: () => void;
   setCompleted?: () => void;
   setAll?: () => void;
+  setUserTabOrder: Dispatch<any>;
 }) => {
   const [allOrders, setAllOrders] = useState(null);
-  const { handleFetchUserOrders } = useDashboardLayout();
   const filterBy = [
     {
       name: "Ongoing/Incoming",
@@ -54,9 +56,9 @@ export const useOrdersPage = ({
 
   const handleFetchOrders = async () => {
     try {
-      const data = await handleFetchUserOrders();
+      const {data} = await getBusinessOrders();
       setAllOrders(data);
-      console.log(data);
+      setUserTabOrder(data.length);
     } catch (error) {
       console.log(error);
     }

@@ -7,10 +7,14 @@ import { removeUserSession } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
-import { useEffect, useState } from "react";
+import { Dispatch, useEffect, useState } from "react";
 import { getUserPantry } from "@/service/user.profile.service";
 
-const useDashboardMenu = () => {
+const useDashboardMenu = ({
+  setUserTabPantry,
+}: {
+  setUserTabPantry: Dispatch<any>;
+}) => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, resetUserReduxData } = useUser();
   const [teamMembers, setTeamMembers] = useState<TeamMemberProps[]>([]);
@@ -57,6 +61,7 @@ const useDashboardMenu = () => {
     try {
       const { data } = await getBusinessPantry();
       setBusinessPantry(data);
+      setUserTabPantry(data.length);
     } catch (error) {
       console.log(error);
     }
@@ -76,7 +81,7 @@ const useDashboardMenu = () => {
     try {
       const { data } = await getUserPantry();
       setUserPantry(data);
-      console.log(data);
+      setUserTabPantry(data.length);
     } catch (error) {
       console.log(error);
     }
