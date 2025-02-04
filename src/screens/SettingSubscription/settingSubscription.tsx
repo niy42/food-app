@@ -119,7 +119,8 @@ const SettingSubscription = () => {
                 >
                   <div className="flex flex-row items-center justify-between">
                     <span className="bg-otpBorder p-1 text-xs rounded-2xl">
-                      Split payment
+                      {groupItem.member_percentage === 100 ? "Solo" : "Split"}{" "}
+                      payment
                     </span>
                     <button
                       className="text-xs underline"

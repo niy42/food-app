@@ -29,7 +29,6 @@ const useDashboardMenu = ({
       console.log(teamMembers);
       // setTeamMembers(teamMembers.filter((item: any) => !!item?.invitee));
       setTeamMembers(teamMembers);
-      console.log(data);
     } catch (error) {
       console.log(error);
     }

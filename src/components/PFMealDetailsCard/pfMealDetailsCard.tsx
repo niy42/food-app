@@ -48,6 +48,20 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   };
   const meal = data?.pantryItem;
 
+  const daysOrder = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  function formatDays(days: any) {
+    if (!days || days.length === 0) {
+      return ""; // Handle empty or null input
+    }
+
+    const sortedDays = days.sort(
+      (a: any, b: any) => daysOrder.indexOf(a) - daysOrder.indexOf(b)
+    );
+    return sortedDays
+      .map((day: any) => day.charAt(0) + day.slice(1).toLowerCase())
+      .join(", ");
+  }
+
   const handleAddToCheckout = async () => {
     setIsLoading(true);
     const reqData = {
@@ -104,9 +118,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                   {meal?.name}
                 </Typography>
                 <Typography className="text-xs text-otpBorder">
-                  {data?.delivery_frequency?.length
-                    ? data?.delivery_frequency.join(", ")
-                    : `Mon - Fri`}
+                  {formatDays(data.delivery_frequency)}
                 </Typography>
               </Box>
 

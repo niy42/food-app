@@ -45,6 +45,7 @@ const useSettingPantry = () => {
   };
 
   const onSelect = (value: any, option: any) => {
+    if (value === selectedPlan.value) return;
     setSelectedPlan({
       name: option.name,
       value: option.value,
@@ -73,7 +74,11 @@ const useSettingPantry = () => {
     try {
       const { data } = await getBusinessPantry();
       if (isAdmin) {
-        setUserPantry(data.map((item: any) => item.pantryItem));
+        if (!userPantry) {
+          setUserPantry(data.map((item: any) => item.pantryItem));
+        } else {
+          setUserPantry(userPantry);
+        }
         setSelectedBusinessPantry(data.map((item: any) => item.pantryItem));
         setSavedUserPantry(data.map((item: any) => item.pantryItem));
       } else {
@@ -124,9 +129,18 @@ const useSettingPantry = () => {
   const fetchUserPantry = async () => {
     try {
       const { data } = await getUserPantry();
-      setUserPantry(data.map((item: any) => item.pantryItem));
-      setSelectedBusinessPantry(data.map((item: any) => item.pantryItem));
-      setSavedUserPantry(data.map((item: any) => item.pantryItem));
+      setUserPantry([
+        ...userPantry,
+        ...data.map((item: any) => item.pantryItem),
+      ]);
+      setSelectedBusinessPantry([
+        ...selectedBusinessPantry,
+        ...data.map((item: any) => item.pantryItem),
+      ]);
+      setSavedUserPantry([
+        ...savedUserPantry,
+        ...data.map((item: any) => item.pantryItem),
+      ]);
     } catch (error) {
       console.log(error);
     }
