@@ -10,6 +10,7 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 import PlusIcon from "@/assets/svg/plus.svg";
 import CloseIcon from "@/assets/svg/closeIcon.svg";
 import useMealSchedule from "./hooks/useMealSchedule";
+import { TIME_PERIODS } from "@/constants";
 
 const MealSchedule = () => {
   const {
@@ -69,14 +70,16 @@ const MealSchedule = () => {
                         onSelect={(value) =>
                           onDaySelect(value, item, itemSchedule)
                         }
+                        itemTextClassName="text-xs"
                       />
                       <PFDropdown
-                        options={timeOptions}
+                        options={TIME_PERIODS}
                         isForm
                         textFieldProps={timeTextfieldProps}
                         onSelect={(value) =>
                           onTimeSelect(value, item, itemSchedule)
                         }
+                        itemTextClassName="text-xs"
                       />
                     </div>
                     <CloseIcon

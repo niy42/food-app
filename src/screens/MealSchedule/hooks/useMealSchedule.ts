@@ -2,7 +2,11 @@
 import { useEffect, useState } from "react";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
-import { getUserPantry } from "@/service/user.profile.service";
+import {
+  getUserPantry,
+  ScheduleUserPantry,
+  scheduleUserPantry,
+} from "@/service/user.profile.service";
 import { useToast } from "@/utils/useToast";
 
 const useMealSchedule = () => {
@@ -111,17 +115,20 @@ const useMealSchedule = () => {
       //   userPantry: mealSchedule,
       // };
 
-      const reqData = customMealSchedule?.map((item: any) => ({
-        id: item.id,
-        delivery_frequency: item.schedule.map(
-          (itemSchedule: any) => itemSchedule.day
-        ),
-        delivery_window: item.schedule.map(
-          (itemSchedule: any) => itemSchedule.time
-        ),
-      }));
+      const reqData: ScheduleUserPantry = {
+        userPantry:
+          customMealSchedule?.map((item: any) => ({
+            id: item.id,
+            delivery_frequency: item.schedule.map(
+              (itemSchedule: any) => itemSchedule.day
+            ),
+            delivery_window: item.schedule.map(
+              (itemSchedule: any) => itemSchedule.time
+            ),
+          })) || [],
+      };
       console.log(reqData);
-      // await scheduleUserPantry(reqData);
+      await scheduleUserPantry(reqData);
       successToast("Meal schedule updated!!");
     } catch (error: any) {
       console.log(error);
