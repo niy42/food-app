@@ -61,7 +61,12 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     setSelectedMenuItemSubDataId,
     selectedItem,
     setSelectedItem,
-  } = useCreateTeamModal({ handleClose, handleFetchTeamGroup, selectedGroup });
+  } = useCreateTeamModal({
+    handleClose,
+    handleFetchTeamGroup,
+    selectedGroup,
+    teamMembers,
+  });
 
   const SelectedImg = () => {
     return (
@@ -72,9 +77,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             <PFAvatarVisual
               className="rounded-full border border-solid border-textColor w-11 h-11"
               size={44}
-              imageLink={
-                selectedTeamMembers[0]?.value?.invitee?.avatarUrl || DP
-              }
+              imageLink={selectedTeamMembers[0]?.image || DP}
             />
           ) : selectedTeamMembers.length >= 1 &&
             selectedTeamMembers.length <= 2 ? (
@@ -83,7 +86,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                 key={index}
                 className="rounded-full -ml-3 border border-solid border-textColor w-11 h-11"
                 size={44}
-                imageLink={member?.value?.invitee?.avatarUrl || DP}
+                imageLink={member?.image || DP}
               />
             ))
           ) : (
@@ -94,7 +97,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                   key={index}
                   className="rounded-full -ml-3 border border-solid border-textColor"
                   size={44}
-                  imageLink={member?.value?.invitee?.avatarUrl || DP}
+                  imageLink={member?.image || DP}
                 />
               ))
           )}
@@ -102,6 +105,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
       </>
     );
   };
+
+  console.log(selectedTeamMembers);
 
   return (
     <Box className="">
@@ -146,13 +151,13 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                       <PFAvatarVisual
                         className="rounded-full border border-solid border-textColor"
                         size={20}
-                        imageLink={item?.value?.invitee?.avatarUrl || DP}
+                        imageLink={item?.image || DP}
                       />
                       <label htmlFor={item} className="text-xs font-light">
                         {selectedGroup
                           ? item.name
-                          : `${item?.value?.invitee?.first_name || ""} ${
-                              item?.value?.invitee?.last_name || ""
+                          : `${item?.invitee?.last_name || ""} ${
+                              item?.invitee?.first_name || ""
                             }`}
                       </label>
                       <input
@@ -202,6 +207,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                             setKeepOpen(true);
                             const newItem: any = {
                               id: item.id,
+                              name: `${item?.invitee?.first_name} ${item?.invitee?.last_name}`,
+                              image: item?.invitee?.avatarUrl,
                               value: item,
                             };
                             const isInTheArray = (

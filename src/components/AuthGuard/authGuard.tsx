@@ -2,13 +2,12 @@
 
 import { ReactNode, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { appendQueryParams, getToken, getUser } from "@/utils/utils";
+import { appendQueryParams, getToken } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { Provider } from "react-redux";
 import { persistor, store } from "@/redux/store";
 import { PersistGate } from "redux-persist/integration/react";
 import { PFToast } from "../PFToast";
-import Layout from "../DashboardLayout/layout";
 
 interface AuthGuardProps {
   children: ReactNode;
@@ -30,15 +29,15 @@ const AuthGuard = (props: AuthGuardProps) => {
       }
 
       const token = getToken();
-      const user = getUser();
 
-      if (!user || !token) {
+      if (!token) {
         if (!isAuthRoute(pathname)) {
           router.replace(
             appendQueryParams(AuthRoutes.login, { redirect: btoa(pathname) })
           );
           router.refresh();
         } else {
+          router.refresh();
           return;
         }
       }
@@ -50,7 +49,7 @@ const AuthGuard = (props: AuthGuardProps) => {
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <Layout>{children}</Layout>
+        {children}
         <PFToast />
       </PersistGate>
     </Provider>

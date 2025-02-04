@@ -44,7 +44,12 @@ const nextConfig = {
     return [
       {
         source: "/",
-        destination: "/auth/register",
+        destination: "/auth/login",
+        permanent: true,
+      },
+      {
+        source: "/auth",
+        destination: "/auth/login",
         permanent: true,
       },
     ];

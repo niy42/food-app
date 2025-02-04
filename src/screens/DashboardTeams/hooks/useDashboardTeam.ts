@@ -23,7 +23,7 @@ const useDashboardTeam = ({
   const handleFetchTeamGroup = async () => {
     setIsGroupLoading(true);
     try {
-      const {data} = await getTeamGroups();
+      const { data } = await getTeamGroups();
       const updatedGroup: any = !!data?.length
         ? data.map((group: any) => ({
             groupName: group.name,
@@ -33,7 +33,7 @@ const useDashboardTeam = ({
             member_percentage: group.member_percentage,
             members: group.members.map((item: any) => ({
               isChecked: false,
-              name: `${item.last_name} ${item.first_name}`,
+              name: `${item.first_name} ${item.last_name}`,
               status: item.isActive ? "Active" : "Inactive",
               orderStatus: !!item.orderPausedTill ? "Off" : "On",
               role: item.role.name,
@@ -54,10 +54,15 @@ const useDashboardTeam = ({
   const getTeamMembers = async () => {
     setIsGroupLoading(true);
     try {
-      const data = await FetchTeamMembers({});
+      const { data } = await FetchTeamMembers({});
       const { teamMembers: returnedTeamMembers } = data;
       setTeamMembers(
-        returnedTeamMembers.filter((item: any) => !!item?.invitee)
+        returnedTeamMembers
+          .filter((item: any) => !!item?.invitee)
+          .map((item: any) => ({
+            ...item,
+            id: item.invitee.id,
+          }))
       );
     } catch (error) {
       console.log(error);

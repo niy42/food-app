@@ -24,7 +24,6 @@ const useLoginPage = () => {
   const role = searchParams.get("role");
   const redirect = searchParams.get("redirect");
 
-  console.log(role);
   const isEmployee = role === "employee";
 
   const [isLoading, setIsLoading] = useState(false);

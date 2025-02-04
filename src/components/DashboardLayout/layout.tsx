@@ -277,7 +277,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
                       alt="business-logo"
                     />
                   ) : (
-                    <BizLogo className="h-11 w-11" />
+                    <BizLogo className="h-11 w-11 rounded-full flex items-center justify-center bg-white p-3" />
                   )
                 }
                 options={USERS_LOGOUT_OPTIONS}

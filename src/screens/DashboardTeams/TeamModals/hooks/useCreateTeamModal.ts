@@ -15,10 +15,12 @@ const useCreateTeamModal = ({
   handleClose,
   handleFetchTeamGroup,
   selectedGroup,
+  teamMembers,
 }: {
   handleClose: () => void;
   handleFetchTeamGroup: () => void;
   selectedGroup?: any;
+  teamMembers: any;
 }) => {
   const { errorToast, successToast } = useToast();
   const [groupName, setGroupName] = useState<any>("");

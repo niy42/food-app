@@ -207,7 +207,7 @@ const useCustomTableActions = () => {
   });
 
   const handleClickGroup = (item: any) => {
-    setSelectedGroup(item);
+  setSelectedGroup(item);
   };
 
   return {
