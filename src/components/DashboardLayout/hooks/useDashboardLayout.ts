@@ -78,8 +78,6 @@ export const useDashboardLayout = () => {
   };
   const [value, setValue] = useState<number | boolean>(0);
 
-  console.log("Team Tab Group", teamTabGroup);
-
   const searchParams = useSearchParams();
   const section = atob(searchParams.get("section") || "");
 

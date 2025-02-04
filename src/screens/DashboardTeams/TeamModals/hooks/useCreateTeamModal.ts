@@ -6,6 +6,7 @@ import {
   createTeamGroup,
   FetchTeamMembers,
   TeamGroup,
+  UpdateTeamGroup,
   updateTeamGroup,
 } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
@@ -50,7 +51,7 @@ const useCreateTeamModal = ({
     }
     setIsGroupLoading(true);
     try {
-      const reqData: TeamGroup = {
+      const reqData: TeamGroup | UpdateTeamGroup = {
         name: groupName,
         teamMemberIds: !!selectedTeamMembers?.length
           ? selectedTeamMembers.map((item: any) => item.id)
@@ -59,10 +60,10 @@ const useCreateTeamModal = ({
         member_percentage: +secondValue,
       };
       if (selectedGroup) {
-        reqData.groupId = selectedGroup.id;
-        await updateTeamGroup(reqData);
+        reqData.groupId = selectedGroup.id || 0;
+        await updateTeamGroup(reqData as UpdateTeamGroup);
       } else {
-        await createTeamGroup(reqData);
+        await createTeamGroup(reqData as TeamGroup);
       }
       successToast("Group created successfully!");
       await handleFetchTeamGroup();

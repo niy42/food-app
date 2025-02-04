@@ -52,6 +52,13 @@ export interface TeamGroup {
   groupId?: number;
 }
 
+export interface UpdateTeamGroup {
+  name: string;
+  member_percentage: number;
+  management_percentage: number;
+  groupId: number;
+}
+
 export interface RemoveMembers {
   groupId: number;
   teamMemberIds: number[];
@@ -90,7 +97,7 @@ export const createTeamGroup = (data: TeamGroup) => {
   return request(url.teamGroup, data, apiMethod.POST);
 };
 
-export const updateTeamGroup = (data: TeamGroup) => {
+export const updateTeamGroup = (data: UpdateTeamGroup) => {
   return request(url.teamGroup, data, apiMethod.PATCH);
 };
 

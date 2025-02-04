@@ -59,7 +59,6 @@ const SettingLayout = () => {
   const tab = atob(searchParams.get("tab") || "");
 
   const handleChange = async (event: any, newValue: any) => {
-    console.log(newValue);
     if (isEmployee && event.target.textContent === "Meal schedule") {
       const { data } = await getUserPantry();
       console.log(data.length < 1);
