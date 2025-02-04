@@ -38,6 +38,7 @@ const CheckOutPage = ({
     navigateToSettings,
     itemsPage,
     allCheckoutData,
+    formatTableData,
   } = useCheckOutPageUtils({
     setUserTabCheckout,
   });
@@ -45,7 +46,10 @@ const CheckOutPage = ({
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
     const startIndex = (page - 1) * rowsPerPage;
-    const pageData = checkoutData.slice(startIndex, startIndex + rowsPerPage);
+    const pageData = formatTableData({ dataItems: allCheckoutData }).slice(
+      startIndex,
+      startIndex + rowsPerPage
+    );
     setCheckoutData(pageData);
   };
 
@@ -73,8 +77,6 @@ const CheckOutPage = ({
     }
   };
 
-  console.log(checkoutData);
-
   return (
     <>
       {isAdmin ? (
@@ -96,7 +98,7 @@ const CheckOutPage = ({
                   headerRowClassName="!h-6"
                   headerCellClassName="py-[6px] text-start px-4 text-xs"
                   bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
-                  hasMore={checkoutData?.length > itemsPage}
+                  hasMore={allCheckoutData?.length > itemsPage}
                   initRowsPagePage={itemsPage}
                   onPageChange={onPageChange}
                   totalItems={allCheckoutData?.length}

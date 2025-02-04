@@ -215,9 +215,6 @@ const useCheckOutPageUtils = ({
   const fetchBusinessCheckout = async () => {
     try {
       const {data} = await fetchCheckout();
-      console.log(setUserTabCheckout);
-      console.log(data);
-      console.log(data.length);
       setUserTabCheckout(data.length);
       const totalAmount = await data.reduce((total: any, item: any) => {
         const subTotal = item.pantryItem.price * item.quantity;
@@ -295,6 +292,7 @@ const useCheckOutPageUtils = ({
     navigateToSettings,
     itemsPage,
     allCheckoutData,
+    formatTableData,
   };
 };
 
