@@ -21,6 +21,7 @@ const useDashboardMenu = ({
   const [businessPantry, setBusinessPantry] = useState<any | null>(null);
   const [userPantry, setUserPantry] = useState<any | null>(null);
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
+  const [isPantryLoading, setIsPantryLoading] = useState(false);
 
   const handleFetchTeamMembers = async () => {
     try {
@@ -56,6 +57,7 @@ const useDashboardMenu = ({
   });
 
   const fetchPantry = async () => {
+    setIsPantryLoading(true);
     try {
       const { data } = await getBusinessPantry();
       setBusinessPantry(data);
@@ -63,6 +65,7 @@ const useDashboardMenu = ({
     } catch (error) {
       console.log(error);
     }
+    setIsPantryLoading(false);
   };
 
   const logoutUser = async (data?: string) => {
@@ -76,6 +79,7 @@ const useDashboardMenu = ({
   };
 
   const fetchUserPantry = async () => {
+    setIsPantryLoading(true);
     try {
       const { data } = await getUserPantry();
       setUserPantry(data);
@@ -83,6 +87,7 @@ const useDashboardMenu = ({
     } catch (error) {
       console.log(error);
     }
+    setIsPantryLoading(false);
   };
 
   useEffect(() => {
@@ -110,6 +115,7 @@ const useDashboardMenu = ({
     logoutUser,
     userPantry,
     navigateToSettings,
+    isPantryLoading,
   };
 };
 
