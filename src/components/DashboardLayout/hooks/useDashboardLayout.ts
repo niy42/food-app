@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { usePathname } from "next/navigation";
-import { appendQueryParams, getRole, removeUserSession } from "@/utils/utils";
+import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useSearchParams } from "next/navigation";
@@ -24,14 +24,28 @@ export const useDashboardLayout = () => {
   const [userTabOrder, setUserTabOrder] = useState<any>(0);
   const [userTabCheckout, setUserTabCheckout] = useState<any>(0);
 
-  const { isAdmin } = useUser();
+  const { isAdmin, isEmployee } = useUser();
 
   const handleFetchUserPantry = async () => {
     try {
-      const { data } = isAdmin
-        ? await getBusinessPantry()
-        : await getUserPantry({});
-      setUserTabPantry(data.length);
+      if (isEmployee) {
+        const { data } = await getUserPantry({});
+        setUserTabPantry(data.length);
+        return data;
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  console.log(userTabPantry);
+
+  const handleFetchBusinessPantry = async () => {
+    try {
+      const { data } = await getBusinessPantry();
+      if (isAdmin) {
+        setUserTabPantry(data.length);
+      }
       return data;
     } catch (error) {
       console.log(error);
@@ -84,8 +98,6 @@ export const useDashboardLayout = () => {
   const openSearch = () => {
     setIsSearchOpen(true);
   };
-
-  const isEmployee = getRole() === "employee";
 
   const closeSearch = () => {
     setIsSearchOpen(false);
@@ -174,5 +186,7 @@ export const useDashboardLayout = () => {
     setTeamTabGroup,
     setUserTabOrder,
     setUserTabCheckout,
+    handleFetchUserPantry,
+    handleFetchBusinessPantry,
   };
 };

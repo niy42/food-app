@@ -449,7 +449,7 @@ const DashboardMenu = ({
               </div>
             ) : (
               <>
-                {!userPantry && !userPantry?.length && (
+                {!userPantry || !userPantry?.length && (
                   <div className="flex flex-col gap-y-3 w-full">
                     <Typography className="!font-cormorant font-bold">
                       To-dos 🌿

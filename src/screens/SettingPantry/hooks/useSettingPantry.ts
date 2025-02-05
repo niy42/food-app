@@ -6,15 +6,14 @@ import useUser from "@/utils/useUser";
 import {
   createBusinessPantry,
   deleteBusinessPantry,
-  getBusinessPantry,
 } from "@/service/business.service";
 import { useToast } from "@/utils/useToast";
 import {
   addToUserPantry,
-  getUserPantry,
   removeFromUserPantry,
 } from "@/service/user.profile.service";
 import { getSettingPantry } from "@/service/pantry.service";
+import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
 
 const useSettingPantry = () => {
   const { business, isAdmin, isEmployee } = useUser();
@@ -30,6 +29,9 @@ const useSettingPantry = () => {
   const [userPantry, setUserPantry] = useState<any | null>(null);
   const [savedUserPantry, setSavedUserPantry] = useState<any | null>(null);
   const [isPantryLoading, setIsPantryLoading] = useState(false);
+  const { handleFetchBusinessPantry, handleFetchUserPantry } =
+    useDashboardLayout();
+
 
   const openModal = () => {
     setIsDeleteModalOpen(true);
@@ -72,7 +74,7 @@ const useSettingPantry = () => {
 
   const fetchPantry = async () => {
     try {
-      const { data } = await getBusinessPantry();
+      const data = await handleFetchBusinessPantry();
       if (isAdmin) {
         if (!userPantry) {
           setUserPantry(data.map((item: any) => item.pantryItem));
@@ -128,19 +130,10 @@ const useSettingPantry = () => {
 
   const fetchUserPantry = async () => {
     try {
-      const { data } = await getUserPantry();
-      setUserPantry([
-        ...userPantry,
-        ...data.map((item: any) => item.pantryItem),
-      ]);
-      setSelectedBusinessPantry([
-        ...selectedBusinessPantry,
-        ...data.map((item: any) => item.pantryItem),
-      ]);
-      setSavedUserPantry([
-        ...savedUserPantry,
-        ...data.map((item: any) => item.pantryItem),
-      ]);
+      const data = await handleFetchUserPantry();
+      setUserPantry(data.map((item: any) => item.pantryItem));
+      setSavedUserPantry(data.map((item: any) => item.pantryItem));
+      setSelectedBusinessPantry(data.map((item: any) => item.pantryItem));
     } catch (error) {
       console.log(error);
     }
@@ -172,7 +165,7 @@ const useSettingPantry = () => {
       const itemExists = selectedBusinessPantry?.some(
         (i: any) => i.id === item.id
       );
-      const userItemExists = savedUserPantry?.some(
+      const userItemExists = (savedUserPantry || [])?.some(
         (i: any) => i.id === item.id
       );
       if (isEmployee) {

@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { appendQueryParams, getToken, getUser } from "@/utils/utils";
+import { appendQueryParams, getToken } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { Provider } from "react-redux";
 import { persistor, store } from "@/redux/store";
@@ -29,8 +29,6 @@ const AuthGuard = (props: AuthGuardProps) => {
       }
 
       const token = getToken();
-      const user = getUser();
-      console.log(user);
 
       if (!token) {
         if (!isAuthRoute(pathname)) {
