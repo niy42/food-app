@@ -44,11 +44,11 @@ const useLoginPage = () => {
       delivery_window,
     } = data;
     if (!preferred_budget) {
-      handleNavigation(AuthRoutes.subscription);
+      return handleNavigation(AuthRoutes.subscription);
     } else if (!member_percentage || !management_percentage) {
-      handleNavigation(AuthRoutes.paymentType);
+      return handleNavigation(AuthRoutes.paymentType);
     } else if (!delivery_frequency?.length || !delivery_window?.length) {
-      handleNavigation(AuthRoutes.deliveryDetails);
+      return handleNavigation(AuthRoutes.deliveryDetails);
     }
   };
 
@@ -71,17 +71,20 @@ const useLoginPage = () => {
       await setReduxUser(rest);
       await setReduxUserBusiness(ownedBusiness || joinedBusiness);
       successToast("Login Successful!");
-      handleAdminRedirect(ownedBusiness);
-      if (!rest.first_name && ownedBusiness && !!ownedBusiness.id) {
-        handleNavigation(AuthRoutes.profileSetup);
+      if (ownedBusiness) {
+        handleAdminRedirect(ownedBusiness);
+      }
+      console.log(!rest.first_name && !joinedBusiness);
+      if (!rest.first_name && !joinedBusiness) {
+        return handleNavigation(AuthRoutes.profileSetup);
       }
       if (!rest.first_name) {
-        handleNavigation(DashboardRoutes.settings);
+        return handleNavigation(DashboardRoutes.settings);
       }
       if (redirect) {
-        handleNavigation(atob(redirect));
+        return handleNavigation(atob(redirect));
       } else {
-        handleNavigation(DashboardRoutes.root);
+        return handleNavigation(DashboardRoutes.root);
       }
     } catch (error: any) {
       console.log(error);

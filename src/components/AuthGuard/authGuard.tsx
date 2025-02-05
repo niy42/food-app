@@ -8,7 +8,6 @@ import { Provider } from "react-redux";
 import { persistor, store } from "@/redux/store";
 import { PersistGate } from "redux-persist/integration/react";
 import { PFToast } from "../PFToast";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 interface AuthGuardProps {
   children: ReactNode;
@@ -42,11 +41,6 @@ const AuthGuard = (props: AuthGuardProps) => {
         } else {
           router.refresh();
           return;
-        }
-      } else {
-        if (!user.first_name && !isAuthRoute(pathname)) {
-          router.replace(DashboardRoutes.settings);
-          router.refresh();
         }
       }
     },
