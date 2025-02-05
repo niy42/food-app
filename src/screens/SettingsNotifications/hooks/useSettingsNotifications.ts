@@ -9,8 +9,8 @@ import { useToast } from "@/utils/useToast";
 const useSettingsNotifications = () => {
   const { setReduxUserBusiness, business } = useUser();
   const [selectedPlan, setSelectedPlan] = useState(NOTIFICATION_TIMING[0]);
-  const [pushValue, setPushValue] = useState(false);
-  const [emailValue, setEmailValue] = useState(false);
+  const [pushValue, setPushValue] = useState(true);
+  const [emailValue, setEmailValue] = useState(true);
   const { errorToast, successToast } = useToast();
 
   const alignDialog: {

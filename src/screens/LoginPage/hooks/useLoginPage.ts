@@ -15,6 +15,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useToast } from "@/utils/useToast";
 import useUser from "@/utils/useUser";
 import { useSearchParams } from "next/navigation";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 const useLoginPage = () => {
   const { successToast, errorToast } = useToast();
@@ -33,6 +34,23 @@ const useLoginPage = () => {
     defaultValues: initialValue,
     reValidateMode: "onChange",
   });
+
+  const handleAdminRedirect = (data: any) => {
+    const {
+      preferred_budget,
+      member_percentage,
+      management_percentage,
+      delivery_frequency,
+      delivery_window,
+    } = data;
+    if (!preferred_budget) {
+      handleNavigation(AuthRoutes.subscription);
+    } else if (!member_percentage || !management_percentage) {
+      handleNavigation(AuthRoutes.paymentType);
+    } else if (!delivery_frequency?.length || !delivery_window?.length) {
+      handleNavigation(AuthRoutes.deliveryDetails);
+    }
+  };
 
   const onSubmit = async (values: LoginFieldProps) => {
     const { email, password } = values;
@@ -53,6 +71,7 @@ const useLoginPage = () => {
       await setReduxUser(rest);
       await setReduxUserBusiness(ownedBusiness || joinedBusiness);
       successToast("Login Successful!");
+      handleAdminRedirect(ownedBusiness);
       if (!rest.first_name) {
         handleNavigation(DashboardRoutes.settings);
       }
