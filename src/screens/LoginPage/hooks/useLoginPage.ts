@@ -72,6 +72,9 @@ const useLoginPage = () => {
       await setReduxUserBusiness(ownedBusiness || joinedBusiness);
       successToast("Login Successful!");
       handleAdminRedirect(ownedBusiness);
+      if (!rest.first_name && ownedBusiness && !!ownedBusiness.id) {
+        handleNavigation(AuthRoutes.profileSetup);
+      }
       if (!rest.first_name) {
         handleNavigation(DashboardRoutes.settings);
       }
