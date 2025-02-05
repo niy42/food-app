@@ -15,6 +15,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useToast } from "@/utils/useToast";
 import useUser from "@/utils/useUser";
 import { useSearchParams } from "next/navigation";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 const useLoginPage = () => {
   const { successToast, errorToast } = useToast();
@@ -53,6 +54,9 @@ const useLoginPage = () => {
       await setReduxUser(rest);
       await setReduxUserBusiness(ownedBusiness || joinedBusiness);
       successToast("Login Successful!");
+      if (!rest.first_name && ownedBusiness && !!ownedBusiness.id) {
+        handleNavigation(AuthRoutes.profileSetup);
+      }
       if (!rest.first_name) {
         handleNavigation(DashboardRoutes.settings);
       }
