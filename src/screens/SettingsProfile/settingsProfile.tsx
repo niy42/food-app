@@ -88,7 +88,7 @@ const SettingsProfile = () => {
               <Typography className="font-semibold text-textColorGray900">
                 {isAdmin
                   ? business?.name
-                  : `${user?.first_name} ${user?.last_name}`}
+                  : `${user?.first_name || ""} ${user?.last_name || ""}`}
               </Typography>
               <div className="flex flex-row gap-x-3">
                 <div className="flex items-center justify-start">
@@ -115,7 +115,10 @@ const SettingsProfile = () => {
                 <button
                   className={classNames(
                     "py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid",
-                    { "bg-textInitialGrey text-textColorGray500 cursor-not-allowed": !bizLogo }
+                    {
+                      "bg-textInitialGrey text-textColorGray500 cursor-not-allowed":
+                        !bizLogo,
+                    }
                   )}
                   type="button"
                   onClick={handleRemoveImage}

@@ -251,11 +251,13 @@ const DashboardMenu = ({
                   </button>
                 </div>
                 {isPantryLoading ? (
-                  [...Array(5)].map((_, j) => (
-                    <Box key={j}>
-                      <Skeleton variant="rounded" height={40} width="100%" />
-                    </Box>
-                  ))
+                  <div className="flex flex-row flex-wrap gap-4">
+                    {[...Array(3)].map((_, j) => (
+                      <Box key={j} className="w-[30%]">
+                        <Skeleton variant="rounded" height={250} />
+                      </Box>
+                    ))}
+                  </div>
                 ) : !!pantry?.length ? (
                   <>
                     {/* DESKTOP VIEW */}

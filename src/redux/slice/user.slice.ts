@@ -13,6 +13,7 @@ export interface User {
   isEmailVerified?: boolean;
   orderPausedTill?: boolean;
   avatarUrl?: string;
+  role?: any;
 }
 
 export interface UserBusiness {

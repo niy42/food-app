@@ -33,6 +33,7 @@ const useCheckOutPageUtils = ({
   const { handleNavigation } = usePush();
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
+  const [checkedData, setCheckedData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const popup = new PaystackPop();
 
@@ -74,10 +75,16 @@ const useCheckOutPageUtils = ({
 
   // Handle toggling the main checkbox
   const handleToggleAll = () => {
-    console.log(allCheckoutData);
-    setAllCheckoutData(
-      allCheckoutData.map((item: any) => ({ ...item, checked: !allChecked }))
-    );
+    console.log(checkoutData);
+    const checkedCheckoutData = allCheckoutData.map((item: any) => ({
+      ...item,
+      checked: !allChecked,
+    }));
+    setAllCheckoutData(checkedCheckoutData);
+    const filteredData = formatTableData({
+      dataItems: checkedCheckoutData,
+    });
+    setCheckoutData(filteredData.slice(0, itemsPage));
   };
 
   // Handle individual checkbox change
@@ -125,12 +132,17 @@ const useCheckOutPageUtils = ({
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center">
-            <input
-              className={`sm:hidden ${isEmployee && allChecked && "sm:block"}`}
-              id={String(item.id)}
-              checked={allChecked}
-              type="checkbox"
-            />
+            {allChecked && (
+              <input
+                className={`sm:hidden ${
+                  isEmployee && allChecked && "sm:block"
+                }`}
+                id={String(item.id)}
+                checked={allChecked}
+                onChange={() => {}}
+                type="checkbox"
+              />
+            )}
             <div className="flex gap-2 items-center">
               {isEmployee ? (
                 <div>
@@ -214,7 +226,7 @@ const useCheckOutPageUtils = ({
 
   const fetchBusinessCheckout = async () => {
     try {
-      const {data} = await fetchCheckout();
+      const { data } = await fetchCheckout();
       setUserTabCheckout(data.length);
       const totalAmount = await data.reduce((total: any, item: any) => {
         const subTotal = item.pantryItem.price * item.quantity;

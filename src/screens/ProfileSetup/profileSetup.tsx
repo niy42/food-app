@@ -13,7 +13,6 @@ import { BDTextField } from "@/components/FormFields/BDTextField";
 import Image from "next/image";
 import { appendQueryParams } from "@/utils/utils";
 import { PFDropdown } from "@/components/PFDropdown";
-import { ROLE_OPTIONS } from "./profile.setup.constant";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import CircularProgress from "@mui/material/CircularProgress";
 import DP from "@/assets/image/user-default.png";
@@ -42,6 +41,8 @@ export const ProfileSetup = () => {
     rolesTextFieldProps,
     rolesAlignDialog,
     isImageLoading,
+    defaultValue,
+    rolesOptions,
   } = useProfileSetup();
 
   const { handleSubmit, control } = formInstance;
@@ -154,11 +155,12 @@ export const ProfileSetup = () => {
             <PFDropdown
               isForm
               hasSearch
-              options={ROLE_OPTIONS}
+              options={rolesOptions}
               textFieldProps={rolesTextFieldProps}
               alignDialog={rolesAlignDialog}
               dialogWidth={364}
               searchPlaceholder="Search role name"
+              value={defaultValue}
               itemTextClassName="font-medium text-xs text-textSecondaryGrey"
             />
           </div>

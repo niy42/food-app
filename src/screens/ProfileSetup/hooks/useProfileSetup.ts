@@ -2,7 +2,7 @@
 "use client";
 
 import { usePush } from "@/utils/usePush";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import countries from "@/assets/json/countryCodes.json";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import {
@@ -16,6 +16,7 @@ import {
   validationSchema,
   ProfileFieldProps,
   rolesValidationSchema,
+  ROLE_OPTIONS,
 } from "../profile.setup.constant";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
@@ -31,11 +32,16 @@ export interface CountryProps {
 
 const useProfileSetup = () => {
   const { successToast, errorToast } = useToast();
-  const { setReduxUser, setReduxUserBusiness } = useUser();
+  const { setReduxUser, setReduxUserBusiness, user, isEmployee } = useUser();
   const { handleNavigation } = usePush();
   const [bizLogo, setBizLogo] = useState("");
   const [isImageLoading, setIsImageLoading] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [defaultValue, setDefaultValue] = useState<CountryProps>({
+    name: "",
+    value: "",
+  });
+  const [rolesOptions, setRolesOptions] = useState(ROLE_OPTIONS);
 
   const searchParams = useSearchParams();
   const role = searchParams.get("role");
@@ -167,6 +173,27 @@ const useProfileSetup = () => {
     setIsLoading(false);
   };
 
+  useEffect(() => {
+    if (isEmployee) {
+      const dataValue = {
+        value: user?.role?.name || "",
+        name: user?.role?.name || "",
+      };
+      const checkIfRoleExists = ROLE_OPTIONS.find(
+        (item: any) =>
+          item.name.toLowerCase() === user?.role?.name.toLowerCase()
+      );
+      setRolesOptions(
+        checkIfRoleExists ? ROLE_OPTIONS : [...ROLE_OPTIONS, dataValue]
+      );
+      if (checkIfRoleExists) {
+        setDefaultValue(checkIfRoleExists);
+      } else {
+        setDefaultValue(dataValue);
+      }
+    }
+  }, []);
+
   return {
     selectedCountry,
     handleNavigation,
@@ -186,6 +213,8 @@ const useProfileSetup = () => {
     userTextFieldProps,
     rolesTextFieldProps,
     rolesAlignDialog,
+    defaultValue,
+    rolesOptions,
   };
 };
 
