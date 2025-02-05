@@ -33,10 +33,16 @@ const useInviteMembers = () => {
     }
     setIsLoading(false);
   };
+
+  const handleSkip = () => {
+    handleNavigation(AuthRoutes.subscription);
+  }
+  
   return {
     inviteNewTeamMembers,
     isLoading,
     onChange,
+    handleSkip,
   };
 };
 

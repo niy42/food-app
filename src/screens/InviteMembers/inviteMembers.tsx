@@ -10,12 +10,8 @@ import { MultipleSelectInput } from "@/components/MultipleSelectInput";
 import useInviteMembers from "./hooks/useInviteMembers";
 
 export const InviteMembers = () => {
-
-  const {
-    inviteNewTeamMembers,
-    isLoading,
-    onChange,
-  } = useInviteMembers();
+  const { inviteNewTeamMembers, isLoading, onChange, handleSkip } =
+    useInviteMembers();
 
   return (
     <div>
@@ -42,15 +38,23 @@ export const InviteMembers = () => {
           </PFButton>
         </form>
       </Box>
-      <Typography className="w-full text-center text-textColorGray500 mt-6 text-sm">
-        <Link
-          href={AuthRoutes.profileSetup}
-          className="font-bold text-textColor flex gap-2 items-center"
+      <Box className="w-full flex flex-row items-center justify-between">
+        <Typography className="w-full text-left text-textColorGray500 mt-6 text-sm">
+          <Link
+            href={AuthRoutes.profileSetup}
+            className="font-bold text-textColor flex gap-2 items-center"
+          >
+            <KeyboardBackspaceIcon className="text-sm" />
+            <span>Back</span>
+          </Link>
+        </Typography>
+        <button
+          className="w-full text-right text-textColorGray500 mt-6 text-sm"
+          onClick={handleSkip}
         >
-          <KeyboardBackspaceIcon className="text-sm" />
-          <span>Back</span>
-        </Link>
-      </Typography>
+          Skip
+        </button>
+      </Box>
     </div>
   );
 };

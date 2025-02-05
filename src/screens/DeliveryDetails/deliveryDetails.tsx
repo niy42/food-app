@@ -3,7 +3,7 @@
 
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { FormControlLabel, FormGroup, Typography } from "@mui/material";
+import { Box, FormControlLabel, FormGroup, Typography } from "@mui/material";
 import React from "react";
 import Checkbox from "@mui/material/Checkbox";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
@@ -26,6 +26,7 @@ const DeliveryDetails = () => {
     handleDayChange,
     handlePeriodChange,
     isLoading,
+    handleSkip,
   } = useDeliveryDetails();
 
   return (
@@ -65,7 +66,9 @@ const DeliveryDetails = () => {
       <div className="flex flex-col gap-y-3">
         <div className="flex flex-col gap-y-2">
           <Typography className="font-semibold">Delivery frequency</Typography>
-          <FormGroup className="flex flex-col !h-[150px] sm:!h-[100px] flex-wrap"> {/*flex-row*/}
+          <FormGroup className="flex flex-col !h-[150px] sm:!h-[100px] flex-wrap">
+            {" "}
+            {/*flex-row*/}
             {DAYS_OF_WEEK.map((item, index) => (
               <FormControlLabel
                 key={index}
@@ -120,13 +123,21 @@ const DeliveryDetails = () => {
         Proceed to Dashboard
       </PFButton>
       <div className="flex flex-row items-center justify-between text-sm mt-4 font-medium">
-        <Link
-          href={AuthRoutes.reviewPantry}
-          className="flex flex-row items-center justify-center"
-        >
-          <KeyboardBackspaceIcon className="mr-2 text-sm font-medium" />
-          Back
-        </Link>
+        <Box className="w-full flex flex-row items-center justify-between">
+          <Link
+            href={AuthRoutes.reviewPantry}
+            className="flex flex-row items-center justify-center"
+          >
+            <KeyboardBackspaceIcon className="mr-2 text-sm font-medium" />
+            Back
+          </Link>
+          <button
+            className="w-full text-right text-textColorGray500 mt-6 text-sm"
+            onClick={handleSkip}
+          >
+            Skip
+          </button>
+        </Box>
         <PFButton
           className="mt-4 !min-h-7 hidden sm:block"
           onClick={goToDashboard}

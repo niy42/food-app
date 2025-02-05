@@ -106,6 +106,10 @@ export const useDeliveryDetails = () => {
     }
   };
 
+  const handleSkip = () => {
+    handleNavigation(DashboardRoutes.root);
+  };
+
   return {
     onSelectState,
     onSelectCountry,
@@ -118,5 +122,6 @@ export const useDeliveryDetails = () => {
     handleDayChange,
     handlePeriodChange,
     isLoading,
+    handleSkip,
   };
 };
