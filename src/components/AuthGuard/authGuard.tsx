@@ -43,7 +43,7 @@ const AuthGuard = (props: AuthGuardProps) => {
           return;
         }
       } else {
-        if (!user.first_name) {
+        if (!user.first_name && !isAuthRoute(pathname)) {
           router.replace(DashboardRoutes.settings);
           router.refresh();
         }
