@@ -30,6 +30,7 @@ const useDashboardTeam = ({
         first_name: item.email,
         last_name: "",
         unverifed: true,
+        orderPausedTill: true,
       }));
       const newGroup = groups.map((item: any) => ({
         ...item,
@@ -49,7 +50,7 @@ const useDashboardTeam = ({
               isChecked: false,
               name: `${item.first_name} ${item.last_name}`,
               status: item.isActive ? "Active" : "Inactive",
-              orderStatus: !item.unverifed && !!item.orderPausedTill ? "Off" : "On",
+              orderStatus: item.unverifed && !!item.orderPausedTill ? "Off" : "On",
               role: item.role.name,
               email: item.email,
               image: item.avatarUrl,
