@@ -297,6 +297,7 @@ function GroupRow({
                       itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
                       alignDialog={alignDialog}
                       offset={offset}
+                      disabled={member.unverified}
                     />
                   </div>
                 </TableCell>

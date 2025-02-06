@@ -59,7 +59,7 @@ const useDashboardTeam = ({
           }))
         : [];
       await setTeamGroups(updatedGroup);
-      setTeamTabGroup(data.groups?.length);
+      setTeamTabGroup(groups?.length);
     } catch (error) {
       console.log(error);
     }
