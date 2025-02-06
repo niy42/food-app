@@ -75,11 +75,11 @@ const DashboardTeams = ({
           either buttons to create one
         </Typography>
         <div className="flex flex-row gap-x-3 mt-2">
-          <button className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium">
+          <button className="flex-1 flex flex-row gap-x-1 items-center text-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium">
             <AddIcon />
             Create team group
           </button>
-          <button className="flex-1 flex flex-row gap-x-1 items-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium">
+          <button className="flex-1 flex flex-row gap-x-1 items-center text-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium">
             <InviteIcon />
             Invite team member
           </button>

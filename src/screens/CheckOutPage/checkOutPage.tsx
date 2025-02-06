@@ -39,6 +39,7 @@ const CheckOutPage = ({
     itemsPage,
     allCheckoutData,
     formatTableData,
+    isCheckoutLoading,
   } = useCheckOutPageUtils({
     setUserTabCheckout,
   });
@@ -103,6 +104,7 @@ const CheckOutPage = ({
                   onPageChange={onPageChange}
                   totalItems={allCheckoutData?.length}
                   customCellClassName="text-end"
+                  isLoading={isCheckoutLoading}
                 />
               </div>
             </Box>

@@ -21,6 +21,7 @@ import {
   TableHead,
   TableRow,
   ThemeProvider,
+  Skeleton,
 } from "@mui/material";
 import {
   InfiniteData,
@@ -327,8 +328,7 @@ export const PFTable: React.FC<TableProps> = ({
                       bodyCellClassName
                     )}
                   >
-                    <CircularProgress thickness={4} size={30} />
-                    <p>Getting data ...</p>
+                    <Skeleton variant="rounded" height={250} width="100%" />
                   </TableCell>
                 </TableRow>
               )}

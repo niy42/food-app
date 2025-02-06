@@ -35,6 +35,7 @@ const useCheckOutPageUtils = ({
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
   const [checkedData, setCheckedData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
+  const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
   const popup = new PaystackPop();
 
   const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;
@@ -146,7 +147,7 @@ const useCheckOutPageUtils = ({
             <div className="flex gap-2 items-center">
               {isEmployee ? (
                 <div>
-                  <Typography className="text-sm !text-textColor">
+                  <Typography className="text-xs !text-textColor">
                     <span className="block sm:truncate sm:w-[50px]">
                       {`${item?.pantryItem?.name || ""}`}
                     </span>
@@ -225,6 +226,7 @@ const useCheckOutPageUtils = ({
   ];
 
   const fetchBusinessCheckout = async () => {
+    setIsCheckoutLoading(true);
     try {
       const { data } = await fetchCheckout();
       setUserTabCheckout(data.length);
@@ -245,6 +247,8 @@ const useCheckOutPageUtils = ({
     } catch (error) {
       console.log(error);
     }
+    setIsCheckoutLoading(false);
+
   };
 
   useEffect(() => {
@@ -305,6 +309,7 @@ const useCheckOutPageUtils = ({
     itemsPage,
     allCheckoutData,
     formatTableData,
+    isCheckoutLoading,
   };
 };
 

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { CashViewer } from "@/components/CashViewer";
@@ -5,10 +6,11 @@ import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { PFDropdown } from "@/components/PFDropdown";
 import { Typography } from "@mui/material";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePush } from "@/utils/usePush";
+import { getBusinessOrders } from "@/service/order.service";
 
-const useOrderDetails = () => {
+const useOrderDetails = ({ id }: { id: number | string }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { handleNavigation } = usePush();
 
@@ -206,6 +208,20 @@ const useOrderDetails = () => {
   ];
 
   const headers = ["Name.", "Meal selected", "Amount paid", "Amount", ""];
+
+  const handleFetchOrderById = async () => {
+    try {
+      const { data } = await getBusinessOrders();
+      const fetchOrder = data.find((item: any) => item.id === Number(id));
+      console.log(fetchOrder);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    handleFetchOrderById();
+  }, []);
 
   return {
     tableData,

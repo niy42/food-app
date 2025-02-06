@@ -24,8 +24,8 @@ const useDashboardTeam = ({
     setIsGroupLoading(true);
     try {
       const { data } = await getTeamGroups();
-      const updatedGroup: any = !!data?.length
-        ? data.map((group: any) => ({
+      const updatedGroup: any = !!data?.groups?.length
+        ? data.groups?.map((group: any) => ({
             groupName: group.name,
             isChecked: false,
             id: group.id,
@@ -44,7 +44,7 @@ const useDashboardTeam = ({
           }))
         : [];
       await setTeamGroups(updatedGroup);
-      setTeamTabGroup(data.length);
+      setTeamTabGroup(data.groups?.length);
     } catch (error) {
       console.log(error);
     }

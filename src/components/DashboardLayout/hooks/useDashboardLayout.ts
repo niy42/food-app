@@ -38,8 +38,6 @@ export const useDashboardLayout = () => {
     }
   };
 
-  console.log(userTabPantry);
-
   const handleFetchBusinessPantry = async () => {
     try {
       const { data } = await getBusinessPantry();
@@ -64,7 +62,7 @@ export const useDashboardLayout = () => {
   const handleFetchTeamGroups = async () => {
     try {
       const { data } = await getTeamGroups();
-      setTeamTabGroup(data.length);
+      setTeamTabGroup(data.groups?.length);
       return data;
     } catch (error) {
       console.log(error);
@@ -112,7 +110,8 @@ export const useDashboardLayout = () => {
   };
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    if (!value || section) {
+    console.log(section || pathname !== DashboardRoutes.root);
+    if (section || pathname !== DashboardRoutes.root) {
       handleNavigation(DashboardRoutes.root);
     }
     setValue(newValue);

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState, Dispatch } from "react";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
@@ -17,18 +17,48 @@ import { DropdownOptionProps } from "@/utils/interfaces";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
+import { getBusinessOrders } from "@/service/order.service";
+import { formatDateWithString } from "@/utils/helpers";
 
-const useOrderUtils = () => {
+const useOrdersPage = ({
+  setUserTabOrder,
+}: {
+  setUserTabOrder: Dispatch<any>;
+}) => {
   const { handleNavigation } = usePush();
   const { isAdmin } = useUser();
   const [isDateOpen, setIsDateOpen] = useState(false);
   const [isCancelOrderOpen, setIsCancelOrderOpen] = useState(false);
+  const [allOrders, setAllOrders] = useState(null);
   const [anchorPosition, setAnchorPosition] = useState<{
     top?: number;
     left?: number;
     right?: number;
     bottom?: number;
   }>({});
+  
+  const filterBy = [
+    {
+      name: "Ongoing/Incoming",
+      value: 0,
+      isFilter: false,
+      id: 1,
+    },
+    {
+      name: "Completed",
+      value: 0,
+      isFilter: false,
+      id: 2,
+    },
+    {
+      name: "All orders",
+      value: 0,
+      isFilter: true,
+      id: 3,
+    },
+  ];
+
+  const [filterValue, setFilterValue] = useState(filterBy);
 
   const onDateClose = () => {
     setIsDateOpen(false);
@@ -54,14 +84,16 @@ const useOrderUtils = () => {
     );
     setIsDateOpen(true);
   };
-  const dropdownOptions = (status: string) => [
+  const dropdownOptions = (id: number, status: string) => [
     {
       name: "View order",
       value: "View order",
       component: (
         <button
           className="w-full flex flex-row items-center justify-start text-xs font-medium text-textSecondaryGrey gap-x-2"
-          onClick={() => handleNavigation(DashboardRoutes.orderDetails)}
+          onClick={() =>
+            handleNavigation(`${DashboardRoutes.orderDetails}/${id}`)
+          }
         >
           <OrderIcon className="text-xs" />
           View order
@@ -138,6 +170,25 @@ const useOrderUtils = () => {
       Filter by
     </button>
   );
+  const setAll = () => {
+    setStateTableData([]);
+  };
+
+  const onClickFilter = (id: number) => {
+    setFilterValue(
+      filterValue.map((item) => ({
+        ...item,
+        isFilter: item.id === id,
+      }))
+    );
+    if (id === 2) {
+      setCompleted?.();
+    } else if (id === 1) {
+      setOngoing?.();
+    } else {
+      setAll?.();
+    }
+  };
 
   const headers = [
     "Order No.",
@@ -162,7 +213,7 @@ const useOrderUtils = () => {
   const formatTableData = (status?: "ongoing" | "completed") =>
     TABLE_FIELDS.map((item) => {
       const dataStatus = status ? status : item.status;
-      const options = dropdownOptions(dataStatus);
+      const options = dropdownOptions(Number(item.id), dataStatus);
       return {
         0: (
           <Typography className="text-xs !text-textColorGray900">
@@ -239,10 +290,21 @@ const useOrderUtils = () => {
       };
     });
 
-  const employeeFormatTableData = (status?: "ongoing" | "completed") =>
-    TABLE_FIELDS.map((item) => {
+  const employeeFormatTableData = (
+    employeeOrderData: any,
+    status?: "ongoing" | "completed"
+  ) => {
+    let employeeOrderDataValue;
+    if (status) {
+      employeeOrderDataValue = employeeOrderData.filter(
+        (item: any) => item.status === status
+      );
+    } else {
+      employeeOrderDataValue = employeeOrderData;
+    }
+    return employeeOrderDataValue.map((item: any) => {
       const dataStatus = status ? status : item.status;
-      const options = dropdownOptions(dataStatus);
+      const options = dropdownOptions(item.id, dataStatus);
       return {
         0: (
           <Typography className="text-xs !text-textColor">
@@ -250,13 +312,12 @@ const useOrderUtils = () => {
           </Typography>
         ),
         1: (
-          <div>
-            <Typography className="text-xs !text-textColor">
-              Jollof Rice and Beef (2)
-            </Typography>
-            <Typography className="text-xs !text-textColor">
-              Fruit Salad (1)
-            </Typography>
+          <div className="flex flex-col gap-y-1">
+            {item.meal.map((itemMeal: any, index: number) => (
+              <Typography className="text-xs !text-textColor" key={index}>
+                {itemMeal}
+              </Typography>
+            ))}
           </div>
         ),
         2: (
@@ -302,14 +363,15 @@ const useOrderUtils = () => {
         ),
       };
     });
+  };
 
-  const [stateTableData, setStateTableData] = useState(
-    isAdmin ? formatTableData : employeeFormatTableData
-  );
+  const [stateTableData, setStateTableData] = useState([]);
 
   const setOngoing = () => {
     setStateTableData(
-      isAdmin ? formatTableData("ongoing") : employeeFormatTableData("ongoing")
+      isAdmin
+        ? formatTableData("ongoing")
+        : employeeFormatTableData(allOrders, "ongoing")
     );
   };
 
@@ -317,17 +379,60 @@ const useOrderUtils = () => {
     setStateTableData(
       isAdmin
         ? formatTableData("completed")
-        : employeeFormatTableData("completed")
+        : employeeFormatTableData(allOrders, "completed")
     );
-  };
-
-  const setAll = () => {
-    setStateTableData(isAdmin ? formatTableData() : employeeFormatTableData());
   };
 
   const navigateToSettings = () => {
     handleNavigation(DashboardRoutes.settings);
   };
+
+  const setFilterData = (items: any) => {
+    const ongoingCount = items.filter((item: any) => !item.processed).length;
+    const completedCount = items.filter((item: any) => item.processed).length;
+    const allOrdersCount = items.length;
+    setFilterValue((prev) =>
+      prev.map((item) => ({
+        ...item,
+        value:
+          item.id === 1
+            ? ongoingCount
+            : item.id === 2
+            ? completedCount
+            : allOrdersCount,
+      }))
+    );
+  };
+
+  const handleFetchOrders = async () => {
+    try {
+      const { data } = await getBusinessOrders();
+      const ordersData = data.map((item: any) => ({
+        id: item.id,
+        date: formatDateWithString(item.createdAt),
+        time: "12pm - 4pm",
+        amount: item.checkoutItems.reduce((total: any, item: any) => {
+          const subTotal = item.pantryItem.price * item.quantity;
+          return total + subTotal;
+        }, 0),
+        status: item.processed ? "completed" : "ongoing",
+        meal: item.checkoutItems.map(
+          (orderItem: any) =>
+            `${orderItem.pantryItem.name} (${orderItem.quantity})`
+        ),
+      }));
+      setAllOrders(ordersData);
+      setStateTableData(employeeFormatTableData(ordersData));
+      setFilterData(data);
+      setUserTabOrder(data.length);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    handleFetchOrders();
+  }, []);
 
   return {
     headers: isAdmin ? headers : employeeHeaders,
@@ -346,7 +451,9 @@ const useOrderUtils = () => {
     onOpenCancelOrder,
     isCancelOrderOpen,
     navigateToSettings,
+    onClickFilter,
+    filterValue,
   };
 };
 
-export default useOrderUtils;
+export default useOrdersPage;

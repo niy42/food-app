@@ -292,11 +292,13 @@ const Layout = ({ children }: { children: ReactNode }) => {
           {pathname.includes("/dashboard") &&
             !pathname.includes(DashboardRoutes.settings) &&
             !pathname.includes(DashboardRoutes.teams) &&
+            !pathname.includes(DashboardRoutes.orderDetails) &&
             tabOptions.map((item, index) => (
               <CustomTabPanel value={value} index={index} key={item.name}>
                 {item.component}
               </CustomTabPanel>
             ))}
+          {pathname.includes(DashboardRoutes.orderDetails) && children}
           {pathname.includes(DashboardRoutes.teams) && children}
           {pathname.includes(DashboardRoutes.settings) && children}
         </div>

@@ -6,8 +6,7 @@ import { Typography } from "@mui/material";
 import React, { Dispatch, useEffect, useState } from "react";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
-import { useOrdersPage } from "./hooks/useOrdersPage";
-import useOrderUtils from "./orderUtils";
+import useOrderUtils from "./hooks/userOrdersPage";
 import { PFDropdown } from "@/components/PFDropdown";
 import FilterCalendar from "@/components/FilterCalendar/filterCalendar";
 import { PFModal } from "@/components/PFModal";
@@ -25,12 +24,9 @@ import useUser from "@/utils/useUser";
 import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
+import useOrdersPage from "./hooks/userOrdersPage";
 
-const OrderPage = ({
-  setUserTabOrder,
-}: {
-  setUserTabOrder: Dispatch<any>;
-}) => {
+const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
   const {
     headers,
     tableData,
@@ -46,7 +42,11 @@ const OrderPage = ({
     onCloseCancelOrder,
     isCancelOrderOpen,
     navigateToSettings,
-  } = useOrderUtils();
+    filterValue,
+    onClickFilter,
+  } = useOrdersPage({
+    setUserTabOrder,
+  });
   const { top, left, right, bottom } = anchorPosition;
   const [customTableData, setTableData] = useState(
     tableData.slice(0, ITEMS_PER_PAGE)
@@ -93,13 +93,6 @@ const OrderPage = ({
       </Typography>
     </div>
   );
-
-  const { filterValue, onClickFilter } = useOrdersPage({
-    setOngoing,
-    setCompleted,
-    setAll,
-    setUserTabOrder,
-  });
 
   return (
     <>
@@ -182,7 +175,7 @@ const OrderPage = ({
                   : "bg-white !text-textColorGray500"
               } py-[5px] px-3 text-xs`}
               key={index}
-              onClick={() => onClickFilter(item)}
+              onClick={() => onClickFilter(item.id)}
             >
               <Typography className="w-full text-xs">{item.name}</Typography>
               <span
@@ -198,8 +191,8 @@ const OrderPage = ({
 
         <div>
           <PFTable
-            className="!font-jost h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
-            // tableData={customTableData}
+            className=" h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
+            tableData={customTableData}
             emptyState={tableEmptyState}
             headers={headers}
             isCondense
@@ -207,7 +200,7 @@ const OrderPage = ({
             isCellCustomized
             headerRowClassName="!h-6"
             headerCellClassName="py-[6px] text-start px-4 text-xs"
-            bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
+            bodyCellClassName="text-start border-b border-solid border-badgeBg !py-2 !px-4 text-xs"
             hasMore={tableData?.length > ITEMS_PER_PAGE}
             initRowsPagePage={ITEMS_PER_PAGE}
             onPageChange={onPageChange}
