@@ -47,6 +47,7 @@ interface TeamMember {
   orderStatus: string;
   role: string;
   image?: string;
+  unverified?: boolean;
 }
 
 interface Group {
@@ -199,7 +200,7 @@ function GroupRow({
                 key={memberIndex}
                 className={`bg-white ${
                   memberIndex === 0 && "border-t border-solid border-otpBorder"
-                }`}
+                } ${member?.unverified && "blur-[6px]"}`}
               >
                 <TableCell className="p-1 pl-8 ">
                   <Typography
@@ -229,7 +230,11 @@ function GroupRow({
                         size={30}
                         imageLink={member?.image || DP}
                       />
-                      <Typography className="text-sm">
+                      <Typography
+                        className={`text-sm ${
+                          member?.unverified && "!text-otpBorder"
+                        }`}
+                      >
                         <>{member.name}</>
                       </Typography>
                     </div>

@@ -24,8 +24,22 @@ const useDashboardTeam = ({
     setIsGroupLoading(true);
     try {
       const { data } = await getTeamGroups();
-      const updatedGroup: any = !!data?.groups?.length
-        ? data.groups?.map((group: any) => ({
+      const { groups, unverified } = data;
+      const filteredUnverified = unverified.map((item: any) => ({
+        ...item,
+        first_name: item.email,
+        last_name: "",
+        unverifed: true,
+      }));
+      const newGroup = groups.map((item: any) => ({
+        ...item,
+        members:
+          item.name === "Others"
+            ? [...item.members, ...filteredUnverified]
+            : item.members,
+      }));
+      const updatedGroup: any = !!newGroup?.length
+        ? newGroup?.map((group: any) => ({
             groupName: group.name,
             isChecked: false,
             id: group.id,
@@ -35,11 +49,12 @@ const useDashboardTeam = ({
               isChecked: false,
               name: `${item.first_name} ${item.last_name}`,
               status: item.isActive ? "Active" : "Inactive",
-              orderStatus: !!item.orderPausedTill ? "Off" : "On",
+              orderStatus: !item.unverifed && !!item.orderPausedTill ? "Off" : "On",
               role: item.role.name,
               email: item.email,
               image: item.avatarUrl,
               id: item.id,
+              unverified: !!item.unverifed,
             })),
           }))
         : [];
