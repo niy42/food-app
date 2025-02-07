@@ -306,8 +306,18 @@ const useCheckOutPageUtils = ({
         const subTotal = item.pantryItem.price * item.quantity;
         return total + subTotal;
       }, 0);
+      const totalAmount1 = data.map((item: any) => ({
+        amount: !item.checkout.processed
+          ? 0
+          : item.pantryItem.price * item.quantity,
+      }));
+      const totalAmount2 = totalAmount1.reduce((total: any, item: any) => {
+        return total + item.amount;
+      }, 0);
       setCheckoutTotalAmount(totalAmount);
-      setCheckoutTotalPaidAmount(Number(data[0].checkout.total_amount));
+      setCheckoutTotalPaidAmount(
+        !isEmployee ? totalAmount2 : Number(data[0].checkout.total_amount_paid)
+      );
       setCheckoutTotalAdminPayment(
         (totalAmount * data[0].checkout.management_percentage) / 100
       );

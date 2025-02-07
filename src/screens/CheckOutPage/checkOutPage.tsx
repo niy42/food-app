@@ -276,7 +276,8 @@ const CheckOutPage = ({
           <div>
             <div className="flex flex-row items-center justify-between flex-nowrap">
               <Typography className="w-[90%] font-bold !font-cormorant">
-                Checkout Error
+                Checkout{" "}
+                {responseMessage.status === "success" ? "Success" : "Error"}
               </Typography>
               <CancelIcon
                 className="cursor-pointer"
