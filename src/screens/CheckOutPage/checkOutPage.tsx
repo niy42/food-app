@@ -46,6 +46,7 @@ const CheckOutPage = ({
     closeToastModal,
     responseMessage,
     checkoutTotalAdminPayment,
+    checkoutTotalPaidAmount,
   } = useCheckOutPageUtils({
     setUserTabCheckout,
   });
@@ -119,6 +120,7 @@ const CheckOutPage = ({
                 <PaymentCard
                   handlePay={initializeTransaction}
                   totalAmount={checkoutTotalAmount}
+                  checkoutTotalPaidAmount={checkoutTotalPaidAmount}
                 />
               </div>
             </Box>

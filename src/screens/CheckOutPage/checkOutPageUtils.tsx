@@ -36,7 +36,7 @@ const useCheckOutPageUtils = ({
   const [checkedData, setCheckedData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const [checkoutTotalAdminPayment, setCheckoutTotalAdminPayment] = useState(0);
-  // const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
+  const [checkoutTotalPaidAmount, setCheckoutTotalPaidAmount] = useState(0);
   const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
   const [responseMessage, setResponseMessage] = useState<{
     status: "error" | "success";
@@ -207,12 +207,48 @@ const useCheckOutPageUtils = ({
           </Typography>
         ),
         2: (
-          <CashViewer
-            className="text-xs"
-            amount={isEmployee ? managementAmount : item.amountPaid || 0}
-            valueClassName="!text-textColor"
-            symbolClassName="!text-textColor"
-          />
+          <>
+            {!isEmployee ? (
+              <div className="flex flex-row gap-x-1 items-center">
+                <CashViewer
+                  className="text-xs"
+                  amount={
+                    isEmployee
+                      ? managementAmount
+                      : Number(item.total_amount_paid) || 0
+                  }
+                  valueClassName="!text-textColor"
+                  symbolClassName="!text-textColor"
+                />
+                <Typography
+                  className={`border border-solid text-xs p-1 font-medium rounded-full ${
+                    item?.checkout.processed
+                      ? "!border-success700"
+                      : "border-warning700"
+                  } ${
+                    item?.checkout.processed
+                      ? "text-success500"
+                      : "text-warning700"
+                  } ${
+                    item?.checkout.processed ? "!bg-success50" : "bg-warning50"
+                  }`}
+                >
+                  {item?.checkout.processed ? "Paid" : "Unpaid"}
+                </Typography>
+              </div>
+            ) : (
+              <CashViewer
+                className="text-xs"
+                amount={
+                  isEmployee
+                    ? managementAmount
+                    : Number(item.total_amount_paid) || 0
+                }
+                valueClassName="!text-textColor"
+                symbolClassName="!text-textColor"
+              />
+            )}
+          </>
         ),
         3: (
           <CashViewer
@@ -265,6 +301,7 @@ const useCheckOutPageUtils = ({
         return total + subTotal;
       }, 0);
       setCheckoutTotalAmount(totalAmount);
+      setCheckoutTotalPaidAmount(Number(data[0].checkout.total_amount));
       setCheckoutTotalAdminPayment(
         (totalAmount * data[0].checkout.management_percentage) / 100
       );
@@ -358,6 +395,7 @@ const useCheckOutPageUtils = ({
     closeToastModal,
     responseMessage,
     checkoutTotalAdminPayment,
+    checkoutTotalPaidAmount,
   };
 };
 

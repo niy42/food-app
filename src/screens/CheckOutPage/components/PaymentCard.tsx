@@ -14,9 +14,14 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 export interface PaymentCardProps {
   handlePay: () => void;
   totalAmount: number;
+  checkoutTotalPaidAmount: number;
 }
 
-const PaymentCard: FC<PaymentCardProps> = ({ handlePay, totalAmount }) => {
+const PaymentCard: FC<PaymentCardProps> = ({
+  handlePay,
+  totalAmount,
+  checkoutTotalPaidAmount,
+}) => {
   const { business } = useUser();
   const { push } = useRouter();
   const periodData = TIME_PERIODS.filter((item) =>
@@ -92,7 +97,7 @@ const PaymentCard: FC<PaymentCardProps> = ({ handlePay, totalAmount }) => {
             </Typography>
             <CashViewer
               className="text-sm font-normal"
-              amount={0}
+              amount={checkoutTotalPaidAmount || 0}
               valueClassName="!text-textColor"
               symbolClassName="!text-textColor"
             />
