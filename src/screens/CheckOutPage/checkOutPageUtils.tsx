@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -92,7 +93,6 @@ const useCheckOutPageUtils = ({
 
   // Handle toggling the main checkbox
   const handleToggleAll = () => {
-    console.log(checkoutData);
     const checkedCheckoutData = allCheckoutData.map((item: any) => ({
       ...item,
       checked: !allChecked,
@@ -106,7 +106,6 @@ const useCheckOutPageUtils = ({
 
   // Handle individual checkbox change
   const handleToggleItem = (id: number) => {
-    console.log(allCheckoutData);
     console.log(
       allCheckoutData.map((item: any) => ({
         ...item,
@@ -216,27 +215,31 @@ const useCheckOutPageUtils = ({
                     isEmployee
                       ? managementAmount
                       : item?.checkout?.processed
-                      ? item.pantryItem.price * item.quantity
+                      ? item.checkout.total_amount_by_employee
                       : 0
                   }
                   valueClassName="!text-textColor"
                   symbolClassName="!text-textColor"
                 />
-                <Typography
-                  className={`border border-solid text-xs px-[7px] py-[2px] font-medium rounded-full ${
-                    item?.checkout.processed
-                      ? "!border-success700"
-                      : "border-warning700"
-                  } ${
-                    item?.checkout.processed
-                      ? "text-success500"
-                      : "text-warning700"
-                  } ${
-                    item?.checkout.processed ? "!bg-success50" : "bg-warning50"
-                  }`}
-                >
-                  {item?.checkout.processed ? "Paid" : "Unpaid"}
-                </Typography>
+                {Number(item.checkout.management_percentage) !== 100 && (
+                  <Typography
+                    className={`border border-solid text-xs px-[7px] py-[2px] font-medium rounded-full ${
+                      item?.checkout.processed
+                        ? "!border-success700"
+                        : "border-warning700"
+                    } ${
+                      item?.checkout.processed
+                        ? "text-success500"
+                        : "text-warning700"
+                    } ${
+                      item?.checkout.processed
+                        ? "!bg-success50"
+                        : "bg-warning50"
+                    }`}
+                  >
+                    {item?.checkout.processed ? "Paid" : "Unpaid"}
+                  </Typography>
+                )}
               </div>
             ) : (
               <CashViewer
@@ -245,9 +248,8 @@ const useCheckOutPageUtils = ({
                   isEmployee
                     ? managementAmount
                     : item?.checkout?.processed
-                    ? item.pantryItem.price * item.quantity || 8
-                    : // ? (item.pantryItem.price * item.quantity || 8)
-                      0
+                    ? item.checkout.total_amount_by_employee
+                    : 0
                 }
                 valueClassName="!text-textColor"
                 symbolClassName="!text-textColor"
@@ -260,10 +262,13 @@ const useCheckOutPageUtils = ({
             className="text-xs"
             amount={
               isEmployee
-                ? memberAmount
-                : item.checkout.processed
-                ? 0
-                : item.pantryItem.price * item.quantity
+                ? Number(item.checkout.total_cost) - managementAmount
+                : Number(item.checkout.management_percentage) === 100
+                ? item?.checkout?.total_cost
+                : item?.checkout?.processed
+                ? item?.checkout?.total_amount_by_management
+                : Number(item?.checkout?.total_cost) -
+                  Number(item?.checkout?.total_amount_by_employee)
             }
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
@@ -314,9 +319,21 @@ const useCheckOutPageUtils = ({
       const totalAmount2 = totalAmount1.reduce((total: any, item: any) => {
         return total + item.amount;
       }, 0);
+      const totalAdminAmountToBePaid = data
+        .map((item: any) => ({
+          amount:
+            item.checkout.management_percentage === 100
+              ? 0
+              : item.checkout.processed
+              ? Number(item.checkout.total_amount_by_employee)
+              : 0,
+        }))
+        .reduce((total: any, item: any) => {
+          return total + item.amount;
+        }, 0);
       setCheckoutTotalAmount(totalAmount);
       setCheckoutTotalPaidAmount(
-        !isEmployee ? totalAmount2 : Number(data[0].checkout.total_amount_paid)
+        isEmployee ? totalAmount2 : totalAdminAmountToBePaid
       );
       setCheckoutTotalAdminPayment(
         (totalAmount * data[0].checkout.management_percentage) / 100
@@ -343,7 +360,6 @@ const useCheckOutPageUtils = ({
   const initializeTransaction = async () => {
     try {
       const { data, message } = await initializeOrderPayment();
-      console.log(data);
       if (message === "Checkout completed") {
         setResponseMessage({
           status: "success",
@@ -379,7 +395,6 @@ const useCheckOutPageUtils = ({
 
   const handleRemoveFromCheckout = async (item: any) => {
     try {
-      console.log(item);
       const reqData = {
         pantryItemId: item?.pantryItem?.id || 0,
         checkoutItemId: item?.id || 0,

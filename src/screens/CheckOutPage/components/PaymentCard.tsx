@@ -119,7 +119,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
             </Typography>
             <CashViewer
               className="text-base font-semibold"
-              amount={totalAmount}
+              amount={totalAmount - checkoutTotalPaidAmount}
               valueClassName="!text-textColor"
               symbolClassName="!text-textColor"
             />
@@ -131,7 +131,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
           </Typography>
           <CashViewer
             className="text-base font-semibold"
-            amount={totalAmount}
+            amount={totalAmount - checkoutTotalPaidAmount}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
