@@ -221,7 +221,7 @@ const useCheckOutPageUtils = ({
                   symbolClassName="!text-textColor"
                 />
                 <Typography
-                  className={`border border-solid text-xs p-1 font-medium rounded-full ${
+                  className={`border border-solid text-xs px-[7px] py-[2px] font-medium rounded-full ${
                     item?.checkout.processed
                       ? "!border-success700"
                       : "border-warning700"
