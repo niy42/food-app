@@ -264,10 +264,10 @@ const useCheckOutPageUtils = ({
               isEmployee
                 ? Number(item.checkout.total_cost) - managementAmount
                 : Number(item.checkout.management_percentage) === 100
-                ? item?.checkout?.total_cost
+                ? item.pantryItem.price * item.quantity
                 : item?.checkout?.processed
                 ? item?.checkout?.total_amount_by_management
-                : Number(item?.checkout?.total_cost) -
+                : Number(item.pantryItem.price * item.quantity) -
                   Number(item?.checkout?.total_amount_by_employee)
             }
             valueClassName="!text-textColor"
