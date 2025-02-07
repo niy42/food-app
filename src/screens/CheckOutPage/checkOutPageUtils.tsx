@@ -215,7 +215,9 @@ const useCheckOutPageUtils = ({
                   amount={
                     isEmployee
                       ? managementAmount
-                      : Number(item.total_amount_paid) || 0
+                      : item?.checkout?.processed
+                      ? item.pantryItem.price * item.quantity
+                      : 0
                   }
                   valueClassName="!text-textColor"
                   symbolClassName="!text-textColor"
@@ -242,7 +244,10 @@ const useCheckOutPageUtils = ({
                 amount={
                   isEmployee
                     ? managementAmount
-                    : Number(item.total_amount_paid) || 0
+                    : item?.checkout?.processed
+                    ? item.pantryItem.price * item.quantity || 8
+                    : // ? (item.pantryItem.price * item.quantity || 8)
+                      0
                 }
                 valueClassName="!text-textColor"
                 symbolClassName="!text-textColor"
@@ -256,8 +261,9 @@ const useCheckOutPageUtils = ({
             amount={
               isEmployee
                 ? memberAmount
-                : Number(item.checkout.total_cost) -
-                  Number(item.checkout.total_amount_paid)
+                : item.checkout.processed
+                ? 0
+                : item.pantryItem.price * item.quantity
             }
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
