@@ -110,7 +110,6 @@ export const useDashboardLayout = () => {
   };
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    console.log(section || pathname !== DashboardRoutes.root);
     if (section || pathname !== DashboardRoutes.root) {
       handleNavigation(DashboardRoutes.root);
     }

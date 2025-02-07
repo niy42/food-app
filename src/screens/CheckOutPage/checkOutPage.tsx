@@ -20,6 +20,8 @@ import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import AddIcon from "@mui/icons-material/Add";
 import { PFDropdown } from "@/components/PFDropdown";
 import BizLogo from "@/assets/svg/companyLogo.svg";
+import { PFModal } from "@/components/PFModal";
+import CancelIcon from "@/assets/svg/cancel-light.svg";
 
 const CheckOutPage = ({
   setUserTabCheckout,
@@ -40,6 +42,10 @@ const CheckOutPage = ({
     allCheckoutData,
     formatTableData,
     isCheckoutLoading,
+    isToastModalOpen,
+    closeToastModal,
+    responseMessage,
+    checkoutTotalAdminPayment,
   } = useCheckOutPageUtils({
     setUserTabCheckout,
   });
@@ -234,7 +240,7 @@ const CheckOutPage = ({
                     Management&apos;s payment
                   </Typography>
                   <CashViewer
-                    amount={0}
+                    amount={checkoutTotalAdminPayment}
                     valueClassName="font-medium text-xs text-textColor"
                     symbolClassName="font-medium text-xs text-textColor"
                   />
@@ -244,7 +250,7 @@ const CheckOutPage = ({
                     Balance due
                   </Typography>
                   <CashViewer
-                    amount={checkoutTotalAmount}
+                    amount={checkoutTotalAmount - checkoutTotalAdminPayment}
                     valueClassName="font-medium text-textColor"
                     symbolClassName="font-medium text-textColor"
                   />
@@ -259,6 +265,36 @@ const CheckOutPage = ({
           </div>
         </div>
       )}
+      <PFModal
+        isOpen={isToastModalOpen}
+        onClose={closeToastModal}
+        className="rounded-lg max-w-[480px]"
+      >
+        <div className="flex flex-col gap-y-6">
+          <div>
+            <div className="flex flex-row items-center justify-between flex-nowrap">
+              <Typography className="w-[90%] font-bold !font-cormorant">
+                Checkout Error
+              </Typography>
+              <CancelIcon
+                className="cursor-pointer"
+                onClick={closeToastModal}
+              />
+            </div>
+            <Typography className="w-[90%] text-xs text-textColorGray500">
+              {responseMessage.message}
+            </Typography>
+          </div>
+          <div className="flex flex-row gap-x-3">
+            <button
+              className="flex-1 py-[6px] px-3 border border-solid border-otpBorder text-xs font-semibold rounded-2xl"
+              onClick={closeToastModal}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </PFModal>
     </>
   );
 };

@@ -41,7 +41,7 @@ const config: Config = {
         warning700: "#B54708",
         success50: "#ECFDF3",
         success500: "#12B76A",
-        success700: "#O27A48",
+        success700: "#027A48",
         toastInfoBg: "#1671D9",
         toastInfoText: "#E3EFFC",
         toastSuccessBg: "#04802E",

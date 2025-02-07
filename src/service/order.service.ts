@@ -5,6 +5,7 @@ import { apiMethod } from "@/constants";
 
 const enum url {
   orders = `${API_URL}/orders`,
+  order = `${API_URL}/order`,
   checkout = `${API_URL}/checkout`,
   cart = `${API_URL}/cart`,
   addCheckout = `${url.cart}/add`,
@@ -50,3 +51,8 @@ export const initializeOrderPayment = () => {
 export const verifyOrderPayment = (data: VerifyOrderProps) => {
   return request(url.verifyPayment, data, apiMethod.POST);
 };
+
+export const getSingleOrder = (data: {orderId: number}) => {
+return request(url.order, data, apiMethod.GET);
+
+}

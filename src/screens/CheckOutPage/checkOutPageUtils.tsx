@@ -35,10 +35,26 @@ const useCheckOutPageUtils = ({
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
   const [checkedData, setCheckedData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
+  const [checkoutTotalAdminPayment, setCheckoutTotalAdminPayment] = useState(0);
+  // const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
+  const [responseMessage, setResponseMessage] = useState<{
+    status: "error" | "success";
+    message: string;
+  }>({ status: "error", message: "" });
+  const [isToastModalOpen, setIsToastModalOpen] = useState(false);
   const popup = new PaystackPop();
 
   const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;
+
+  const openToastModal = () => {
+    setIsToastModalOpen(true);
+  };
+
+  const closeToastModal = () => {
+    setIsToastModalOpen(false);
+    setResponseMessage({ status: "error", message: "" });
+  };
 
   const triggerComponent = (
     <button className="h-5 w-5 flex items-center justify-center">...</button>
@@ -129,6 +145,15 @@ const useCheckOutPageUtils = ({
   }) => {
     return dataItems.map((item: any) => {
       const dataStatus = status ? status : "";
+      const managementAmount =
+        (item?.pantryItem?.price *
+          (item?.quantity * Number(item?.checkout?.management_percentage))) /
+        100;
+      const memberAmount =
+        (item?.pantryItem?.price *
+          (item?.quantity * Number(item?.checkout?.member_percentage))) /
+        100;
+      const balanceDue = Number(item.checkout.total_cost) - memberAmount;
       const options = dropdownOptions();
       return {
         0: (
@@ -181,23 +206,28 @@ const useCheckOutPageUtils = ({
             {`${item.pantryItem.name || ""} (${item.quantity})`}
           </Typography>
         ),
+        2: (
+          <CashViewer
+            className="text-xs"
+            amount={isEmployee ? managementAmount : item.amountPaid || 0}
+            valueClassName="!text-textColor"
+            symbolClassName="!text-textColor"
+          />
+        ),
         3: (
           <CashViewer
             className="text-xs"
-            amount={item.amountPaid || 0}
+            amount={
+              isEmployee
+                ? memberAmount
+                : Number(item.checkout.total_cost) -
+                  Number(item.checkout.total_amount_paid)
+            }
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
         ),
         4: (
-          <CashViewer
-            className="text-xs"
-            amount={item.pantryItem.price * item.quantity || 0}
-            valueClassName="!text-textColor"
-            symbolClassName="!text-textColor"
-          />
-        ),
-        5: (
           <div className="!h-5 !w-5">
             <PFDropdown
               options={options as DropdownOptionProps<string>}
@@ -235,6 +265,9 @@ const useCheckOutPageUtils = ({
         return total + subTotal;
       }, 0);
       setCheckoutTotalAmount(totalAmount);
+      setCheckoutTotalAdminPayment(
+        (totalAmount * data[0].checkout.management_percentage) / 100
+      );
       const checkedFormatData = data.map((item: any) => ({
         ...item,
         checked: false,
@@ -248,7 +281,6 @@ const useCheckOutPageUtils = ({
       console.log(error);
     }
     setIsCheckoutLoading(false);
-
   };
 
   useEffect(() => {
@@ -257,13 +289,24 @@ const useCheckOutPageUtils = ({
 
   const initializeTransaction = async () => {
     try {
-      const { data } = await initializeOrderPayment();
+      const { data, message } = await initializeOrderPayment();
       console.log(data);
+      if (message === "Checkout completed") {
+        setResponseMessage({
+          status: "success",
+          message: message,
+        });
+        return openToastModal();
+      }
       const { access_code, reference } = data;
       await popup.resumeTransaction(access_code);
     } catch (error: any) {
       console.log(error);
-      errorToast(error.message);
+      setResponseMessage({
+        status: "error",
+        message: error.message,
+      });
+      openToastModal();
     }
   };
 
@@ -310,6 +353,11 @@ const useCheckOutPageUtils = ({
     allCheckoutData,
     formatTableData,
     isCheckoutLoading,
+    isToastModalOpen,
+    openToastModal,
+    closeToastModal,
+    responseMessage,
+    checkoutTotalAdminPayment,
   };
 };
 
