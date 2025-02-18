@@ -3,7 +3,6 @@
 
 import Image from "next/image";
 import React, { ReactNode } from "react";
-import { PFTextField } from "../PFTextField/pfTextField";
 import { TabBar } from "../TabBar";
 import { PFDropdown } from "../PFDropdown";
 import {
@@ -37,6 +36,7 @@ import DashboardSearch from "../DashboardSearch/dashboardSearch";
 import { capitalizeFirstLetters } from "@/utils/utils";
 import Link from "next/link";
 import DynamicCheckout from "@/screens/CheckOutPage/dynamicCheckout";
+import { BDTextField } from "../FormFields/BDTextField";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -69,7 +69,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
     setTeamTabGroup,
     setUserTabOrder,
     setUserTabCheckout,
+    formInstance,
+    searchResults,
   } = useDashboardLayout();
+  const { control } = formInstance;
+
   const { isAdmin, business } = useUser();
 
   const USERS_LOGOUT_OPTIONS = [
@@ -131,7 +135,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Menu{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl sm:hidden">
-            {userPantry}
+            {userPantry || 0}
           </PFBadge>
         </Typography>
       ),
@@ -213,11 +217,14 @@ const Layout = ({ children }: { children: ReactNode }) => {
             }`}
           >
             {isSearchOpen ? (
-              <PFTextField
+              <BDTextField
+                name="search"
                 className={classNames(
                   "flex-1 w-full h-11 bg-white rounded-full",
                   styles.searchText
                 )}
+                control={control}
+                placeholder="Search pantry or team members"
                 inputClasses="z-[9999] h-11"
                 isSearch
                 endIcon={<CancelIcon className="font-light" />}
@@ -342,7 +349,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
           </BottomNavigation>
         </Paper>
       </div>
-      <DashboardSearch isOpen={isSearchOpen} onClose={closeSearch} />
+      <DashboardSearch
+        isOpen={isSearchOpen}
+        onClose={closeSearch}
+        searchResults={searchResults}
+      />
     </>
   );
 };

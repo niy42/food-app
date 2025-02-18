@@ -9,22 +9,35 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useSearchParams } from "next/navigation";
-import { getBusinessPantry } from "@/service/business.service";
+import { getBusinessPantry, searchBusiness } from "@/service/business.service";
 import { getUserPantry } from "@/service/user.profile.service";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
+import { useFormValidator } from "@/utils/useFormValidator";
+
+interface SearchProps {
+  search: string;
+}
 
 export const useDashboardLayout = () => {
   const { resetUserReduxData } = useUser();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { handleNavigation } = usePush();
   const pathname = usePathname();
-  const [userTabPantry, setUserTabPantry] = useState<any>(0);
+  const [userTabPantry, setUserTabPantry] = useState<number | null>(null);
   const [teamTabGroup, setTeamTabGroup] = useState<any>(0);
   const [userTabOrder, setUserTabOrder] = useState<any>(0);
   const [userTabCheckout, setUserTabCheckout] = useState<any>(0);
+  const [searchResults, setSearchResults] = useState<any | null>(null);
 
   const { isAdmin, isEmployee } = useUser();
+  const formInstance = useFormValidator<SearchProps>({
+    defaultValues: { search: "" },
+    reValidateMode: "onChange",
+  });
+
+  const { watch, setValue: setSearchValue  } = formInstance;
+  const search = watch("search");
 
   const handleFetchUserPantry = async () => {
     try {
@@ -98,6 +111,7 @@ export const useDashboardLayout = () => {
   };
 
   const closeSearch = () => {
+    setSearchValue("search", "");
     setIsSearchOpen(false);
   };
 
@@ -147,13 +161,52 @@ export const useDashboardLayout = () => {
     }
   }, [pathname, section]);
 
+  const handleSearchFunc = async () => {
+    try {
+      const { data } = await searchBusiness({ keyword: search });
+      const { businessPantry, teamMembers } = data;
+      const filteredData = [
+        ...businessPantry.map((businessPantryItem: any) => ({
+          name: businessPantryItem.pantryItem.name || "",
+          id: businessPantryItem.pantryItem.id,
+          image: encodeURI(businessPantryItem.pantryItem.imageUrl || ""),
+          type: "pantry",
+        })),
+        ...teamMembers.map((member: any) => ({
+          name:
+            member.first_name && member.last_name
+              ? `${member.first_name || ""} ${member.last_name || ""}`
+              : member.email,
+          image: encodeURI(member.avatarUrl || ""),
+          type: "user",
+          id: member.id,
+        })),
+      ];
+      setSearchResults(filteredData);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
-    handleFetchUserPantry();
-    handleFetchTeamMember();
-    handleFetchTeamGroups();
-    handleFetchUserOrders();
-    handleFetchCheckout();
+    if (!userTabPantry) {
+      handleFetchUserPantry();
+      handleFetchTeamMember();
+      handleFetchTeamGroups();
+      handleFetchUserOrders();
+      handleFetchCheckout();
+    }
   }, []);
+
+  useEffect(() => {
+    if (search !== "") {
+      setTimeout(() => {
+        handleSearchFunc();
+      }, 3000);
+    } else {
+      setSearchResults(null);
+    }
+  }, [search]);
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -186,5 +239,8 @@ export const useDashboardLayout = () => {
     setUserTabCheckout,
     handleFetchUserPantry,
     handleFetchBusinessPantry,
+    search,
+    formInstance,
+    searchResults,
   };
 };

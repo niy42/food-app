@@ -10,6 +10,7 @@ const enum url {
   deliverySettings = `${url.bizSetup}/delivery`,
   notificationSettings = `${url.bizSetup}/notifications`,
   pantry = `${url.root}/pantry`,
+  search = `${url.root}/search`
 }
 
 interface DeliverySettingsProps {
@@ -71,4 +72,8 @@ export const notificationSettings = (data: NotificationSettingsProps) => {
 
 export const deleteBusinessPantry = (data: DeletePantryProps) => {
   return request(url.pantry, data, apiMethod.DELETE);
+};
+
+export const searchBusiness = (data: {keyword?: string}) => {
+  return request(url.search, data, apiMethod.GET);
 };

@@ -36,7 +36,7 @@ const useOrdersPage = ({
     right?: number;
     bottom?: number;
   }>({});
-  
+
   const filterBy = [
     {
       name: "Ongoing/Incoming",
@@ -304,6 +304,7 @@ const useOrdersPage = ({
     }
     return employeeOrderDataValue.map((item: any) => {
       const dataStatus = status ? status : item.status;
+      console.log(dataStatus);
       const options = dropdownOptions(item.id, dataStatus);
       return {
         0: (
