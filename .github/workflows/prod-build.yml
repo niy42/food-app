@@ -1,0 +1,61 @@
+name: 🚀 App Build Prod
+env:
+  PRIVATE_KEY: ${{ secrets.AWS_PROD_SSH_KEYPEM }}
+on:
+  push:
+    branches: ['prod']
+jobs:
+  tsc:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x]
+    steps:
+      - name: 🚚 Commit Checkout
+        uses: actions/checkout@v3
+
+      - name: 📦 Install Node v${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install app dependencies
+        run: npm i --dev
+
+      - name: 🧹 Clean build directory
+        run: rm -rf .next && mkdir .next
+
+      - name: Setup Typescript compiler (tsc)
+        uses: icrawl/action-tsc@v1
+
+      - name: 🔨 Test build
+        run: npm run build
+
+      - name: 🧹 Clean old build on production
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
+          cd /home/ec2-user/pocketfood-web
+          rm -rf ./*
+          EOF
+
+      - name: 🛳️ Ship production build
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+        with:
+          username: '${{ secrets.AWS_PROD_SSH_USER }}'
+          server: '${{ secrets.AWS_PROD_EC2_IP}}'
+          ssh_private_key: '${{ secrets.AWS_PROD_SSH_KEYPEM }}'
+          local_path: './'
+          remote_path: '/home/ec2-user/pocketfood-web'
+          sftpArgs: '-o ConnectTimeout=5'
+          sftp_only: true
+
+      - name: Build & Restart app on server
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
+          cd /home/ec2-user/pocketfood-web
+          npm
+          npm run build
+          EOF
