@@ -39,7 +39,7 @@ jobs:
       - name: 🧹 Clean Github build and node modules directory
         run: rm -rf .next && rm -rf ./node_modules
 
-      - name: 🛳️ Ship production build
+      - name: 🛳️ Ship codebase to production
         uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
           username: '${{ secrets.AWS_PROD_SSH_USER }}'
@@ -50,14 +50,31 @@ jobs:
           sftpArgs: '-o ConnectTimeout=5'
           sftp_only: true
 
-      - name: Build & Restart app on server
+      - name: Remove unwanted files from server
         run: |
           echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
           ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
           cd /home/ec2-user/pocketfood-web
-          rm -rf private_key .git .github .gitignore .vscode README.md
-          npm install
+          rm -rf private_key .git .github .gitignore .vscode README.md package-lock.json
+          logout
           EOF
 
+      - name: Install app dependencies on server
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
+          cd /home/ec2-user/pocketfood-web
+          yarn
+          logout
+          EOF
+
+      - name: Build app on server
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
+          cd /home/ec2-user/pocketfood-web
+          yarn build
+          logout
+          EOF
       # npm run build
       # logout
