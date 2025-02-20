@@ -41,6 +41,9 @@ jobs:
           rm -rf ./*
           EOF
 
+      - name: 🧹 Clean Github build and node modules directory
+        run: rm -rf .next && rm -rf ./node_modules
+
       - name: 🛳️ Ship production build
         uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
