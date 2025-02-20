@@ -24,12 +24,6 @@ jobs:
       - name: Install app dependencies
         run: npm i --dev
 
-      # - name: 🧹 Clean build directory
-      #   run: rm -rf .next
-
-      # - name: Setup Typescript compiler (tsc)
-      #   uses: icrawl/action-tsc@v1
-
       - name: 🔨 Test build
         run: npm run build
 
@@ -39,6 +33,7 @@ jobs:
           ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
           cd /home/ec2-user/pocketfood-web
           rm -rf ./*
+          logout
           EOF
 
       - name: 🧹 Clean Github build and node modules directory
@@ -63,4 +58,5 @@ jobs:
           rm -rf private_key .git .github .gitignore .vscode README.md
           npm install
           npm run build
+          logout
           EOF
