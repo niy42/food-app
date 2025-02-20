@@ -5,7 +5,8 @@ on:
   push:
     branches: ['prod']
 jobs:
-  tsc:
+  web-deploy:
+    name: 🎉 Deploy
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -23,11 +24,11 @@ jobs:
       - name: Install app dependencies
         run: npm i --dev
 
-      - name: 🧹 Clean build directory
-        run: rm -rf .next && mkdir .next
+      # - name: 🧹 Clean build directory
+      #   run: rm -rf .next
 
-      - name: Setup Typescript compiler (tsc)
-        uses: icrawl/action-tsc@v1
+      # - name: Setup Typescript compiler (tsc)
+      #   uses: icrawl/action-tsc@v1
 
       - name: 🔨 Test build
         run: npm run build

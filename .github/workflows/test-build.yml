@@ -6,7 +6,7 @@ on:
       - dev
 jobs:
   web-deploy:
-    name: 🎉 Deploy
+    name: 🎉 Test Build
     runs-on: ubuntu-latest
     steps:
       - name: 🚚 Commit Checkout
