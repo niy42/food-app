@@ -46,14 +46,13 @@ export interface AddUserPantry {
   pantryItemIds: number[];
 }
 
-export interface SchedulePantry {
+export interface MealSchedulePantry {
   id: number;
-  delivery_frequency: string[];
-  delivery_window: string[];
+  schedules: { delivery_frequency: string[]; delivery_window: string[] }[];
 }
 
-export interface ScheduleUserPantry {
-  userPantry: SchedulePantry[];
+export interface MealScheduleUserPantry {
+  userPantry: MealSchedulePantry[];
 }
 
 export const createBusinessProfile = (data: CreateBusinessProps) => {
@@ -92,8 +91,8 @@ export const removeFromUserPantry = (data: AddUserPantry) => {
   return request(url.pantry, data, apiMethod.DELETE);
 };
 
-export const scheduleUserPantry = (data: ScheduleUserPantry) => {
+export const scheduleUserPantry = (data: MealScheduleUserPantry) => {
   return request(url.schedulePantry, data, apiMethod.POST);
 };
 
-// export const 
+// export const

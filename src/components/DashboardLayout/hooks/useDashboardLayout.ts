@@ -66,6 +66,7 @@ export const useDashboardLayout = () => {
   const handleFetchTeamMember = async () => {
     try {
       const { data } = await FetchTeamMembers({});
+      setTeamTabGroup(data.teamMembers?.length);
       return data;
     } catch (error) {
       console.log(error);
@@ -75,7 +76,6 @@ export const useDashboardLayout = () => {
   const handleFetchTeamGroups = async () => {
     try {
       const { data } = await getTeamGroups();
-      setTeamTabGroup(data.groups?.length);
       return data;
     } catch (error) {
       console.log(error);
