@@ -37,7 +37,8 @@ jobs:
           EOF
 
       - name: 🧹 Clean Github build and node modules directory
-        run: rm -rf .next && rm -rf ./node_modules
+        run: rm -rf ./node_modules
+        # run: rm -rf .next && rm -rf ./node_modules
 
       - name: 🛳️ Ship codebase to production
         uses: wlixcc/SFTP-Deploy-Action@v1.2.4
@@ -68,13 +69,13 @@ jobs:
           logout
           EOF
 
-      - name: Build app on server
-        run: |
-          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
-          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
-          cd /home/ec2-user/pocketfood-web
-          yarn build
-          logout
-          EOF
+      # - name: Build app on server
+      #   run: |
+      #     echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+      #     ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
+      #     cd /home/ec2-user/pocketfood-web
+      #     yarn build
+      #     logout
+      #     EOF
       # npm run build
       # logout
