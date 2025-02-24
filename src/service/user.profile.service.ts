@@ -1,17 +1,17 @@
 import { request } from "./api";
-import { API_URL } from "../env";
 import { apiMethod } from "@/constants";
+const apiUrl = process.env.API_URL || "";
 
-const enum url {
-  user = `${API_URL}/user`,
-  business = `${API_URL}/business`,
-  businessProfile = `${url.business}/profile`,
-  userProfile = `${url.user}/profile`,
-  uploadPhoto = `${API_URL}/upload-photo`,
-  changePassword = `${url.user}/change-password`,
-  pantry = `${url.user}/pantry`,
-  schedulePantry = `${url.pantry}/schedule`,
-}
+const user = `${apiUrl}/user`;
+const business = `${user}/business`;
+const pantry = `${user}/pantry`;
+const url = {
+  businessProfile: `${business}/profile`,
+  userProfile: `${user}/profile`,
+  uploadPhoto: `${user}/upload-photo`,
+  changePassword: `${user}/change-password`,
+  schedulePantry: `${pantry}/schedule`,
+};
 
 export interface CreateBusinessProps {
   first_name?: string;
@@ -60,11 +60,11 @@ export const createBusinessProfile = (data: CreateBusinessProps) => {
 };
 
 export const getUserProfile = () => {
-  return request(url.user, {}, apiMethod.GET);
+  return request(user, {}, apiMethod.GET);
 };
 
 export const getUserPantry = (data?: GetUserPantry) => {
-  return request(url.pantry, { ...data }, apiMethod.GET);
+  return request(pantry, { ...data }, apiMethod.GET);
 };
 
 export const uploadPhoto = (data: FormData) => {
@@ -84,11 +84,11 @@ export const changePassword = (data: ChangePasswordProps) => {
 };
 
 export const addToUserPantry = (data: AddUserPantry) => {
-  return request(url.pantry, data, apiMethod.POST);
+  return request(pantry, data, apiMethod.POST);
 };
 
 export const removeFromUserPantry = (data: AddUserPantry) => {
-  return request(url.pantry, data, apiMethod.DELETE);
+  return request(pantry, data, apiMethod.DELETE);
 };
 
 export const scheduleUserPantry = (data: MealScheduleUserPantry) => {

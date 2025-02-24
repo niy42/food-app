@@ -1,21 +1,22 @@
 import { request } from "./api";
-import { API_URL } from "../env";
 import { apiMethod } from "@/constants";
 
-const enum url {
-  root = `${API_URL}/team`,
-  inviteMembers = `${url.root}/invite`,
-  verifyInvite = `${url.inviteMembers}/verify`,
-  teamGroup = `${url.root}/group`,
-  teamGroups = `${url.root}/groups`,
-  teamMember = `${url.root}/member`,
-  addMembers = `${url.teamGroup}/add-members`,
-  removeMembers = `${url.teamGroup}/remove-members`,
-  removeMemberFromBusiness = `${url.root}/remove-member`,
-  pauseOrder = `${url.root}/pause-member`,
-  unPauseOrder = `${url.root}/unpause-member`,
-  toggleActive = `${url.teamMember}/toggle-active`,
-}
+const apiUrl = process.env.API_URL || "";
+
+const root = `${apiUrl}/team`;
+const inviteMembersUrl = `${root}/invite`;
+const teamGroup = `${root}/group`;
+const teamGroups = `${root}/groups`;
+const url = {
+  verifyInvite: `${inviteMembersUrl}/verify`,
+  teamMember: `${root}/member`,
+  addMembers: `${teamGroup}/add-members`,
+  removeMembers: `${teamGroup}/remove-members`,
+  removeMemberFromBusiness: `${root}/remove-member`,
+  pauseOrder: `${root}/unpause-member`,
+  unPauseOrder: `${root}/pause-member`,
+  toggleActive: `${root}/member/pause-member`,
+};
 
 export interface InviteeProps {
   id: number;
@@ -82,11 +83,11 @@ export interface FetchTeamProps {
 }
 
 export const FetchTeamMembers = (data: FetchTeamProps) => {
-  return request(url.root, data, apiMethod.GET);
+  return request(root, data, apiMethod.GET);
 };
 
 export const inviteMembers = (data: InviteMemberRequestBody) => {
-  return request(url.inviteMembers, data, apiMethod.POST);
+  return request(inviteMembersUrl, data, apiMethod.POST);
 };
 
 export const verifyInvite = (token: string) => {
@@ -94,15 +95,15 @@ export const verifyInvite = (token: string) => {
 };
 
 export const createTeamGroup = (data: TeamGroup) => {
-  return request(url.teamGroup, data, apiMethod.POST);
+  return request(teamGroup, data, apiMethod.POST);
 };
 
 export const updateTeamGroup = (data: UpdateTeamGroup) => {
-  return request(url.teamGroup, data, apiMethod.PATCH);
+  return request(teamGroup, data, apiMethod.PATCH);
 };
 
 export const getTeamGroups = () => {
-  return request(url.teamGroups, {}, apiMethod.GET);
+  return request(teamGroups, {}, apiMethod.GET);
 };
 
 export const removeMemberFromGroup = (data: RemoveMembers) => {
@@ -134,5 +135,5 @@ export const toggleMemberActive = (data: PauseOrderProps) => {
 };
 
 export const deleteGroup = (data: {groupId: number}) => {
-  return request(url.teamGroup, data, apiMethod.DELETE);
+  return request(teamGroup, data, apiMethod.DELETE);
 }

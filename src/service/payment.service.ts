@@ -1,11 +1,10 @@
 import { request } from "./api";
-import { API_URL } from "../env";
 import { apiMethod } from "@/constants";
 
-const enum url {
-  root = `${API_URL}/business/setup`,
-  paymentSettings = `${url.root}/payment`,
-}
+const apiUrl = process.env.API_URL || "";
+
+const root = `${apiUrl}/business/setup`;
+const paymentSettingsUrl = `${root}/payment`;
 
 interface PaymentSettingRequestBody {
   management_percentage: number;
@@ -13,5 +12,5 @@ interface PaymentSettingRequestBody {
 }
 
 export const paymentSettings = (data: PaymentSettingRequestBody) => {
-  return request(url.paymentSettings, data, apiMethod.POST);
+  return request(paymentSettingsUrl, data, apiMethod.POST);
 };

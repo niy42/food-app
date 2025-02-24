@@ -1,17 +1,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { request } from "./api";
-import { API_URL } from "../env";
 import { apiMethod } from "@/constants";
 
-const enum url {
-  root = `${API_URL}/business`,
-  bizSetup = `${url.root}/setup`,
-  profile = `${url.root}/profile`,
-  deliverySettings = `${url.bizSetup}/delivery`,
-  notificationSettings = `${url.bizSetup}/notifications`,
-  pantry = `${url.root}/pantry`,
-  search = `${url.root}/search`
-}
+const apiUrl = process.env.API_URL || "";
+
+const bizSetup = `${apiUrl}/setup`;
+const url = {
+  root: `${apiUrl}/business`,
+  profile: `${apiUrl}/profile`,
+  deliverySettings: `${bizSetup}/delivery`,
+  notificationSettings: `${bizSetup}/notifications`,
+  pantry: `${apiUrl}/pantry`,
+  search: `${apiUrl}/search`,
+};
 
 interface DeliverySettingsProps {
   address?: string;
@@ -74,6 +75,6 @@ export const deleteBusinessPantry = (data: DeletePantryProps) => {
   return request(url.pantry, data, apiMethod.DELETE);
 };
 
-export const searchBusiness = (data: {keyword?: string}) => {
+export const searchBusiness = (data: { keyword?: string }) => {
   return request(url.search, data, apiMethod.GET);
 };
