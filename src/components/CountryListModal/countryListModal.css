@@ -1,0 +1,32 @@
+.select-country-modal ion-item ion-label {
+  --color: var(--textColor) !important;
+}
+
+.select-country-modal ion-input.bd-text-input {
+  --border-color: transparent !important;
+  background-color: var(--ion-color-primary-contrast);
+  border-radius: 23px;
+  min-height: 46px !important;
+  height: 46px !important;
+}
+.select-country-modal ion-input div[slot='start'] {
+  margin-right: 8px !important;
+}
+
+.select-country-modal ion-item {
+  --background: var(--bg2Color);
+  --min-height: 60px;
+}
+ion-modal.select-country-modal .model-content,
+ion-modal.select-country-modal .ion-padding {
+  --padding-start: 0 !important;
+  --padding-end: 0 !important;
+  padding-inline-start: 0 !important;
+  padding-inline-end: 0 !important;
+}
+
+.select-country-modal
+  .input-label-placement-floating.sc-ion-input-md-h
+  input.sc-ion-input-md {
+  opacity: 1;
+}

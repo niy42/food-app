@@ -1,0 +1,5 @@
+.noScrollBar{
+    scrollbar-width: none;
+    -moz-scrollbar-width: none;
+    -webkit-scrollbar-width: none;
+}

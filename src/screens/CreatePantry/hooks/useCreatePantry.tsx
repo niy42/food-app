@@ -1,0 +1,181 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePush } from "@/utils/usePush";
+import { pantryCategories } from "@/constants";
+import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
+import { options } from "../create-pantry.constant";
+import {
+  appendQueryParams,
+  getTempSub,
+  setTempPantry,
+  getTempPantry,
+} from "@/utils/utils";
+import { AuthRoutes } from "@/routes/auth.routes";
+import {
+  getSettingPantry,
+  getPantryCategory,
+  FilterPantryProps,
+} from "@/service/pantry.service";
+import { useToast } from "@/utils/useToast";
+
+const useCreatePantry = () => {
+  const searchParams = useSearchParams();
+  const rawSub = searchParams.get("sub");
+  const backLink = appendQueryParams(AuthRoutes.paymentType, { sub: rawSub });
+  const tempSub = getTempSub();
+  const sub = tempSub || atob(searchParams.get("sub") || "");
+
+  const { infoToast } = useToast();
+  const { handleNavigation } = usePush();
+  const [categories, setCategories] = useState<any>([]);
+  const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
+  const [selectedPastries, setSelectedPastries] = useState<any>([]);
+  const [allPantryCategories, setAllPantryCategories] = useState<any>([]);
+  const [allPantry, setAllPantry] = useState<any>([]);
+  const [selectedPlan, setSelectedPlan] = useState<any>(
+    options.find(({ value }) => value === sub)
+  );
+
+  const onSelect = async (value: any, option: any) => {
+    setSelectedPlan({
+      name: option.name,
+      value: option.value,
+    });
+    await handleFetchSystemPantries({
+      priceTier: option.value,
+    });
+  };
+
+  const alignDialog: {
+    vertical?: "top" | "bottom" | "center" | "screen";
+    horizontal?: "left" | "right" | "center" | "screen";
+  } = {
+    horizontal: "center",
+    vertical: "bottom",
+  };
+
+  const offset = {
+    vertical: 0,
+    horizontal: 0,
+  };
+
+  const textFieldProps: PFTextFieldProps = {
+    className: "!h-8",
+    inputClasses: "!h-8",
+  };
+
+  const handleClickCategories = async (type: { id: number; name: string }) => {
+    await setSelectedCategory(type);
+    handleFetchSystemPantries({
+      ...(type != pantryCategories[0] ? { category: type.name } : {}),
+    });
+  };
+
+  const isIdPresent = (id: number) => {
+    return (selectedPastries || []).some((item: any) => item.id === id);
+  };
+
+  const handleClickPastries = (type: {
+    id: number;
+    name: string;
+    amount: number;
+    isActive: boolean;
+  }) => {
+    if (type.isActive) {
+      const exists = selectedPastries.some(
+        (pastry: any) => pastry.id === type.id
+      );
+
+      if (exists) {
+        setSelectedPastries(
+          selectedPastries.filter((pastry: any) => pastry.id !== type.id)
+        );
+      } else {
+        setSelectedPastries([...selectedPastries, type]);
+      }
+    } else {
+      return;
+    }
+  };
+
+  const handleFetchSystemPantries = async (props?: FilterPantryProps) => {
+    try {
+      const { data } = await getSettingPantry({
+        priceTier: selectedPlan.value,
+        category:
+          selectedCategory && selectedCategory.name !== "All meals"
+            ? selectedCategory.name
+            : "",
+        ...props,
+      });
+      console.log("System Pantry", data);
+
+      const newData = data.filter(
+        (pantryItem: any) =>
+          !allPantry.some((appItem: any) => appItem.id === pantryItem.id)
+      );
+
+      setAllPantry([...allPantry, ...newData]);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleFetchPantryCategory = async () => {
+    try {
+      const { data } = await getPantryCategory();
+      setAllPantryCategories([...pantryCategories, ...data]);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleGoToReviewPantry = () => {
+    if (selectedPastries.length <= 1) {
+      return infoToast(
+        "Select two or more items to be added to your pantry to continue"
+      );
+    }
+    setTempPantry(selectedPastries);
+    handleNavigation(AuthRoutes.reviewPantry);
+  };
+
+  const handleInitFetches = async () => {
+    await handleFetchSystemPantries();
+    await handleFetchPantryCategory();
+    const tempSelectedPantry = getTempPantry();
+    setSelectedPastries(tempSelectedPantry);
+  };
+
+  useEffect(() => {
+    handleInitFetches();
+  }, []);
+
+  return {
+    handleNavigation,
+    selectedCategory,
+    setSelectedCategory,
+    selectedPastries,
+    setSelectedPastries,
+    selectedPlan,
+    setSelectedPlan,
+    onSelect,
+    alignDialog,
+    offset,
+    textFieldProps,
+    handleClickCategories,
+    isIdPresent,
+    handleClickPastries,
+    backLink,
+    allPantryCategories,
+    allPantry,
+    handleGoToReviewPantry,
+    categories,
+  };
+};
+
+export default useCreatePantry;

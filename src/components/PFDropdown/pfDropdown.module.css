@@ -1,0 +1,5 @@
+.dropdownSelectDialog
+  .css-kk1bwy-MuiButtonBase-root-MuiMenuItem-root
+  .MuiListItemIcon-root {
+  min-width: 20px !important;
+}

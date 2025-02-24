@@ -1,0 +1,57 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { request } from "./api";
+import { apiMethod } from "@/constants";
+const apiUrl = process.env.API_URL || "";
+
+const checkout = `${apiUrl}/checkout`;
+const cart = `${apiUrl}/cart`;
+const url = {
+  root: `${apiUrl}/orders`,
+  order: `${apiUrl}/order`,
+  addCheckout: `${cart}/add`,
+  removeCheckout: `${cart}/remove`,
+  initializePayment: `${checkout}`,
+  verifyPayment: `${checkout}/verify`,
+};
+
+interface AddCheckoutProps {
+  pantryItemId: number;
+  quantity: number;
+}
+
+interface RemoveCheckoutProps {
+  pantryItemId: number;
+  checkoutItemId: number;
+}
+
+interface VerifyOrderProps {
+  reference: string;
+}
+
+export const getBusinessOrders = () => {
+  return request(url.root, {}, apiMethod.GET);
+};
+
+export const addToCheckout = (data: AddCheckoutProps) => {
+  return request(url.addCheckout, data, apiMethod.POST);
+};
+
+export const removeFromCheckout = (data: RemoveCheckoutProps) => {
+  return request(url.removeCheckout, data, apiMethod.DELETE);
+};
+
+export const fetchCheckout = () => {
+  return request(cart, {}, apiMethod.GET);
+};
+
+export const initializeOrderPayment = () => {
+  return request(url.initializePayment, {}, apiMethod.POST);
+};
+
+export const verifyOrderPayment = (data: VerifyOrderProps) => {
+  return request(url.verifyPayment, data, apiMethod.POST);
+};
+
+export const getSingleOrder = (data: { orderId: number }) => {
+  return request(url.order, data, apiMethod.GET);
+};
