@@ -23,6 +23,7 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
+import useServerEvent from "@/utils/useServerEvent";
 
 const useCheckOutPageUtils = ({
   setUserTabCheckout,
@@ -44,6 +45,8 @@ const useCheckOutPageUtils = ({
     message: string;
   }>({ status: "error", message: "" });
   const [isToastModalOpen, setIsToastModalOpen] = useState(false);
+  const { data: paymentReceived, error } = useServerEvent("paymentReceived");
+
   const popup = new PaystackPop();
 
   const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;
@@ -355,7 +358,7 @@ const useCheckOutPageUtils = ({
 
   useEffect(() => {
     fetchBusinessCheckout();
-  }, []);
+  }, [paymentReceived]);
 
   const initializeTransaction = async () => {
     try {

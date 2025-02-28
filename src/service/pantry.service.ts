@@ -1,11 +1,10 @@
 import { request } from "./api";
-import { API_URL } from "../env";
 import { apiMethod } from "@/constants";
 
-const enum url {
-  root = `${API_URL}/pantry`,
-  pantryCategory = `${url.root}/categories`,
-}
+const apiUrl = process.env.API_URL || "";
+
+const root = `${apiUrl}/pantry`
+const pantryCategory = `${root}/categories`
 
 export interface FilterPantryProps {
   category?: string;
@@ -13,11 +12,11 @@ export interface FilterPantryProps {
 }
 
 export const getSettingPantry = (data?: FilterPantryProps) => {
-  return request(url.root, data, apiMethod.GET);
+  return request(root, data, apiMethod.GET);
 };
 
 export const getPantryCategory = () => {
-  return request(url.pantryCategory, {}, apiMethod.GET);
+  return request(pantryCategory, {}, apiMethod.GET);
 };
 
 

@@ -4,7 +4,7 @@ import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
 import {
   getUserPantry,
-  ScheduleUserPantry,
+  MealScheduleUserPantry,
   scheduleUserPantry,
 } from "@/service/user.profile.service";
 import { useToast } from "@/utils/useToast";
@@ -51,7 +51,7 @@ const useMealSchedule = () => {
       const { data } = await getUserPantry();
       setCustomMealSchedule(
         data.map((item: any) => ({
-          id: item.id,
+          id: item.pantryItem.id,
           name: item.pantryItem.name,
           image: item?.pantryItem?.imageUrl,
           schedule: [
@@ -111,24 +111,20 @@ const useMealSchedule = () => {
   const handleUpdateMealSchedule = async () => {
     setIsLoading(true);
     try {
-      // const reqData: ScheduleUserPantry = {
-      //   userPantry: mealSchedule,
-      // };
-
-      const reqData: ScheduleUserPantry = {
+      const reqData: MealScheduleUserPantry = {
         userPantry:
           customMealSchedule?.map((item: any) => ({
             id: item.id,
-            delivery_frequency: item.schedule.map(
-              (itemSchedule: any) => itemSchedule.day
-            ),
-            delivery_window: item.schedule.map(
-              (itemSchedule: any) => itemSchedule.time
+            schedules: item.schedule.map(
+              ({ time, day }: { time: string; day: string }) => ({
+                delivery_window: [time],
+                delivery_frequency: [day],
+              })
             ),
           })) || [],
       };
-      console.log(reqData);
       await scheduleUserPantry(reqData);
+      await fetchUserPantry();
       successToast("Meal schedule updated!!");
     } catch (error: any) {
       console.log(error);
@@ -174,6 +170,45 @@ const useMealSchedule = () => {
       )
     );
   };
+
+  //   {
+  //     "userPantry": [
+  //         {
+  //             "id": 2,
+  //             "schedules": [
+  //                 {
+  //                     "delivery_frequency": ["MON"],
+  //                     "delivery_window": ["LUNCH"]
+  //                 },
+  //                 {
+  //                     "delivery_frequency": ["TUE"],
+  //                     "delivery_window": ["LUNCH"]
+  //                 },
+  //                 {
+  //                     "delivery_frequency": ["WED"],
+  //                     "delivery_window": ["DINNER"]
+  //                 }
+  //             ]
+  //         },
+  //         {
+  //             "id": 1,
+  //             "schedules": [
+  //                 {
+  //                     "delivery_frequency": ["MON"],
+  //                     "delivery_window": ["LUNCH"]
+  //                 },
+  //                 {
+  //                     "delivery_frequency": ["FRI"],
+  //                     "delivery_window": ["BREAKFAST"]
+  //                 },
+  //                 {
+  //                     "delivery_frequency": ["WED"],
+  //                     "delivery_window": ["DINNER"]
+  //                 }
+  //             ]
+  //         }
+  //     ]
+  // }
 
   useEffect(() => {
     fetchUserPantry();

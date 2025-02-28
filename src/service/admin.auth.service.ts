@@ -1,17 +1,18 @@
 import { request } from "./api";
-import { API_URL } from "../env";
 import { apiMethod } from "@/constants";
 
-const enum url {
-  root = `${API_URL}/auth`,
-  register = `${url.root}/register`,
-  login = `${url.root}/login`,
-  resendOtp = `${url.root}/resend-signup-otp`,
-  verifyEmail = `${url.root}/verify/email`,
-  initiatePasswordReset = `${url.root}/password-reset/initiate`,
-  verifyPasswordReset = `${url.root}/password-reset/verify`,
-  finalizePasswordReset = `${url.root}/password-reset/finalize`,
-}
+const apiUrl = process.env.API_URL || "jk";
+
+const url = {
+  root: `${apiUrl}/auth`,
+  register: `${apiUrl}/register`,
+  login: `${apiUrl}/login`,
+  resendOtp: `${apiUrl}/resend-signup-otp`,
+  verifyEmail: `${apiUrl}/verify/email`,
+  initiatePasswordReset: `${apiUrl}/password-reset/initiate`,
+  verifyPasswordReset: `${apiUrl}/password-reset/verify`,
+  finalizePasswordReset: `${apiUrl}/password-reset/finalize`,
+};
 
 interface RegisterRequestBody {
   email: string;
@@ -43,12 +44,12 @@ export const resendOtp = (token?: string) => {
   return request(url.resendOtp, token, apiMethod.POST);
 };
 
-export const verifyEmail = (data: {otp: string}) => {
+export const verifyEmail = (data: { otp: string }) => {
   return request(url.verifyEmail, data, apiMethod.POST);
 };
 
 export const initiatePasswordReset = (email: string) => {
-  return request(url.initiatePasswordReset, {email}, apiMethod.POST);
+  return request(url.initiatePasswordReset, { email }, apiMethod.POST);
 };
 
 export const verifyPasswordReset = (data: VerifyPasswordProps) => {

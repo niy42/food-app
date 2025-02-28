@@ -200,47 +200,51 @@ function GroupRow({
                 key={memberIndex}
                 className={`bg-white ${
                   memberIndex === 0 && "border-t border-solid border-otpBorder"
-                } ${member?.unverified && "blur-[6px]"}`}
+                }`}
               >
                 <TableCell className="p-1 pl-8 ">
                   <Typography
                     component="div"
                     className="text-xs flex flex-row items-center text-textColor font-medium"
                   >
-                    <Checkbox
-                      checked={!!member.isChecked}
-                      onChange={(e) => {
-                        onMemberCheckboxChange(
-                          groupIndex,
-                          memberIndex,
-                          e.target.checked
-                        );
-                      }}
-                      sx={{
-                        padding: 0,
-                        marginRight: "8px",
-                        "& .MuiSvgIcon-root": {
-                          fontSize: 16,
-                        },
-                      }}
-                    />
+                    {!member?.unverified && (
+                      <Checkbox
+                        checked={!!member.isChecked}
+                        onChange={(e) => {
+                          onMemberCheckboxChange(
+                            groupIndex,
+                            memberIndex,
+                            e.target.checked
+                          );
+                        }}
+                        sx={{
+                          padding: 0,
+                          marginRight: "8px",
+                          "& .MuiSvgIcon-root": {
+                            fontSize: 16,
+                          },
+                        }}
+                      />
+                    )}
                     <div className="flex gap-2 items-center">
                       <PFAvatarVisual
-                        className="rounded-full border border-solid border-textColor"
+                        className={`rounded-full border border-solid border-textColor ${
+                          member?.unverified && "blur-[6px]"
+                        }`}
                         size={30}
                         imageLink={member?.image || DP}
                       />
-                      <Typography
-                        className={`text-sm ${
-                          member?.unverified && "!text-otpBorder"
-                        }`}
-                      >
+                      <Typography className={`text-sm`}>
                         <>{member.name}</>
                       </Typography>
                     </div>
                   </Typography>
                 </TableCell>
-                <TableCell className="text-center">
+                <TableCell
+                  className={`text-center ${
+                    member?.unverified && "blur-[6px]"
+                  }`}
+                >
                   <PFBadge
                     className={`${
                       member.status === "Inactive"
@@ -260,7 +264,11 @@ function GroupRow({
                     </div>
                   </PFBadge>
                 </TableCell>
-                <TableCell className="text-center">
+                <TableCell
+                  className={`text-center ${
+                    member?.unverified && "blur-[6px]"
+                  }`}
+                >
                   <PFBadge
                     className={`${
                       member.orderStatus === "Off"
@@ -282,10 +290,18 @@ function GroupRow({
                     </div>
                   </PFBadge>
                 </TableCell>
-                <TableCell className="text-textColor text-center">
+                <TableCell
+                  className={`text-textColor text-center ${
+                    member?.unverified && "blur-[6px]"
+                  }`}
+                >
                   {member.role}
                 </TableCell>
-                <TableCell className="font-extrabold">
+                <TableCell
+                  className={`font-extrabold ${
+                    member?.unverified && "blur-[6px]"
+                  }`}
+                >
                   {" "}
                   <div className="!h-5 !w-5">
                     <PFDropdown

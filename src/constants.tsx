@@ -258,3 +258,6 @@ export const SETTINGS_FIELDS = [
     component: <div>Help</div>,
   },
 ];
+
+export const SERVER_SENT_URL =
+  "https://pocketfood-srv.heimdallprodev.com/api/v1/user/subscribe-events";

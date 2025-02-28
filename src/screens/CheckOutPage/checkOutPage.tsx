@@ -85,6 +85,7 @@ const CheckOutPage = ({
     }
   };
 
+  console.log(checkoutData);
   return (
     <>
       {isAdmin ? (
@@ -96,7 +97,7 @@ const CheckOutPage = ({
             <Box className="basis-[75%] sm:basis-[65%]">
               <div className=" h-[70vh] sm:h-full">
                 <PFTable
-                  className="!font-jost h-[calc(100vh-250px)] sm:h-full overflow-y-auto"
+                  className="h-[calc(100vh-250px)] sm:h-full overflow-y-auto"
                   tableData={checkoutData}
                   headers={headers}
                   emptyState={tableEmptyState}
@@ -105,7 +106,7 @@ const CheckOutPage = ({
                   isCellCustomized
                   headerRowClassName="!h-6"
                   headerCellClassName="py-[6px] text-start px-4 text-xs"
-                  bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
+                  bodyCellClassName="text-start border-b border-solid border-badgeBg !py-2 !px-4 text-xs"
                   hasMore={allCheckoutData?.length > itemsPage}
                   initRowsPagePage={itemsPage}
                   onPageChange={onPageChange}

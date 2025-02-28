@@ -10,6 +10,7 @@ import { ITEMS_PER_PAGE } from "@/constants";
 import useMemberDetailsUtils from "./memberDetailsUtils";
 import { appendQueryParams } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import EmptyState from "@/assets/svg/empty-orders-state.svg";
 
 function MemberDetails({ id }: { id: string }) {
   const { headers, tableData, teamMember } = useMemberDetailsUtils({
@@ -30,6 +31,18 @@ function MemberDetails({ id }: { id: string }) {
   // useEffect(() => {
   //   setTableData(tableData.slice(0, ITEMS_PER_PAGE));
   // }, [tableData]);
+  
+  const tableEmptyState = (
+    <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+      <EmptyState className="h-[100px] w-[100px]" />
+      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+        No orders
+      </Typography>
+      <Typography className=" text-center text-xs font-medium text-textColor">
+        Team member does not have any orders yet.
+      </Typography>
+    </div>
+  );
 
   return (
     <div className="flex flex-row gap-x-6">
@@ -63,12 +76,13 @@ function MemberDetails({ id }: { id: string }) {
             isCellCustomized
             headerRowClassName="!h-6"
             headerCellClassName="py-[6px] text-start px-4 text-xs"
-            bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
+            bodyCellClassName="text-start border-b border-solid border-badgeBg !py-2 !px-4 text-xs"
             hasMore={tableData?.length > ITEMS_PER_PAGE}
             initRowsPagePage={ITEMS_PER_PAGE}
             onPageChange={onPageChange}
             totalItems={tableData?.length}
             customCellClassName="text-end"
+            emptyState={tableEmptyState}
           />
         </div>
       </Box>
