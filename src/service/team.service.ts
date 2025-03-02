@@ -1,7 +1,7 @@
 import { request } from "./api";
 import { apiMethod } from "@/constants";
 
-const apiUrl = process.env.API_URL || "";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
 
 const root = `${apiUrl}/team`;
 const inviteMembersUrl = `${root}/invite`;
@@ -134,6 +134,6 @@ export const toggleMemberActive = (data: PauseOrderProps) => {
   return request(url.toggleActive, data, apiMethod.POST);
 };
 
-export const deleteGroup = (data: {groupId: number}) => {
+export const deleteGroup = (data: { groupId: number }) => {
   return request(teamGroup, data, apiMethod.DELETE);
-}
+};

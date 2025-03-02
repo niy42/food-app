@@ -1,6 +1,6 @@
 import { request } from "./api";
 import { apiMethod } from "@/constants";
-const apiUrl = process.env.API_URL || "";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
 
 const user = `${apiUrl}/user`;
 const business = `${user}/business`;

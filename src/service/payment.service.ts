@@ -1,7 +1,7 @@
 import { request } from "./api";
 import { apiMethod } from "@/constants";
 
-const apiUrl = process.env.API_URL || "";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
 
 const root = `${apiUrl}/business/setup`;
 const paymentSettingsUrl = `${root}/payment`;

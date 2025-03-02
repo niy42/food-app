@@ -2,11 +2,10 @@
 import { request } from "./api";
 import { apiMethod } from "@/constants";
 
-const apiUrl = process.env.API_URL || "";
+const apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/business` || "";
 
 const bizSetup = `${apiUrl}/setup`;
 const url = {
-  root: `${apiUrl}/business`,
   profile: `${apiUrl}/profile`,
   deliverySettings: `${bizSetup}/delivery`,
   notificationSettings: `${bizSetup}/notifications`,
