@@ -1,10 +1,10 @@
 import { request } from "./api";
 import { apiMethod } from "@/constants";
 
-const apiUrl = process.env.API_URL || "";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
 
-const root = `${apiUrl}/pantry`
-const pantryCategory = `${root}/categories`
+const root = `${apiUrl}/pantry`;
+const pantryCategory = `${root}/categories`;
 
 export interface FilterPantryProps {
   category?: string;
@@ -18,5 +18,3 @@ export const getSettingPantry = (data?: FilterPantryProps) => {
 export const getPantryCategory = () => {
   return request(pantryCategory, {}, apiMethod.GET);
 };
-
-

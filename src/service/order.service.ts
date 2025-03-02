@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { request } from "./api";
 import { apiMethod } from "@/constants";
-const apiUrl = process.env.API_URL || "";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
 
 const checkout = `${apiUrl}/checkout`;
 const cart = `${apiUrl}/cart`;
