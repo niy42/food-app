@@ -8,6 +8,7 @@ import React from "react";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { MultipleSelectInput } from "@/components/MultipleSelectInput";
 import useInviteMembers from "./hooks/useInviteMembers";
+import { UploadBtn } from "@/components/UploadBtn";
 
 export const InviteMembers = () => {
   const { inviteNewTeamMembers, isLoading, onChange, handleSkip } =
@@ -15,9 +16,12 @@ export const InviteMembers = () => {
 
   return (
     <div>
-      <Typography className="!font-cormorant text-2xl font-bold">
-        Invite team members
-      </Typography>
+      <Box className="flex flex-row gap-x-4 items-center">
+        <Typography className="!font-cormorant text-2xl font-bold">
+          Invite team members
+        </Typography>
+        <UploadBtn />
+      </Box>
       <Typography className="font-medium text-xs text-textColorGray500 mt-2">
         Everyone is always welcome to enjoy great meals.
       </Typography>
