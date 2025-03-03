@@ -1,7 +1,7 @@
 name: 🚀 App Build Prod
 env:
   PRIVATE_KEY: ${{ secrets.AWS_PROD_SSH_KEYPEM }}
-  NEXT_PUBLIC_API_URL: https://backend.pocketfood.com/api/v1
+  NEXT_PUBLIC_API_URL: https://backend.pocketfood.io/api/v1
 on:
   push:
     branches: ['prod']
