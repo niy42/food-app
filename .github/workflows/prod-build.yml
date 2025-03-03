@@ -1,6 +1,7 @@
 name: 🚀 App Build Prod
 env:
   PRIVATE_KEY: ${{ secrets.AWS_PROD_SSH_KEYPEM }}
+  NEXT_PUBLIC_API_URL: https://backend.pocketfood.com/api/v1
 on:
   push:
     branches: ['prod']
@@ -33,7 +34,7 @@ jobs:
           ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
           cd /home/ec2-user/pocketfood-web
           sudo systemctl stop pocketfood-web.service
-          rm -rf ./*
+          find . -mindepth 1 -not -name '.env' -exec rm -rf {} +
           logout
           EOF
 
@@ -77,5 +78,3 @@ jobs:
           sudo systemctl start pocketfood-web.service
           logout
           EOF
-      # npm run build
-      # logout
