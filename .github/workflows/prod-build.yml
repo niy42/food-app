@@ -34,6 +34,7 @@ jobs:
           ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
           cd /home/ec2-user/pocketfood-web
           sudo systemctl stop pocketfood-web.service
+          rm -rf ./node_modules
           find . -mindepth 1 -not -name '.env' -exec rm -rf {} +
           logout
           EOF
