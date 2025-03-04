@@ -1,7 +1,6 @@
 import { request } from "./api";
 import { apiMethod } from "@/constants";
-// const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
-const apiUrl = "https://pocketfood-srv.heimdallprodev.com/api/v1";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
 
 const user = `${apiUrl}/user`;
 const business = `${apiUrl}/business`;
