@@ -14,6 +14,7 @@ import { BDTextField } from "@/components/FormFields/BDTextField";
 import useInviteTeamModal from "./hooks/useInviteTeamModal";
 import { BDDropdown } from "@/components/BDDropdown/BDDropdown";
 import CircularProgress from "@mui/material/CircularProgress";
+import { UploadBtn } from "@/components/UploadBtn";
 
 interface InviteTeamModalProps {
   teamMembers: any;
@@ -22,7 +23,6 @@ interface InviteTeamModalProps {
 
 export const dataLength = imgDummyData.length;
 export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
-  console.log(teamMembers);
   return (
     <>
       <Box component="div" className="flex flex-row px-3">
@@ -140,9 +140,12 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   return (
     <Box className="">
       <Box className="flex justify-between items-center">
-        <Typography className="text-xl font-cormorant font-bold text-textColor mb-2">
-          Invite team members
-        </Typography>
+        <Box className="flex flex-row gap-x-4 items-center">
+          <Typography className="text-xl font-cormorant font-bold text-textColor mb-2">
+            Invite team members
+          </Typography>
+          <UploadBtn />
+        </Box>
         <CloseIcon onClick={handleClose} />
       </Box>
       <Typography className="text-sm text-textColorGray500 mb-3">

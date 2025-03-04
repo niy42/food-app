@@ -1,14 +1,15 @@
 import { request } from "./api";
 import { apiMethod } from "@/constants";
-const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
+// const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
+const apiUrl = "https://pocketfood-srv.heimdallprodev.com/api/v1";
 
 const user = `${apiUrl}/user`;
-const business = `${user}/business`;
+const business = `${apiUrl}/business`;
 const pantry = `${user}/pantry`;
 const url = {
   businessProfile: `${business}/profile`,
   userProfile: `${user}/profile`,
-  uploadPhoto: `${user}/upload-photo`,
+  uploadPhoto: `${apiUrl}/upload-photo`,
   changePassword: `${user}/change-password`,
   schedulePantry: `${pantry}/schedule`,
 };

@@ -137,3 +137,9 @@ export const toggleMemberActive = (data: PauseOrderProps) => {
 export const deleteGroup = (data: { groupId: number }) => {
   return request(teamGroup, data, apiMethod.DELETE);
 };
+
+export const inviteBulkTeamMembers = (data: File | FormData) => {
+  return request(`${inviteMembersUrl}/bulk`, data, apiMethod.POST, {
+    isFormData: true,
+  });
+};
