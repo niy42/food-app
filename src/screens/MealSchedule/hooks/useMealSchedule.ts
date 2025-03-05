@@ -51,19 +51,32 @@ const useMealSchedule = () => {
       const { data } = await getUserPantry();
       setCustomMealSchedule(
         data.map((item: any) => ({
-          id: item.pantryItem.id,
+          id: item.id,
           name: item.pantryItem.name,
           image: item?.pantryItem?.imageUrl,
-          schedule: [
-            {
-              id: 1,
-              time: "",
-              day: "",
-            },
-          ],
+          schedule:
+            item.schedules && !!item.schedules.length
+              ? item.schedules.map((itemSchedule: any, index: number) => {
+                  const foundDay: any = DAYS_OF_WEEK.find(
+                    (val) =>
+                      val.value.toLowerCase() ===
+                      itemSchedule.delivery_frequency.toLowerCase()
+                  );
+                  const foundTime: any = TIME_PERIODS.find(
+                    (val) =>
+                      val.value.toLowerCase() ===
+                      itemSchedule.delivery_window.toLowerCase()
+                  );
+
+                  return {
+                    id: index + 1,
+                    time: foundTime?.value || "",
+                    day: foundDay?.name || "",
+                  };
+                })
+              : [{ id: 1, time: "", day: "" }],
         }))
       );
-      console.log(data);
     } catch (error) {
       console.log(error);
     }
@@ -71,7 +84,6 @@ const useMealSchedule = () => {
 
   const onDaySelect = (value: any, meal: any, mealSchedule: any) => {
     const foundDay = DAYS_OF_WEEK.find((val) => val.name === value);
-    console.log(foundDay);
     setCustomMealSchedule((prevMealSchedule: any) =>
       prevMealSchedule.map((item: any) =>
         item.id === meal.id
@@ -170,45 +182,6 @@ const useMealSchedule = () => {
       )
     );
   };
-
-  //   {
-  //     "userPantry": [
-  //         {
-  //             "id": 2,
-  //             "schedules": [
-  //                 {
-  //                     "delivery_frequency": ["MON"],
-  //                     "delivery_window": ["LUNCH"]
-  //                 },
-  //                 {
-  //                     "delivery_frequency": ["TUE"],
-  //                     "delivery_window": ["LUNCH"]
-  //                 },
-  //                 {
-  //                     "delivery_frequency": ["WED"],
-  //                     "delivery_window": ["DINNER"]
-  //                 }
-  //             ]
-  //         },
-  //         {
-  //             "id": 1,
-  //             "schedules": [
-  //                 {
-  //                     "delivery_frequency": ["MON"],
-  //                     "delivery_window": ["LUNCH"]
-  //                 },
-  //                 {
-  //                     "delivery_frequency": ["FRI"],
-  //                     "delivery_window": ["BREAKFAST"]
-  //                 },
-  //                 {
-  //                     "delivery_frequency": ["WED"],
-  //                     "delivery_window": ["DINNER"]
-  //                 }
-  //             ]
-  //         }
-  //     ]
-  // }
 
   useEffect(() => {
     fetchUserPantry();

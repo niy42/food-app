@@ -71,6 +71,7 @@ const MealSchedule = () => {
                           onDaySelect(value, item, itemSchedule)
                         }
                         itemTextClassName="text-xs"
+                        value={itemSchedule.day}
                       />
                       <PFDropdown
                         options={TIME_PERIODS}
@@ -80,6 +81,7 @@ const MealSchedule = () => {
                           onTimeSelect(value, item, itemSchedule)
                         }
                         itemTextClassName="text-xs"
+                        value={itemSchedule.time}
                       />
                     </div>
                     <CloseIcon

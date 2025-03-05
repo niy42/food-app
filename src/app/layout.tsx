@@ -5,7 +5,7 @@ import Script from "next/script";
 import AuthGuard from "@/components/AuthGuard/authGuard";
 
 export const metadata: Metadata = {
-  title: "Pocket Food",
+  title: "PocketFood",
   description: "",
 };
 
