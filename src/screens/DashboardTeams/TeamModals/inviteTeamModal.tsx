@@ -19,6 +19,7 @@ import { UploadBtn } from "@/components/UploadBtn";
 interface InviteTeamModalProps {
   teamMembers: any;
   handleClose: () => void;
+  handleFetchTeamGroup: () => void;
 }
 
 export const dataLength = imgDummyData.length;
@@ -62,6 +63,7 @@ export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
 export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   teamMembers,
   handleClose,
+  handleFetchTeamGroup,
 }) => {
   const {
     formInstance,
@@ -144,7 +146,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
           <Typography className="text-xl font-cormorant font-bold text-textColor mb-2">
             Invite team members
           </Typography>
-          <UploadBtn />
+          <UploadBtn onAfterUpload={handleFetchTeamGroup} />
         </Box>
         <CloseIcon onClick={handleClose} />
       </Box>

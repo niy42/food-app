@@ -14,10 +14,14 @@ import {
 } from "@/service/user.profile.service";
 import { getSettingPantry } from "@/service/pantry.service";
 import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
+import { usePush } from "@/utils/usePush";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { appendQueryParams } from "@/utils/utils";
 
 const useSettingPantry = () => {
   const { business, isAdmin, isEmployee } = useUser();
   const { errorToast, successToast } = useToast();
+  const { handleNavigation } = usePush();
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find((item) => item.value === business?.preferred_budget) ||
       options[0]
@@ -31,7 +35,6 @@ const useSettingPantry = () => {
   const [isPantryLoading, setIsPantryLoading] = useState(false);
   const { handleFetchBusinessPantry, handleFetchUserPantry } =
     useDashboardLayout();
-
 
   const openModal = () => {
     setIsDeleteModalOpen(true);
@@ -148,10 +151,14 @@ const useSettingPantry = () => {
       if (isEmployee) {
         await addToUserPantry(reqData);
         await fetchUserPantry();
+        handleNavigation(
+          appendQueryParams(DashboardRoutes.settings, { tab: btoa("schedule") })
+        );
       } else {
         await createBusinessPantry(reqData);
         await fetchPantry();
       }
+
       successToast("Meals added to your pantry successfully");
     } catch (error: any) {
       console.log(error);

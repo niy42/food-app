@@ -17,6 +17,8 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { getUserPantry } from "@/service/user.profile.service";
 import { useToast } from "@/utils/useToast";
+import { usePush } from "@/utils/usePush";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -54,6 +56,7 @@ function a11yProps(index: number) {
 const SettingLayout = () => {
   const [value, setValue] = useState(0);
   const { isAdmin, isEmployee } = useUser();
+  const { handleNavigation } = usePush();
   const { infoToast } = useToast();
   const searchParams = useSearchParams();
   const tab = atob(searchParams.get("tab") || "");
@@ -76,12 +79,14 @@ const SettingLayout = () => {
       window.open(link, "_blank");
       return;
     }
+    if (tab) {
+      handleNavigation(DashboardRoutes.settings);
+    }
     setValue(newValue);
   };
 
   useEffect(() => {
     if (tab) {
-      console.log(tab);
       switch (tab) {
         case "profile":
           setValue(0);
@@ -89,8 +94,15 @@ const SettingLayout = () => {
         case "pantry":
           setValue(1);
           break;
-        case "notifications":
+        case "schedule":
           setValue(2);
+          break;
+        case "notifications":
+          if (isEmployee) {
+            setValue(3);
+          } else {
+            setValue(2);
+          }
           break;
         case "subscriptions":
           setValue(3);

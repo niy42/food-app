@@ -438,6 +438,7 @@ const DashboardTeams = ({
           <InviteTeamModal
             teamMembers={teamMembers}
             handleClose={closeInviteTeamModal}
+            handleFetchTeamGroup={handleFetchTeamGroup}
           />
         </PFModal>
       </Box>

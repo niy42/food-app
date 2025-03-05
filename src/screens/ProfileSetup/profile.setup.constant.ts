@@ -15,12 +15,12 @@ export const initialValue = {
 };
 
 export const validationSchema = Yup.object().shape({
-  first_name: Yup.string(),
+  first_name: Yup.string().required("First Name is required"),
 
-  last_name: Yup.string(),
+  last_name: Yup.string().required("Last Name is required"),
   phone_no: Yup.string(),
 
-  business_name: Yup.string().required("Business Name is required"),
+  business_name: Yup.string().required("Company Name is required"),
 });
 
 export const rolesValidationSchema = Yup.object().shape({

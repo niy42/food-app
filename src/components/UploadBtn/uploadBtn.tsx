@@ -32,7 +32,7 @@ export const UploadBtn = ({
         }
         formData.append("file", file);
         await inviteBulkTeamMembers(formData);
-        successToast("File uploaded successfully");
+        successToast("Bulk invite successful!");
         onAfterUpload?.();
       }
     } catch (error: any) {
@@ -47,7 +47,7 @@ export const UploadBtn = ({
       {isFileLoading ? (
         <CircularProgress size={20} />
       ) : (
-        <button className="underline" onClick={handleUploadClick}>
+        <button className="underline text-sm" onClick={handleUploadClick}>
           Upload csv
           <input
             type="file"
