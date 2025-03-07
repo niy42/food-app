@@ -62,6 +62,7 @@ const SettingLayout = () => {
   const tab = atob(searchParams.get("tab") || "");
 
   const handleChange = async (event: any, newValue: any) => {
+    console.log(newValue);
     if (isEmployee && event.target.textContent === "Meal schedule") {
       const { data } = await getUserPantry();
       console.log(data.length < 1);
@@ -70,15 +71,28 @@ const SettingLayout = () => {
         return setValue(1);
       }
     }
-    if (newValue === 5) {
-      const link = "https://pocketfood.io/#faqs";
-      window.open(link, "_blank");
-      return;
-    } else if (newValue === 6) {
-      const link = "https://wa.me/c/2349074549181";
-      window.open(link, "_blank");
-      return;
+    if (isEmployee) {
+      if (newValue === 4) {
+        const link = "https://pocketfood.io/#faqs";
+        window.open(link, "_blank");
+        return;
+      } else if (newValue === 5) {
+        const link = "https://wa.me/c/2349074549181";
+        window.open(link, "_blank");
+        return;
+      }
+    } else {
+      if (newValue === 5) {
+        const link = "https://pocketfood.io/#faqs";
+        window.open(link, "_blank");
+        return;
+      } else if (newValue === 6) {
+        const link = "https://wa.me/c/2349074549181";
+        window.open(link, "_blank");
+        return;
+      }
     }
+
     if (tab) {
       handleNavigation(DashboardRoutes.settings);
     }

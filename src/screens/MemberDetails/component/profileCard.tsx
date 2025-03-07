@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { Box, Typography } from "@mui/material";
 import styles from "./profileCard.module.css";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
+import DP from "@/assets/image/user-default.png";
 
 const ProfileCard = ({ teamMember }: { teamMember: any }) => {
   
@@ -49,6 +49,8 @@ const ProfileCard = ({ teamMember }: { teamMember: any }) => {
 
   const orderRecord: any = [];
 
+  console.log(teamMember);
+
   return (
     <div
       className={`${styles.noScrollBar} min-w-96 overflow-x-scroll h-full p-4 bg-white rounded-lg shadow-md`}
@@ -57,7 +59,7 @@ const ProfileCard = ({ teamMember }: { teamMember: any }) => {
         <PFAvatarVisual
           className=" rounded-full"
           size={48}
-          imageLink={teamMember?.invitee?.avatarUrl || TableAvatar}
+          imageLink={teamMember?.invitee?.avatarUrl || DP}
         />
         <div className="ml-4">
           <h2 className="text-lg font-semibold !font-cormorant">{`${
