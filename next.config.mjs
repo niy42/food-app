@@ -39,8 +39,9 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "https://branddrive-prod-assets.s3.eu-west-3.amazonaws.com",
+        hostname: "branddrive-prod-assets.s3.eu-west-3.amazonaws.com",
         port: "",
+        pathname: "/pocketfood/product-images/**",
       },
     ],
     // domains: ["encrypted-tbn0.gstatic.com"],
