@@ -148,7 +148,7 @@ const DeliveryDetails = () => {
           className="mt-4 !min-h-7 hidden sm:block"
           onClick={goToDashboard}
           loading={isLoading}
-          // disabled={days.length < 1 || period.length < 1 || address === ""}
+          disabled={days.length < 1 || period.length < 1 || address === ""}
         >
           Go to Dashboard
         </PFButton>
