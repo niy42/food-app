@@ -36,16 +36,6 @@ const useInviteTeamModal = ({ handleClose }: { handleClose: () => void }) => {
     });
   };
 
-  const selectedDefaultValueArray = [
-    "Product Manager",
-    "Frontend Engineer",
-    "Backend Engineer",
-    "DevOps Engineer",
-    "Desk Operator",
-    "Marketing Operations",
-    "Others",
-  ];
-
   const onSubmit = async (values: any) => {
     console.log(values);
     const invitees = Object.values(values).map((item: any) => ({
@@ -72,7 +62,6 @@ const useInviteTeamModal = ({ handleClose }: { handleClose: () => void }) => {
     setSelectedValues,
     addItem,
     deleteItem,
-    selectedDefaultValueArray,
   };
 };
 

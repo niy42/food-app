@@ -261,3 +261,71 @@ export const SETTINGS_FIELDS = [
 
 export const SERVER_SENT_URL =
   "https://pocketfood-srv.heimdallprodev.com/api/v1/user/subscribe-events";
+
+  export const teamRoles = [
+    {
+      name: "Product Manager",
+      value: "Product Manager",
+    },
+    {
+      name: "Frontend Engineer",
+      value: "Frontend Engineer",
+    },
+    {
+      name: "Backend Engineer",
+      value: "Backend Engineer",
+    },
+    {
+      name: "DevOps Engineer",
+      value: "DevOps Engineer",
+    },
+    {
+      name: "Desk Operator",
+      value: "Desk Operator",
+    },
+    {
+      name: "Marketing Operations",
+      value: "Marketing Operations",
+    },
+    {
+      name: "Marketing Operations",
+      value: "Marketing Operations",
+    },
+    {
+      name: "Customer support",
+      value: "Customer support",
+    },
+    {
+      name: "Management/Leadership",
+      value: "Management/Leadership",
+    },
+    {
+      name: "Human Resource",
+      value: "Human Resource",
+    },
+    {
+      name: "Admin",
+      value: "Admin",
+    },
+    {
+      name: "Finance",
+      value: "Finance",
+    },
+    {
+      name: "Accountant",
+      value: "Accountant",
+    },
+    {
+      name: "Operations",
+      value: "Operations",
+    },
+    {
+      name: "Receptionist",
+      value: "Receptionist",
+    },
+
+    {
+      name: "Cleaning & Security",
+      value: "Cleaning & Security",
+    },
+  ];

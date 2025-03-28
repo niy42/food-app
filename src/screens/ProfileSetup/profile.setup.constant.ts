@@ -29,25 +29,4 @@ export const rolesValidationSchema = Yup.object().shape({
   phone_no: Yup.string(),
 });
 
-export const ROLE_OPTIONS = [
-  {
-    value: "Product manager",
-    name: "Product manager",
-  },
-  {
-    value: "Frontend engineer",
-    name: "Frontend engineer",
-  },
-  {
-    value: "Backend engineer",
-    name: "Backend engineer",
-  },
-  {
-    value: "DevOps engineer",
-    name: "DevOps engineer",
-  },
-  {
-    value: "Desk Operator",
-    name: "Desk Operator",
-  },
-];
+

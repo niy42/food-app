@@ -16,7 +16,6 @@ import {
   validationSchema,
   ProfileFieldProps,
   rolesValidationSchema,
-  ROLE_OPTIONS,
 } from "../profile.setup.constant";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
@@ -24,6 +23,7 @@ import { useToast } from "@/utils/useToast";
 import { useSearchParams } from "next/navigation";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { setRole } from "@/utils/utils";
+import { teamRoles } from "@/constants";
 
 export interface CountryProps {
   name: string;
@@ -41,7 +41,7 @@ const useProfileSetup = () => {
     name: "",
     value: "",
   });
-  const [rolesOptions, setRolesOptions] = useState(ROLE_OPTIONS);
+  const [rolesOptions, setRolesOptions] = useState(teamRoles);
 
   const searchParams = useSearchParams();
   const role = searchParams.get("role");
@@ -179,12 +179,12 @@ const useProfileSetup = () => {
         value: user?.role?.name || "",
         name: user?.role?.name || "",
       };
-      const checkIfRoleExists = ROLE_OPTIONS.find(
+      const checkIfRoleExists = teamRoles.find(
         (item: any) =>
           item.name.toLowerCase() === user?.role?.name.toLowerCase()
       );
       setRolesOptions(
-        checkIfRoleExists ? ROLE_OPTIONS : [...ROLE_OPTIONS, dataValue]
+        checkIfRoleExists ? teamRoles : [...teamRoles, dataValue]
       );
       if (checkIfRoleExists) {
         setDefaultValue(checkIfRoleExists);
