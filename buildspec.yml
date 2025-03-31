@@ -1,0 +1,27 @@
+version: 0.2
+
+env:
+  shell: bash
+  variables:
+    NODE_VERSION: '20.x'  # Specify a stable Node.js version
+phases:
+  install:
+    runtime-versions:
+      nodejs: '$NODE_VERSION'
+    commands:
+      - echo ">> installing nodejs runtime"
+  pre_build:
+    commands:
+      - echo ">> finished installing npm >> installing Node modules"
+      - npm install  # Use yarn to install dependencies
+  build:
+    commands:
+      - npm run build  # Use yarn to build the project
+  post_build:
+    commands:
+      - echo ">> build completed using yarn"
+      - echo ">> installing chromium deps"
+
+artifacts:
+  files:
+    - '**/*'
