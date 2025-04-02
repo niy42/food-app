@@ -15,6 +15,7 @@ phases:
       - echo ">> finished installing npm >> installing Node modules"
       - npm i yarn -g
       - yarn  # Use yarn to install dependencies
+      - yarn add server
   build:
     commands:
       - yarn build  # Use yarn to build the project
