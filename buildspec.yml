@@ -13,10 +13,11 @@ phases:
   pre_build:
     commands:
       - echo ">> finished installing npm >> installing Node modules"
-      - npm i --dev  # Use yarn to install dependencies
+      - npm i yarn -g
+      - yarn  # Use yarn to install dependencies
   build:
     commands:
-      - npm run build  # Use yarn to build the project
+      - yarn build  # Use yarn to build the project
   post_build:
     commands:
       - echo ">> build completed using yarn"
