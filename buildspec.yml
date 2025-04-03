@@ -15,7 +15,7 @@ phases:
       - echo ">> finished installing npm >> installing Node modules"
       - npm i yarn -g
       - yarn  # Use yarn to install dependencies
-      - yarn add server
+      - zip -r next-app.zip ./*
   build:
     commands:
       - yarn build  # Use yarn to build the project
@@ -26,6 +26,4 @@ phases:
 
 artifacts:
   files:
-    - '**/*'
-    - '.next/**/*'
-    - 'node_modules/.bin/**/*'
+    - next-app.zip
