@@ -21,10 +21,8 @@ phases:
   post_build:
     commands:
       - echo ">> build completed using yarn"
-      - echo ">> installing chromium deps"
 
 artifacts:
   files:
     - "**/*"
-    - ".next/**/*"
     - ".next/**/*"
