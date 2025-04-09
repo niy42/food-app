@@ -45,6 +45,7 @@ const useCheckOutPageUtils = ({
     message: string;
   }>({ status: "error", message: "" });
   const [isToastModalOpen, setIsToastModalOpen] = useState(false);
+  const [isLoadingPayment, setIsLoadingPayment] = useState(false)
   const { data: paymentReceived, error } = useServerEvent("paymentReceived");
 
   const popup = new PaystackPop();
@@ -361,6 +362,7 @@ const useCheckOutPageUtils = ({
   }, [paymentReceived]);
 
   const initializeTransaction = async () => {
+    setIsLoadingPayment(true)
     try {
       const { data, message } = await initializeOrderPayment();
       if (message === "Checkout completed") {
@@ -380,6 +382,7 @@ const useCheckOutPageUtils = ({
       });
       openToastModal();
     }
+    setIsLoadingPayment(false)
   };
 
   const navigateToSettings = () => {
@@ -422,6 +425,7 @@ const useCheckOutPageUtils = ({
     navigateToSettings,
     itemsPage,
     allCheckoutData,
+    isLoadingPayment,
     formatTableData,
     isCheckoutLoading,
     isToastModalOpen,

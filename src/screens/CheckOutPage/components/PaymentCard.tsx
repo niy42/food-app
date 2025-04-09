@@ -10,16 +10,19 @@ import { capitalizeFirstLetter } from "@/utils/helpers";
 import { useRouter } from "next/navigation";
 import { appendQueryParams } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { PFButton } from "@/components/PFButton";
 
 export interface PaymentCardProps {
   handlePay: () => void;
   totalAmount: number;
   checkoutTotalPaidAmount: number;
+  isLoadingPayment?: boolean;
 }
 
 const PaymentCard: FC<PaymentCardProps> = ({
   handlePay,
   totalAmount,
+  isLoadingPayment,
   checkoutTotalPaidAmount,
 }) => {
   const { business } = useUser();
@@ -138,12 +141,13 @@ const PaymentCard: FC<PaymentCardProps> = ({
         </div>
       </Box>
       <div className="bg-white rounded-lg shadow-md p-4">
-        <button
+        <PFButton
+          loading={isLoadingPayment}
           className="bg-orange text-center w-full py-2 rounded-full text-white"
           onClick={() => handlePay()}
         >
           Pay now
-        </button>
+        </PFButton>
       </div>
     </div>
   );
