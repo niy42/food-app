@@ -182,12 +182,12 @@ const DashboardMenu = ({
                       Team members (
                       {!!teamMembers?.length ? teamMembers?.length : 0})
                     </Typography>
-                    <Link
-                      href={navigateToTeam}
+                    <button
+                      onClick={navigateToTeam}
                       className="font-semibold text-orange underline text-xs"
                     >
                       View all
-                    </Link>
+                    </button>
                   </div>
                   <div className="flex flex-row gap-x-6 hide-scrollbar">
                     {isPantryLoading ? (
@@ -331,12 +331,12 @@ const DashboardMenu = ({
               <Typography className="text-xl !font-cormorant font-bold">
                 Team members ({teamMembers?.length})
               </Typography>
-              <Link
-                href={navigateToTeam}
+              <button
+                onClick={navigateToTeam}
                 className="font-semibold text-orange underline text-xs"
               >
                 View all
-              </Link>
+              </button>
             </div>
             <div className="flex flex-col gap-y-4 h-[calc(100vh-196px)] overflow-y-auto bg-white rounded-2xl p-4 hide-scrollbar">
               {teamMembers?.length ? (
@@ -449,61 +449,62 @@ const DashboardMenu = ({
               </div>
             ) : (
               <>
-                {!userPantry || !userPantry?.length && (
-                  <div className="flex flex-col gap-y-3 w-full">
-                    <Typography className="!font-cormorant font-bold">
-                      To-dos 🌿
-                    </Typography>
-                    <div className="flex flex-row gap-x-3">
-                      <button
-                        className="flex-1 flex flex-row sm:flex-col sm:gap-y-2 items-start justify-between bg-white rounded-2xl p-3"
-                        onClick={navigateToPantrySettings}
-                      >
-                        <div className="flex flex-row gap-x-2 items-start justify-start">
-                          <span className="p-3 rounded-full bg-bgColor">
-                            <Cutlery />
-                          </span>
-                          <div className="flex flex-col gap-y-[7px] items-start justify-start h-full">
-                            <Typography className="text-xs font-medium">
-                              Create my pantry
-                            </Typography>
-                            <Typography className="sm:hidden text-xs text-textColorGray500">
-                              Select your meals from {business?.name || ""}{" "}
-                              pantry
-                            </Typography>
+                {!userPantry ||
+                  (!userPantry?.length && (
+                    <div className="flex flex-col gap-y-3 w-full">
+                      <Typography className="!font-cormorant font-bold">
+                        To-dos 🌿
+                      </Typography>
+                      <div className="flex flex-row gap-x-3">
+                        <button
+                          className="flex-1 flex flex-row sm:flex-col sm:gap-y-2 items-start justify-between bg-white rounded-2xl p-3"
+                          onClick={navigateToPantrySettings}
+                        >
+                          <div className="flex flex-row gap-x-2 items-start justify-start">
+                            <span className="p-3 rounded-full bg-bgColor">
+                              <Cutlery />
+                            </span>
+                            <div className="flex flex-col gap-y-[7px] items-start justify-start h-full">
+                              <Typography className="text-xs font-medium">
+                                Create my pantry
+                              </Typography>
+                              <Typography className="sm:hidden text-xs text-textColorGray500">
+                                Select your meals from {business?.name || ""}{" "}
+                                pantry
+                              </Typography>
+                            </div>
                           </div>
-                        </div>
-                        <Typography className="sm:block hidden text-left text-xs text-textColorGray500">
-                          Select your meals from {business?.name || ""} pantry
-                        </Typography>
-                      </button>
-                      <button
-                        className="flex-1 flex flex-row sm:flex-col sm:gap-y-2  items-start justify-between bg-white rounded-2xl p-3"
-                        onClick={openPantryModal}
-                      >
-                        <div className="flex flex-row gap-x-2 items-start justify-start">
-                          <span className="p-3 rounded-full bg-bgColor">
-                            <Calendar />
-                          </span>
-                          <div className="flex flex-col gap-y-[7px] items-start justify-start">
-                            <Typography className="text-xs font-medium text-start">
-                              Setup a meal schedule
-                            </Typography>
-                            <Typography className="sm:hidden text-xs text-textColorGray500">
-                              Create a meal schedule for yourself from{" "}
-                              {business?.name || ""}
-                              pantry
-                            </Typography>
+                          <Typography className="sm:block hidden text-left text-xs text-textColorGray500">
+                            Select your meals from {business?.name || ""} pantry
+                          </Typography>
+                        </button>
+                        <button
+                          className="flex-1 flex flex-row sm:flex-col sm:gap-y-2  items-start justify-between bg-white rounded-2xl p-3"
+                          onClick={openPantryModal}
+                        >
+                          <div className="flex flex-row gap-x-2 items-start justify-start">
+                            <span className="p-3 rounded-full bg-bgColor">
+                              <Calendar />
+                            </span>
+                            <div className="flex flex-col gap-y-[7px] items-start justify-start">
+                              <Typography className="text-xs font-medium text-start">
+                                Setup a meal schedule
+                              </Typography>
+                              <Typography className="sm:hidden text-xs text-textColorGray500">
+                                Create a meal schedule for yourself from{" "}
+                                {business?.name || ""}
+                                pantry
+                              </Typography>
+                            </div>
                           </div>
-                        </div>
-                        <Typography className="text-left sm:block hidden text-xs text-textColorGray500">
-                          Create a meal schedule for yourself from{" "}
-                          {business?.name || ""} pantry
-                        </Typography>
-                      </button>
+                          <Typography className="text-left sm:block hidden text-xs text-textColorGray500">
+                            Create a meal schedule for yourself from{" "}
+                            {business?.name || ""} pantry
+                          </Typography>
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  ))}
                 <div className="flex flex-col gap-y-3 w-full h-full">
                   <div className="flex flex-row items-center justify-between">
                     <Typography className="text-xl !font-cormorant font-bold">

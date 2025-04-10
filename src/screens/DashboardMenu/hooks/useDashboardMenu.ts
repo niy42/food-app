@@ -3,7 +3,7 @@ import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { getBusinessPantry } from "@/service/business.service";
 import { FetchTeamMembers, TeamMemberProps } from "@/service/team.service";
-import { removeUserSession } from "@/utils/utils";
+import { removeUserSession, setDashboardTab } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
@@ -35,9 +35,8 @@ const useDashboardMenu = ({
   };
 
   const navigateToPantrySettings = () => {
-    handleNavigation(
-      appendQueryParams(DashboardRoutes.settings, { tab: btoa("pantry") })
-    );
+    setDashboardTab("pantry");
+    handleNavigation(DashboardRoutes.settings);
   };
 
   const navigateToSettings = () => {
@@ -52,9 +51,10 @@ const useDashboardMenu = ({
     setIsPantryModalOpen(false);
   };
 
-  const navigateToTeam = appendQueryParams(DashboardRoutes.root, {
-    section: btoa("team"),
-  });
+  const navigateToTeam = () => {
+    setDashboardTab("teams");
+    handleNavigation(DashboardRoutes.root);
+  };
 
   const fetchPantry = async () => {
     setIsPantryLoading(true);

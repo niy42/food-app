@@ -31,7 +31,7 @@ function MemberDetails({ id }: { id: string }) {
   // useEffect(() => {
   //   setTableData(tableData.slice(0, ITEMS_PER_PAGE));
   // }, [tableData]);
-  
+
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
       <EmptyState className="h-[100px] w-[100px]" />
@@ -49,9 +49,7 @@ function MemberDetails({ id }: { id: string }) {
       <Box className="basis-[25%] h-[70vh]">
         <Typography className="mb-4">
           <Link
-            href={appendQueryParams(DashboardRoutes.root, {
-              section: btoa("team"),
-            })}
+            href={`${DashboardRoutes.root}`}
             className=" text-textColor flex gap-2 items-center"
           >
             <KeyboardBackspaceIcon className="text-sm" />
