@@ -24,6 +24,8 @@ import { PFTextField, PFTextFieldProps } from "../PFTextField/pfTextField";
 import { useDropdown } from "./hooks/useDropdown";
 
 import styles from "./pfDropdown.module.css";
+import { DialogActions } from "@mui/material";
+import CancelIcon from "@/assets/svg/cancel-light.svg";
 
 export type DropdownValue = object | string | number | boolean | null;
 
@@ -49,6 +51,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   readOnly?: boolean;
   isMultipleSelect?: boolean;
   disabled?: boolean;
+  hasClose?: boolean;
 
   itemClassName?: string;
   itemTextClassName?: string;
@@ -60,6 +63,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   searchInputClassName?: string;
   searchContainerClassName?: string;
   listItemIconClassName?: string;
+  dialogActionClassNames?: string;
   errorText?: string;
   isError?: boolean;
 
@@ -77,6 +81,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   endIcon?: React.ReactNode;
   triggerComponent?: React.ReactNode;
   selectedValues?: T[] | DropdownOption<T>[];
+  dialogActionContent?: React.ReactNode;
 
   onSelectedValues?: (values: T[]) => void;
   onClose?: () => void;
@@ -124,6 +129,9 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     hasCheck,
     errorText,
     listItemIconClassName,
+    dialogActionContent,
+    dialogActionClassNames,
+    hasClose,
   } = props;
 
   const {
@@ -204,16 +212,24 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         }}
       >
         {(title || hasSearch) && (
-          <DialogTitle className={classNames("!p-0", dialogTitleClasses)}>
+          <DialogTitle
+            className={classNames(
+              "p-4 pb-0 flex flex-row items-center justify-between",
+              dialogTitleClasses
+            )}
+          >
             {title && (
-              <Typography
-                className={classNames(
-                  "bd-dropdown-title pt-5 pb-4 pl-6 !text-xl !font-means",
-                  titleClassName
-                )}
-              >
-                {title}
-              </Typography>
+              <>
+                <Typography
+                  className={classNames(
+                    "bd-dropdown-title!text-xl !font-means",
+                    titleClassName
+                  )}
+                >
+                  {title}
+                </Typography>
+                {hasClose && <CancelIcon />}
+              </>
             )}
             {hasSearch && (
               <DropdownSearch
@@ -282,6 +298,11 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
             </MenuList>
           )}
         </DialogContent>
+        {dialogActionContent && (
+          <DialogActions className={dialogActionClassNames}>
+            {dialogActionContent}
+          </DialogActions>
+        )}
       </Dialog>
     </>
   );
