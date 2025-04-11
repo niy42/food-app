@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { Dispatch } from "react";
+import React, { Dispatch, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
 import { TIME_PERIODS } from "@/constants";
@@ -22,6 +22,8 @@ import { PFDropdown } from "@/components/PFDropdown";
 import BizLogo from "@/assets/svg/companyLogo.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
+import PaymentMethod from "../PaymentMethod/paymentMethod";
+import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
 
 const CheckOutPage = ({
   setUserTabCheckout,
@@ -43,6 +45,7 @@ const CheckOutPage = ({
     formatTableData,
     isCheckoutLoading,
     isToastModalOpen,
+    isLoadingPayment,
     closeToastModal,
     responseMessage,
     checkoutTotalAdminPayment,
@@ -50,6 +53,8 @@ const CheckOutPage = ({
   } = useCheckOutPageUtils({
     setUserTabCheckout,
   });
+
+  const [isOpenPayment, setIsOpenPayment] = useState(false);
 
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
@@ -119,7 +124,10 @@ const CheckOutPage = ({
             <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
               <div className=" h-[70vh] sm:h-full">
                 <PaymentCard
-                  handlePay={initializeTransaction}
+                  handlePay={() => {
+                    setIsOpenPayment(true)
+                  }}
+                isLoadingPayment={isLoadingPayment}
                   totalAmount={checkoutTotalAmount}
                   checkoutTotalPaidAmount={checkoutTotalPaidAmount}
                 />
@@ -260,7 +268,13 @@ const CheckOutPage = ({
                 </div>
               </div>
               <div className="rounded-lg bg-white p-3">
-                <PFButton className="w-full" onClick={initializeTransaction}>
+                <PFButton
+                  className="w-full"
+                  loading={isLoadingPayment}
+                  onClick={() => {
+                    setIsOpenPayment(true);
+                  }}
+                >
                   Pay now
                 </PFButton>
               </div>
@@ -299,6 +313,17 @@ const CheckOutPage = ({
           </div>
         </div>
       </PFModal>
+      <PaymentMethodModal
+        isVisible={isOpenPayment}
+        onsubmit={(value) => {
+          if (value === "CARD") {
+            initializeTransaction();
+            setIsOpenPayment(false)
+            return;
+          }
+        }}
+        onClose={() => setIsOpenPayment(false)}
+      />
     </>
   );
 };

@@ -79,11 +79,7 @@ const useSettingPantry = () => {
     try {
       const data = await handleFetchBusinessPantry();
       if (isAdmin) {
-        if (!userPantry) {
-          setUserPantry(data.map((item: any) => item.pantryItem));
-        } else {
-          setUserPantry(userPantry);
-        }
+        setUserPantry(data.map((item: any) => item.pantryItem));
         setSelectedBusinessPantry(data.map((item: any) => item.pantryItem));
         setSavedUserPantry(data.map((item: any) => item.pantryItem));
       } else {
@@ -116,8 +112,8 @@ const useSettingPantry = () => {
         await fetchPantry();
       } else {
         await removeFromUserPantry(reqData);
-        await fetchUserPantry();
       }
+      await fetchUserPantry();
       setSelectedBusinessPantry(
         selectedBusinessPantry.filter(
           (item: any) => item.id !== selectedPantry.id
