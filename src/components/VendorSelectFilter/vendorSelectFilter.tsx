@@ -3,8 +3,10 @@ import { PFModal } from "../PFModal";
 import { Box, Typography } from "@mui/material";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
 import RightIcon from "@/assets/svg/chevron-right.svg";
+import CircleIcon from "@/assets/svg/roundCircle.svg";
 import { PFButton } from "../PFButton";
 import { PFDropdown } from "../PFDropdown";
+import { vendorFilterOptions } from "./vendorSelectFilter.constant";
 
 interface VendorSelectFilterProps {
   closeModal: () => void;
@@ -15,47 +17,58 @@ const VendorSelectFilter: FC<VendorSelectFilterProps> = ({
   closeModal,
   isOpen,
 }) => {
+  const alignDialog: {
+    vertical?: "top" | "bottom" | "center" | "screen";
+    horizontal?: "left" | "right" | "center" | "screen";
+  } = {
+    vertical: "center",
+    horizontal: "right",
+  };
   return (
     <PFModal
-      className="w-[345px] rounded-lg"
+      className="w-[345px] rounded-lg !top-[60%] !left-[38%] sm:!left-[40%] xl:!top-[50%] xl:!left-[40%]"
       isOpen={isOpen}
       onClose={closeModal}
     >
       <Box className="flex flex-col gap-y-4">
         <Box className="flex flex-row items-center justify-between text-textSecondaryGrey py-2">
           <Typography className="font-medium">Filter</Typography>
-          <CancelIcon />
+          <button onClick={closeModal}>
+            <CancelIcon />
+          </button>
         </Box>
         <Box className="flex flex-col w-full gap-y-3">
-          <button className="flex flex-row items-center justify-between text-textSecondaryGrey py-3 px-4 bg-textInitialGrey rounded-lg">
-            <Typography className="!text-sm text-textSecondaryGrey">
-              Location
-            </Typography>
-            {/* USe Modal instead */}
+          {vendorFilterOptions.map((item, index) => (
             <PFDropdown
-              triggerComponent={<RightIcon />}
-              title="Select location"
+              key={index}
+              triggerComponent={
+                <button
+                  className="w-full flex flex-row items-center justify-between text-textSecondaryGrey py-3 px-4 bg-textInitialGrey rounded-lg"
+                  key={index}
+                >
+                  <Typography className="!text-sm text-textSecondaryGrey">
+                    {item.name}
+                  </Typography>
+
+                  <RightIcon />
+                </button>
+              }
+              title={item.title}
               dialogWidth={255}
               hasClose
-              options={["Maitama", "Kuje", "Lugbe"]}
+              hasCheck
+              endIcon={<CircleIcon />}
+              options={item.options}
               dialogTitleClasses="!px-4"
               titleClassName="!text-sm !p-0 !font-medium"
-              dialogClassName="py-2 !h-[216px]"
-              dialogBodyClassName="h-[148px]"
+              dialogClassName="!max-h-[240px]"
+              dialogBodyClassName="!h-[160px]"
+              listItemIconClassName="!justify-end"
+              itemClassName="!bg-tableGrey text-sm"
+              menuListClassName="bg-white"
+              alignDialog={alignDialog}
             />
-          </button>
-          <button className="flex flex-row items-center justify-between text-textSecondaryGrey py-3 px-4 bg-textInitialGrey rounded-lg">
-            <Typography className="!text-sm text-textSecondaryGrey">
-              Dietary need
-            </Typography>
-            <RightIcon />
-          </button>
-          <button className="flex flex-row items-center justify-between text-textSecondaryGrey py-3 px-4 bg-textInitialGrey rounded-lg">
-            <Typography className="!text-sm text-textSecondaryGrey">
-              Cuisine type
-            </Typography>
-            <RightIcon />
-          </button>
+          ))}
         </Box>
         <Box className="w-full">
           <PFButton className="w-full">Update</PFButton>

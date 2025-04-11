@@ -66,6 +66,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   dialogActionClassNames?: string;
   errorText?: string;
   isError?: boolean;
+  menuListClassName?: string;
 
   textFieldProps?: PFTextFieldProps;
   searchPlaceholder?: string;
@@ -132,6 +133,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogActionContent,
     dialogActionClassNames,
     hasClose,
+    menuListClassName,
   } = props;
 
   const {
@@ -253,7 +255,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
               <CircularProgress thickness={4} />
             </Box>
           ) : (
-            <MenuList>
+            <MenuList className={classNames("flex flex-col gap-y-2", menuListClassName)}>
               <PFInfiniteScroll
                 onLoadMore={loadMoreOptions}
                 hasMore={hasMoreOptions}

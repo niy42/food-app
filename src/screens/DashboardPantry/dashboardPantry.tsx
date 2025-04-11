@@ -12,9 +12,20 @@ import { PFDropdown } from "@/components/PFDropdown";
 import SelectiveMealCard from "@/components/SelectiveMealCard/selectiveMealCard";
 import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilter";
 import useDashboardPantry from "./hooks/useDashboardPantry";
+import { options } from "@/screens/CreatePantry/create-pantry.constant";
+import Check from "@/assets/svg/check.svg";
 
 const DashboardPantry = () => {
-  const { openModal, closeModal, isOpen } = useDashboardPantry();
+  const {
+    openModal,
+    closeModal,
+    isOpen,
+    alignDialog,
+    offset,
+    textFieldProps,
+    onSelect,
+    selectedPlan,
+  } = useDashboardPantry();
 
   return (
     <>
@@ -86,9 +97,24 @@ const DashboardPantry = () => {
         <div className="bg-white flex-1 py-6 px-7 rounded-2xl flex flex-col gap-y-6">
           <div className="flex flex-row items-center justify-between">
             <Typography className="!font-cormorant font-bold">
-              Select dishes for your pantry
+              Select Dishes For Your Pantry
             </Typography>
-            <PFDropdown />
+            <div>
+              <PFDropdown
+                options={options.map((item) => ({
+                  ...item,
+                  endIcon:
+                    selectedPlan.value === item.value ? <Check /> : <span />,
+                }))}
+                isForm
+                alignDialog={alignDialog}
+                textFieldProps={textFieldProps}
+                offset={offset}
+                onSelect={onSelect}
+                itemClassName="!p-0"
+                value={selectedPlan}
+              />
+            </div>
           </div>
           <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_16px*2)_+_16px)] h-[calc(100vh-256px)] overflow-y-auto hide-scrollbar">
             {["", "", "", ""].map((_, index) => (
