@@ -13,6 +13,8 @@ import SettingPantry from "./screens/SettingPantry/settingPantry";
 import SettingsNotification from "./screens/SettingsNotifications/settingsNotification";
 import SettingSubscription from "./screens/SettingSubscription/settingSubscription";
 import MealSchedule from "./screens/MealSchedule/mealSchedule";
+import StoreCreditCoin from '@/assets/svg/coins-light.svg'
+import { StoreCreditTransactions } from "./screens/StoreCreditTransactions";
 
 export const ITEMS_PER_PAGE = 10;
 
@@ -226,6 +228,11 @@ export const SETTINGS_FIELDS = [
     value: "Pantry",
     icon: <Pantry />,
     component: <SettingPantry />,
+  },
+  {
+    value: "Store Credit",
+    icon: <StoreCreditCoin />,
+    component: <StoreCreditTransactions />,
   },
   {
     value: "Meal schedule",
