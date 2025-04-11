@@ -185,7 +185,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
           </PFBadge>
         </Typography>
       ),
-      icon: <Pantry className="h-3 w-3" />,
+      icon: <Pantry className="h-3 w-3 text-textColor" />,
       component: <DashboardPantry />,
     },
     {

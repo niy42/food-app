@@ -5,7 +5,11 @@ import { options } from "@/screens/CreatePantry/create-pantry.constant";
 
 const useDashboardPantry = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+  const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<any>(options[0]);
+  const [vendorMeals, setVendorMeals] = useState<any>([]);
+  const [selectedMeal, setSelectedMeal] = useState<any>([]);
 
   const openModal = () => {
     setIsOpen(true);
@@ -13,6 +17,14 @@ const useDashboardPantry = () => {
 
   const closeModal = () => {
     setIsOpen(false);
+  };
+
+  const openSuccessModal = () => {
+    setIsSuccessOpen(true);
+  };
+
+  const closeSuccessModal = () => {
+    setIsSuccessOpen(false);
   };
 
   const alignDialog: {
@@ -43,6 +55,42 @@ const useDashboardPantry = () => {
     // });
   };
 
+  const handleClickRadio = (vendorDetails: any) => {
+    const id = vendorDetails.id;
+    const ifExist = selectedVendor.includes(id);
+    if (!ifExist) {
+      if (selectedVendor.length === 3) {
+        return;
+      }
+      setSelectedVendor([...selectedVendor, id]);
+      setVendorMeals([...vendorMeals, ...vendorDetails.meals]);
+    } else {
+      setSelectedVendor(selectedVendor.filter((item) => item !== id));
+      setVendorMeals(
+        vendorMeals.filter(
+          (item: any) => item.vendorName !== vendorDetails.name
+        )
+      );
+      setSelectedMeal(
+        selectedMeal.filter(
+          (item: any) => item.vendorName !== vendorDetails.name
+        )
+      );
+    }
+  };
+
+  const handleSelectedMeal = (mealDetails: any) => {
+    const id = mealDetails.id;
+    const ifMealExist = selectedMeal.map((item: any) => item.id).includes(id);
+    if (!ifMealExist) {
+      setSelectedMeal([...selectedMeal, mealDetails]);
+    } else {
+      setSelectedMeal(
+        selectedMeal.filter((item: any) => item.id !== mealDetails.id)
+      );
+    }
+  };
+
   return {
     openModal,
     closeModal,
@@ -52,6 +100,14 @@ const useDashboardPantry = () => {
     textFieldProps,
     onSelect,
     selectedPlan,
+    handleClickRadio,
+    selectedVendor,
+    vendorMeals,
+    handleSelectedMeal,
+    selectedMeal,
+    openSuccessModal,
+    closeSuccessModal,
+    isSuccessOpen,
   };
 };
 
