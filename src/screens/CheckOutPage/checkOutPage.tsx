@@ -22,7 +22,6 @@ import { PFDropdown } from "@/components/PFDropdown";
 import BizLogo from "@/assets/svg/companyLogo.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
-import PaymentMethod from "../PaymentMethod/paymentMethod";
 import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
 
 const CheckOutPage = ({
