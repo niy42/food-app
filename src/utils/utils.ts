@@ -175,3 +175,37 @@ export const getDateNDaysFromToday = (days: number): string => {
   const day = String(today.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 };
+
+export const setDashboardTab = (data: string) => {
+  sessionStorage.removeItem("pfDashboardTab");
+  const encryptedString = btoa(data);
+  sessionStorage.setItem("pfDashboardTab", encryptedString);
+};
+
+export const removeDashboardTab = (data: any) => {
+  sessionStorage.removeItem("pfDashboardTab");
+};
+
+export function getDashboardTab() {
+  const pfTempPantry = sessionStorage.getItem("pfDashboardTab") || "";
+
+  if (pfTempPantry) return atob(pfTempPantry);
+  else return null;
+}
+
+export const setSettingTab = (data: string) => {
+  sessionStorage.removeItem("pfSettingTab");
+  const encryptedString = btoa(data);
+  sessionStorage.setItem("pfSettingTab", encryptedString);
+};
+
+export const removeSettingTab = (data: any) => {
+  sessionStorage.removeItem("pfSettingTab");
+};
+
+export function getSettingTab() {
+  const pfTempPantry = sessionStorage.getItem("pfSettingTab") || "";
+
+  if (pfTempPantry) return atob(pfTempPantry);
+  else return null;
+}

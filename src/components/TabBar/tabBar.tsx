@@ -25,7 +25,10 @@ function a11yProps(index: number) {
 export interface TabBarProps {
   tabOptions: TabValueProps[];
   value: number | boolean;
-  handleChange: (event: React.SyntheticEvent, newValue: number) => void;
+  handleChange: (
+    event: React.SyntheticEvent,
+    newValue: number
+  ) => void;
 }
 
 export const TabBar: React.FC<TabBarProps> = ({

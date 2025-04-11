@@ -9,7 +9,7 @@ import DP from "@/assets/image/dp.jpg";
 import Image from "next/image";
 import EmptyState from "@/assets/svg/searchEmpty.svg";
 import { useRouter } from "next/navigation";
-import { appendQueryParams } from "@/utils/utils";
+import { appendQueryParams, setDashboardTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 export interface DashboardSearchProps {
@@ -36,16 +36,11 @@ const DashboardSearch: FC<DashboardSearchProps> = ({
   const handleNavigate = (type: string, id: number) => {
     onClose();
     if (type === "user") {
-      router.push(
-        appendQueryParams(DashboardRoutes.root, { section: btoa("team") })
-      );
+      setDashboardTab("teams");
     } else {
-      router.push(
-        appendQueryParams(DashboardRoutes.settings, {
-          tab: btoa("pantry"),
-        })
-      );
+      setDashboardTab("pantry");
     }
+    router.push(DashboardRoutes.root);
   };
 
   return (
