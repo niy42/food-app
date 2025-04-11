@@ -16,7 +16,7 @@ enum paymentMethodsEnum {
 }
 
 const PaymentMethodModal: FC<{
-  onsubmit?: (event: paymentMethodsEnum) => void;
+  onsubmit?: (event?: paymentMethodsEnum) => void;
   onClose?: () => void;
   isVisible: boolean;
 }> = ({ isVisible, onsubmit, onClose }) => {
@@ -27,7 +27,7 @@ const PaymentMethodModal: FC<{
   const paymentType = () => {
     if (!payWithStoreCredit && !payWithCard) {
       errorToast("Please select a payment method");
-      return;
+      return ;
     }
     if (payWithStoreCredit && !payWithCard) {
       return paymentMethodsEnum?.storeCredit;
