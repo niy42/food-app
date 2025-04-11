@@ -15,6 +15,7 @@ import useInviteTeamModal from "./hooks/useInviteTeamModal";
 import { BDDropdown } from "@/components/BDDropdown/BDDropdown";
 import CircularProgress from "@mui/material/CircularProgress";
 import { UploadBtn } from "@/components/UploadBtn";
+import { teamRoles } from "@/constants";
 
 interface InviteTeamModalProps {
   teamMembers: any;
@@ -74,7 +75,6 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
     setSelectedValues,
     addItem,
     deleteItem,
-    selectedDefaultValueArray,
   } = useInviteTeamModal({ handleClose });
   const { handleSubmit, control } = formInstance;
 
@@ -84,17 +84,14 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
         {fields.map((item, index) => (
           <Box key={index} className="flex items-center mb-2">
             <BDTextField control={control} name={`invitee${index}.email`} />
-            {/* note this bug i will fix it later */}
             <BDDropdown
               control={control}
               name={`invitee${index}.role`}
               isForm
               value={selectedValues[index]}
-              // value={selectedValues[item.id]}
               textFieldProps={{
                 inputClasses: "!rounded-l-none",
                 id: String(index),
-                // id: String(item.id),
               }}
               offset={{ vertical: -10, horizontal: -80 }}
               hasSearch
@@ -106,25 +103,20 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                 setSelectedValues((prevState) => ({
                   ...prevState,
                   [index]: selectedValue,
-                  // [item.id]: selectedValue,
                 }));
               }}
               itemTextClassName="text-sm"
-              options={[
-                ...selectedDefaultValueArray.map((arrayValue) => ({
-                  value: arrayValue,
-                  name: arrayValue,
-                  component: (
-                    <button
-                      key={index}
-                      // key={item.id}
-                      className="text-start text-textColorGray900 text-xs font-medium"
-                    >
-                      {arrayValue}
-                    </button>
-                  ),
-                })),
-              ]}
+              options={teamRoles.map((item) => ({
+                ...item,
+                component: (
+                  <button
+                    key={item.value}
+                    className="text-start text-textColorGray900 text-xs font-medium"
+                  >
+                    {item.value}
+                  </button>
+                ),
+              }))}
             />
             <CloseIcon className="ml-2" onClick={() => deleteItem(index)} />
           </Box>

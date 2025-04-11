@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+This is a [https://github.com/heimdallinc/PocketFood/releases](https://github.com/heimdallinc/PocketFood/releases) project bootstrapped with [`create-next-app`](https://github.com/heimdallinc/PocketFood/releases).
 
 ## Getting Started
 
@@ -16,25 +16,25 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `https://github.com/heimdallinc/PocketFood/releases`. The page auto-updates as you edit the file.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+[API routes](https://github.com/heimdallinc/PocketFood/releases) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `https://github.com/heimdallinc/PocketFood/releases`.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://github.com/heimdallinc/PocketFood/releases) instead of React pages.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+This project uses [`next/font`](https://github.com/heimdallinc/PocketFood/releases) to automatically optimize and load Inter, a custom Google Font.
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+To learn more about https://github.com/heimdallinc/PocketFood/releases, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [https://github.com/heimdallinc/PocketFood/releases Documentation](https://github.com/heimdallinc/PocketFood/releases) - learn about https://github.com/heimdallinc/PocketFood/releases features and API.
+- [Learn https://github.com/heimdallinc/PocketFood/releases](https://github.com/heimdallinc/PocketFood/releases) - an interactive https://github.com/heimdallinc/PocketFood/releases tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+You can check out [the https://github.com/heimdallinc/PocketFood/releases GitHub repository](https://github.com/heimdallinc/PocketFood/releases) - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The easiest way to deploy your https://github.com/heimdallinc/PocketFood/releases app is to use the [Vercel Platform](https://github.com/heimdallinc/PocketFood/releases) from the creators of https://github.com/heimdallinc/PocketFood/releases
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Check out our [https://github.com/heimdallinc/PocketFood/releases deployment documentation](https://github.com/heimdallinc/PocketFood/releases) for more details.

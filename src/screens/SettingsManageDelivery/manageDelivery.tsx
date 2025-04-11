@@ -42,6 +42,9 @@ const ManageDelivery = () => {
     }))
   );
 
+  console.log(daysOfTheWeek);
+  console.log(squareMeals);
+
   const handleSelect = (i: number, option: any) => {
     i === 0 ? setState(option.name) : setCountry(option.name);
   };
@@ -286,6 +289,13 @@ const ManageDelivery = () => {
             className="mt-8 !h-10 w-[145px]"
             loading={isLoading}
             onClick={handleUpdateDelivery}
+            disabled={
+              address === "" ||
+              !daysOfTheWeek.find((item) => !!item.selected) ||
+              !squareMeals.find((item) => !!item.selected) ||
+              state === "" ||
+              country === ""
+            }
           >
             Save changes
           </PFButton>

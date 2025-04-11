@@ -27,6 +27,9 @@ const DeliveryDetails = () => {
     handlePeriodChange,
     isLoading,
     handleSkip,
+    days,
+    period,
+    address,
   } = useDeliveryDetails();
 
   return (
@@ -75,6 +78,7 @@ const DeliveryDetails = () => {
                 className="width-[47%] text-textColorGray900"
                 control={
                   <Checkbox
+                  checked={!!days.find((d) => d === item.value)}
                     onChange={(e: any) => handleDayChange(e, item.value)}
                   />
                 }
@@ -98,6 +102,7 @@ const DeliveryDetails = () => {
                 className="width-[47%] text-textColorGray900"
                 control={
                   <Checkbox
+                    checked={!!period.find((p) => p === item.value)}
                     onChange={(e: any) => handlePeriodChange(e, item.value)}
                   />
                 }
@@ -119,6 +124,7 @@ const DeliveryDetails = () => {
         className="mt-4 !min-h-7 sm:hidden"
         onClick={goToDashboard}
         loading={isLoading}
+        disabled={days.length < 1 || period.length < 1 || address === ""}
       >
         Proceed to Dashboard
       </PFButton>
@@ -142,6 +148,7 @@ const DeliveryDetails = () => {
           className="mt-4 !min-h-7 hidden sm:block"
           onClick={goToDashboard}
           loading={isLoading}
+          disabled={days.length < 1 || period.length < 1 || address === ""}
         >
           Go to Dashboard
         </PFButton>

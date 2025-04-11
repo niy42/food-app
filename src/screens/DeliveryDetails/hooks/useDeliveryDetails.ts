@@ -91,18 +91,18 @@ export const useDeliveryDetails = () => {
   };
 
   const handleDayChange = (e: any, data: string) => {
-    if (e.target.value) {
-      setDays([...days, data]);
-    } else {
+    if (!!days.find((d) => d === data)) {
       setDays(days.filter((item) => item !== data));
+    } else {
+      setDays([...days, data]);
     }
   };
 
   const handlePeriodChange = (e: any, data: string) => {
-    if (e.target.value) {
-      setPeriod([...period, data]);
-    } else {
+    if (!!period.find((p) => p === data)) {
       setPeriod(period.filter((item) => item !== data));
+    } else {
+      setPeriod([...period, data]);
     }
   };
 
@@ -123,5 +123,8 @@ export const useDeliveryDetails = () => {
     handlePeriodChange,
     isLoading,
     handleSkip,
+    days,
+    period,
+    address,
   };
 };
