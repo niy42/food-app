@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "node ./node_modules/next/dist/bin/next build",
+    "start": "node ./node_modules/next/dist/bin/next start -p $PORT",
     "lint": "next lint",
     "build:tailwind": "npx tailwindcss -i ./src/styles/globals.css -o ./src/output.css --watch"
   },
@@ -36,6 +36,7 @@
     "react-redux": "^9.1.2",
     "redux": "^5.0.1",
     "redux-persist": "^6.0.0",
+    "server": "^1.0.41",
     "yup": "^1.4.0"
   },
   "devDependencies": {
