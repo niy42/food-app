@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { Radio, RadioGroup, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import React from "react";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
@@ -14,6 +15,8 @@ import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilt
 import useDashboardPantry from "./hooks/useDashboardPantry";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
 import Check from "@/assets/svg/check.svg";
+import { vendorPantry } from "./dashboardPantry.constant";
+import SuccessfulPantryModal from "@/components/SuccessfulPantryModal/successfulPantryModal";
 
 const DashboardPantry = () => {
   const {
@@ -25,12 +28,20 @@ const DashboardPantry = () => {
     textFieldProps,
     onSelect,
     selectedPlan,
+    handleClickRadio,
+    selectedVendor,
+    vendorMeals,
+    handleSelectedMeal,
+    selectedMeal,
+    openSuccessModal,
+    closeSuccessModal,
+    isSuccessOpen,
   } = useDashboardPantry();
 
   return (
     <>
-      <div className="flex flex-row gap-x-8 w-full h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)]">
-        <div className="flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
+      <div className="flex flex-row gap-x-5 w-full h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)]">
+        <div className="flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[285px]">
           <div className="flex flex-col gap-y-2">
             <Typography className="!font-cormorant font-bold">
               Vendors
@@ -41,6 +52,7 @@ const DashboardPantry = () => {
           </div>
           <div className="flex flex-row gap-x-2">
             <PFTextField
+              placeholder="Search Vendors"
               endIcon={<SearchIcon className="text-textColorGray500" />}
             />
             <button
@@ -50,48 +62,41 @@ const DashboardPantry = () => {
               <FilterIcon className="text-textColorGray500" />
             </button>
           </div>
-          <RadioGroup>
-            <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-306px)] overflow-y-auto hide-scrollbar">
-              {["", "", "", "", "", "", ""].map((_, index) => (
-                <PFMenuItem
-                  key={index}
-                  className="!p-0"
-                  // onClick={() => handleToggleMenu(item)}
-                  menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg !px-2"
-                  startItem={
-                    <Image
-                      src={Review}
-                      alt="review-img"
-                      className="!w-7 !h-7 object-cover rounded"
-                      width={100}
-                      height={100}
-                    />
-                  }
-                  centerItem={
+          <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-306px)] overflow-y-auto hide-scrollbar">
+            {vendorPantry.map((vendorItem, index) => (
+              <PFMenuItem
+                key={index}
+                className="!p-0"
+                onClick={() => handleClickRadio(vendorItem)}
+                menuItemClassName={`flex flex-row gap-x-4 border border-solid ${
+                  !selectedVendor.includes(vendorItem.id)
+                    ? "border-textInitialGrey"
+                    : "border-orange"
+                } rounded-lg !px-2`}
+                startItem={
+                  <div className="flex flex-row gap-x-4 items-center">
+                    {selectedVendor.includes(vendorItem.id) ? (
+                      <Checkbox />
+                    ) : (
+                      <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
+                    )}
                     <Typography className="font-medium text-sm">
-                      {/* {item?.name || ""} */}
-                      Meal name
+                      {vendorItem?.name || ""}
                     </Typography>
-                  }
-                  endItem={
-                    <Radio
-                      // checked={
-                      //   !!selectedBusinessPantry
-                      //     .map((bizPantry: any) => bizPantry.id)
-                      //     .includes(item.id)
-                      // }
-                      checkedIcon={<Checkbox />}
-                      icon={
-                        <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
-                      }
-                    />
-                  }
-                  endClassName="self-start"
-                  centerClassName="flex-1"
-                />
-              ))}
-            </div>
-          </RadioGroup>
+                  </div>
+                }
+                endItem={
+                  <button className="py-1 px-2 bg-orange  rounded-[32px]">
+                    <Typography className="!text-[10px] text-white">
+                      View
+                    </Typography>
+                  </button>
+                }
+                endClassName="self-center"
+                centerClassName="flex-1"
+              />
+            ))}
+          </div>
         </div>
 
         <div className="bg-white flex-1 py-6 px-7 rounded-2xl flex flex-col gap-y-6">
@@ -117,62 +122,57 @@ const DashboardPantry = () => {
             </div>
           </div>
           <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_16px*2)_+_16px)] h-[calc(100vh-256px)] overflow-y-auto hide-scrollbar">
-            {["", "", "", ""].map((_, index) => (
-              <SelectiveMealCard key={index} />
+            {vendorMeals.map((meal: any, index: number) => (
+              <SelectiveMealCard
+                key={index}
+                meal={meal}
+                handleSelectedMeal={handleSelectedMeal}
+                selectedMeal={selectedMeal}
+              />
             ))}
           </div>
         </div>
 
-        <div className="flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
+        <div className="w-[285px] flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
           <Typography className="!font-cormorant font-bold">
             My pantry
           </Typography>
-          <RadioGroup>
-            <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-285px)] overflow-y-auto hide-scrollbar">
-              {["", "", "", "", "", "", ""].map((_, index) => (
-                <PFMenuItem
-                  key={index}
-                  className="!p-0"
-                  // onClick={() => handleToggleMenu(item)}
-                  menuItemClassName="flex flex-row gap-x-4 border border-solid border-otpBorder rounded-lg !px-2"
-                  startItem={
-                    <Image
-                      src={Review}
-                      alt="review-img"
-                      className="!w-7 !h-7 object-cover rounded"
-                      width={100}
-                      height={100}
-                    />
-                  }
-                  centerItem={
-                    <Typography className="font-medium text-sm">
-                      {/* {item?.name || ""} */}
-                      Meal name
-                    </Typography>
-                  }
-                  endItem={
-                    <Radio
-                      // checked={
-                      //   !!selectedBusinessPantry
-                      //     .map((bizPantry: any) => bizPantry.id)
-                      //     .includes(item.id)
-                      // }
-                      checkedIcon={<Checkbox />}
-                      icon={
-                        <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
-                      }
-                    />
-                  }
-                  endClassName="self-start"
-                  centerClassName="flex-1"
-                />
-              ))}
-            </div>
-          </RadioGroup>
-          <PFButton className="!h-11">Save changes</PFButton>
+          <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-285px)] overflow-y-auto hide-scrollbar">
+            {selectedMeal.map((item: any, index: number) => (
+              <PFMenuItem
+                key={index}
+                className="!p-0"
+                // onClick={() => handleToggleMenu(item)}
+                menuItemClassName="flex flex-row gap-x-4 border border-solid border-textInitialGrey rounded-lg !px-2"
+                startItem={
+                  <Image
+                    src={Review}
+                    alt="review-img"
+                    className="!w-7 !h-7 object-cover rounded"
+                    width={100}
+                    height={100}
+                  />
+                }
+                centerItem={
+                  <Typography className="font-medium text-sm">
+                    {item?.name || ""}
+                  </Typography>
+                }
+                endClassName="self-start"
+                centerClassName="flex-1"
+              />
+            ))}
+          </div>
+          <PFButton className="!h-11" onClick={openSuccessModal}>
+            Save changes
+          </PFButton>
         </div>
       </div>
       <VendorSelectFilter closeModal={closeModal} isOpen={isOpen} />
+      <SuccessfulPantryModal
+        isOpen={isSuccessOpen}
+        onClose={closeSuccessModal}
+      />
     </>
   );
 };
