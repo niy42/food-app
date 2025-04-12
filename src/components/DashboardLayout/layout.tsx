@@ -19,6 +19,7 @@ import BizLogo from "@/assets/svg/companyBuilding.svg";
 import Menu from "@/assets/svg/menu.svg";
 import Orders from "@/assets/svg/shopping-cart-grey.svg";
 import Team from "@/assets/svg/team.svg";
+import Pantry from "@/assets/svg/bowl-food.svg";
 import Checkout from "@/assets/svg/checkout-grey.svg";
 import Logo from "@/assets/image/dashboard-logo.png";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
@@ -37,6 +38,7 @@ import { capitalizeFirstLetters } from "@/utils/utils";
 import Link from "next/link";
 import DynamicCheckout from "@/screens/CheckOutPage/dynamicCheckout";
 import { BDTextField } from "../FormFields/BDTextField";
+import DashboardPantry from "@/screens/DashboardPantry/dashboardPantry";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -172,6 +174,19 @@ const Layout = ({ children }: { children: ReactNode }) => {
       ),
       icon: <Team className="h-3 w-3" />,
       component: <DashboardTeams setTeamTabGroup={setTeamTabGroup} />,
+    },
+    {
+      name: "pantry",
+      value: (
+        <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
+          Pantry{" "}
+          <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
+            {0}
+          </PFBadge>
+        </Typography>
+      ),
+      icon: <Pantry className="h-3 w-3 text-textColor" />,
+      component: <DashboardPantry />,
     },
     {
       name: "checkout",

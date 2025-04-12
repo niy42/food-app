@@ -8,7 +8,7 @@ import useUser from "@/utils/useUser";
 import { TIME_PERIODS } from "@/constants";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import { useRouter } from "next/navigation";
-import { appendQueryParams } from "@/utils/utils";
+import { setSettingTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { PFButton } from "@/components/PFButton";
 
@@ -32,9 +32,8 @@ const PaymentCard: FC<PaymentCardProps> = ({
   ).map((item) => item.name);
 
   const handleGoToDeliverSettings = () => {
-    push(
-      appendQueryParams(DashboardRoutes.settings, { tab: btoa("delivery") })
-    );
+    setSettingTab("delivery");
+    push(DashboardRoutes.settings);
   };
 
   return (

@@ -13,12 +13,10 @@ import Linkedin from "@/assets/svg/social-in.svg";
 import Instagram from "@/assets/svg/social-ig.svg";
 import Tiktok from "@/assets/svg/social-tt.svg";
 import useUser from "@/utils/useUser";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { getUserPantry } from "@/service/user.profile.service";
 import { useToast } from "@/utils/useToast";
-import { usePush } from "@/utils/usePush";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { getSettingTab, setSettingTab } from "@/utils/utils";
 
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -56,16 +54,14 @@ function a11yProps(index: number) {
 const SettingLayout = () => {
   const [value, setValue] = useState(0);
   const { isAdmin, isEmployee } = useUser();
-  const { handleNavigation } = usePush();
   const { infoToast } = useToast();
-  const searchParams = useSearchParams();
-  const tab = atob(searchParams.get("tab") || "");
+  const tab = getSettingTab();
 
   const handleChange = async (event: any, newValue: any) => {
-    console.log(newValue);
+    const result = event.target.textContent.toLowerCase();
+    console.log(result);
     if (isEmployee && event.target.textContent === "Meal schedule") {
       const { data } = await getUserPantry();
-      console.log(data.length < 1);
       if (data.length < 1) {
         infoToast("Please add meals to your pantry!");
         return setValue(1);
@@ -92,10 +88,7 @@ const SettingLayout = () => {
         return;
       }
     }
-
-    if (tab) {
-      handleNavigation(DashboardRoutes.settings);
-    }
+    setSettingTab(result);
     setValue(newValue);
   };
 
@@ -108,7 +101,7 @@ const SettingLayout = () => {
         case "pantry":
           setValue(1);
           break;
-        case "schedule":
+        case "meal schedule":
           setValue(2);
           break;
         case "notifications":
@@ -118,10 +111,10 @@ const SettingLayout = () => {
             setValue(2);
           }
           break;
-        case "subscriptions":
+        case "manage subscriptions":
           setValue(3);
           break;
-        case "delivery":
+        case "manage delivery":
           setValue(4);
           break;
         default:

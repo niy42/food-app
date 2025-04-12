@@ -8,8 +8,8 @@ import { PFTable } from "@/components/PFTable";
 import useOrderDetails from "./hooks/useOrderDetails";
 import RemoveOrderModal from "@/components/RemoveOrderModal/removeOrderModal";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { appendQueryParams } from "@/utils/utils";
 import useUser from "@/utils/useUser";
+import { setDashboardTab } from "@/utils/utils";
 
 const OrderDetails = ({ id }: { id: number | string }) => {
   console.log(id);
@@ -28,13 +28,10 @@ const OrderDetails = ({ id }: { id: number | string }) => {
       <div className="flex flex-col gap-y-5">
         <div className="flex flex-row items-center gap-x-2">
           <ArrowLeft
-            onClick={() =>
-              handleNavigation(
-                appendQueryParams(DashboardRoutes.root, {
-                  section: btoa("orders"),
-                })
-              )
-            }
+            onClick={() => {
+              setDashboardTab("orders");
+              handleNavigation(DashboardRoutes.root);
+            }}
             className="cursor-pointer"
           />
           <Typography className="font-bold !font-cormorant">

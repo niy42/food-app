@@ -5,10 +5,14 @@ import { useEffect, useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { usePathname } from "next/navigation";
-import { appendQueryParams, removeUserSession } from "@/utils/utils";
+import {
+  appendQueryParams,
+  getDashboardTab,
+  removeUserSession,
+  setDashboardTab,
+} from "@/utils/utils";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { useSearchParams } from "next/navigation";
 import { getBusinessPantry, searchBusiness } from "@/service/business.service";
 import { getUserPantry } from "@/service/user.profile.service";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
@@ -36,7 +40,7 @@ export const useDashboardLayout = () => {
     reValidateMode: "onChange",
   });
 
-  const { watch, setValue: setSearchValue  } = formInstance;
+  const { watch, setValue: setSearchValue } = formInstance;
   const search = watch("search");
 
   const handleFetchUserPantry = async () => {
@@ -103,9 +107,7 @@ export const useDashboardLayout = () => {
   };
   const [value, setValue] = useState<number | boolean>(0);
 
-  const searchParams = useSearchParams();
-  const section = atob(searchParams.get("section") || "");
-
+  const section = getDashboardTab();
   const openSearch = () => {
     setIsSearchOpen(true);
   };
@@ -123,10 +125,12 @@ export const useDashboardLayout = () => {
     }
   };
 
-  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleChange = (event: any, newValue: number) => {
+    const result = event.target.textContent.split(" ")[0].toLowerCase();
     if (section || pathname !== DashboardRoutes.root) {
       handleNavigation(DashboardRoutes.root);
     }
+    setDashboardTab(result);
     setValue(newValue);
   };
 
@@ -145,14 +149,17 @@ export const useDashboardLayout = () => {
         case "orders":
           setValue(1);
           break;
-        case "team":
+        case "teams":
           setValue(2);
+          break;
+        case "pantry":
+          setValue(3);
           break;
         case "checkout":
           if (isEmployee) {
-            setValue(2);
-          } else {
             setValue(3);
+          } else {
+            setValue(4);
           }
           break;
         default:
