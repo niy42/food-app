@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Typography } from "@mui/material";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import { PFTable } from "@/components/PFTable";

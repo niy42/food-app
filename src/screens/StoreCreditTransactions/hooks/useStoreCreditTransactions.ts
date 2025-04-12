@@ -10,8 +10,6 @@ function useStoreCreditTransactions(){
       reValidateMode: "onChange",
     });
 
-    const { watch, setValue: setSearchValue  } = formInstance;
-
   const headers = ['Source', 'Date', 'Status', 'Amount', 'Balance After']
 
   return { formInstance, headers }
