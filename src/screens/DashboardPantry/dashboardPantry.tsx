@@ -17,6 +17,8 @@ import { options } from "@/screens/CreatePantry/create-pantry.constant";
 import Check from "@/assets/svg/check.svg";
 import { vendorPantry } from "./dashboardPantry.constant";
 import SuccessfulPantryModal from "@/components/SuccessfulPantryModal/successfulPantryModal";
+import EmptyState from "@/assets/svg/orders-empty.svg";
+import PantryEmptyState from "@/assets/svg/myPantry-empty.svg";
 
 const DashboardPantry = () => {
   const {
@@ -117,51 +119,69 @@ const DashboardPantry = () => {
                 offset={offset}
                 onSelect={onSelect}
                 itemClassName="!p-0"
+                itemTextClassName="text-sm font-medium"
                 value={selectedPlan}
               />
             </div>
           </div>
-          <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_16px*2)_+_16px)] h-[calc(100vh-256px)] overflow-y-auto hide-scrollbar">
-            {vendorMeals.map((meal: any, index: number) => (
-              <SelectiveMealCard
-                key={index}
-                meal={meal}
-                handleSelectedMeal={handleSelectedMeal}
-                selectedMeal={selectedMeal}
-              />
-            ))}
-          </div>
+          {!!vendorMeals.length ? (
+            <div className="grid sm:grid-cols-[repeat(2,_minmax(0,_1fr))] grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] sm:w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] w-[calc((3_*_min(1fr)+_16px*2)_+_16px)] h-[calc(100vh-256px)] overflow-y-auto hide-scrollbar">
+              {vendorMeals.map((meal: any, index: number) => (
+                <SelectiveMealCard
+                  key={index}
+                  meal={meal}
+                  handleSelectedMeal={handleSelectedMeal}
+                  selectedMeal={selectedMeal}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center">
+              <EmptyState className="w-40 h-40" />
+              <Typography className="text-sm font-medium">
+                No Vendor Selected
+              </Typography>
+            </div>
+          )}
         </div>
-
         <div className="w-[285px] flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
           <Typography className="!font-cormorant font-bold">
             My pantry
           </Typography>
           <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-285px)] overflow-y-auto hide-scrollbar">
-            {selectedMeal.map((item: any, index: number) => (
-              <PFMenuItem
-                key={index}
-                className="!p-0"
-                // onClick={() => handleToggleMenu(item)}
-                menuItemClassName="flex flex-row gap-x-4 border border-solid border-textInitialGrey rounded-lg !px-2"
-                startItem={
-                  <Image
-                    src={Review}
-                    alt="review-img"
-                    className="!w-7 !h-7 object-cover rounded"
-                    width={100}
-                    height={100}
-                  />
-                }
-                centerItem={
-                  <Typography className="font-medium text-sm">
-                    {item?.name || ""}
-                  </Typography>
-                }
-                endClassName="self-start"
-                centerClassName="flex-1"
-              />
-            ))}
+            {!!selectedMeal.length ? (
+              selectedMeal.map((item: any, index: number) => (
+                <PFMenuItem
+                  key={index}
+                  className="!p-0"
+                  // onClick={() => handleToggleMenu(item)}
+                  menuItemClassName="flex flex-row gap-x-4 border border-solid border-textInitialGrey rounded-lg !px-2"
+                  startItem={
+                    <Image
+                      src={Review}
+                      alt="review-img"
+                      className="!w-7 !h-7 object-cover rounded"
+                      width={100}
+                      height={100}
+                    />
+                  }
+                  centerItem={
+                    <Typography className="font-medium text-sm">
+                      {item?.name || ""}
+                    </Typography>
+                  }
+                  endClassName="self-start"
+                  centerClassName="flex-1"
+                />
+              ))
+            ) : (
+              <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center">
+                <PantryEmptyState className="w-40 h-40" />
+                <Typography className="text-sm font-medium">
+                  No Pantry Selected
+                </Typography>
+              </div>
+            )}
           </div>
           <PFButton className="!h-11" onClick={openSuccessModal}>
             Save changes

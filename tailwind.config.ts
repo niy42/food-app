@@ -53,7 +53,7 @@ const config: Config = {
         yellowInfo: "#F6D966",
       },
       screens: {
-        sm: { max: "640px" }, // Define sm as max-width: 640px
+        sm: { max: "768px" }, // Define sm as max-width: 640px
       },
     },
   },
