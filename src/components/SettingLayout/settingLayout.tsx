@@ -192,7 +192,7 @@ const SettingLayout = () => {
                   icon={item.icon}
                   iconPosition="start"
                   label={item.value}
-                  className="!justify-start min-h-7 !h-9 !py-[6px] !px-3 !normal-case text-xs font-medium rounded-lg"
+                  className="!justify-start min-h-7 !h-9 !py-[6px] !px-3 !normal-case text-sm font-normal rounded-lg"
                   sx={{
                     "&.Mui-selected": {
                       color: "#2e0352 !important",

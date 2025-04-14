@@ -10,7 +10,7 @@ import styles from "./storeCreditTransactions.module.css";
 import { PFDatePicker } from "@/components/PFDatePicker";
 
 export const StoreCreditTransactions = () => {
-  const { headers, formInstance } = useStoreCreditTransactions();
+  const { headers, formInstance, tableData } = useStoreCreditTransactions();
 
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     // const { page, rowsPerPage } = data;
@@ -71,7 +71,7 @@ export const StoreCreditTransactions = () => {
       <div className="mt-4">
         <PFTable
           className=" h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
-          tableData={[]}
+          tableData={tableData}
           emptyState={tableEmptyState}
           headers={headers}
           isCondense
@@ -80,13 +80,13 @@ export const StoreCreditTransactions = () => {
           headerRowClassName="!h-6"
           headerCellClassName="py-[6px] text-start px-4 text-xs"
           bodyCellClassName="text-start border-b border-solid border-badgeBg !py-2 !px-4 text-xs"
-          hasMore={[]?.length > ITEMS_PER_PAGE}
+          hasMore={tableData?.length > ITEMS_PER_PAGE}
           initRowsPagePage={ITEMS_PER_PAGE}
           onPageChange={onPageChange}
-          totalItems={[]?.length}
+          totalItems={tableData?.length}
           customCellClassName="text-end"
         />
-        <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-320px)]">
+        {/* <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-320px)]">
           <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
             <EmptyState className="h-[100px] w-[100px]" />
             <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
@@ -96,7 +96,7 @@ export const StoreCreditTransactions = () => {
               You don’t have any credit note transaction yet.
             </Typography>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
