@@ -85,7 +85,6 @@ const CheckOutPage = ({
     }
   };
 
-  console.log(checkoutData);
   return (
     <>
       {isAdmin ? (
