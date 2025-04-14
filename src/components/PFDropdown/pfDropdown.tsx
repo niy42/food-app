@@ -329,7 +329,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
 }) => {
   return (
     <Box
-      className={classNames("bg-mistGray px-5 pt-[17.5px]", containerClassName)}
+      className={classNames("bg-mistGray w-full", containerClassName)}
     >
       <PFTextField
         // isSearch
