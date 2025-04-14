@@ -1,0 +1,329 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+import React, { Dispatch, useState } from "react";
+import { Box, Typography } from "@mui/material";
+import { PFTable } from "@/components/PFTable";
+import { TIME_PERIODS } from "@/constants";
+import useCheckOutPageUtils from "./checkOutPageUtils";
+import PaymentCard from "./components/PaymentCard";
+import useUser from "@/utils/useUser";
+import { CashViewer } from "@/components/CashViewer";
+import { PFButton } from "@/components/PFButton";
+import EmptyState from "@/assets/svg/orders-empty.svg";
+import { capitalizeFirstLetter } from "@/utils/helpers";
+import Image from "next/image";
+import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
+import { PFTextField } from "@/components/PFTextField/pfTextField";
+import PFLogo from "@/assets/svg/pf-logo.svg";
+import Settings from "@/assets/svg/settings.svg";
+import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
+import AddIcon from "@mui/icons-material/Add";
+import { PFDropdown } from "@/components/PFDropdown";
+import BizLogo from "@/assets/svg/companyLogo.svg";
+import { PFModal } from "@/components/PFModal";
+import CancelIcon from "@/assets/svg/cancel-light.svg";
+import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
+
+const CheckOutPage = ({
+  setUserTabCheckout,
+}: {
+  setUserTabCheckout: Dispatch<any>;
+}) => {
+  const { isAdmin } = useUser();
+  const {
+    headers,
+    employeeHeaders,
+    initializeTransaction,
+    checkoutData,
+    setCheckoutData,
+    checkoutTotalAmount,
+    logoutUser,
+    navigateToSettings,
+    itemsPage,
+    allCheckoutData,
+    formatTableData,
+    isCheckoutLoading,
+    isToastModalOpen,
+    isLoadingPayment,
+    closeToastModal,
+    responseMessage,
+    checkoutTotalAdminPayment,
+    checkoutTotalPaidAmount,
+  } = useCheckOutPageUtils({
+    setUserTabCheckout,
+  });
+
+  const [isOpenPayment, setIsOpenPayment] = useState(false);
+
+  const onPageChange = (data: { page: number; rowsPerPage: number }) => {
+    const { page, rowsPerPage } = data;
+    const startIndex = (page - 1) * rowsPerPage;
+    const pageData = formatTableData({ dataItems: allCheckoutData }).slice(
+      startIndex,
+      startIndex + rowsPerPage
+    );
+    setCheckoutData(pageData);
+  };
+
+  const { business } = useUser();
+
+  const periodData = TIME_PERIODS.filter((item) =>
+    business?.delivery_window?.includes(item.value)
+  ).map((item) => item.name);
+
+  const tableEmptyState = (
+    <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+      <EmptyState className="h-[100px] w-[100px]" />
+      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+        No checkout
+      </Typography>
+      <Typography className=" text-center text-xs font-medium text-textColor">
+        You don’t have any order checkout yet.
+      </Typography>
+    </div>
+  );
+
+  const onSelect = (value: any) => {
+    if (value === "logout") {
+      logoutUser();
+    }
+  };
+
+  return (
+    <>
+      {isAdmin ? (
+        <div>
+          <Typography className=" mb-4 text-lg !font-cormorant font-bold">
+            Order checkout
+          </Typography>
+          <div className="flex flex-row gap-x-6 sm:flex-col sm:h-[calc(100vh-200px)] sm:overflow-y-auto sm:gap-y-6">
+            <Box className="basis-[75%] sm:basis-[65%]">
+              <div className=" h-[70vh] sm:h-full">
+                <PFTable
+                  className="h-[calc(100vh-250px)] sm:h-full overflow-y-auto"
+                  tableData={checkoutData}
+                  headers={headers}
+                  emptyState={tableEmptyState}
+                  isCondense
+                  isCollapse
+                  isCellCustomized
+                  headerRowClassName="!h-6"
+                  headerCellClassName="py-[6px] text-start px-4 text-xs"
+                  bodyCellClassName="text-start border-b border-solid border-badgeBg !py-2 !px-4 text-xs"
+                  hasMore={allCheckoutData?.length > itemsPage}
+                  initRowsPagePage={itemsPage}
+                  onPageChange={onPageChange}
+                  totalItems={allCheckoutData?.length}
+                  customCellClassName="text-end"
+                  isLoading={isCheckoutLoading}
+                />
+              </div>
+            </Box>
+            <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
+              <div className=" h-[70vh] sm:h-full">
+                <PaymentCard
+                  handlePay={() => {
+                    setIsOpenPayment(true)
+                  }}
+                isLoadingPayment={isLoadingPayment}
+                  totalAmount={checkoutTotalAmount}
+                  checkoutTotalPaidAmount={checkoutTotalPaidAmount}
+                />
+              </div>
+            </Box>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div className="flex flex-col gap-y-5">
+            <div className="hidden sm:flex flex-row items-center justify-between">
+              <PFLogo className="h-11 w-[30vw]" />
+              <div className="flex flex-row gap-x-2">
+                <Settings
+                  className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                  onClick={navigateToSettings}
+                />
+                <PFDropdown
+                  triggerComponent={
+                    business?.logoUrl ? (
+                      <Image
+                        src={business?.logoUrl || ""}
+                        className="h-10 w-10 rounded-full"
+                        height={44}
+                        width={44}
+                        alt="business-logo"
+                      />
+                    ) : (
+                      <BizLogo className="h-10 w-10" />
+                    )
+                  }
+                  options={USERS_LOGOUT_OPTIONS}
+                  itemClassName="!p-1 !py-2"
+                  onSelect={onSelect}
+                />
+              </div>
+            </div>
+            <div className="hidden sm:flex flex-row gap-x-3 items-center">
+              <PFTextField
+                isSearch
+                className="rounded-full"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "80px !important",
+                  },
+                }}
+              />
+              <PFIconButton shape={ButtonShapes.rounded}>
+                <AddIcon />
+              </PFIconButton>
+            </div>
+          </div>
+          <Typography className="text-xs p-2 bg-yellowInfo rounded-lg my-3">
+            You have to make a payment for an order before your business admin
+            can checkout
+          </Typography>
+          <div className="flex flex-row gap-x-6 sm:flex-col sm:gap-y-3 sm:h-[calc(100vh-250px)]">
+            <Box className="basis-[75%] sm:basis-[50%] h-[calc(100vh-230px)] sm:h-[250px]">
+              <PFTable
+                className="!font-jost h-[calc(100vh-250px)] sm:h-[250px] overflow-y-auto"
+                tableData={checkoutData}
+                headers={employeeHeaders}
+                isCondense
+                isCollapse
+                isCellCustomized
+                headerRowClassName="!h-6"
+                headerCellClassName="py-[6px] text-start px-4 text-xs"
+                bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
+                hasMore={checkoutData?.length > itemsPage}
+                initRowsPagePage={itemsPage}
+                onPageChange={onPageChange}
+                totalItems={checkoutData?.length}
+                customCellClassName="text-end"
+                // bodyRowClassName="sm:h-[180px]"
+              />
+            </Box>
+            <Box className="basis-[25%] sm:basis-[50%] flex flex-col gap-y-3 h-[calc(100vh-230px)] sm:h-[200px] overflow-y-auto">
+              <div className="flex flex-col gap-y-2 rounded-lg bg-white p-3">
+                <div>
+                  <Typography className="text-xs text-textColorGray500">
+                    Order date
+                  </Typography>
+                  <Typography className="font-medium text-xs">--</Typography>
+                </div>
+                <div>
+                  <Typography className="text-xs text-textColorGray500">
+                    Delivery days
+                  </Typography>
+                  <Typography className="font-medium text-xs sm:mt-1">
+                    {(business?.delivery_frequency || [])
+                      .map((item: string) => `${capitalizeFirstLetter(item)}`)
+                      .join(", ")}
+                  </Typography>
+                </div>
+                <div>
+                  <Typography className="text-xs text-textColorGray500">
+                    Delivery window
+                  </Typography>
+                  {periodData.map((item, index) => (
+                    <div key={index} className="sm:mt-1">
+                      <p className="text-sm text-textColor font-medium">
+                        {item}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-col gap-y-2 rounded-lg bg-white p-3">
+                <div>
+                  <Typography className="text-xs text-textColorGray500">
+                    Total amount
+                  </Typography>
+                  <CashViewer
+                    amount={checkoutTotalAmount}
+                    valueClassName="font-medium text-xs text-textColor"
+                    symbolClassName="font-medium text-xs text-textColor"
+                  />
+                </div>
+                <div>
+                  <Typography className="text-xs text-textColorGray500">
+                    Management&apos;s payment
+                  </Typography>
+                  <CashViewer
+                    amount={checkoutTotalAdminPayment}
+                    valueClassName="font-medium text-xs text-textColor"
+                    symbolClassName="font-medium text-xs text-textColor"
+                  />
+                </div>
+                <div>
+                  <Typography className="text-xs text-textColorGray500">
+                    Balance due
+                  </Typography>
+                  <CashViewer
+                    amount={checkoutTotalAmount - checkoutTotalAdminPayment}
+                    valueClassName="font-medium text-textColor"
+                    symbolClassName="font-medium text-textColor"
+                  />
+                </div>
+              </div>
+              <div className="rounded-lg bg-white p-3">
+                <PFButton
+                  className="w-full"
+                  loading={isLoadingPayment}
+                  onClick={() => {
+                    setIsOpenPayment(true);
+                  }}
+                >
+                  Pay now
+                </PFButton>
+              </div>
+            </Box>
+          </div>
+        </div>
+      )}
+      <PFModal
+        isOpen={isToastModalOpen}
+        onClose={closeToastModal}
+        className="rounded-lg max-w-[480px]"
+      >
+        <div className="flex flex-col gap-y-6">
+          <div>
+            <div className="flex flex-row items-center justify-between flex-nowrap">
+              <Typography className="w-[90%] font-bold !font-cormorant">
+                Checkout{" "}
+                {responseMessage.status === "success" ? "Success" : "Error"}
+              </Typography>
+              <CancelIcon
+                className="cursor-pointer"
+                onClick={closeToastModal}
+              />
+            </div>
+            <Typography className="w-[90%] text-xs text-textColorGray500">
+              {responseMessage.message}
+            </Typography>
+          </div>
+          <div className="flex flex-row gap-x-3">
+            <button
+              className="flex-1 py-[6px] px-3 border border-solid border-otpBorder text-xs font-semibold rounded-2xl"
+              onClick={closeToastModal}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </PFModal>
+      <PaymentMethodModal
+        isVisible={isOpenPayment}
+        onsubmit={(value) => {
+          if (value === "CARD") {
+            initializeTransaction();
+            setIsOpenPayment(false)
+            return;
+          }
+        }}
+        onClose={() => setIsOpenPayment(false)}
+      />
+    </>
+  );
+};
+
+export default CheckOutPage;

@@ -1,0 +1,338 @@
+import { AuthRoutes } from "./routes/auth.routes";
+import Notification from "@/assets/svg/bell.svg";
+import FAQ from "@/assets/svg/help-circle.svg";
+import Help from "@/assets/svg/message-circle.svg";
+import Delivery from "@/assets/svg/package.svg";
+import Profile from "@/assets/svg/user.svg";
+// import Pantry from "@/assets/svg/menu.svg";
+import Calendar from "@/assets/svg/calendar.svg";
+import Subscription from "@/assets/svg/checkout-grey.svg";
+import SettingsProfile from "./screens/SettingsProfile/settingsProfile";
+import ManageDelivery from "./screens/SettingsManageDelivery/manageDelivery";
+// import SettingPantry from "./screens/SettingPantry/settingPantry";
+import SettingsNotification from "./screens/SettingsNotifications/settingsNotification";
+import SettingSubscription from "./screens/SettingSubscription/settingSubscription";
+import MealSchedule from "./screens/MealSchedule/mealSchedule";
+import StoreCreditCoin from '@/assets/svg/coins-light.svg'
+import { StoreCreditTransactions } from "./screens/StoreCreditTransactions";
+
+export const ITEMS_PER_PAGE = 10;
+
+export const AUTH_LAYOUT_URLS = [AuthRoutes.createPantry];
+
+export const CENTERED_LAYOUT_URLS = [AuthRoutes.employeeInvite];
+
+export const DAYS_OF_WEEK = [
+  { name: "Monday", value: "MON" },
+  { name: "Tuesday", value: "TUE" },
+  { name: "Wednesday", value: "WED" },
+  { name: "Thursday", value: "THUR" },
+  { name: "Friday", value: "FRI" },
+  { name: "Saturday", value: "SAT" },
+];
+
+export const TIME_PERIODS = [
+  { name: "Breakfast (10am - 12pm)", value: "BREAKFAST" },
+  { name: "Lunch (12pm - 4pm)", value: "LUNCH" },
+  { name: "Dinner (4pm - 6pm)", value: "DINNER" },
+];
+
+export const COUNTRY_CODES = [
+  {
+    name: "",
+    value: "",
+  },
+];
+
+export const pantryCategories = [
+  {
+    id: 0,
+    name: "All meals",
+  },
+];
+
+export const pantryMeals = [
+  {
+    id: 1,
+    name: "Grilled Salmon with Roasted vegetables",
+    amount: 3000,
+  },
+  {
+    id: 2,
+    name: "Salvory Beef stew",
+    amount: 4000,
+  },
+  {
+    id: 3,
+    name: "Spicy Chicken Curry",
+    amount: 3000,
+  },
+  {
+    id: 4,
+    name: "Vegetable Stir-Fry",
+    amount: 3000,
+  },
+  {
+    id: 5,
+    name: "Grilled Salmon with Roasted vegetables2",
+    amount: 3000,
+  },
+  {
+    id: 6,
+    name: "Spicy Chicken Curry2",
+    amount: 3000,
+  },
+  {
+    id: 7,
+    name: "Salvory Beef stew2",
+    amount: 4000,
+  },
+  {
+    id: 8,
+    name: "Grilled Salmon with Roasted vegetables3",
+    amount: 8000,
+  },
+  {
+    id: 9,
+    name: "Vegetable Stir-Fry2",
+    amount: 5500,
+  },
+];
+
+export enum apiMethod {
+  GET = "GET",
+  POST = "POST",
+  PUT = "PUT",
+  DELETE = "DELETE",
+  PATCH = "PATCH",
+}
+
+export const MEMBERS_DETAILS_TABLE_FIELDS = [
+  {
+    id: 1,
+    date: "13th January, 2024",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    number: 4,
+    amount: 40000,
+    status: "completed",
+  },
+  {
+    id: 2,
+    date: "13th January, 2024",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+  },
+  {
+    id: 3,
+    date: "13th January, 2024",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+  },
+  {
+    id: 4,
+    date: "13th January, 2024",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+  },
+];
+export const MEMBERS_CHECKOUT_TABLE_FIELDS = [
+  {
+    id: 1,
+    name: "olive",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    balance: 4,
+    amountPaid: 40000,
+  },
+  {
+    id: 2,
+    name: "olive",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    balance: 4,
+    amountPaid: 40000,
+  },
+  {
+    id: 3,
+    name: "olive",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    balance: 4,
+    amountPaid: 40000,
+  },
+  {
+    id: 4,
+    name: "olive",
+    meal: "jellof rice and beef",
+    drink: "fruits salad",
+    balance: 4,
+    amountPaid: 40000,
+  },
+];
+export const TABLE_FIELDS = [
+  {
+    id: "00001",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+    people: 6,
+  },
+  {
+    id: "00002",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "completed",
+    people: 6,
+  },
+  {
+    id: "00003",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+    people: 6,
+  },
+  {
+    id: "00004",
+    date: "13th January, 2024",
+    time: "12pm - 4pm",
+    number: 4,
+    amount: 40000,
+    status: "ongoing",
+    people: 6,
+  },
+];
+
+export const SETTINGS_FIELDS = [
+  {
+    value: "Profile",
+    icon: <Profile />,
+    component: <SettingsProfile />,
+  },
+  // {
+  //   value: "Pantry",
+  //   icon: <Pantry />,
+  //   component: <SettingPantry />,
+  // },
+  {
+    value: "Store Credit",
+    icon: <StoreCreditCoin />,
+    component: <StoreCreditTransactions />,
+  },
+  {
+    value: "Meal schedule",
+    icon: <Calendar />,
+    component: <MealSchedule />,
+  },
+  {
+    value: "Notifications",
+    icon: <Notification />,
+    component: <SettingsNotification />,
+  },
+  {
+    value: "Manage subscriptions",
+    icon: <Subscription />,
+    component: <SettingSubscription />,
+  },
+  {
+    value: "Manage delivery",
+    icon: <Delivery />,
+    component: <ManageDelivery />,
+  },
+  {
+    value: "FAQs",
+    icon: <FAQ />,
+    component: <div>Faqs</div>,
+  },
+  {
+    value: "Help & Support",
+    icon: <Help />,
+    component: <div>Help</div>,
+  },
+];
+
+export const SERVER_SENT_URL =
+  "https://pocketfood-srv.heimdallprodev.com/api/v1/user/subscribe-events";
+
+  export const teamRoles = [
+    {
+      name: "Product Manager",
+      value: "Product Manager",
+    },
+    {
+      name: "Frontend Engineer",
+      value: "Frontend Engineer",
+    },
+    {
+      name: "Backend Engineer",
+      value: "Backend Engineer",
+    },
+    {
+      name: "DevOps Engineer",
+      value: "DevOps Engineer",
+    },
+    {
+      name: "Desk Operator",
+      value: "Desk Operator",
+    },
+    {
+      name: "Marketing Operations",
+      value: "Marketing Operations",
+    },
+    {
+      name: "Marketing Operations",
+      value: "Marketing Operations",
+    },
+    {
+      name: "Customer support",
+      value: "Customer support",
+    },
+    {
+      name: "Management/Leadership",
+      value: "Management/Leadership",
+    },
+    {
+      name: "Human Resource",
+      value: "Human Resource",
+    },
+    {
+      name: "Admin",
+      value: "Admin",
+    },
+    {
+      name: "Finance",
+      value: "Finance",
+    },
+    {
+      name: "Accountant",
+      value: "Accountant",
+    },
+    {
+      name: "Operations",
+      value: "Operations",
+    },
+    {
+      name: "Receptionist",
+      value: "Receptionist",
+    },
+
+    {
+      name: "Cleaning & Security",
+      value: "Cleaning & Security",
+    },
+  ];

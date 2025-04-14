@@ -1,0 +1,23 @@
+.multiple-select-input .custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb)
+    var(--color-scrollbar-background); /* For Firefox */
+}
+
+.multiple-select-input .custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.multiple-select-input .custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track);
+}
+
+.multiple-select-input .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-scrollbar-thumb);
+  border-radius: 10px;
+  border: 0px solid var(--color-scrollbar-background);
+}
+
+.multiple-select-input .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-scrollbar-thumb-hover);
+}

@@ -1,0 +1,13 @@
+.noScrollBar{
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    scrollbar-width: none;
+    -moz-scrollbar-width: none;
+    -webkit-scrollbar-width: none;
+}
+.removePaddingSec{
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important; 
+}

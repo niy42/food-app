@@ -1,0 +1,91 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  @font-face {
+    font-family: "Jost";
+    font-weight: normal;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-Regular.ttf");
+  }
+  @font-face {
+    font-family: "Jost";
+    font-weight: 100;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-Thin.ttf");
+  }
+  @font-face {
+    font-family: "Jost";
+    font-weight: 200;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-ExtraLight.ttf");
+  }
+  @font-face {
+    font-family: "Jost";
+    font-weight: 300;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-Light.ttf");
+  }
+  @font-face {
+    font-family: "Jost";
+    font-weight: 400;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-Regular.ttf");
+  }
+  @font-face {
+    font-family: "Jost";
+    font-weight: 500;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-Medium.ttf");
+  }
+  @font-face {
+    font-family: "Jost";
+    font-weight: 600;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-SemiBold.ttf");
+  }
+  @font-face {
+    font-family: "Jost";
+    font-weight: 700;
+    font-style: normal;
+    src: url("../assets/fonts/Jost/Jost-Bold.ttf");
+  }
+
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: normal;
+    font-style: normal;
+    src: url("../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf");
+  }
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: 700;
+    font-style: normal;
+    src: url("../assets/fonts/Cormorant/CormorantGaramond-Bold.ttf");
+  }
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: 600;
+    font-style: normal;
+    src: url("../assets/fonts/Cormorant/CormorantGaramond-SemiBold.ttf");
+  }
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: 500;
+    font-style: normal;
+    src: url("../assets/fonts/Cormorant/CormorantGaramond-Medium.ttf");
+  }
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: 400;
+    font-style: normal;
+    src: url("../assets/fonts/Cormorant/CormorantGaramond-Regular.ttf");
+  }
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: 300;
+    font-style: normal;
+    src: url("../assets/fonts/Cormorant/CormorantGaramond-Light.ttf");
+  }
+}
