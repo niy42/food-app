@@ -154,21 +154,52 @@ const useCustomTableActions = () => {
     component: React.JSX.Element;
   }[] = (data: any, group) => {
     const actions = actionsFunc(data);
-    return optionsArrayOneFunc(data).map((arrayValue, index) => {
-      return {
-        name: arrayValue,
-        value: arrayValue,
-        component: (
-          <button
-            className="text-center text-xs font-medium text-textSecondaryGrey"
-            key={`${arrayValue}-${index}`}
-            onClick={() => actions[arrayValue](data, group)}
-          >
-            {arrayValue}
-          </button>
-        ),
-      };
-    });
+    if (data.unverified) {
+      return [
+        {
+          name: "View details",
+          value: "View details",
+          component: (
+            <button
+              className="text-center text-xs font-medium text-textSecondaryGrey"
+              key={`View details`}
+              onClick={() => handleViewDetails(data)}
+            >
+              View details
+            </button>
+          ),
+        },
+        {
+          name: "Re-invite member",
+          value: "Re-invite member",
+          component: (
+            <button
+              className="text-center text-xs font-medium text-textSecondaryGrey"
+              key={`Re-invite member`}
+              // onClick={() => handleViewDetails(data)}
+            >
+              Re-invite member
+            </button>
+          ),
+        },
+      ];
+    } else {
+      return optionsArrayOneFunc(data).map((arrayValue, index) => {
+        return {
+          name: arrayValue,
+          value: arrayValue,
+          component: (
+            <button
+              className="text-center text-xs font-medium text-textSecondaryGrey"
+              key={`${arrayValue}-${index}`}
+              onClick={() => actions[arrayValue](data, group)}
+            >
+              {arrayValue}
+            </button>
+          ),
+        };
+      });
+    }
   };
 
   const optionsArrayTwo = ["Edit group", "Delete group"];
@@ -207,7 +238,7 @@ const useCustomTableActions = () => {
   });
 
   const handleClickGroup = (item: any) => {
-  setSelectedGroup(item);
+    setSelectedGroup(item);
   };
 
   return {

@@ -153,7 +153,12 @@ export const useDashboardLayout = () => {
           setValue(2);
           break;
         case "pantry":
-          setValue(3);
+          if (isEmployee) {
+            setValue(2);
+          } else {
+            setValue(3);
+          }
+
           break;
         case "checkout":
           if (isEmployee) {
