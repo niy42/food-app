@@ -75,6 +75,9 @@ const Layout = ({ children }: { children: ReactNode }) => {
     setUserTabCheckout,
     formInstance,
     searchResults,
+    isNotificationOpen,
+    openNotification,
+    closeNotification,
   } = useDashboardLayout();
   const { control } = formInstance;
 
@@ -272,7 +275,10 @@ const Layout = ({ children }: { children: ReactNode }) => {
                 <SearchIcon />
               )}
             </button>
-            <button className="w-11 h-11 rounded-full bg-white flex items-center justify-center">
+            <button
+              className="w-11 h-11 rounded-full bg-white flex items-center justify-center"
+              onClick={openNotification}
+            >
               <NotificationIcon />
             </button>
             <button
@@ -374,7 +380,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         onClose={closeSearch}
         searchResults={searchResults}
       />
-      <NotificationModal />
+      <NotificationModal isOpen={isNotificationOpen} onClose={closeNotification}/>
     </>
   );
 };
