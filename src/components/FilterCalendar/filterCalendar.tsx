@@ -6,22 +6,24 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 
 export interface FilterCalendarProps {
-  defaultValue?: string;
-  handleCalendarChange?: (value: any) => void;
+  startDate?: string;
+  endDate?: string;
+  onChangeStartDate?: (value: any) => void;
+  onChangeEndDate?: (value: any) => void;
 }
 
 const FilterCalendar: FC<FilterCalendarProps> = ({
-  defaultValue,
-  handleCalendarChange,
+  startDate,
+  endDate,
+  onChangeStartDate,
+  onChangeEndDate,
 }) => {
-  const [value, setValue] = React.useState(dayjs(defaultValue));
-  const onChange = (value: any) => {
-    setValue(value);
-    handleCalendarChange?.(value);
-  };
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <DateCalendar value={value} onChange={onChange} />
+      <div className="flex gap-4">
+        <DateCalendar value={dayjs(startDate)} onChange={onChangeStartDate} />
+        <DateCalendar value={dayjs(endDate)} onChange={onChangeEndDate} />
+      </div>
     </LocalizationProvider>
   );
 };

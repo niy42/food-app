@@ -1,7 +1,7 @@
 name: 🚀 App Build Prod
-env:
-  PRIVATE_KEY: ${{ secrets.AWS_PROD_SSH_KEYPEM }}
-  NEXT_PUBLIC_API_URL: https://backend.pocketfood.io/api/v1
+# env:
+#   PRIVATE_KEY: ${{ secrets.AWS_PROD_SSH_KEYPEM }}
+#   NEXT_PUBLIC_API_URL: https://backend.pocketfood.io/api/v1
 on:
   push:
     branches: ['prod']
@@ -28,54 +28,54 @@ jobs:
       - name: 🔨 Test build
         run: npm run build
 
-      - name: 🧹 Clean old build on production
-        run: |
-          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
-          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
-          cd /home/ec2-user/pocketfood-web
-          sudo systemctl stop pocketfood-web.service
-          rm -rf ./node_modules
-          find . -mindepth 1 -not -name '.env' -exec rm -rf {} +
-          logout
-          EOF
+      # - name: 🧹 Clean old build on production
+      #   run: |
+      #     echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+      #     ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
+      #     cd /home/ec2-user/pocketfood-web
+      #     sudo systemctl stop pocketfood-web.service
+      #     rm -rf ./node_modules
+      #     find . -mindepth 1 -not -name '.env' -exec rm -rf {} +
+      #     logout
+      #     EOF
 
-      - name: 🧹 Clean Github build and node modules directory
-        run: rm -rf ./node_modules
+      # - name: 🧹 Clean Github build and node modules directory
+      #   run: rm -rf ./node_modules
 
-      - name: 🛳️ Ship codebase to production
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
-        with:
-          username: '${{ secrets.AWS_PROD_SSH_USER }}'
-          server: '${{ secrets.AWS_PROD_EC2_IP}}'
-          ssh_private_key: '${{ secrets.AWS_PROD_SSH_KEYPEM }}'
-          local_path: './'
-          remote_path: '/home/ec2-user/pocketfood-web'
-          sftpArgs: '-o ConnectTimeout=5'
-          sftp_only: true
+      # - name: 🛳️ Ship codebase to production
+      #   uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+      #   with:
+      #     username: '${{ secrets.AWS_PROD_SSH_USER }}'
+      #     server: '${{ secrets.AWS_PROD_EC2_IP}}'
+      #     ssh_private_key: '${{ secrets.AWS_PROD_SSH_KEYPEM }}'
+      #     local_path: './'
+      #     remote_path: '/home/ec2-user/pocketfood-web'
+      #     sftpArgs: '-o ConnectTimeout=5'
+      #     sftp_only: true
 
-      - name: Remove unwanted files from server
-        run: |
-          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
-          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
-          cd /home/ec2-user/pocketfood-web
-          rm -rf private_key .git .github .gitignore .vscode README.md package-lock.json
-          logout
-          EOF
+      # - name: Remove unwanted files from server
+      #   run: |
+      #     echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+      #     ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
+      #     cd /home/ec2-user/pocketfood-web
+      #     rm -rf private_key .git .github .gitignore .vscode README.md package-lock.json
+      #     logout
+      #     EOF
 
-      - name: Install app dependencies on server
-        run: |
-          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
-          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
-          cd /home/ec2-user/pocketfood-web
-          yarn
-          logout
-          EOF
+      # - name: Install app dependencies on server
+      #   run: |
+      #     echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+      #     ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
+      #     cd /home/ec2-user/pocketfood-web
+      #     yarn
+      #     logout
+      #     EOF
 
-      - name: Start app on server
-        run: |
-          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
-          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
-          cd /home/ec2-user/pocketfood-web
-          sudo systemctl start pocketfood-web.service
-          logout
-          EOF
+      # - name: Start app on server
+      #   run: |
+      #     echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+      #     ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_PROD_SSH_USER }}@${{ secrets.AWS_PROD_EC2_IP }} << EOF
+      #     cd /home/ec2-user/pocketfood-web
+      #     sudo systemctl start pocketfood-web.service
+      #     logout
+      #     EOF
