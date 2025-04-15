@@ -8,7 +8,7 @@ import { CashViewer } from "@/components/CashViewer";
 import { PFDropdown } from "@/components/PFDropdown";
 import OrderIcon from "@/assets/svg/order.svg";
 import CancelIcon from "@/assets/svg/shopping-cart-grey.svg";
-import ChevronRight from "@/assets/svg/chevron-right.svg";
+import ChevronRight from "@/assets/svg/rightCircleIcon.svg";
 import { Typography } from "@mui/material";
 import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import { getDialogRenderPosition } from "@/utils/getDalogRenderPosition";
@@ -19,6 +19,9 @@ import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { getBusinessOrders } from "@/service/order.service";
 import { formatDateWithString } from "@/utils/helpers";
+import { orderStatusColors } from "@/utils/constants";
+import useFetchData from "./useFetchData";
+import { teamGroups } from "../orderPage.constant";
 
 const useOrdersPage = ({
   setUserTabOrder,
@@ -28,7 +31,11 @@ const useOrdersPage = ({
   const { handleNavigation } = usePush();
   const { isAdmin } = useUser();
   const [isDateOpen, setIsDateOpen] = useState(false);
+  const [isTeamFilterOpen, setIsTeamFilterOpen] = useState(false);
+  const [isGroupFilterOpen, setIsGroupFilterOpen] = useState(false);
   const [isCancelOrderOpen, setIsCancelOrderOpen] = useState(false);
+  const { teamMembers } = useFetchData();
+
   const [allOrders, setAllOrders] = useState(null);
   const [anchorPosition, setAnchorPosition] = useState<{
     top?: number;
@@ -132,15 +139,56 @@ const useOrdersPage = ({
       endIcon: <ChevronRight />,
     },
     {
-      name: "Date range",
-      value: "Date range",
+      name: "Team",
+      value: "Team",
       component: (
-        <button
-          className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2"
-          //   onClick={openDateModal}
-        >
-          Date range
-        </button>
+        <PFDropdown
+          alignDialog={{ vertical: "top", horizontal: "right" }}
+          offset={{ vertical: -195, horizontal: 118 }}
+          title="Select team member"
+          itemTextClassName="!text-xs !font-medium"
+          hasCheck
+          triggerComponent={
+            <button
+              className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2"
+            >
+              Team
+            </button>
+          }
+          itemClassName="!px-2.5 !py-1.5 bg-[#F2F4F7]"
+          dialogWidth={300}
+          maxHeight={250}
+          options={teamMembers?.map((item: any) => ({
+            ...item,
+            value: item?.id,
+            name: item?.email,
+          }))}
+        />
+      ),
+      endIcon: <ChevronRight />,
+    },
+    {
+      name: "Group",
+      value: "Group",
+      component: (
+        <PFDropdown
+          alignDialog={{ vertical: "top", horizontal: "right" }}
+          title="Select group"
+          offset={{ vertical: -195, horizontal: 18 }}
+          itemTextClassName="!text-xs !font-medium"
+          hasCheck
+          triggerComponent={
+            <button
+              className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2"
+            >
+              Group
+            </button>
+          }
+          itemClassName="!px-2.5 !py-1.5 bg-[#F2F4F7]"
+          dialogWidth={300}
+          maxHeight={250}
+          options={teamGroups}
+        />
       ),
       endIcon: <ChevronRight />,
     },
@@ -192,7 +240,7 @@ const useOrdersPage = ({
 
   const headers = [
     "Order No.",
-    "Date",
+    "Delivery date",
     "Delivery window",
     "Meals ordered",
     "Amount",
@@ -202,7 +250,7 @@ const useOrdersPage = ({
   ];
 
   const employeeHeaders = [
-    "Date",
+    "Delivery date",
     "Meal ordered (Qty)",
     "Delivery window",
     "Amount",
@@ -216,22 +264,22 @@ const useOrdersPage = ({
       const options = dropdownOptions(Number(item.id), dataStatus);
       return {
         0: (
-          <Typography className="text-xs !text-textColorGray900">
+          <Typography className="text-xs !text-textColorGray900 py-3">
             #{item.id}
           </Typography>
         ),
         1: (
-          <Typography className="text-xs !text-textColorGray900">
+          <Typography className="text-xs !text-textColorGray900 py-3">
             {item.date}
           </Typography>
         ),
         2: (
-          <Typography className="text-xs !text-textColor">
+          <Typography className="text-xs !text-textColor py-3">
             {item.time}
           </Typography>
         ),
         3: (
-          <Typography className="text-xs !text-textColor">
+          <Typography className="text-xs !text-textColor py-3">
             {item.number}
           </Typography>
         ),
@@ -246,21 +294,19 @@ const useOrdersPage = ({
         5: (
           <PFBadge
             className={`${
-              dataStatus === "ongoing"
-                ? "bg-warning50 text-warning700"
-                : "bg-success50 text-success700"
+              orderStatusColors(dataStatus)?.badge
             } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
           >
             <span
               className={`${
-                dataStatus === "ongoing" ? "bg-warning500" : "bg-success500"
+                orderStatusColors(dataStatus)?.dot
               } h-[6px] w-[6px] rounded-full`}
             />
             {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
           </PFBadge>
         ),
         6: (
-          <div className="flex flex-row gap-x-2 items-center justify-center">
+          <div className="flex flex-row gap-x-2 items-center justify-center py-3">
             <div className="flex flex-row">
               {[...Array(3)].map((_, i) => (
                 <PFAvatarVisual
@@ -276,7 +322,7 @@ const useOrdersPage = ({
           </div>
         ),
         7: (
-          <div className="!h-5 !w-5">
+          <div className="!h-5 !w-5py-3">
             <PFDropdown
               options={options as DropdownOptionProps<string>}
               triggerComponent={triggerComponent}
@@ -304,16 +350,15 @@ const useOrdersPage = ({
     }
     return employeeOrderDataValue.map((item: any) => {
       const dataStatus = status ? status : item.status;
-      console.log(dataStatus);
       const options = dropdownOptions(item.id, dataStatus);
       return {
         0: (
-          <Typography className="text-xs !text-textColor">
+          <Typography className="text-xs !text-textColor py-3">
             {item.date}
           </Typography>
         ),
         1: (
-          <div className="flex flex-col gap-y-1">
+          <div className="flex flex-col gap-y-1 py-3">
             {item.meal.map((itemMeal: any, index: number) => (
               <Typography className="text-xs !text-textColor" key={index}>
                 {itemMeal}
@@ -322,7 +367,7 @@ const useOrdersPage = ({
           </div>
         ),
         2: (
-          <Typography className="text-xs !text-textColor">
+          <Typography className="text-xs !text-textColor py-3">
             {item.time}
           </Typography>
         ),
@@ -337,21 +382,19 @@ const useOrdersPage = ({
         4: (
           <PFBadge
             className={`${
-              dataStatus === "ongoing"
-                ? "bg-warning50 text-warning700"
-                : "bg-success50 text-success700"
+              orderStatusColors(dataStatus)?.badge
             } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
           >
             <span
               className={`${
-                dataStatus === "ongoing" ? "bg-warning500" : "bg-success500"
+                orderStatusColors(dataStatus)?.dot
               } h-[6px] w-[6px] rounded-full`}
             />
             {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
           </PFBadge>
         ),
         5: (
-          <div className="!h-5 !w-5">
+          <div className="!h-5 !w-5 py-3">
             <PFDropdown
               options={options as DropdownOptionProps<string>}
               triggerComponent={triggerComponent}
@@ -442,6 +485,8 @@ const useOrdersPage = ({
     triggerFilterComponent,
     filterDropdownOptions,
     isDateOpen,
+    isTeamFilterOpen,
+    setIsTeamFilterOpen,
     onDateClose,
     openDateModal,
     anchorPosition,
@@ -454,6 +499,8 @@ const useOrdersPage = ({
     navigateToSettings,
     onClickFilter,
     filterValue,
+    isGroupFilterOpen,
+    setIsGroupFilterOpen,
   };
 };
 

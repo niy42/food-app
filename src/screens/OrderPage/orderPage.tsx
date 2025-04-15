@@ -25,6 +25,9 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
 import useOrdersPage from "./hooks/userOrdersPage";
+import { FilterOption } from "@/components/FilterOption";
+import useFetchData from "./hooks/useFetchData";
+import { PFButton } from "@/components/PFButton";
 
 const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
   const {
@@ -43,7 +46,11 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
     isCancelOrderOpen,
     navigateToSettings,
     filterValue,
+    isTeamFilterOpen,
+    setIsTeamFilterOpen,
     onClickFilter,
+    isGroupFilterOpen,
+    setIsGroupFilterOpen,
   } = useOrdersPage({
     setUserTabOrder,
   });
@@ -51,6 +58,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
   const [customTableData, setTableData] = useState(
     tableData.slice(0, ITEMS_PER_PAGE)
   );
+  const { teamMembers, isLoadingTeamMembers } = useFetchData()
   const { business, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
@@ -150,21 +158,14 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
           <PFDropdown
             triggerComponent={triggerFilterComponent}
             options={filterDropdownOptions}
-            itemClassName="!px-0 !py-0"
+            maxHeight={250}
+            keepOpen
+            itemClassName="!px-1 !py-1.5 bg-[#F2F4F7]"
             itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
             listItemIconClassName="!min-w-4"
+            dialogActionContent={<PFButton className="w-full rounded-md">Update</PFButton>}
           />
         </div>
-        <PFModal
-          isOpen={isDateOpen}
-          onClose={onDateClose}
-          modalStyle={{
-            borderRadius: "40px",
-          }}
-          className={`rounded-2xl !top-[${top}px] !bottom-[${bottom}px] !left-[${left}px] !right-[${right}px]`}
-        >
-          <FilterCalendar />
-        </PFModal>
         {/* sm:w-[calc(100vw-32px)] */}
         <div className="flex flex-row items-start gap-x-3 text-xs sm:w-[calc(100vw-32px)] sm:overflow-x-auto whitespace-nowrap">
           {filterValue.map((item, index) => (
@@ -220,6 +221,35 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
           </div>
         </div>
       </div>
+      <PFModal
+        isOpen={isDateOpen}
+        onClose={onDateClose}
+        modalStyle={{
+          borderRadius: "40px",
+        }}
+        className={`rounded-md !top-[${top}px] !bottom-[${bottom}px] !left-[${left}px] !right-[${right}px]`}
+      >
+        <FilterCalendar />
+      </PFModal>
+
+      <FilterOption
+        isOpen={isTeamFilterOpen}
+        onClose={() => setIsTeamFilterOpen(false)}
+        isLoading={isLoadingTeamMembers}
+        title="Select team member"
+        value=""
+        options={teamMembers?.map((item: any) => ({...item, value: item?.id, name: item?.email}))}
+        onSelect={() => {}}
+      />
+
+      <FilterOption
+        isOpen={isGroupFilterOpen}
+        onClose={() => setIsGroupFilterOpen(false)}
+        title="Select group"
+        value=""
+        options={[]}
+        onSelect={() => {}}
+      />
       <CancelOrderModal
         isOpen={isCancelOrderOpen}
         onClose={onCloseCancelOrder}
