@@ -7,9 +7,12 @@ import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { AuthRoutes } from "@/routes/auth.routes";
 import useLoginPage from "./hooks/useLoginPage";
 import { BDTextField } from "@/components/FormFields/BDTextField";
+import GoogleLogo from "@/assets/svg/google.svg";
+
 
 const LoginPage = () => {
-  const { formInstance, onSubmit, isLoading, isEmployee } = useLoginPage();
+  const { formInstance, onSubmit, isLoading, isEmployee, handleGoogleLogin } =
+    useLoginPage();
   const { handleSubmit, control } = formInstance;
 
   const textFieldProps: PFTextFieldProps = {
@@ -34,7 +37,7 @@ const LoginPage = () => {
         <BDTextField
           name="email"
           control={control}
-          placeholder={isEmployee ? "Email address"  : "Company email address"}
+          placeholder={isEmployee ? "Email address" : "Company email address"}
           {...textFieldProps}
         />
         <BDTextField
@@ -64,6 +67,15 @@ const LoginPage = () => {
           <Typography className="text-textColorGray500 text-xs">OR</Typography>
           <div className="flex-1 border-t border-solid border-otpBorder my-[2%]" />
         </div>
+        <button
+          className="mt-5 flex flex-row items-center justify-center w-full gap-x-2 border border-solid border-textColorGray500 rounded-lg py-2 px-3"
+          onClick={handleGoogleLogin}
+        >
+          <GoogleLogo />
+          <Typography className="!text-xs text-textSecondaryGrey">
+            Sign In with Google
+          </Typography>
+        </button>
         <Typography className="mt-5 text-textColorGray500 w-full text-center text-sm">
           Don&apos;t have an account?{" "}
           <Link

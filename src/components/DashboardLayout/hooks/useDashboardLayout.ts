@@ -26,6 +26,7 @@ interface SearchProps {
 export const useDashboardLayout = () => {
   const { resetUserReduxData } = useUser();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const { handleNavigation } = usePush();
   const pathname = usePathname();
   const [userTabPantry, setUserTabPantry] = useState<number | null>(null);
@@ -39,6 +40,14 @@ export const useDashboardLayout = () => {
     defaultValues: { search: "" },
     reValidateMode: "onChange",
   });
+
+  const openNotification = () => {
+    setIsNotificationOpen(true);
+  }
+
+    const closeNotification = () => {
+      setIsNotificationOpen(false);
+    };
 
   const { watch, setValue: setSearchValue } = formInstance;
   const search = watch("search");
@@ -153,7 +162,12 @@ export const useDashboardLayout = () => {
           setValue(2);
           break;
         case "pantry":
-          setValue(3);
+          if (isEmployee) {
+            setValue(2);
+          } else {
+            setValue(3);
+          }
+
           break;
         case "checkout":
           if (isEmployee) {
@@ -249,5 +263,8 @@ export const useDashboardLayout = () => {
     search,
     formInstance,
     searchResults,
+    isNotificationOpen,
+    openNotification,
+    closeNotification,
   };
 };

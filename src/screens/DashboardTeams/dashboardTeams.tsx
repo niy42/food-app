@@ -5,7 +5,7 @@ import ChevronRightIcon from "@/assets/svg/chevron-right.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
 import { Box, Checkbox, Typography } from "@mui/material";
-import React, { useState, MouseEvent, ReactNode, Dispatch } from "react";
+import React, { ReactNode, Dispatch } from "react";
 import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
 import { PFDropdown } from "@/components/PFDropdown";
