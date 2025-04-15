@@ -8,10 +8,17 @@ import { AuthRoutes } from "@/routes/auth.routes";
 import useRegister from "./hooks/useRegister";
 import { BDTextField } from "@/components/FormFields/BDTextField";
 import { RegisterPasswordField } from "@/components/RegisterPasswordField";
+import GoogleLogo from "@/assets/svg/google.svg";
 
 export const Register = () => {
-  const { formInstance, onSubmit, isLoading, role, invitedEmail } =
-    useRegister();
+  const {
+    formInstance,
+    onSubmit,
+    isLoading,
+    role,
+    invitedEmail,
+    handleGoogleLogin,
+  } = useRegister();
   const { handleSubmit, control, setValue, clearErrors } = formInstance;
 
   return (
@@ -71,6 +78,15 @@ export const Register = () => {
           OR
         </Typography>
       </div>
+      <button
+        className="mt-5 flex flex-row items-center justify-center w-full gap-x-2 border border-solid border-textColorGray500 rounded-lg py-2 px-3"
+        onClick={handleGoogleLogin}
+      >
+        <GoogleLogo />
+        <Typography className="!text-xs text-textSecondaryGrey">
+          Sign Up with Google
+        </Typography>
+      </button>
       <Typography className="w-full text-center text-textColorGray500 mt-5">
         Already have an account?{" "}
         <Link href={AuthRoutes.login} className="font-bold text-warning">
