@@ -237,7 +237,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                 >
                   {title}
                 </Typography>
-                {hasClose && <CancelIcon />}
+                {hasClose && <CancelIcon onClick={handleClose} />}
               </>
             )}
             {hasSearch && (

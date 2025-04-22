@@ -3,10 +3,12 @@
 import Image from "next/image";
 import React from "react";
 import DefaultImage from "@/assets/image/pf-default.jpg";
-import { Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { CashViewer } from "../CashViewer";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import MealHat from "@/assets/svg/chef-hat.svg";
+import SpicyIcon from "@/assets/svg/pepper.svg";
+import VeganIcon from "@/assets/svg/vegan.svg";
 
 const SelectiveMealCard = ({
   meal,
@@ -19,8 +21,8 @@ const SelectiveMealCard = ({
 }) => {
   console.log(selectedMeal);
   return (
-    <div className="flex flex-col gap-y-2">
-      <div className="relative aspect-square">
+    <Box className="flex flex-col gap-y-2">
+      <Box className="relative aspect-square">
         <Image
           src={DefaultImage}
           alt="pantry-img"
@@ -37,22 +39,37 @@ const SelectiveMealCard = ({
             .includes(meal.id) ? (
             <Checkbox />
           ) : (
-            <span className="!w-4 !h-4 rounded-full border border-solid border-orange" />
+            <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
           )}
         </button>
-        <Typography className="p-2 rounded-[32px] flex flex-row gap-x-1 absolute bottom-3 left-3 bg-orange/60 text-white text-[9px] font-medium">
-          <MealHat /> {meal.vendorName}
-        </Typography>
-      </div>
-      <div className="flex flex-col gap-y-1">
+      </Box>
+      <Box className="flex flex-col gap-y-2">
         <Typography className="text-sm font-medium">{meal.name}</Typography>
+        <Typography className="text-xs text-textColorGray500">
+          A rich blend of seasoned Irish potatoes, minced to perfection. served
+          with tender, spiced gizzard and crunchy toppings
+        </Typography>
+        <Box className="flex flex-row gap-x-2">
+          <Typography className="flex flex-row gap-x-2 items-center text-xs py-1 px-2 bg-textInitialGrey text-textColorGray500 rounded-lg">
+            <SpicyIcon />
+            Spicy
+          </Typography>
+          <Typography className="flex flex-row gap-x-2 items-center text-xs py-1 px-2 bg-textInitialGrey text-textColorGray500 rounded-lg">
+            {" "}
+            <VeganIcon />
+            Vegan
+          </Typography>
+        </Box>
+        <Typography className="flex flex-row gap-x-1 items-center text-textOrange500 text-xs font-medium">
+          <MealHat className="text-textOrange500" /> {meal.vendorName}
+        </Typography>
         <CashViewer
           amount={meal.price}
           symbolClassName="text-textColorGray500 text-xs font-medium"
           valueClassName="text-textColorGray500 text-xs font-medium"
         />
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 };
 

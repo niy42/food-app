@@ -147,7 +147,7 @@ const DashboardMenu = ({
               </div>
             </div>
           </div>
-          <div className="basis-[70%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto hide-scrollbar">
+          <div className="basis-[75%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
             {/* <Typography className="text-xl !font-cormorant font-bold">
               Team&apos;s favourites
             </Typography> */}
@@ -201,7 +201,7 @@ const DashboardMenu = ({
                         </Box>
                       ))
                     ) : teamMembers?.length ? (
-                      teamMembers.map((member, index) => (
+                      [teamMembers[0]].map((member, index) => (
                         <div key={index} className="flex flex-col gap-y-[14px]">
                           <span className="relative">
                             <Image
@@ -261,7 +261,7 @@ const DashboardMenu = ({
                 ) : !!pantry?.length ? (
                   <>
                     {/* DESKTOP VIEW */}
-                    <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
+                    <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_24px*2)_+_24px)]">
                       {pantry.map((item: any, index: number) => (
                         <PFMealDetailsCard
                           containerClassName="flex-1 h-[300px]"
@@ -326,7 +326,7 @@ const DashboardMenu = ({
             </div>
           </div>
           {/* DESKTOP VIEW BLOCK */}
-          <div className="basis-[30%] flex flex-col justify-start gap-y-4 sm:hidden">
+          <div className="basis-[25%] flex flex-col justify-start gap-y-4 sm:hidden">
             <div className="flex flex-row items-center justify-between">
               <Typography className="text-xl !font-cormorant font-bold">
                 Team members ({teamMembers?.length})
