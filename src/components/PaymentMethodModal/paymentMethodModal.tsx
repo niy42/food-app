@@ -8,6 +8,8 @@ import { PFModal } from "../PFModal";
 import classNames from "classnames";
 import { CashViewer } from "../CashViewer";
 import { useToast } from "@/utils/useToast";
+import { NAIRA } from "@/utils/constants";
+import { formatAmount } from "@/utils/formatAmount";
 
 enum paymentMethodsEnum {
   card = "CARD",
@@ -18,8 +20,9 @@ enum paymentMethodsEnum {
 const PaymentMethodModal: FC<{
   onsubmit?: (event?: paymentMethodsEnum) => void;
   onClose?: () => void;
+  amount: number;
   isVisible: boolean;
-}> = ({ isVisible, onsubmit, onClose }) => {
+}> = ({ isVisible, amount = 0, onsubmit, onClose }) => {
   const [payWithStoreCredit, setPaWithStoreCredit] = useState(false);
   const [payWithCard, setPayWithCard] = useState(true);
 
@@ -61,7 +64,7 @@ const PaymentMethodModal: FC<{
         </Typography>
         <div className="flex items-center gap-3 mt-2 text-[#667085]">
           <Typography>Total Order:</Typography>
-          <CashViewer valueClassName="font-bold" amount={20000} />
+          <CashViewer valueClassName="font-bold" amount={amount} />
         </div>
         <div className="flex flex-col gap-y-3">
           <PFMenuItem
@@ -70,7 +73,7 @@ const PaymentMethodModal: FC<{
             centerItem={
               <div className="flex flex-col gap-y-2">
                 <Typography className="text-sm text-textColorGray500 font-medium">
-                  Pay with Store Credit (#20,000 available)
+                 {`Pay with Store Credit (${NAIRA}${formatAmount(0)} available)`}
                 </Typography>
               </div>
             }
@@ -92,10 +95,10 @@ const PaymentMethodModal: FC<{
               centerItem={
                 <div className="flex flex-col gap-y-2">
                   <Typography className="text-sm text-[#099b59] font-medium">
-                    Store Credit: #20,000 used
+                    {`Store Credit: ${NAIRA}${formatAmount(0)} used`}
                   </Typography>
                   <Typography className="text-sm text-[#1973ef] font-medium">
-                    Balance payment: #5000
+                    {`Balance payment: ${NAIRA}${formatAmount(0)}`}
                   </Typography>
                 </div>
               }
@@ -109,7 +112,7 @@ const PaymentMethodModal: FC<{
               <div className="flex flex-col gap-y-2">
                 <Typography className="text-sm text-textColorGray500 font-medium">
                   {payWithStoreCredit
-                    ? "Pay #5000 with Bank Transfer / Card"
+                    ? `Pay ${NAIRA}${formatAmount(amount)} with Bank Transfer / Card`
                     : "Pay with Bank/Card"}
                 </Typography>
               </div>

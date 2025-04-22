@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable max-lines */
 "use client";
 
@@ -85,6 +86,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   dialogActionContent?: React.ReactNode;
 
   onSelectedValues?: (values: T[]) => void;
+  dialogActionClick?: (values: any) => void;
   onClose?: () => void;
   handleClickOpen?: React.MouseEventHandler<HTMLButtonElement>;
   handleSearch?: (value: string) => void;
@@ -131,6 +133,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     errorText,
     listItemIconClassName,
     dialogActionContent,
+    dialogActionClick,
     dialogActionClassNames,
     hasClose,
     menuListClassName,
@@ -151,6 +154,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     onClickTextField,
     multipleSelection,
     loadMoreOptions,
+    setOpen,
     hasMoreOptions,
     dialogWidth,
     dialogHeight,
@@ -280,7 +284,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                           <RadioIcon
                             fontSize="small"
                             className={classNames(
-                              "text-primary-main min-w-[20px] ml-[36px] opacity-100",
+                              "text-[#F18313]  min-w-[20px] ml-[36px]",
                               {
                                 "!opacity-30": !(isMultipleSelect
                                   ? multipleSelection.includes(
@@ -301,7 +305,12 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
           )}
         </DialogContent>
         {dialogActionContent && (
-          <DialogActions className={dialogActionClassNames}>
+          <DialogActions className={dialogActionClassNames} onClick={() => {
+            if(dialogActionClick){
+              dialogActionClick?.(selected)
+               setOpen(false);
+            }
+          }}>
             {dialogActionContent}
           </DialogActions>
         )}
