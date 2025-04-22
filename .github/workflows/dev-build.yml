@@ -1,0 +1,88 @@
+name: 🚀 App Build Dev
+env:
+  PRIVATE_KEY: ${{ secrets.AWS_DEV_SSH_KEYPEM }}
+  NEXT_PUBLIC_API_URL: https://pocketfood-srv.heimdallprodev.com/api/v1
+  NEXT_PUBLIC_FIREBASE_API_KEY: AIzaSyB9UvIflfz_Wyxx_pr-b5IvHtlfqFZl-Tg
+  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: pocketfood-36b23.firebaseapp.com
+  NEXT_PUBLIC_FIREBASE_PROJECTID: pocketfood-36b23
+  NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: pocketfood-36b23.firebasestorage.app
+  NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: 327295995014
+  NEXT_PUBLIC_FIREBASE_APP_ID: 1:327295995014:business:a79c2efee0835d0f399507
+  NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: G-WXDVRBR8S9
+on:
+  push:
+    branches: ['main', 'dev']
+jobs:
+  business-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x]
+    steps:
+      - name: 🚚 Commit Checkout
+        uses: actions/checkout@v3
+
+      - name: 📦 Install Node v${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install app dependencies
+        run: npm i --dev
+
+      - name: 🔨 Test build
+        run: npm run build
+
+      - name: 🧹 Clean old build on production
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_DEV_SSH_USER }}@${{ secrets.AWS_DEV_EC2_IP }} << EOF
+          cd /home/ubuntu/pocketfood-business
+          sudo systemctl stop pocketfood-business.service
+          rm -rf ./node_modules
+          find . -mindepth 1 -not -name '.env' -exec rm -rf {} +
+          logout
+          EOF
+
+      - name: 🧹 Clean Github build and node modules directory
+        run: rm -rf ./node_modules
+
+      - name: 🛳️ Ship codebase to production
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+        with:
+          username: '${{ secrets.AWS_DEV_SSH_USER }}'
+          server: '${{ secrets.AWS_DEV_EC2_IP}}'
+          ssh_private_key: '${{ secrets.AWS_DEV_SSH_KEYPEM }}'
+          local_path: './'
+          remote_path: '/home/ubuntu/pocketfood-business'
+          sftpArgs: '-o ConnectTimeout=5'
+          sftp_only: true
+
+      - name: Remove unwanted files from server
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_DEV_SSH_USER }}@${{ secrets.AWS_DEV_EC2_IP }} << EOF
+          cd /home/ubuntu/pocketfood-business
+          rm -rf private_key .git .github .gitignore .vscode README.md package-lock.json
+          logout
+          EOF
+
+      - name: Install app dependencies on server
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_DEV_SSH_USER }}@${{ secrets.AWS_DEV_EC2_IP }} << EOF
+          cd /home/ubuntu/pocketfood-business
+          yarn
+          logout
+          EOF
+
+      - name: Start app on server
+        run: |
+          echo "$PRIVATE_KEY" > private_key && chmod 600 private_key
+          ssh -o StrictHostKeyChecking=no -i private_key ${{ secrets.AWS_DEV_SSH_USER }}@${{ secrets.AWS_DEV_EC2_IP }} << EOF
+          cd /home/ubuntu/pocketfood-business
+          sudo systemctl start pocketfood-business.service
+          logout
+          EOF
