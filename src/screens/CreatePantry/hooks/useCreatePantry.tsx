@@ -36,6 +36,7 @@ const useCreatePantry = () => {
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
   const [allPantryCategories, setAllPantryCategories] = useState<any>([]);
   const [allPantry, setAllPantry] = useState<any>([]);
+  const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
   );
@@ -151,6 +152,30 @@ const useCreatePantry = () => {
     setSelectedPastries(tempSelectedPantry);
   };
 
+  const handleClickRadio = (vendorDetails: any) => {
+    const id = vendorDetails.id;
+    const ifExist = selectedVendor.includes(id);
+    if (!ifExist) {
+      if (selectedVendor.length === 3) {
+        return;
+      }
+      setSelectedVendor([...selectedVendor, id]);
+      // setVendorMeals([...vendorMeals, ...vendorDetails.meals]);
+    } else {
+      setSelectedVendor(selectedVendor.filter((item) => item !== id));
+      // setVendorMeals(
+      //   vendorMeals.filter(
+      //     (item: any) => item.vendorName !== vendorDetails.name
+      //   )
+      // );
+      // setSelectedMeal(
+      //   selectedMeal.filter(
+      //     (item: any) => item.vendorName !== vendorDetails.name
+      //   )
+      // );
+    }
+  };
+
   useEffect(() => {
     handleInitFetches();
   }, []);
@@ -175,6 +200,8 @@ const useCreatePantry = () => {
     allPantry,
     handleGoToReviewPantry,
     categories,
+    handleClickRadio,
+    selectedVendor,
   };
 };
 
