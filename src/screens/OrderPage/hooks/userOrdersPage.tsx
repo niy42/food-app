@@ -22,6 +22,9 @@ import { formatDateWithString } from "@/utils/helpers";
 import { orderStatusColors } from "@/utils/constants";
 import useFetchData from "./useFetchData";
 import { teamGroups } from "../orderPage.constant";
+import { PFButton } from "@/components/PFButton";
+import CloseIcon from "@/assets/svg/x-cancel.svg";
+import dayjs from "dayjs";
 
 const useOrdersPage = ({
   setUserTabOrder,
@@ -65,7 +68,13 @@ const useOrdersPage = ({
     },
   ];
 
-  const [filterValue, setFilterValue] = useState(filterBy);
+  const [tabValue, setTabValue] = useState(filterBy);
+
+  const [activeFilters, setActiveFilters] = useState({
+    date: { startDate: null, endDate: null },
+    teamMember: null,
+    group: null,
+  });
 
   const onDateClose = () => {
     setIsDateOpen(false);
@@ -136,7 +145,30 @@ const useOrdersPage = ({
           Date
         </button>
       ),
-      endIcon: <ChevronRight />,
+      endIcon: (activeFilters?.date?.startDate || activeFilters?.date?.endDate) ? (
+        <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
+          <Typography className="flex gap-3 text-xs">
+            {activeFilters?.date?.startDate && (
+              <span>
+                {dayjs(activeFilters?.date?.startDate).format("MMM D")}
+              </span>
+            )}
+            {activeFilters?.date?.endDate && (
+              <span>- {dayjs(activeFilters?.date?.endDate).format("MMM D")}</span>
+            )}
+          </Typography>
+          <CloseIcon
+            onClick={() =>
+              setActiveFilters({
+                ...activeFilters,
+                date: { startDate: null, endDate: null },
+              })
+            }
+          />
+        </div>
+      ) : (
+        <ChevronRight />
+      ),
     },
     {
       name: "Team",
@@ -144,28 +176,47 @@ const useOrdersPage = ({
       component: (
         <PFDropdown
           alignDialog={{ vertical: "top", horizontal: "right" }}
+          value={activeFilters?.teamMember}
           offset={{ vertical: -195, horizontal: 118 }}
           title="Select team member"
           itemTextClassName="!text-xs !font-medium"
           hasCheck
+          keepOpen
           triggerComponent={
-            <button
-              className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2"
-            >
+            <button className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2">
               Team
             </button>
           }
           itemClassName="!px-2.5 !py-1.5 bg-[#F2F4F7]"
           dialogWidth={300}
-          maxHeight={250}
+          maxHeight={300}
           options={teamMembers?.map((item: any) => ({
             ...item,
-            value: item?.id,
+            value: item,
             name: item?.email,
           }))}
+          dialogActionClick={(e) => {
+            setActiveFilters({ ...activeFilters, teamMember: e });
+          }}
+          dialogActionContent={
+            <PFButton className="w-full rounded-md">Confirm</PFButton>
+          }
         />
       ),
-      endIcon: <ChevronRight />,
+      endIcon: activeFilters?.teamMember ? (
+        <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
+          <Typography className="text-xs">
+            {(activeFilters?.teamMember as any)?.role?.name || ""}
+          </Typography>
+          <CloseIcon
+            onClick={() =>
+              setActiveFilters({ ...activeFilters, teamMember: null })
+            }
+          />
+        </div>
+      ) : (
+        <ChevronRight />
+      ),
     },
     {
       name: "Group",
@@ -173,24 +224,39 @@ const useOrdersPage = ({
       component: (
         <PFDropdown
           alignDialog={{ vertical: "top", horizontal: "right" }}
+          value={activeFilters?.group}
           title="Select group"
           offset={{ vertical: -195, horizontal: 18 }}
           itemTextClassName="!text-xs !font-medium"
           hasCheck
           triggerComponent={
-            <button
-              className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2"
-            >
+            <button className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2">
               Group
             </button>
           }
           itemClassName="!px-2.5 !py-1.5 bg-[#F2F4F7]"
           dialogWidth={300}
-          maxHeight={250}
-          options={teamGroups}
+          maxHeight={300}
+          keepOpen
+          options={teamGroups?.map((item) => ({ ...item, value: item }))}
+          dialogActionClick={(e) => {
+            setActiveFilters({ ...activeFilters, group: e });
+          }}
+          dialogActionContent={
+            <PFButton className="w-full rounded-md">Confirm</PFButton>
+          }
         />
       ),
-      endIcon: <ChevronRight />,
+      endIcon: activeFilters?.group ? (
+        <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
+          <Typography className="text-xs">{(activeFilters?.group as any)?.name || ""}</Typography>
+          <CloseIcon
+            onClick={() => setActiveFilters({ ...activeFilters, group: null })}
+          />
+        </div>
+      ) : (
+        <ChevronRight />
+      ),
     },
   ];
 
@@ -223,8 +289,8 @@ const useOrdersPage = ({
   };
 
   const onClickFilter = (id: number) => {
-    setFilterValue(
-      filterValue.map((item) => ({
+    setTabValue(
+      tabValue.map((item) => ({
         ...item,
         isFilter: item.id === id,
       }))
@@ -435,7 +501,7 @@ const useOrdersPage = ({
     const ongoingCount = items.filter((item: any) => !item.processed).length;
     const completedCount = items.filter((item: any) => item.processed).length;
     const allOrdersCount = items.length;
-    setFilterValue((prev) =>
+    setTabValue((prev) =>
       prev.map((item) => ({
         ...item,
         value:
@@ -498,8 +564,10 @@ const useOrdersPage = ({
     isCancelOrderOpen,
     navigateToSettings,
     onClickFilter,
-    filterValue,
+    tabValue,
     isGroupFilterOpen,
+    activeFilters,
+    setActiveFilters,
     setIsGroupFilterOpen,
   };
 };

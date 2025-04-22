@@ -123,9 +123,9 @@ const CheckOutPage = ({
               <div className=" h-[70vh] sm:h-full">
                 <PaymentCard
                   handlePay={() => {
-                    setIsOpenPayment(true)
+                    setIsOpenPayment(true);
                   }}
-                isLoadingPayment={isLoadingPayment}
+                  isLoadingPayment={isLoadingPayment}
                   totalAmount={checkoutTotalAmount}
                   checkoutTotalPaidAmount={checkoutTotalPaidAmount}
                 />
@@ -313,10 +313,15 @@ const CheckOutPage = ({
       </PFModal>
       <PaymentMethodModal
         isVisible={isOpenPayment}
+        amount={
+          isAdmin
+            ? checkoutTotalAmount - checkoutTotalPaidAmount
+            : checkoutTotalAmount - checkoutTotalAdminPayment
+        }
         onsubmit={(value) => {
           if (value === "CARD") {
             initializeTransaction();
-            setIsOpenPayment(false)
+            setIsOpenPayment(false);
             return;
           }
         }}
