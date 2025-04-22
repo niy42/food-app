@@ -175,12 +175,16 @@ const useOrdersPage = ({
       value: "Team",
       component: (
         <PFDropdown
-          alignDialog={{ vertical: "top", horizontal: "right" }}
+          alignDialog={{ vertical: "top", horizontal: "center" }}
           value={activeFilters?.teamMember}
           offset={{ vertical: -195, horizontal: 118 }}
           title="Select team member"
           itemTextClassName="!text-xs !font-medium"
+          dialogClassName="!right-[200px] !top-[50px]"
           hasCheck
+          hasSearch
+          isMultipleSelect
+          showSelectedOnActionDialog
           keepOpen
           triggerComponent={
             <button className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2">
@@ -189,10 +193,10 @@ const useOrdersPage = ({
           }
           itemClassName="!px-2.5 !py-1.5 bg-[#F2F4F7]"
           dialogWidth={300}
-          maxHeight={300}
+          maxHeight={400}
           options={teamMembers?.map((item: any) => ({
             ...item,
-            value: item,
+            value: {name: item?.email, item},
             name: item?.email,
           }))}
           dialogActionClick={(e) => {
@@ -206,7 +210,7 @@ const useOrdersPage = ({
       endIcon: activeFilters?.teamMember ? (
         <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
           <Typography className="text-xs">
-            {(activeFilters?.teamMember as any)?.role?.name || ""}
+            {(activeFilters?.teamMember as any)?.[0]?.name || ""}
           </Typography>
           <CloseIcon
             onClick={() =>
@@ -223,12 +227,15 @@ const useOrdersPage = ({
       value: "Group",
       component: (
         <PFDropdown
-          alignDialog={{ vertical: "top", horizontal: "right" }}
+          alignDialog={{ vertical: "top", horizontal: "center" }}
           value={activeFilters?.group}
           title="Select group"
-          offset={{ vertical: -195, horizontal: 18 }}
+          offset={{ vertical: -195, horizontal: 118 }}
           itemTextClassName="!text-xs !font-medium"
+          dialogClassName="!right-[200px] !top-[50px]"
+          isMultipleSelect
           hasCheck
+          showSelectedOnActionDialog
           triggerComponent={
             <button className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2">
               Group
@@ -236,7 +243,7 @@ const useOrdersPage = ({
           }
           itemClassName="!px-2.5 !py-1.5 bg-[#F2F4F7]"
           dialogWidth={300}
-          maxHeight={300}
+          maxHeight={400}
           keepOpen
           options={teamGroups?.map((item) => ({ ...item, value: item }))}
           dialogActionClick={(e) => {
@@ -249,7 +256,7 @@ const useOrdersPage = ({
       ),
       endIcon: activeFilters?.group ? (
         <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
-          <Typography className="text-xs">{(activeFilters?.group as any)?.name || ""}</Typography>
+          <Typography className="text-xs">{(activeFilters?.group as any)?.[0]?.name || ""}</Typography>
           <CloseIcon
             onClick={() => setActiveFilters({ ...activeFilters, group: null })}
           />
@@ -358,7 +365,8 @@ const useOrdersPage = ({
           />
         ),
         5: (
-          <PFBadge
+         <div className="flex">
+           <PFBadge
             className={`${
               orderStatusColors(dataStatus)?.badge
             } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
@@ -370,6 +378,7 @@ const useOrdersPage = ({
             />
             {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
           </PFBadge>
+         </div>
         ),
         6: (
           <div className="flex flex-row gap-x-2 items-center justify-center py-3">
@@ -446,7 +455,8 @@ const useOrdersPage = ({
           />
         ),
         4: (
-          <PFBadge
+          <div className="flex">
+            <PFBadge
             className={`${
               orderStatusColors(dataStatus)?.badge
             } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
@@ -458,6 +468,7 @@ const useOrdersPage = ({
             />
             {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
           </PFBadge>
+          </div>
         ),
         5: (
           <div className="!h-5 !w-5 py-3">

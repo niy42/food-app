@@ -230,7 +230,7 @@ export const SETTINGS_FIELDS = [
   //   component: <SettingPantry />,
   // },
   {
-    value: "Store Credit",
+    value: "Meal Credit",
     icon: <StoreCreditCoin />,
     component: <StoreCreditTransactions />,
   },
