@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 "use client";
@@ -22,6 +23,12 @@ import { setUserData } from "@/redux/slice/user.slice";
 import { useEffect, useState } from "react";
 import { useToast } from "@/utils/useToast";
 import { useSearchParams } from "next/navigation";
+import {
+  GoogleAuthProvider,
+  OAuthProvider,
+  signInWithPopup,
+} from "firebase/auth";
+import { googleAuth } from "@/utils/firebase.config";
 
 const useRegister = () => {
   const { handleNavigation } = usePush();
@@ -100,6 +107,27 @@ const useRegister = () => {
     setIsLoading(false);
   };
 
+  const handleGoogleLogin = async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(googleAuth, provider);
+      const idToken = await result.user.getIdToken();
+
+      // const response = await socialAuthenticationMutate({
+      //   idToken,
+      //   type: "GOOGLE",
+      //   ...(referralCode && { referralCode }),
+      // });
+
+      // onSuccessfulLogin(response as LoginResponseProps);
+      // reduxDispatch(setKeepMeLoggedIn(keepMeLoggedIn));
+
+      successToast("Successfully logged in with Google! 🎉");
+    } catch {
+      errorToast("Unable to complete your Google sign in");
+    }
+  };
+
   useEffect(() => {
     if (invitedEmail) setValue("email", invitedEmail);
   }, []);
@@ -111,6 +139,7 @@ const useRegister = () => {
     isLoading,
     role,
     invitedEmail,
+    handleGoogleLogin,
   };
 };
 

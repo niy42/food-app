@@ -24,6 +24,7 @@ import Checkout from "@/assets/svg/checkout-grey.svg";
 import Logo from "@/assets/image/dashboard-logo.png";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
 import SettingsOutlinedIcon from "@/assets/svg/settings.svg";
+import NotificationIcon from "@/assets/svg/bell.svg";
 import styles from "./dashboardLayout.module.css";
 import classNames from "classnames";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
@@ -39,6 +40,7 @@ import Link from "next/link";
 import DynamicCheckout from "@/screens/CheckOutPage/dynamicCheckout";
 import { BDTextField } from "../FormFields/BDTextField";
 import DashboardPantry from "@/screens/DashboardPantry/dashboardPantry";
+import NotificationModal from "../NotificationModal/notificationModal";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -73,6 +75,9 @@ const Layout = ({ children }: { children: ReactNode }) => {
     setUserTabCheckout,
     formInstance,
     searchResults,
+    isNotificationOpen,
+    openNotification,
+    closeNotification,
   } = useDashboardLayout();
   const { control } = formInstance;
 
@@ -271,6 +276,12 @@ const Layout = ({ children }: { children: ReactNode }) => {
               )}
             </button>
             <button
+              className="w-11 h-11 rounded-full bg-white flex items-center justify-center"
+              onClick={openNotification}
+            >
+              <NotificationIcon />
+            </button>
+            <button
               className={`w-11 h-11 rounded-full ${
                 pathname.includes(DashboardRoutes.settings)
                   ? "bg-pfOrange"
@@ -369,6 +380,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         onClose={closeSearch}
         searchResults={searchResults}
       />
+      <NotificationModal isOpen={isNotificationOpen} onClose={closeNotification}/>
     </>
   );
 };

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -16,6 +17,8 @@ import { useToast } from "@/utils/useToast";
 import useUser from "@/utils/useUser";
 import { useSearchParams } from "next/navigation";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { googleAuth } from "@/utils/firebase.config";
 
 const useLoginPage = () => {
   const { successToast, errorToast } = useToast();
@@ -93,12 +96,34 @@ const useLoginPage = () => {
     setIsLoading(false);
   };
 
+    const handleGoogleLogin = async () => {
+      try {
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(googleAuth, provider);
+        const idToken = await result.user.getIdToken();
+  
+        // const response = await socialAuthenticationMutate({
+        //   idToken,
+        //   type: "GOOGLE",
+        //   ...(referralCode && { referralCode }),
+        // });
+  
+        // onSuccessfulLogin(response as LoginResponseProps);
+        // reduxDispatch(setKeepMeLoggedIn(keepMeLoggedIn));
+  
+        successToast("Successfully logged in with Google! 🎉");
+      } catch {
+        errorToast("Unable to complete your Google sign in");
+      }
+    };
+
   return {
     formInstance,
     handleNavigation,
     onSubmit,
     isLoading,
     isEmployee,
+    handleGoogleLogin,
   };
 };
 

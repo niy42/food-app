@@ -297,11 +297,7 @@ function GroupRow({
                 >
                   {member.role}
                 </TableCell>
-                <TableCell
-                  className={`font-extrabold ${
-                    member?.unverified && "blur-[6px]"
-                  }`}
-                >
+                <TableCell className="font-extrabold">
                   {" "}
                   <div className="!h-5 !w-5">
                     <PFDropdown
@@ -313,7 +309,6 @@ function GroupRow({
                       itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
                       alignDialog={alignDialog}
                       offset={offset}
-                      disabled={member.unverified}
                     />
                   </div>
                 </TableCell>
