@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable max-lines */
 "use client";
 
@@ -50,6 +51,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   isLoading?: boolean;
   readOnly?: boolean;
   isMultipleSelect?: boolean;
+  showSelectedOnActionDialog?: boolean;
   disabled?: boolean;
   hasClose?: boolean;
 
@@ -85,6 +87,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   dialogActionContent?: React.ReactNode;
 
   onSelectedValues?: (values: T[]) => void;
+  dialogActionClick?: (values: any) => void;
   onClose?: () => void;
   handleClickOpen?: React.MouseEventHandler<HTMLButtonElement>;
   handleSearch?: (value: string) => void;
@@ -126,11 +129,13 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogClassName,
     dialogBodyClassName,
     itemTextClassName,
+    showSelectedOnActionDialog,
     itemClassName,
     hasCheck,
     errorText,
     listItemIconClassName,
     dialogActionContent,
+    dialogActionClick,
     dialogActionClassNames,
     hasClose,
     menuListClassName,
@@ -151,10 +156,17 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     onClickTextField,
     multipleSelection,
     loadMoreOptions,
+    setOpen,
     hasMoreOptions,
     dialogWidth,
     dialogHeight,
   } = useDropdown<T>(props);
+
+  console.log(multipleSelection);
+
+  const multipleSelectionData = multipleSelection.map((item) =>
+    JSON.parse(item)
+  );
 
   const dropdownButton = () => {
     return (
@@ -214,12 +226,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         }}
       >
         {(title || hasSearch) && (
-          <DialogTitle
-            className={classNames(
-              "p-4 pb-0 flex flex-row items-center justify-between",
-              dialogTitleClasses
-            )}
-          >
+          <DialogTitle className={classNames("p-4 pb-0", dialogTitleClasses)}>
             {title && (
               <>
                 <Typography
@@ -255,7 +262,9 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
               <CircularProgress thickness={4} />
             </Box>
           ) : (
-            <MenuList className={classNames("flex flex-col gap-y-2", menuListClassName)}>
+            <MenuList
+              className={classNames("flex flex-col gap-y-2", menuListClassName)}
+            >
               <PFInfiniteScroll
                 onLoadMore={loadMoreOptions}
                 hasMore={hasMoreOptions}
@@ -280,7 +289,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                           <RadioIcon
                             fontSize="small"
                             className={classNames(
-                              "text-primary-main min-w-[20px] ml-[36px] opacity-100",
+                              "text-[#F18313]  min-w-[20px] ml-[36px]",
                               {
                                 "!opacity-30": !(isMultipleSelect
                                   ? multipleSelection.includes(
@@ -301,7 +310,36 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
           )}
         </DialogContent>
         {dialogActionContent && (
-          <DialogActions className={dialogActionClassNames}>
+          <DialogActions
+            className={classNames(
+              "flex flex-col gap-2",
+              dialogActionClassNames
+            )}
+            onClick={() => {
+              if (dialogActionClick) {
+                dialogActionClick?.(
+                  isMultipleSelect ? multipleSelectionData : selected
+                );
+                setOpen(false);
+              }
+            }}
+          >
+            {!!multipleSelectionData?.length && showSelectedOnActionDialog && (
+              <Box className="flex items-center gap-2 w-full px-2 whitespace-nowrap">
+                <b>Selected:</b>
+                {isMultipleSelect ? (
+                  <Box className="flex flex-1 gap-1 overflow-x-scroll whitespace-nowrap py-1">
+                    {multipleSelectionData.map((item: any, index: number) => (
+                      <Typography className="text-sm" key={index}>{`${item?.name}${multipleSelectionData?.length - 1 === index ? '.' : ','}`}</Typography>
+                    ))}
+                  </Box>
+                ) : (
+                  <Typography className="flex-1 text-sm">
+                    {(selected as any)?.name}
+                  </Typography>
+                )}
+              </Box>
+            )}
             {dialogActionContent}
           </DialogActions>
         )}
@@ -328,9 +366,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
   containerClassName,
 }) => {
   return (
-    <Box
-      className={classNames("bg-mistGray w-full", containerClassName)}
-    >
+    <Box className={classNames("bg-mistGray w-full", containerClassName)}>
       <PFTextField
         // isSearch
         value={value}

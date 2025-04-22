@@ -230,7 +230,7 @@ export function useDropdown<T extends DropdownValue>(arg: DropdownProps<T>) {
     const selectedOption = filteredDropdownOptions?.find(
       ({ value }) => JSON.stringify(value) == JSON.stringify(selected)
     );
-    
+
     return selectedOption ? selectedOption?.name : "";
   }, [isMultipleSelect, filteredDropdownOptions, multipleSelection, selected]);
 
@@ -257,6 +257,7 @@ export function useDropdown<T extends DropdownValue>(arg: DropdownProps<T>) {
     displayValue,
     dialogHeight,
     dialogWidth,
+    setOpen,
     loadMoreOptions: onLoadMore || loadMoreOptions,
     hasMoreOptions: onLoadMore
       ? hasMore

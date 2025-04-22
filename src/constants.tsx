@@ -13,7 +13,7 @@ import ManageDelivery from "./screens/SettingsManageDelivery/manageDelivery";
 import SettingsNotification from "./screens/SettingsNotifications/settingsNotification";
 import SettingSubscription from "./screens/SettingSubscription/settingSubscription";
 import MealSchedule from "./screens/MealSchedule/mealSchedule";
-import StoreCreditCoin from '@/assets/svg/coins-light.svg'
+import StoreCreditCoin from "@/assets/svg/coins-light.svg";
 import { StoreCreditTransactions } from "./screens/StoreCreditTransactions";
 
 export const ITEMS_PER_PAGE = 10;
@@ -23,12 +23,12 @@ export const AUTH_LAYOUT_URLS = [AuthRoutes.createPantry];
 export const CENTERED_LAYOUT_URLS = [AuthRoutes.employeeInvite];
 
 export const DAYS_OF_WEEK = [
-  { name: "Monday", value: "MON" },
-  { name: "Tuesday", value: "TUE" },
-  { name: "Wednesday", value: "WED" },
-  { name: "Thursday", value: "THUR" },
-  { name: "Friday", value: "FRI" },
-  { name: "Saturday", value: "SAT" },
+  { name: "Monday", value: "MON", period: null },
+  { name: "Tuesday", value: "TUE", period: null },
+  { name: "Wednesday", value: "WED", period: null },
+  { name: "Thursday", value: "THUR", period: null },
+  { name: "Friday", value: "FRI", period: null },
+  { name: "Saturday", value: "SAT", period: null },
 ];
 
 export const TIME_PERIODS = [
@@ -230,7 +230,7 @@ export const SETTINGS_FIELDS = [
   //   component: <SettingPantry />,
   // },
   {
-    value: "Store Credit",
+    value: "Meal Credit",
     icon: <StoreCreditCoin />,
     component: <StoreCreditTransactions />,
   },
@@ -269,70 +269,70 @@ export const SETTINGS_FIELDS = [
 export const SERVER_SENT_URL =
   "https://pocketfood-srv.heimdallprodev.com/api/v1/user/subscribe-events";
 
-  export const teamRoles = [
-    {
-      name: "Product Manager",
-      value: "Product Manager",
-    },
-    {
-      name: "Frontend Engineer",
-      value: "Frontend Engineer",
-    },
-    {
-      name: "Backend Engineer",
-      value: "Backend Engineer",
-    },
-    {
-      name: "DevOps Engineer",
-      value: "DevOps Engineer",
-    },
-    {
-      name: "Desk Operator",
-      value: "Desk Operator",
-    },
-    {
-      name: "Marketing Operations",
-      value: "Marketing Operations",
-    },
-    {
-      name: "Marketing Operations",
-      value: "Marketing Operations",
-    },
-    {
-      name: "Customer support",
-      value: "Customer support",
-    },
-    {
-      name: "Management/Leadership",
-      value: "Management/Leadership",
-    },
-    {
-      name: "Human Resource",
-      value: "Human Resource",
-    },
-    {
-      name: "Admin",
-      value: "Admin",
-    },
-    {
-      name: "Finance",
-      value: "Finance",
-    },
-    {
-      name: "Accountant",
-      value: "Accountant",
-    },
-    {
-      name: "Operations",
-      value: "Operations",
-    },
-    {
-      name: "Receptionist",
-      value: "Receptionist",
-    },
+export const teamRoles = [
+  {
+    name: "Product Manager",
+    value: "Product Manager",
+  },
+  {
+    name: "Frontend Engineer",
+    value: "Frontend Engineer",
+  },
+  {
+    name: "Backend Engineer",
+    value: "Backend Engineer",
+  },
+  {
+    name: "DevOps Engineer",
+    value: "DevOps Engineer",
+  },
+  {
+    name: "Desk Operator",
+    value: "Desk Operator",
+  },
+  {
+    name: "Marketing Operations",
+    value: "Marketing Operations",
+  },
+  {
+    name: "Marketing Operations",
+    value: "Marketing Operations",
+  },
+  {
+    name: "Customer support",
+    value: "Customer support",
+  },
+  {
+    name: "Management/Leadership",
+    value: "Management/Leadership",
+  },
+  {
+    name: "Human Resource",
+    value: "Human Resource",
+  },
+  {
+    name: "Admin",
+    value: "Admin",
+  },
+  {
+    name: "Finance",
+    value: "Finance",
+  },
+  {
+    name: "Accountant",
+    value: "Accountant",
+  },
+  {
+    name: "Operations",
+    value: "Operations",
+  },
+  {
+    name: "Receptionist",
+    value: "Receptionist",
+  },
 
-    {
-      name: "Cleaning & Security",
-      value: "Cleaning & Security",
-    },
-  ];
+  {
+    name: "Cleaning & Security",
+    value: "Cleaning & Security",
+  },
+];

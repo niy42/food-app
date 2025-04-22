@@ -3,7 +3,7 @@
 "use client";
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { Box, Typography } from "@mui/material";
+import { Box, Checkbox, Radio, Typography } from "@mui/material";
 import DoneIcon from "@mui/icons-material/Done";
 import React, { useEffect, useState } from "react";
 import { PFDropdown } from "@/components/PFDropdown";
@@ -15,6 +15,8 @@ import useUser from "@/utils/useUser";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
 import { deliverySettings } from "@/service/business.service";
 import { useToast } from "@/utils/useToast";
+import ChevronUp from "@/assets/svg/chevron-up.svg";
+import ChevronDown from "@/assets/svg/dropdown-chevron-down.svg";
 
 const ManageDelivery = () => {
   const { isAdmin, business, setReduxUserBusiness } = useUser();
@@ -32,6 +34,7 @@ const ManageDelivery = () => {
     DAYS_OF_WEEK.map((item) => ({
       ...item,
       selected: false,
+      isOpen: false,
     }))
   );
 
@@ -58,12 +61,26 @@ const ManageDelivery = () => {
     );
   };
 
-  const handlePeriodChange = (e: any, day: any) => {
-    setSquareMeals(
-      squareMeals.map((item) => ({
+  const handlePeriodChange = (e: any, period: any) => {
+    setDaysOfTheWeek(
+      daysOfTheWeek.map((item) => ({
         ...item,
-        selected: item.value == day.value ? !day.selected : item.selected,
+        period: item.value == e.value ? period.value : item.period,
       }))
+    );
+  };
+
+  const handleOpenFrequency = (clickedItem: any) => {
+    setDaysOfTheWeek(
+      daysOfTheWeek.map((item) => {
+        if (clickedItem.value === item.value) {
+          return {
+            ...item,
+            isOpen: !item.isOpen,
+          };
+        }
+        return item;
+      })
     );
   };
 
@@ -221,7 +238,7 @@ const ManageDelivery = () => {
   };
 
   return (
-    <div className="bg-white h-full w-full rounded-2xl p-4">
+    <div className="bg-white h-[calc(100vh-188px)] overflow-y-auto w-full hide-scrollbar rounded-2xl p-4">
       <div className="flex flex-col gap-y-1">
         <Typography className="!font-cormorant font-semibold">
           Manage delivery
@@ -245,18 +262,26 @@ const ManageDelivery = () => {
             </div>
           )}
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-col sm:gap-y-2 mt-4 h-[calc(100vh-500px)] overflow-y-auto">
+          <div className="w-[380px] sm:w-full flex flex-col gap-y-3 sm:gap-y-2 mt-4">
             <div>
               <Typography className="!font-cormorant font-semibold">
                 Delivery Frequency
               </Typography>
-              <div className="grid grid-cols-2 sm:flex sm:flex-col mt-4 gap-3">
+              <div className="grid grid-cols-2 sm:flex sm:flex-col mt-4 gap-3 w-[70%] border border-solid border-otpBorder rounded-lg p-3">
                 {daysOfTheWeek.map((days, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <input
-                      type="checkbox"
+                  <div key={index} className="flex items-center gap-1">
+                    <Checkbox
                       checked={days.selected}
                       onChange={(e: any) => handleChange(e, days)}
+                      inputProps={{ "aria-label": "controlled" }}
+                      size="small"
+                      sx={{
+                        color: "#F18313",
+                        "&.Mui-checked": {
+                          color: "#F18313",
+                        },
+                        padding: '4px',
+                      }}
                     />
                     <span className="text-sm text-textColorGray900 font-jost">
                       {days.name}
@@ -265,24 +290,57 @@ const ManageDelivery = () => {
                 ))}
               </div>
             </div>
-            <div className="sm:mt-10">
-              <Typography className="!font-cormorant font-semibold">
-                Delivery Window
-              </Typography>
-              <div className="grid grid-cols-1 mt-4 gap-3">
-                {squareMeals.map((squareMeal, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <input
-                      type="checkbox"
-                      checked={squareMeal.selected}
-                      onChange={(e: any) => handlePeriodChange(e, squareMeal)}
-                    />
-                    <span className="text-sm text-textColorGray900 font-jost">
-                      {squareMeal.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            <div>
+              {!!daysOfTheWeek.filter((item) => item.selected).length ? (
+                <div className="flex flex-col gap-y-2">
+                  {daysOfTheWeek
+                    .filter((item) => item.selected)
+                    .map((item, index) => (
+                      <div
+                        className="border border-solid border-otpBorder rounded-lg px-3 py-2"
+                        key={index}
+                      >
+                        <button
+                          className="w-full flex flex-row items-center justify-between"
+                          type="button"
+                          onClick={() => handleOpenFrequency(item)}
+                        >
+                          <Typography className="text-sm">
+                            {item.name}
+                          </Typography>
+                          {item.isOpen ? <ChevronUp /> : <ChevronDown />}
+                        </button>
+                        {item.isOpen && (
+                          <div className="grid grid-cols-1 mt-4 gap-3">
+                            {TIME_PERIODS.map((squareMeal, index) => (
+                              <div
+                                key={index}
+                                className="flex items-center gap-3"
+                              >
+                                <Radio
+                                  checked={squareMeal.value === item.period}
+                                  onChange={() =>
+                                    handlePeriodChange(item, squareMeal)
+                                  }
+                                  size="small"
+                                  sx={{
+                                    color: "#F18313",
+                                    "&.Mui-checked": {
+                                      color: "#F18313",
+                                    },
+                                  }}
+                                />
+                                <span className="text-sm text-textColorGray900 font-jost">
+                                  {squareMeal.name}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                </div>
+              ) : null}
             </div>
           </div>
           <PFButton

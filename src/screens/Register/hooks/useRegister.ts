@@ -110,8 +110,8 @@ const useRegister = () => {
   const handleGoogleLogin = async () => {
     try {
       const provider = new GoogleAuthProvider();
-      // const result = await signInWithPopup(googleAuth, provider);
-      // const idToken = await result.user.getIdToken();
+      const result = await signInWithPopup(googleAuth, provider);
+      const idToken = await result.user.getIdToken();
 
       // const response = await socialAuthenticationMutate({
       //   idToken,
@@ -122,7 +122,7 @@ const useRegister = () => {
       // onSuccessfulLogin(response as LoginResponseProps);
       // reduxDispatch(setKeepMeLoggedIn(keepMeLoggedIn));
 
-      // successToast("Successfully logged in with Google! 🎉");
+      successToast("Successfully logged in with Google! 🎉");
     } catch {
       errorToast("Unable to complete your Google sign in");
     }

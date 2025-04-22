@@ -42,3 +42,5 @@ export const orderStatusColors = (
       return { badge: "bg-[#FFFAEB] text-[#B54708]", dot: "bg-[#F79009]" };
   }
 };
+
+export const NAIRA = "₦"
