@@ -8,7 +8,7 @@
   -o-background-size: cover;
 }
 .Linear_gradient_card {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 51.94%, #330453 94.19%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, #330453 75%);
 }
 
       /*// className={`rounded-2xl relative text-white ${

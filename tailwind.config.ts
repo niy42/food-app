@@ -51,6 +51,7 @@ const config: Config = {
         toastErrorBg: "#CB1A14",
         toastErrorText: "#FBEAE9",
         yellowInfo: "#F6D966",
+        textOrange500: "#C96D10",
       },
       screens: {
         sm: { max: "768px" }, // Define sm as max-width: 640px

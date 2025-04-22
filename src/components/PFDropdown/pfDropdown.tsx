@@ -234,7 +234,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                 >
                   {title}
                 </Typography>
-                {hasClose && <CancelIcon />}
+                {hasClose && <CancelIcon onClick={handleClose} />}
               </>
             )}
             {hasSearch && (
@@ -259,7 +259,9 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
               <CircularProgress thickness={4} />
             </Box>
           ) : (
-            <MenuList className={classNames("flex flex-col gap-y-2", menuListClassName)}>
+            <MenuList
+              className={classNames("flex flex-col gap-y-2", menuListClassName)}
+            >
               <PFInfiniteScroll
                 onLoadMore={loadMoreOptions}
                 hasMore={hasMoreOptions}
@@ -305,12 +307,15 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
           )}
         </DialogContent>
         {dialogActionContent && (
-          <DialogActions className={dialogActionClassNames} onClick={() => {
-            if(dialogActionClick){
-              dialogActionClick?.(selected)
-               setOpen(false);
-            }
-          }}>
+          <DialogActions
+            className={dialogActionClassNames}
+            onClick={() => {
+              if (dialogActionClick) {
+                dialogActionClick?.(selected);
+                setOpen(false);
+              }
+            }}
+          >
             {dialogActionContent}
           </DialogActions>
         )}
@@ -337,9 +342,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
   containerClassName,
 }) => {
   return (
-    <Box
-      className={classNames("bg-mistGray w-full", containerClassName)}
-    >
+    <Box className={classNames("bg-mistGray w-full", containerClassName)}>
       <PFTextField
         // isSearch
         value={value}
