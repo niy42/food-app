@@ -226,7 +226,12 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         }}
       >
         {(title || hasSearch) && (
-          <DialogTitle className={classNames("p-4 pb-0", dialogTitleClasses)}>
+          <DialogTitle
+            className={classNames(
+              "p-4 pb-0 flex flex-row items-center justify-between",
+              dialogTitleClasses
+            )}
+          >
             {title && (
               <>
                 <Typography
@@ -330,7 +335,11 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                 {isMultipleSelect ? (
                   <Box className="flex flex-1 gap-1 overflow-x-scroll whitespace-nowrap py-1">
                     {multipleSelectionData.map((item: any, index: number) => (
-                      <Typography className="text-sm" key={index}>{`${item?.name}${multipleSelectionData?.length - 1 === index ? '.' : ','}`}</Typography>
+                      <Typography className="text-sm" key={index}>{`${
+                        item?.name
+                      }${
+                        multipleSelectionData?.length - 1 === index ? "." : ","
+                      }`}</Typography>
                     ))}
                   </Box>
                 ) : (

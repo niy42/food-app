@@ -10,6 +10,7 @@ import { useState } from "react";
 import { deliverySettings } from "@/service/business.service";
 import useUser from "@/utils/useUser";
 import { useToast } from "@/utils/useToast";
+import { DAYS_OF_WEEK } from "@/constants";
 
 export const useDeliveryDetails = () => {
   const { infoToast } = useToast();
@@ -21,6 +22,13 @@ export const useDeliveryDetails = () => {
   const [days, setDays] = useState<string[]>([]);
   const [period, setPeriod] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [daysOfTheWeek, setDaysOfTheWeek] = useState(
+    DAYS_OF_WEEK.map((item) => ({
+      ...item,
+      selected: false,
+      isOpen: false,
+    }))
+  );
 
   const stateOptions = [
     {
@@ -110,6 +118,20 @@ export const useDeliveryDetails = () => {
     handleNavigation(DashboardRoutes.root);
   };
 
+  const handleOpenFrequency = (clickedItem: any) => {
+    setDaysOfTheWeek(
+      daysOfTheWeek.map((item) => {
+        if (clickedItem.value === item.value) {
+          return {
+            ...item,
+            isOpen: !item.isOpen,
+          };
+        }
+        return item;
+      })
+    );
+  };
+
   return {
     onSelectState,
     onSelectCountry,
@@ -126,5 +148,7 @@ export const useDeliveryDetails = () => {
     days,
     period,
     address,
+    daysOfTheWeek,
+    handleOpenFrequency,
   };
 };

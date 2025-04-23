@@ -40,6 +40,14 @@ const useCreatePantry = () => {
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
   );
+  const [isOpen, setIsOpen] = useState(false);
+  const openModal = () => {
+    setIsOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsOpen(false);
+  };
 
   const onSelect = async (value: any, option: any) => {
     setSelectedPlan({
@@ -202,6 +210,9 @@ const useCreatePantry = () => {
     categories,
     handleClickRadio,
     selectedVendor,
+    closeModal,
+    isOpen,
+    openModal,
   };
 };
 
