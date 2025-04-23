@@ -7,14 +7,14 @@ import { AuthRoutes } from "@/routes/auth.routes";
 
 export const useAuthLayout = () => {
   const pathname = usePathname();
-  const [isFixedWidth, setIsFixedWidth] = useState(false);
   const [isImgCentered, setIsImgCentered] = useState(false);
+  const [noLayout, setNoLayout] = useState(false);
 
   useEffect(() => {
     const pathExists = AUTH_LAYOUT_URLS.includes(pathname as AuthRoutes);
     const centeredPathExists = CENTERED_LAYOUT_URLS.includes(pathname as AuthRoutes);
-    setIsFixedWidth(!!pathExists);
+    setNoLayout(!!pathExists);
     setIsImgCentered(!!centeredPathExists);
   }, [pathname]);
-  return { isFixedWidth, isImgCentered };
+  return { noLayout, isImgCentered };
 };

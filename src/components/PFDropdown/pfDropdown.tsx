@@ -226,7 +226,12 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         }}
       >
         {(title || hasSearch) && (
-          <DialogTitle className={classNames("p-4 pb-0", dialogTitleClasses)}>
+          <DialogTitle
+            className={classNames(
+              "p-4 pb-0 flex flex-row items-center justify-between",
+              dialogTitleClasses
+            )}
+          >
             {title && (
               <>
                 <Typography
