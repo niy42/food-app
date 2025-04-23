@@ -3,7 +3,7 @@ version: 0.2
 env:
   shell: bash
   variables:
-    NODE_VERSION: '20.x'  # Specify a stable Node.js version
+    NODE_VERSION: '22.x'  # Specify a stable Node.js version
 phases:
   install:
     runtime-versions:

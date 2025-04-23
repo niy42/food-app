@@ -51,6 +51,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   isLoading?: boolean;
   readOnly?: boolean;
   isMultipleSelect?: boolean;
+  showSelectedOnActionDialog?: boolean;
   disabled?: boolean;
   hasClose?: boolean;
 
@@ -128,6 +129,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogClassName,
     dialogBodyClassName,
     itemTextClassName,
+    showSelectedOnActionDialog,
     itemClassName,
     hasCheck,
     errorText,
@@ -159,6 +161,12 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogWidth,
     dialogHeight,
   } = useDropdown<T>(props);
+
+  console.log(multipleSelection);
+
+  const multipleSelectionData = multipleSelection.map((item) =>
+    JSON.parse(item)
+  );
 
   const dropdownButton = () => {
     return (
@@ -218,12 +226,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         }}
       >
         {(title || hasSearch) && (
-          <DialogTitle
-            className={classNames(
-              "p-4 pb-0 flex flex-row items-center justify-between",
-              dialogTitleClasses
-            )}
-          >
+          <DialogTitle className={classNames("p-4 pb-0", dialogTitleClasses)}>
             {title && (
               <>
                 <Typography
@@ -308,14 +311,35 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         </DialogContent>
         {dialogActionContent && (
           <DialogActions
-            className={dialogActionClassNames}
+            className={classNames(
+              "flex flex-col gap-2",
+              dialogActionClassNames
+            )}
             onClick={() => {
               if (dialogActionClick) {
-                dialogActionClick?.(selected);
+                dialogActionClick?.(
+                  isMultipleSelect ? multipleSelectionData : selected
+                );
                 setOpen(false);
               }
             }}
           >
+            {!!multipleSelectionData?.length && showSelectedOnActionDialog && (
+              <Box className="flex items-center gap-2 w-full px-2 whitespace-nowrap opacity-75">
+                <b className="text-sm">Selected:</b>
+                {isMultipleSelect ? (
+                  <Box className="flex flex-1 gap-1 overflow-x-scroll whitespace-nowrap py-1">
+                    {multipleSelectionData.map((item: any, index: number) => (
+                      <Typography className="text-xs" key={index}>{`${item?.name}${multipleSelectionData?.length - 1 === index ? '.' : ','}`}</Typography>
+                    ))}
+                  </Box>
+                ) : (
+                  <Typography className="flex-1 text-xs">
+                    {(selected as any)?.name}
+                  </Typography>
+                )}
+              </Box>
+            )}
             {dialogActionContent}
           </DialogActions>
         )}
