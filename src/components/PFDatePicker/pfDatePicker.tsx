@@ -11,16 +11,16 @@ export const PFDatePicker = ({ ...props }) => {
             size: "small",
             InputProps: {
               sx: {
-                height: 40,
-                fontSize: 14,
+                height: 35,
+                fontSize: 12,
                 fontWeight: 400,
               },
             },
             inputProps: {
               style: {
-                fontSize: 14,
+                fontSize: 12,
                 fontWeight: 400,
-                height: 40,
+                height: 35,
                 padding: "10px 12px",
               },
             },

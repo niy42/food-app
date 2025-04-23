@@ -41,10 +41,10 @@ export const StoreCreditTransactions = () => {
       <div className="flex items-center justify-between">
         <div>
           <Typography className="font-bold !font-cormorant">
-            Store Credit
+            Meal Credit
           </Typography>
           <Typography className="text-xs text-textColorGray500">
-            See transaction history
+            View your meal credit history to see used credits and covered meals.
           </Typography>
         </div>
         <div className="flex items-center gap-5 w-1/2">
@@ -55,7 +55,7 @@ export const StoreCreditTransactions = () => {
             )}
             control={formInstance?.control}
             placeholder="Search"
-            inputClasses="z-[9999] h-11"
+            inputClasses="z-[9999] h-8"
             isSearch
             sx={{
               "& .MuiOutlinedInput-root": {

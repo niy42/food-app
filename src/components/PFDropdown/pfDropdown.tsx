@@ -330,20 +330,16 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
             }}
           >
             {!!multipleSelectionData?.length && showSelectedOnActionDialog && (
-              <Box className="flex items-center gap-2 w-full px-2 whitespace-nowrap">
-                <b>Selected:</b>
+              <Box className="flex items-center gap-2 w-full px-2 whitespace-nowrap opacity-75">
+                <b className="text-sm">Selected:</b>
                 {isMultipleSelect ? (
                   <Box className="flex flex-1 gap-1 overflow-x-scroll whitespace-nowrap py-1">
                     {multipleSelectionData.map((item: any, index: number) => (
-                      <Typography className="text-sm" key={index}>{`${
-                        item?.name
-                      }${
-                        multipleSelectionData?.length - 1 === index ? "." : ","
-                      }`}</Typography>
+                      <Typography className="text-xs" key={index}>{`${item?.name}${multipleSelectionData?.length - 1 === index ? '.' : ','}`}</Typography>
                     ))}
                   </Box>
                 ) : (
-                  <Typography className="flex-1 text-sm">
+                  <Typography className="flex-1 text-xs">
                     {(selected as any)?.name}
                   </Typography>
                 )}
