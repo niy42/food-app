@@ -9,12 +9,9 @@ import Review from "@/assets/image/meal-review.jpg";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
 import { PFButton } from "@/components/PFButton";
-import { PFDropdown } from "@/components/PFDropdown";
 import SelectiveMealCard from "@/components/SelectiveMealCard/selectiveMealCard";
 import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilter";
 import useDashboardPantry from "./hooks/useDashboardPantry";
-import { options } from "@/screens/CreatePantry/create-pantry.constant";
-import Check from "@/assets/svg/check.svg";
 import { vendorPantry } from "./dashboardPantry.constant";
 import SuccessfulPantryModal from "@/components/SuccessfulPantryModal/successfulPantryModal";
 import EmptyState from "@/assets/svg/orders-empty.svg";
@@ -25,11 +22,6 @@ const DashboardPantry = () => {
     openModal,
     closeModal,
     isOpen,
-    alignDialog,
-    offset,
-    textFieldProps,
-    onSelect,
-    selectedPlan,
     handleClickRadio,
     selectedVendor,
     vendorMeals,
@@ -52,18 +44,10 @@ const DashboardPantry = () => {
               Select a max from 3 vendors to your pantry
             </Typography>
           </div>
-          <div className="flex flex-row gap-x-2">
-            <PFTextField
-              placeholder="Search Vendors"
-              endIcon={<SearchIcon className="text-textColorGray500" />}
-            />
-            <button
-              className="border border-solid border-otpBorder p-2 rounded-lg"
-              onClick={openModal}
-            >
-              <FilterIcon className="text-textColorGray500" />
-            </button>
-          </div>
+          <PFTextField
+            placeholder="Search Vendors"
+            endIcon={<SearchIcon className="text-textColorGray500" />}
+          />
           <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-306px)] overflow-y-auto hide-scrollbar">
             {vendorPantry.map((vendorItem, index) => (
               <PFMenuItem
@@ -107,21 +91,12 @@ const DashboardPantry = () => {
               Select Dishes For Your Pantry
             </Typography>
             <div>
-              <PFDropdown
-                options={options.map((item) => ({
-                  ...item,
-                  endIcon:
-                    selectedPlan.value === item.value ? <Check /> : <span />,
-                }))}
-                isForm
-                alignDialog={alignDialog}
-                textFieldProps={textFieldProps}
-                offset={offset}
-                onSelect={onSelect}
-                itemClassName="!p-0"
-                itemTextClassName="text-sm font-medium"
-                value={selectedPlan}
-              />
+              <button
+                className="border border-solid border-otpBorder p-2 rounded-lg"
+                onClick={openModal}
+              >
+                <FilterIcon className="text-textColorGray500" />
+              </button>
             </div>
           </div>
           {!!vendorMeals.length ? (
