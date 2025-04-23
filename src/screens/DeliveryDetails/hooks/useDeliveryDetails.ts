@@ -22,6 +22,8 @@ export const useDeliveryDetails = () => {
   const [days, setDays] = useState<string[]>([]);
   const [period, setPeriod] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [shouldPayNow, setShouldPayNow] = useState<boolean | null>(null);
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [daysOfTheWeek, setDaysOfTheWeek] = useState(
     DAYS_OF_WEEK.map((item) => ({
       ...item,
@@ -29,6 +31,18 @@ export const useDeliveryDetails = () => {
       isOpen: false,
     }))
   );
+
+  const handlePayNow = () => {
+    setShouldPayNow(true);
+  };
+
+  const handlePayLater = () => {
+    setShouldPayNow(false);
+  };
+
+  const toggleCalendarOpen = () => {
+    setIsCalendarOpen(!isCalendarOpen);
+  }
 
   const stateOptions = [
     {
@@ -150,5 +164,10 @@ export const useDeliveryDetails = () => {
     address,
     daysOfTheWeek,
     handleOpenFrequency,
+    handlePayNow,
+    handlePayLater,
+    shouldPayNow,
+    toggleCalendarOpen,
+    isCalendarOpen,
   };
 };
