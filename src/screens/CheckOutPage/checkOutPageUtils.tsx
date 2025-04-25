@@ -24,6 +24,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import useServerEvent from "@/utils/useServerEvent";
+import { paymentMethodsEnum } from "@/components/PaymentMethodModal";
 
 const useCheckOutPageUtils = ({
   setUserTabCheckout,
@@ -361,10 +362,10 @@ const useCheckOutPageUtils = ({
     fetchBusinessCheckout();
   }, [paymentReceived]);
 
-  const initializeTransaction = async () => {
+  const initializeTransaction = async (paymentType: paymentMethodsEnum) => {
     setIsLoadingPayment(true)
     try {
-      const { data, message } = await initializeOrderPayment();
+      const { data, message } = await initializeOrderPayment({applyMealCredit: paymentType === paymentMethodsEnum.storeCredit});
       if (message === "Checkout completed") {
         setResponseMessage({
           status: "success",
@@ -373,7 +374,13 @@ const useCheckOutPageUtils = ({
         return openToastModal();
       }
       const { access_code, reference } = data;
-      await popup.resumeTransaction(access_code);
+      if(access_code){
+        await popup.resumeTransaction(access_code);
+        return;
+      } else {
+      successToast("Order placed successfully")
+      }
+
     } catch (error: any) {
       console.log(error);
       setResponseMessage({

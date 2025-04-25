@@ -22,11 +22,11 @@ const VendorSelectFilter: FC<VendorSelectFilterProps> = ({
     horizontal?: "left" | "right" | "center" | "screen";
   } = {
     vertical: "center",
-    horizontal: "right",
+    horizontal: "left",
   };
   return (
     <PFModal
-      className="w-[345px] rounded-lg !top-[60%] !left-[38%] sm:!left-[40%] xl:!top-[50%] xl:!left-[40%]"
+      className="w-[345px] rounded-lg top-[60%] left-[56%]"
       isOpen={isOpen}
       onClose={closeModal}
     >
@@ -61,8 +61,7 @@ const VendorSelectFilter: FC<VendorSelectFilterProps> = ({
               options={item.options}
               dialogTitleClasses="!px-4"
               titleClassName="!text-sm !p-0 !font-medium"
-              dialogClassName="!max-h-[240px]"
-              dialogBodyClassName="!h-[160px]"
+              dialogBodyClassName="!h-[200px]"
               listItemIconClassName="!justify-end"
               itemClassName="!bg-tableGrey text-sm"
               menuListClassName="bg-white"

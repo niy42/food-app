@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { PFButton } from "@/components/PFButton";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
-import { Switch, Typography } from "@mui/material";
+import { CircularProgress, Switch, Typography } from "@mui/material";
 import React, { FC, useState } from "react";
 import { PFModal } from "../PFModal";
 import classNames from "classnames";
@@ -10,11 +11,11 @@ import { CashViewer } from "../CashViewer";
 import { useToast } from "@/utils/useToast";
 import { NAIRA } from "@/utils/constants";
 import { formatAmount } from "@/utils/formatAmount";
+import useUserStoreCredit from "@/utils/useUserStoreCredit";
 
-enum paymentMethodsEnum {
+export enum paymentMethodsEnum {
   card = "CARD",
   storeCredit = "STORE_CREDIT",
-  both = "CARD_AND_STORE_CREDIT",
 }
 
 const PaymentMethodModal: FC<{
@@ -22,15 +23,17 @@ const PaymentMethodModal: FC<{
   onClose?: () => void;
   amount: number;
   isVisible: boolean;
-}> = ({ isVisible, amount = 0, onsubmit, onClose }) => {
+  orderId: number | string;
+}> = ({ isVisible, amount = 0, onsubmit, onClose, orderId }) => {
   const [payWithStoreCredit, setPaWithStoreCredit] = useState(false);
   const [payWithCard, setPayWithCard] = useState(true);
+  const { isLoading, storeCreditBalance } = useUserStoreCredit();
 
   const { errorToast } = useToast();
   const paymentType = () => {
     if (!payWithStoreCredit && !payWithCard) {
       errorToast("Please select a payment method");
-      return ;
+      return;
     }
     if (payWithStoreCredit && !payWithCard) {
       return paymentMethodsEnum?.storeCredit;
@@ -39,11 +42,29 @@ const PaymentMethodModal: FC<{
       return paymentMethodsEnum?.card;
     }
     if (payWithStoreCredit && payWithCard) {
-      return paymentMethodsEnum?.both;
+      return paymentMethodsEnum?.storeCredit;
     }
 
     return paymentMethodsEnum?.card;
   };
+
+  function calcAmount(): { storeCredit: number; balancePayment: number } {
+    if ((storeCreditBalance?.balance || 0) <= 0) {
+      return { storeCredit: 0, balancePayment: amount };
+    }
+    if ((storeCreditBalance?.balance || 0) >= amount) {
+      return { storeCredit: amount, balancePayment: 0 };
+    }
+    if ((storeCreditBalance?.balance || 0) <= amount) {
+      const balancePayment = amount - (storeCreditBalance?.balance || 0);
+      return { storeCredit: storeCreditBalance?.balance || 0, balancePayment };
+    }
+
+    return {
+      storeCredit: 0,
+      balancePayment: amount,
+    };
+  }
 
   return (
     <PFModal
@@ -60,7 +81,7 @@ const PaymentMethodModal: FC<{
           this is an irreversible action once an order is placed
         </Typography>
         <Typography className="mt-2 flex gap-2 text-[#667085]">
-          <span>Are you sure you want to place</span> <b>#Order 00001?</b>
+          <span>Are you sure you want to place</span> <b>{`Order ${orderId}?`}</b>
         </Typography>
         <div className="flex items-center gap-3 mt-2 text-[#667085]">
           <Typography>Total Order:</Typography>
@@ -73,19 +94,32 @@ const PaymentMethodModal: FC<{
             centerItem={
               <div className="flex flex-col gap-y-2">
                 <Typography className="text-sm text-textColorGray500 font-medium">
-                 {`Pay with Store Credit (${NAIRA}${formatAmount(0)} available)`}
+                  {`Pay with Store Credit ${
+                    isLoading
+                      ? "--"
+                      : `(${NAIRA}${formatAmount(
+                          storeCreditBalance?.balance || 0
+                        )} available)`
+                  }`}
                 </Typography>
               </div>
             }
             endItem={
-              <Switch
-                color="warning"
-                checked={payWithStoreCredit}
-                onChange={() => {
-                  setPaWithStoreCredit(!payWithStoreCredit);
-                  setPayWithCard(payWithStoreCredit);
-                }}
-              />
+              isLoading ? (
+                <CircularProgress className="text-[#DC6803]" size={24} />
+              ) : (
+                <Switch
+                  color="warning"
+                  checked={payWithStoreCredit}
+                  disabled={
+                    isLoading || (storeCreditBalance as any)?.balance < 1
+                  }
+                  onChange={() => {
+                    setPaWithStoreCredit(!payWithStoreCredit);
+                    setPayWithCard(payWithStoreCredit);
+                  }}
+                />
+              )
             }
           />
           {payWithStoreCredit && (
@@ -95,10 +129,14 @@ const PaymentMethodModal: FC<{
               centerItem={
                 <div className="flex flex-col gap-y-2">
                   <Typography className="text-sm text-[#099b59] font-medium">
-                    {`Store Credit: ${NAIRA}${formatAmount(0)} used`}
+                    {`Store Credit: ${NAIRA}${formatAmount(
+                      calcAmount().storeCredit
+                    )} used`}
                   </Typography>
                   <Typography className="text-sm text-[#1973ef] font-medium">
-                    {`Balance payment: ${NAIRA}${formatAmount(0)}`}
+                    {`Balance payment: ${NAIRA}${formatAmount(
+                      calcAmount().balancePayment
+                    )}`}
                   </Typography>
                 </div>
               }
@@ -112,7 +150,9 @@ const PaymentMethodModal: FC<{
               <div className="flex flex-col gap-y-2">
                 <Typography className="text-sm text-textColorGray500 font-medium">
                   {payWithStoreCredit
-                    ? `Pay ${NAIRA}${formatAmount(amount)} with Bank Transfer / Card`
+                    ? `Pay ${NAIRA}${formatAmount(
+                        amount
+                      )} with Bank Transfer / Card`
                     : "Pay with Bank/Card"}
                 </Typography>
               </div>
@@ -136,6 +176,7 @@ const PaymentMethodModal: FC<{
             <PFButton
               className="flex-1"
               onClick={() => {
+                if (!paymentType()) return;
                 onsubmit?.(paymentType());
               }}
             >

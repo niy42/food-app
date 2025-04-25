@@ -7,6 +7,7 @@ const business = `${apiUrl}/business`;
 const pantry = `${user}/pantry`;
 const url = {
   businessProfile: `${business}/profile`,
+  storeCreditBalance: `${business}/credit-balance`,
   userProfile: `${user}/profile`,
   uploadPhoto: `${apiUrl}/upload-photo`,
   changePassword: `${user}/change-password`,
@@ -93,6 +94,9 @@ export const removeFromUserPantry = (data: AddUserPantry) => {
 
 export const scheduleUserPantry = (data: MealScheduleUserPantry) => {
   return request(url.schedulePantry, data, apiMethod.POST);
+};
+export const getStoreCreditBalance = () => {
+  return request(url.storeCreditBalance, {}, apiMethod.GET);
 };
 
 // export const

@@ -15,37 +15,35 @@ export interface AuthLayoutProps {
 }
 
 export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
-  const { isFixedWidth, isImgCentered } = useAuthLayout();
+  const { noLayout, isImgCentered } = useAuthLayout();
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <div className="flex flex-row gap-x-[28px] px-7 py-6 sm:px-4 sm:py-4 h-screen">
-          <div
-            className={`${
-              isFixedWidth ? "basis-[70%]" : "basis-[45%]"
-            } sm:w-full sm:basis-full h-full rounded-3xl bg-white py-5 sm:py-6 px-10 sm:px-4 flex flex-col gap-y-[20px] min-w-[370px] sm:min-w-[250px] ${
-              isImgCentered && "items-center"
-            } `}
-          >
-            <div className="w-[169px] h-[56px] sm:w-full">
-              <LogoIcon className="w-full h-full object-cover" />
+        {noLayout ? (
+          children
+        ) : (
+          <div className="flex flex-row gap-x-[28px] px-7 py-6 sm:px-4 sm:py-4 h-screen">
+            <div
+              className={`basis-[45%] sm:w-full sm:basis-full h-full rounded-3xl bg-white py-5 sm:py-6 px-10 sm:px-4 flex flex-col gap-y-[20px] min-w-[370px] sm:min-w-[250px] ${
+                isImgCentered && "items-center"
+              } `}
+            >
+              <div className="w-[169px] h-[56px] sm:w-full">
+                <LogoIcon className="w-full h-full object-cover" />
+              </div>
+              {children}
             </div>
-            {children}
+            <div className="sm:hidden basis-[55%]">
+              <Image
+                src={LayoutImage}
+                alt="layout-image"
+                objectFit="cover"
+                objectPosition="center"
+                className="w-full h-full object-cover rounded-3xl"
+              />
+            </div>
           </div>
-          <div
-            className={`sm:hidden ${
-              isFixedWidth ? "basis-[30%]" : "basis-[55%]"
-            }`}
-          >
-            <Image
-              src={LayoutImage}
-              alt="layout-image"
-              objectFit="cover"
-              objectPosition="center"
-              className="w-full h-full object-cover rounded-3xl"
-            />
-          </div>
-        </div>
+        )}
         <PFToast />
       </PersistGate>
     </Provider>
