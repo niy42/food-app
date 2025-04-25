@@ -312,6 +312,7 @@ const CheckOutPage = ({
         </div>
       </PFModal>
       <PaymentMethodModal
+        orderId={''}
         isVisible={isOpenPayment}
         amount={
           isAdmin
@@ -319,11 +320,8 @@ const CheckOutPage = ({
             : checkoutTotalAmount - checkoutTotalAdminPayment
         }
         onsubmit={(value) => {
-          if (value === "CARD") {
-            initializeTransaction();
-            setIsOpenPayment(false);
-            return;
-          }
+          initializeTransaction(value as any);
+          setIsOpenPayment(false);
         }}
         onClose={() => setIsOpenPayment(false)}
       />

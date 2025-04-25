@@ -44,8 +44,8 @@ export const fetchCheckout = () => {
   return request(cart, {}, apiMethod.GET);
 };
 
-export const initializeOrderPayment = () => {
-  return request(url.initializePayment, {}, apiMethod.POST);
+export const initializeOrderPayment = ({applyMealCredit}: {applyMealCredit: boolean}) => {
+  return request(url.initializePayment, {applyMealCredit}, apiMethod.POST);
 };
 
 export const verifyOrderPayment = (data: VerifyOrderProps) => {
