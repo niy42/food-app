@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { inviteMembers } from "@/service/team.service";
+import { useToast } from "@/utils/useToast";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
@@ -16,9 +18,12 @@ const useCustomTableActions = () => {
   const [isMoveMemberOpen, setIsMoveMemberOpen] = useState(false);
   const [isRemoveMemberOpen, setIsRemoveMemberOpen] = useState(false);
   const [isRemoveFromTeamOpen, setIsRemoveFromTeamOpen] = useState(false);
+  const [loadingMemberId, setLoadingMemberId] = useState<null | number>(null);
   const [isMakeMemberInactiveOpen, setIsMakeMemberInactiveOpen] =
     useState(false);
   const [isMakeMemberActiveOpen, setIsMakeMemberActiveOpen] = useState(false);
+
+  const { errorToast, successToast } = useToast();
 
   // ======== HANDLE OPEN & CLOSE MODALS ================ //
   const openPauseOrderModal = () => {
@@ -145,6 +150,24 @@ const useCustomTableActions = () => {
     };
   };
 
+  async function onReInviteMember(member: {
+    id: number;
+    email: string;
+    role: string;
+  }) {
+
+    const invitees = [{ email: member?.email, role: member?.role }];
+    setLoadingMemberId(member?.id);
+    try {
+      await inviteMembers({ invitees });
+      successToast("Team Members Invited!");
+    } catch (error: any) {
+      console.log(error);
+      errorToast(error.message);
+    }
+    setLoadingMemberId(null);
+  }
+
   const groupMembersOptionsArray: (
     data: any,
     group?: any
@@ -176,7 +199,7 @@ const useCustomTableActions = () => {
             <button
               className="text-center text-xs font-medium text-textSecondaryGrey"
               key={`Re-invite member`}
-              // onClick={() => handleViewDetails(data)}
+              onClick={() => onReInviteMember(data)}
             >
               Re-invite member
             </button>
@@ -266,6 +289,7 @@ const useCustomTableActions = () => {
     setIsEditTeamModal,
     handleClickGroup,
     isDeleteTeamModal,
+    loadingMemberId,
     setIsDeleteTeamModal,
   };
 };

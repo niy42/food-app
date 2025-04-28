@@ -1,7 +1,9 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
+import { getPantries, getUserPantries, getVendors } from "@/service/pantry.service";
 
 const useDashboardPantry = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,6 +12,7 @@ const useDashboardPantry = () => {
   const [selectedPlan, setSelectedPlan] = useState<any>(options[0]);
   const [vendorMeals, setVendorMeals] = useState<any>([]);
   const [selectedMeal, setSelectedMeal] = useState<any>([]);
+  const [vendors, setVendors] = useState([]);
 
   const openModal = () => {
     setIsOpen(true);
@@ -91,10 +94,35 @@ const useDashboardPantry = () => {
     }
   };
 
+  async function fetchUserPantries() {
+    const { data } = await getUserPantries();
+    console.log('---->',  data, '<-----')
+    // setVendors(data || []);
+  }
+
+
+  async function fetchPantries() {
+    const { data } = await getPantries({vendorBusinessId: ''});
+    // console.log(data, '<-----')
+    // setVendors(data || []);
+  }
+
+  async function fetchVendors() {
+    const { data } = await getVendors();
+    setVendors(data || []);
+  }
+
+  useEffect(() => {
+    fetchVendors();
+    fetchPantries()
+    fetchUserPantries()
+  }, []);
+
   return {
     openModal,
     closeModal,
     isOpen,
+    vendors,
     alignDialog,
     offset,
     textFieldProps,

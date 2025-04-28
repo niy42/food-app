@@ -19,6 +19,8 @@ import {
   getSettingPantry,
   getPantryCategory,
   FilterPantryProps,
+  getVendors,
+  getPantries,
 } from "@/service/pantry.service";
 import { useToast } from "@/utils/useToast";
 
@@ -35,8 +37,11 @@ const useCreatePantry = () => {
   const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
   const [allPantryCategories, setAllPantryCategories] = useState<any>([]);
+  const [vendorPantries, setVendorPantries] = useState([])
   const [allPantry, setAllPantry] = useState<any>([]);
   const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
+  const [vendors, setVendors] = useState([]);
+  const [isLoadingVendor, setIsLoadingVendor] = useState(false)
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
   );
@@ -184,12 +189,28 @@ const useCreatePantry = () => {
     }
   };
 
+    async function fetchVendors() {
+      setIsLoadingVendor(true)
+      const { data } = await getVendors();
+      setVendors(data || []);
+      setIsLoadingVendor(false)
+    }
+
+      async function fetchPantries() {
+        const { data } = await getPantries({vendorBusinessId: ''});
+        console.log(data, '<-----')
+        setVendorPantries(data || []);
+      }
+
   useEffect(() => {
     handleInitFetches();
+    fetchVendors();
+    fetchPantries();
   }, []);
 
   return {
     handleNavigation,
+    vendors,
     selectedCategory,
     setSelectedCategory,
     selectedPastries,
@@ -206,10 +227,12 @@ const useCreatePantry = () => {
     backLink,
     allPantryCategories,
     allPantry,
+    isLoadingVendor,
     handleGoToReviewPantry,
     categories,
     handleClickRadio,
     selectedVendor,
+    vendorPantries,
     closeModal,
     isOpen,
     openModal,
