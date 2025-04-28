@@ -28,7 +28,7 @@ import { CreateTeamModal } from "@/screens/DashboardTeams/TeamModals/createTeamM
 import InviteIcon from "@/assets/svg/user-plus.svg";
 import AddIcon from "@/assets/svg/plus.svg";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
-import { Box, Skeleton } from "@mui/material";
+import { Box, CircularProgress, Skeleton } from "@mui/material";
 import useCustomTableActions from "./useCustomTableActions";
 import PauseOrderModal from "./Modals/PauseOrderModal/pauseOrderModal";
 import MoveTeamMember from "./Modals/MoveTeamMember/moveTeamMember";
@@ -123,6 +123,7 @@ function GroupRow({
     setIsEditTeamModal,
     handleClickGroup,
     isDeleteTeamModal,
+    loadingMemberId,
     setIsDeleteTeamModal,
   } = useCustomTableActions();
 
@@ -303,7 +304,14 @@ function GroupRow({
                     <PFDropdown
                       options={memberDropdownOptions}
                       triggerComponent={
-                        <button className="font-extrabold">...</button>
+                        loadingMemberId === (member as any)?.id ? (
+                          <CircularProgress
+                            className="text-[#F18313]"
+                            size={24}
+                          />
+                        ) : (
+                          <button className="font-extrabold">...</button>
+                        )
                       }
                       itemClassName="!px-0 !py-0"
                       itemTextClassName="!px-3 !py-[5px] w-full !justify-start"

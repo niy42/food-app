@@ -16,12 +16,13 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 import LogoIcon from "@/assets/svg/pf-logo.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
-import { vendorPantry } from "../DashboardPantry/dashboardPantry.constant";
+// import { vendorPantry } from "../DashboardPantry/dashboardPantry.constant";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilter";
 import SpicyIcon from "@/assets/svg/pepper.svg";
 import VeganIcon from "@/assets/svg/vegan.svg";
 import MealHat from "@/assets/svg/chef-hat.svg";
+import { DataRenderer } from "@/components/DataRenderer";
 
 const CreatePantry = () => {
   const {
@@ -32,12 +33,15 @@ const CreatePantry = () => {
     handleClickPastries,
     backLink,
     allPantryCategories,
-    allPantry,
+    // allPantry,
     handleGoToReviewPantry,
     handleClickRadio,
     selectedVendor,
     closeModal,
+    isLoadingVendor,
     isOpen,
+    vendors,
+    vendorPantries,
     openModal,
   } = useCreatePantry();
 
@@ -81,9 +85,9 @@ const CreatePantry = () => {
                 </PFBadge>
               ))}
             </div>
-            {!!allPantry?.length ? (
+            {!!vendorPantries?.length ? (
               <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] overflow-y-auto sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-420px)] sm:h-[calc(100vh-420px)] hide-scrollbar">
-                {allPantry.map((item: any, index: number) => (
+                {vendorPantries.map((item: any, index: number) => (
                   <div
                     className="flex flex-col gap-y-2 basis-[23%] sm:basis-[48%] flex-1"
                     key={index}
@@ -189,41 +193,45 @@ const CreatePantry = () => {
             placeholder="Search Vendors"
             endIcon={<SearchIcon className="text-textColorGray500" />}
           />
-          <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-197px)] overflow-y-auto hide-scrollbar">
-            {vendorPantry.map((vendorItem, index) => (
-              <PFMenuItem
-                key={index}
-                className="!p-0"
-                onClick={() => handleClickRadio(vendorItem)}
-                menuItemClassName={`flex flex-row gap-x-4 border border-solid ${
-                  !selectedVendor.includes(vendorItem.id)
-                    ? "border-textInitialGrey"
-                    : "border-orange"
-                } rounded-lg !px-2`}
-                startItem={
-                  <div className="flex flex-row gap-x-4 items-center">
-                    {selectedVendor.includes(vendorItem.id) ? (
-                      <Checkbox />
-                    ) : (
-                      <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
-                    )}
-                    <Typography className="font-medium text-sm">
-                      {vendorItem?.name || ""}
-                    </Typography>
-                  </div>
-                }
-                endItem={
-                  <button className="py-1 px-2 bg-orange  rounded-[32px]">
-                    <Typography className="!text-[10px] text-white">
-                      View
-                    </Typography>
-                  </button>
-                }
-                endClassName="self-center"
-                centerClassName="flex-1"
-              />
-            ))}
-          </div>
+          <DataRenderer isLoading={isLoadingVendor} isEmpty={!vendors?.length} emptyTitle="Vendors" emptySubTitle="No vendor found">
+            {() => (
+              <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-197px)] overflow-y-auto hide-scrollbar">
+                {vendors.map((vendorItem: any, index) => (
+                  <PFMenuItem
+                    key={index}
+                    className="!p-0"
+                    onClick={() => handleClickRadio(vendorItem)}
+                    menuItemClassName={`flex flex-row gap-x-4 border border-solid ${
+                      !selectedVendor.includes(vendorItem?.id)
+                        ? "border-textInitialGrey"
+                        : "border-orange"
+                    } rounded-lg !px-2`}
+                    startItem={
+                      <div className="flex flex-row gap-x-4 items-center">
+                        {selectedVendor.includes(vendorItem?.id) ? (
+                          <Checkbox />
+                        ) : (
+                          <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
+                        )}
+                        <Typography className="font-medium text-sm">
+                          {vendorItem?.name || ""}
+                        </Typography>
+                      </div>
+                    }
+                    endItem={
+                      <button className="py-1 px-2 bg-orange  rounded-[32px]">
+                        <Typography className="!text-[10px] text-white">
+                          View
+                        </Typography>
+                      </button>
+                    }
+                    endClassName="self-center"
+                    centerClassName="flex-1"
+                  />
+                ))}
+              </div>
+            )}
+          </DataRenderer>
         </div>
       </div>
       <VendorSelectFilter closeModal={closeModal} isOpen={isOpen} />
