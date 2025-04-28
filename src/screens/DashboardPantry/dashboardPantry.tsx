@@ -25,6 +25,7 @@ const DashboardPantry = () => {
     handleClickRadio,
     selectedVendor,
     vendorMeals,
+    // vendors,
     handleSelectedMeal,
     selectedMeal,
     openSuccessModal,
@@ -55,13 +56,13 @@ const DashboardPantry = () => {
                 className="!p-0"
                 onClick={() => handleClickRadio(vendorItem)}
                 menuItemClassName={`flex flex-row gap-x-4 border border-solid ${
-                  !selectedVendor.includes(vendorItem.id)
+                  !selectedVendor.includes(vendorItem?.id)
                     ? "border-textInitialGrey"
                     : "border-orange"
                 } rounded-lg !px-2`}
                 startItem={
                   <div className="flex flex-row gap-x-4 items-center">
-                    {selectedVendor.includes(vendorItem.id) ? (
+                    {selectedVendor.includes(vendorItem?.id) ? (
                       <Checkbox />
                     ) : (
                       <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />

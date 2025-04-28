@@ -54,7 +54,7 @@ export function DefaultLoadingElement({ className }: { className?: string }) {
           className,
         )}
       >
-        <CircularProgress />
+        <CircularProgress className='text-[#DC6803]' />
       </div>
   );
 }
