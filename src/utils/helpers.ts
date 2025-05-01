@@ -5,7 +5,7 @@
 import dayjs from "dayjs";
 import { formatAmount } from "./formatNumber";
 import { DateProps, GetModalHeightParam } from "./interfaces";
-import { openAssetsEvent } from "@/service/user.profile.service";
+// import { openAssetsEvent } from "@/service/user.profile.service";
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);

@@ -3,20 +3,20 @@
 
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { Box, Radio, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import React from "react";
-import { TIME_PERIODS } from "@/constants";
+// import { TIME_PERIODS } from "@/constants";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFButton } from "@/components/PFButton";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useDeliveryDetails } from "./hooks/useDeliveryDetails";
-import ChevronUp from "@/assets/svg/chevron-up.svg";
-import ChevronDown from "@/assets/svg/dropdown-chevron-down.svg";
-import CalendarIcon from "@/assets/svg/calendar.svg";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+// import ChevronUp from "@/assets/svg/chevron-up.svg";
+// import ChevronDown from "@/assets/svg/dropdown-chevron-down.svg";
+// import CalendarIcon from "@/assets/svg/calendar.svg";
+// import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+// import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+// import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DeliveryOptionCard } from "@/components/DeliveryOptionCard";
 import AddIcon from "@/assets/svg/Add-icon.svg";
 
@@ -35,13 +35,13 @@ const DeliveryDetails = () => {
     days,
     period,
     address,
-    daysOfTheWeek,
-    handleOpenFrequency,
-    handlePayNow,
-    handlePayLater,
-    shouldPayNow,
-    toggleCalendarOpen,
-    isCalendarOpen,
+    // daysOfTheWeek,
+    // handleOpenFrequency,
+    // handlePayNow,
+    // handlePayLater,
+    // shouldPayNow,
+    // toggleCalendarOpen,
+    // isCalendarOpen,
     selectedDeliveries,
     setSelectedDeliveries,
   } = useDeliveryDetails();

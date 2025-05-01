@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Notifications } from "../notification.moda.constant";
 import useServerEvent from "@/utils/useServerEvent";
 
 const useNotificationModal = () => {

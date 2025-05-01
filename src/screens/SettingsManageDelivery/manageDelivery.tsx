@@ -3,7 +3,7 @@
 "use client";
 import { PFButton } from "@/components/PFButton";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { Box, Radio, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import DoneIcon from "@mui/icons-material/Done";
 import React, { useEffect, useState } from "react";
 import { PFDropdown } from "@/components/PFDropdown";
@@ -15,13 +15,13 @@ import useUser from "@/utils/useUser";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
 import { deliverySettings } from "@/service/business.service";
 import { useToast } from "@/utils/useToast";
-import ChevronUp from "@/assets/svg/chevron-up.svg";
 import AddIcon from "@/assets/svg/Add-icon.svg";
-import ChevronDown from "@/assets/svg/dropdown-chevron-down.svg";
-import CalendarIcon from "@/assets/svg/calendar.svg";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+// import ChevronDown from "@/assets/svg/dropdown-chevron-down.svg";
+// import CalendarIcon from "@/assets/svg/calendar.svg";
+// import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+// import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+// import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+// import ChevronUp from "@/assets/svg/chevron-up.svg";
 import { DeliveryOptionCard } from "@/components/DeliveryOptionCard";
 
 const ManageDelivery = () => {
@@ -82,14 +82,14 @@ const ManageDelivery = () => {
     setSelectedDeliveries(allSchedule.filter((item) => item));
   }
 
-  const handlePeriodChange = (e: any, period: any) => {
-    setDaysOfTheWeek(
-      daysOfTheWeek.map((item) => ({
-        ...item,
-        period: item.value == e.value ? period.value : item.period,
-      }))
-    );
-  };
+  // const handlePeriodChange = (e: any, period: any) => {
+  //   setDaysOfTheWeek(
+  //     daysOfTheWeek.map((item) => ({
+  //       ...item,
+  //       period: item.value == e.value ? period.value : item.period,
+  //     }))
+  //   );
+  // };
 
   const handleUpdateDelivery = async () => {
     if (state === "" || country === "") {
