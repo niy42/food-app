@@ -37,11 +37,13 @@ const useCreatePantry = () => {
   const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
   const [allPantryCategories, setAllPantryCategories] = useState<any>([]);
-  const [vendorPantries, setVendorPantries] = useState([])
+  const [vendorPantries, setVendorPantries] = useState<any[]>([])
   const [allPantry, setAllPantry] = useState<any>([]);
   const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
   const [vendors, setVendors] = useState([]);
   const [isLoadingVendor, setIsLoadingVendor] = useState(false)
+  const [filters, setFilters] = useState({})
+  const [isLoadingVendorPantries, setIsLoadingVendorPantries] = useState(false)
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
   );
@@ -195,17 +197,31 @@ const useCreatePantry = () => {
       setVendors(data || []);
       setIsLoadingVendor(false)
     }
+  async function fetchPantries() {
+    if(!selectedVendor?.length) {
+      setVendorPantries([])
+      return;
+    }
 
-      async function fetchPantries() {
-        const { data } = await getPantries({vendorBusinessId: ''});
-        console.log(data, '<-----')
-        setVendorPantries(data || []);
-      }
+    setIsLoadingVendorPantries(true)
+      const pantryPromises = selectedVendor.map((vendorId) =>
+    getPantries({ vendorBusinessId: vendorId, ...filters })
+  );
+     const results = await Promise.all(pantryPromises);
+
+      const combinedPantries = results.flatMap(result => result.data || []);
+
+      setVendorPantries(combinedPantries)
+
+  setIsLoadingVendorPantries(false)
+
+  }
+
+  useEffect(() => {fetchPantries()}, [selectedVendor, filters])
 
   useEffect(() => {
     handleInitFetches();
     fetchVendors();
-    fetchPantries();
   }, []);
 
   return {
@@ -235,6 +251,8 @@ const useCreatePantry = () => {
     vendorPantries,
     closeModal,
     isOpen,
+    isLoadingVendorPantries,
+    setFilters,
     openModal,
   };
 };

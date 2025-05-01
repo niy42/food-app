@@ -7,7 +7,8 @@ const root = `${apiUrl}/pantry`;
 const pantryUrl = {
   pantryCategory: `${root}/categories`,
   vendors: `${root}/vendors`,
-  userPantries: `${apiUrl}/user/pantry`
+  userPantries: `${apiUrl}/business/pantry`,
+  businessVendors: `${apiUrl}/business/vendors`,
 };
 
 export interface FilterPantryProps {
@@ -32,4 +33,16 @@ export const getPantries = (data: {vendorBusinessId: string | number}) => {
 };
 export const getUserPantries = () => {
   return request(pantryUrl.userPantries, {}, apiMethod.GET);
+};
+export const addToBusinessPantries = (data: {pantryItemIds: number[], preferred_budget?: string}) => {
+  return request(pantryUrl.userPantries, data, apiMethod.POST);
+};
+export const removeFromBusinessPantries = (data: {pantryItemIds: number[]}) => {
+  return request(pantryUrl.userPantries, data, apiMethod.DELETE);
+};
+export const getBusinessVendors = () => {
+  return request(pantryUrl.businessVendors, {}, apiMethod.GET);
+};
+export const addToBusinessVendors = (data: {vendorBusinessIds: number[]}) => {
+  return request(pantryUrl.businessVendors, data, apiMethod.POST);
 };

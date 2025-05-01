@@ -6,6 +6,7 @@ import React, { ReactNode } from "react";
 import { TabBar } from "../TabBar";
 import { PFDropdown } from "../PFDropdown";
 import {
+  Badge,
   BottomNavigation,
   BottomNavigationAction,
   Box,
@@ -41,6 +42,7 @@ import DynamicCheckout from "@/screens/CheckOutPage/dynamicCheckout";
 import { BDTextField } from "../FormFields/BDTextField";
 import DashboardPantry from "@/screens/DashboardPantry/dashboardPantry";
 import NotificationModal from "../NotificationModal/notificationModal";
+import useServerEvent from "@/utils/useServerEvent";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -53,6 +55,7 @@ export interface TabValueProps {
   value: React.ReactNode;
   icon: React.ReactNode;
   component?: React.ReactNode;
+  isAdminOnly: boolean;
 }
 
 const Layout = ({ children }: { children: ReactNode }) => {
@@ -82,6 +85,8 @@ const Layout = ({ children }: { children: ReactNode }) => {
   const { control } = formInstance;
 
   const { isAdmin, business } = useUser();
+
+  const { data: newNotification } = useServerEvent("newNotification");
 
   const USERS_LOGOUT_OPTIONS = [
     {
@@ -153,6 +158,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
           setUserTabCheckout={setUserTabCheckout}
         />
       ),
+      isAdminOnly: false,
     },
     {
       name: "orders",
@@ -166,6 +172,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       ),
       icon: <Orders className="h-3 w-3" />,
       component: <OrderPage setUserTabOrder={setUserTabOrder} />,
+      isAdminOnly: false,
     },
     {
       name: "team",
@@ -179,6 +186,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       ),
       icon: <Team className="h-3 w-3" />,
       component: <DashboardTeams setTeamTabGroup={setTeamTabGroup} />,
+      isAdminOnly: true,
     },
     {
       name: "pantry",
@@ -192,6 +200,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       ),
       icon: <Pantry className="h-3 w-3 text-textColor" />,
       component: <DashboardPantry />,
+      isAdminOnly: true,
     },
     {
       name: "checkout",
@@ -205,12 +214,13 @@ const Layout = ({ children }: { children: ReactNode }) => {
       ),
       icon: <Checkout className="h-3 w-3" />,
       component: <DynamicCheckout setUserTabCheckout={setUserTabCheckout} />,
+      isAdminOnly: false,
     },
   ];
 
   const tabOptions = isAdmin
     ? defaultTabOptions
-    : defaultTabOptions.filter((item) => item.name !== "team");
+    : defaultTabOptions.filter((item) => !item.isAdminOnly);
 
   const onSelect = (value: any) => {
     if (value === "logout") {
@@ -275,12 +285,15 @@ const Layout = ({ children }: { children: ReactNode }) => {
                 <SearchIcon />
               )}
             </button>
-            <button
-              className="w-11 h-11 rounded-full bg-white flex items-center justify-center"
+            <Badge
               onClick={openNotification}
+              color="primary"
+              variant="dot"
+              invisible={!!newNotification?.id}
+              className="w-11 h-11 rounded-full bg-white flex items-center justify-center"
             >
               <NotificationIcon />
-            </button>
+            </Badge>
             <button
               className={`w-11 h-11 rounded-full ${
                 pathname.includes(DashboardRoutes.settings)
@@ -380,7 +393,10 @@ const Layout = ({ children }: { children: ReactNode }) => {
         onClose={closeSearch}
         searchResults={searchResults}
       />
-      <NotificationModal isOpen={isNotificationOpen} onClose={closeNotification}/>
+      <NotificationModal
+        isOpen={isNotificationOpen}
+        onClose={closeNotification}
+      />
     </>
   );
 };

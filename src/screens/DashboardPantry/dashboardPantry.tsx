@@ -12,10 +12,11 @@ import { PFButton } from "@/components/PFButton";
 import SelectiveMealCard from "@/components/SelectiveMealCard/selectiveMealCard";
 import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilter";
 import useDashboardPantry from "./hooks/useDashboardPantry";
-import { vendorPantry } from "./dashboardPantry.constant";
+// import { vendorPantry } from "./dashboardPantry.constant";
 import SuccessfulPantryModal from "@/components/SuccessfulPantryModal/successfulPantryModal";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import PantryEmptyState from "@/assets/svg/myPantry-empty.svg";
+import { DataRenderer } from "@/components/DataRenderer";
 
 const DashboardPantry = () => {
   const {
@@ -25,12 +26,16 @@ const DashboardPantry = () => {
     handleClickRadio,
     selectedVendor,
     vendorMeals,
-    // vendors,
+    isSaving,
+    vendors,
     handleSelectedMeal,
     selectedMeal,
-    openSuccessModal,
     closeSuccessModal,
     isSuccessOpen,
+    isLoadingVendorPantries,
+    isLoadingVendors,
+    setFilters,
+    onSaveChanges,
   } = useDashboardPantry();
 
   return (
@@ -49,41 +54,45 @@ const DashboardPantry = () => {
             placeholder="Search Vendors"
             endIcon={<SearchIcon className="text-textColorGray500" />}
           />
-          <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-306px)] overflow-y-auto hide-scrollbar">
-            {vendorPantry.map((vendorItem, index) => (
-              <PFMenuItem
-                key={index}
-                className="!p-0"
-                onClick={() => handleClickRadio(vendorItem)}
-                menuItemClassName={`flex flex-row gap-x-4 border border-solid ${
-                  !selectedVendor.includes(vendorItem?.id)
-                    ? "border-textInitialGrey"
-                    : "border-orange"
-                } rounded-lg !px-2`}
-                startItem={
-                  <div className="flex flex-row gap-x-4 items-center">
-                    {selectedVendor.includes(vendorItem?.id) ? (
-                      <Checkbox />
-                    ) : (
-                      <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
-                    )}
-                    <Typography className="font-medium text-sm">
-                      {vendorItem?.name || ""}
-                    </Typography>
-                  </div>
-                }
-                endItem={
-                  <button className="py-1 px-2 bg-orange  rounded-[32px]">
-                    <Typography className="!text-[10px] text-white">
-                      View
-                    </Typography>
-                  </button>
-                }
-                endClassName="self-center"
-                centerClassName="flex-1"
-              />
-            ))}
-          </div>
+          <DataRenderer isLoading={isLoadingVendors}>
+            {() => (
+              <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-306px)] overflow-y-auto hide-scrollbar">
+                {vendors.map((vendorItem: any, index) => (
+                  <PFMenuItem
+                    key={index}
+                    className="!p-0"
+                    onClick={() => handleClickRadio(vendorItem)}
+                    menuItemClassName={`flex flex-row gap-x-4 border border-solid ${
+                      !selectedVendor.includes(vendorItem?.id)
+                        ? "border-textInitialGrey"
+                        : "border-orange"
+                    } rounded-lg !px-2`}
+                    startItem={
+                      <div className="flex flex-row gap-x-4 items-center">
+                        {selectedVendor.includes(vendorItem?.id) ? (
+                          <Checkbox />
+                        ) : (
+                          <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
+                        )}
+                        <Typography className="font-medium text-sm">
+                          {vendorItem?.name || ""}
+                        </Typography>
+                      </div>
+                    }
+                    endItem={
+                      <button className="py-1 px-2 bg-orange  rounded-[32px]">
+                        <Typography className="!text-[10px] text-white">
+                          View
+                        </Typography>
+                      </button>
+                    }
+                    endClassName="self-center"
+                    centerClassName="flex-1"
+                  />
+                ))}
+              </div>
+            )}
+          </DataRenderer>
         </div>
 
         <div className="bg-white flex-1 py-6 px-7 rounded-2xl flex flex-col gap-y-6">
@@ -100,25 +109,32 @@ const DashboardPantry = () => {
               </button>
             </div>
           </div>
-          {!!vendorMeals.length ? (
-            <div className="grid sm:grid-cols-[repeat(2,_minmax(0,_1fr))] grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] sm:w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] w-[calc((3_*_min(1fr)+_16px*2)_+_16px)] h-[calc(100vh-256px)] overflow-y-auto hide-scrollbar">
-              {vendorMeals.map((meal: any, index: number) => (
-                <SelectiveMealCard
-                  key={index}
-                  meal={meal}
-                  handleSelectedMeal={handleSelectedMeal}
-                  selectedMeal={selectedMeal}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center">
-              <EmptyState className="w-40 h-40" />
-              <Typography className="text-sm font-medium">
-                No Vendor Selected
-              </Typography>
-            </div>
-          )}
+
+          <DataRenderer
+            isLoading={isLoadingVendorPantries}
+            isEmpty={!vendorMeals.length}
+            renderEmpty={
+              <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center">
+                <EmptyState className="w-40 h-40" />
+                <Typography className="text-sm font-medium">
+                  No Vendor Selected
+                </Typography>
+              </div>
+            }
+          >
+            {() => (
+              <div className="grid sm:grid-cols-[repeat(2,_minmax(0,_1fr))] grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] sm:w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] w-[calc((3_*_min(1fr)+_16px*2)_+_16px)] h-[calc(100vh-256px)] overflow-y-auto hide-scrollbar">
+                {vendorMeals.map((meal: any, index: number) => (
+                  <SelectiveMealCard
+                    key={index}
+                    meal={meal}
+                    handleSelectedMeal={handleSelectedMeal}
+                    selectedMeal={selectedMeal}
+                  />
+                ))}
+              </div>
+            )}
+          </DataRenderer>
         </div>
         <div className="w-[285px] flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
           <Typography className="!font-cormorant font-bold">
@@ -134,7 +150,7 @@ const DashboardPantry = () => {
                   menuItemClassName="flex flex-row gap-x-4 border border-solid border-textInitialGrey rounded-lg !px-2"
                   startItem={
                     <Image
-                      src={Review}
+                      src={item?.imageUrl || Review}
                       alt="review-img"
                       className="!w-7 !h-7 object-cover rounded"
                       width={100}
@@ -159,12 +175,20 @@ const DashboardPantry = () => {
               </div>
             )}
           </div>
-          <PFButton className="!h-11" onClick={openSuccessModal}>
+          <PFButton
+            loading={isSaving}
+            className="!h-11"
+            onClick={onSaveChanges}
+          >
             Save changes
           </PFButton>
         </div>
       </div>
-      <VendorSelectFilter closeModal={closeModal} isOpen={isOpen} />
+      <VendorSelectFilter
+        closeModal={closeModal}
+        onFilter={(event) => setFilters(event || {})}
+        isOpen={isOpen}
+      />
       <SuccessfulPantryModal
         isOpen={isSuccessOpen}
         onClose={closeSuccessModal}

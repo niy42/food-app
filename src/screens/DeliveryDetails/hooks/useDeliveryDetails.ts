@@ -32,6 +32,10 @@ export const useDeliveryDetails = () => {
     }))
   );
 
+   const [selectedDeliveries, setSelectedDeliveries] = useState<
+      { weekDay: any; deliveryTime: any }[]
+    >([]);
+
   const handlePayNow = () => {
     setShouldPayNow(true);
   };
@@ -169,5 +173,7 @@ export const useDeliveryDetails = () => {
     shouldPayNow,
     toggleCalendarOpen,
     isCalendarOpen,
+    selectedDeliveries,
+    setSelectedDeliveries,
   };
 };

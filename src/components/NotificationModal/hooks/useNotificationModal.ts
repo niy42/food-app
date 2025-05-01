@@ -1,22 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Notifications } from "../notification.moda.constant";
+import useServerEvent from "@/utils/useServerEvent";
 
 const useNotificationModal = () => {
-  const [allNotifications, setAllNotifications] = useState(
-    Notifications.slice(0, 2)
-  );
+  const [allNotifications, setAllNotifications] = useState([]);
+
+  const { data: newNotification } = useServerEvent("notificationList");
+
+  console.log('newNotification:', newNotification, '<====')
+
+  useEffect(()=> {
+    if(!newNotification?.length) return;
+    setAllNotifications(newNotification?.slice(0, 2));
+  }, [newNotification])
 
   const toggleShowMore = () => {
-    if (allNotifications.length > 2) {
-      setAllNotifications(Notifications.slice(0, 2));
+    if (newNotification.length > 2) {
+      setAllNotifications(newNotification?.slice(0, 2));
     } else {
-      setAllNotifications(Notifications);
+      setAllNotifications(newNotification);
     }
   };
 
   const clearNotifications = () => {
     setAllNotifications([]);
-  }
+  };
   return {
     allNotifications,
     toggleShowMore,
