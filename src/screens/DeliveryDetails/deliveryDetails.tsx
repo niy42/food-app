@@ -3,20 +3,22 @@
 
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { Box, Radio, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import React from "react";
-import { TIME_PERIODS } from "@/constants";
+// import { TIME_PERIODS } from "@/constants";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 import Link from "next/link";
 import { PFButton } from "@/components/PFButton";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { useDeliveryDetails } from "./hooks/useDeliveryDetails";
-import ChevronUp from "@/assets/svg/chevron-up.svg";
-import ChevronDown from "@/assets/svg/dropdown-chevron-down.svg";
-import CalendarIcon from "@/assets/svg/calendar.svg";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+// import ChevronUp from "@/assets/svg/chevron-up.svg";
+// import ChevronDown from "@/assets/svg/dropdown-chevron-down.svg";
+// import CalendarIcon from "@/assets/svg/calendar.svg";
+// import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+// import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+// import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DeliveryOptionCard } from "@/components/DeliveryOptionCard";
+import AddIcon from "@/assets/svg/Add-icon.svg";
 
 const DeliveryDetails = () => {
   const {
@@ -33,14 +35,32 @@ const DeliveryDetails = () => {
     days,
     period,
     address,
-    daysOfTheWeek,
-    handleOpenFrequency,
-    handlePayNow,
-    handlePayLater,
-    shouldPayNow,
-    toggleCalendarOpen,
-    isCalendarOpen,
+    // daysOfTheWeek,
+    // handleOpenFrequency,
+    // handlePayNow,
+    // handlePayLater,
+    // shouldPayNow,
+    // toggleCalendarOpen,
+    // isCalendarOpen,
+    selectedDeliveries,
+    setSelectedDeliveries,
   } = useDeliveryDetails();
+
+  function addNewLine() {
+    const schedules = [
+      ...selectedDeliveries,
+      { weekDay: null, deliveryTime: null },
+    ];
+
+    setSelectedDeliveries(schedules);
+  }
+
+  function handleRemoveRow(rowIndex: number) {
+    const allSchedule = [...selectedDeliveries];
+
+    delete allSchedule[rowIndex];
+    setSelectedDeliveries(allSchedule.filter((item) => item));
+  }
 
   return (
     <div className="flex flex-col gap-y-4 h-[calc(100vh-160px)] overflow-y-auto hide-scrollbar">
@@ -76,150 +96,30 @@ const DeliveryDetails = () => {
           />
         </div>
       </div>
-      <div className="border border-solid border-otpBorder rounded py-3 px-4">
+      <div className="mt-8 border border-solid border-otpBorder rounded py-3 px-4 w-[380px] sm:w-full">
         <Typography className="font-medium">
-          Manage Delivery Schedule
+          Manage Delivery Schedule & Time Frequency
         </Typography>
-        <div className="w-full flex flex-row gap-x-2 text-sm text-textColorGray500 mt-4">
-          <div className="flex-1 flex flex-row gap-x-2 items-center p-2 rounded border border-solid border-textInitialGrey">
-            <Radio
-              value="deliverNow"
-              name="radio-buttons"
-              className="text-xs !p-0"
-              size="small"
-              sx={{
-                color: "#667085",
-                "&.Mui-checked": {
-                  color: "#F18313",
-                },
-              }}
-              checked={shouldPayNow === true}
-              onChange={handlePayNow}
+
+        <div className="my-4 flex flex-col gap-4">
+          {selectedDeliveries.map((_, index) => (
+            <DeliveryOptionCard
+              key={index}
+              onRemoveRow={() => handleRemoveRow(index)}
             />
+          ))}
+        </div>
+        <div className="w-full flex text-sm text-textColorGray500 mt-4">
+          <div
+            onClick={addNewLine}
+            className="flex flex-row gap-x-2 items-center p-2 rounded border border-solid border-textInitialGrey cursor-pointer"
+          >
             <Typography className="text-xs text-textColorGray500">
-              Deliver as soon as possible
+              Add delivery
             </Typography>
-          </div>
-          <div className="flex-1 flex flex-row gap-x-2 items-center p-2 rounded border border-solid border-textInitialGrey">
-            <Radio
-              value="deliverLater"
-              name="radio-buttons"
-              className="text-xs !p-0"
-              size="small"
-              sx={{
-                color: "#667085",
-                "&.Mui-checked": {
-                  color: "#F18313",
-                },
-              }}
-              checked={shouldPayNow === false}
-              onChange={handlePayLater}
-            />
-            <Typography className="text-xs text-textColorGray500">
-              Schedule for later date
-            </Typography>
+            <AddIcon />
           </div>
         </div>
-
-        {shouldPayNow === true && (
-          <div className="flex flex-col mt-5 gap-y-5">
-            <Typography className="font-medium text-sm">
-              Select a Time frequency
-            </Typography>
-            <div className="flex flex-col gap-y-2">
-              {daysOfTheWeek.map((item, index) => (
-                <div
-                  className="border border-solid border-otpBorder rounded-lg px-3 py-2"
-                  key={index}
-                >
-                  <button
-                    className="w-full flex flex-row items-center justify-between"
-                    type="button"
-                    onClick={() => handleOpenFrequency(item)}
-                  >
-                    <Typography className="text-sm">{item.name}</Typography>
-                    {item.isOpen ? <ChevronUp /> : <ChevronDown />}
-                  </button>
-                  {item.isOpen && (
-                    <div className="grid grid-cols-1 mt-4 gap-3">
-                      {TIME_PERIODS.map((squareMeal, index) => (
-                        <div key={index} className="flex items-center gap-3">
-                          <Radio
-                            // checked={squareMeal.value === item.period}
-                            // onChange={() =>
-                            //   handlePeriodChange(item, squareMeal)
-                            // }
-                            className="!p-0"
-                            size="small"
-                            sx={{
-                              color: "#D0D5DD",
-                              "&.Mui-checked": {
-                                color: "#F18313",
-                              },
-                            }}
-                          />
-                          <span className="text-sm text-textColorGray900 font-jost">
-                            {squareMeal.name}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {shouldPayNow === false && (
-          <div className="flex flex-col mt-5 gap-y-5">
-            <Typography className="font-medium text-sm">
-              Select Delivery Date
-            </Typography>
-            <button
-              className="flex flex-row items-center justify-between border border-solid border-otpBorder rounded-lg px-3 py-2"
-              onClick={toggleCalendarOpen}
-              type="button"
-            >
-              <Typography className="text-sm text-textColorGray500">
-                mm/dd/yy
-              </Typography>
-              <CalendarIcon />
-            </button>
-            {isCalendarOpen && (
-              <div className="w-[80%]">
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DateCalendar
-                    sx={{
-                      color: "#2E0352",
-                      borderRadius: "8px",
-                      border: "1px solid #D0D5DD",
-                      marginX: "0px",
-                      width: "100%",
-                      ".MuiPickersToolbar-root": {
-                        display: "none",
-                      },
-                      ".MuiPickersCalendarHeader-root": {
-                        marginX: "0px",
-                      },
-                      ".MuiPickersDay-root": {
-                        borderRadius: "10px",
-                        color: "#2e0352",
-                        border: "1px solid #F2F4F7",
-                      },
-                    }}
-                  />
-                </LocalizationProvider>
-                <div className="flex flex-row items-center justify-between mt-2 border border-solid border-otpBorder rounded-lg px-2 py-4">
-                  <Typography className="text-xs text-textColorGray500 mt-2">
-                    Selected: Jul 3
-                  </Typography>
-                  <PFButton>Confirm</PFButton>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
       </div>
       <PFButton
         className="mt-4 !min-h-7 sm:hidden"

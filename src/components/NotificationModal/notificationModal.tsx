@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { Box, Typography } from "@mui/material";
 import React, { FC } from "react";
 import { PFModal } from "../PFModal";
@@ -34,13 +36,13 @@ const NotificationModal: FC<NotificationModalProps> = ({ isOpen, onClose }) => {
             </Typography>
           </Box>
           <Box className="flex flex-row gap-x-2">
-            {!!allNotifications.length ? (
+            {!!allNotifications?.length ? (
               <>
                 <button
                   className="border border-solid border-otpBorder rounded py-1 px-2 text-textSecondaryGrey text-xs"
                   onClick={toggleShowMore}
                 >
-                  {allNotifications.length > 2 ? "Less" : "More"}
+                  {allNotifications?.length > 2 ? "Less" : "More"}
                 </button>
                 <button
                   className="border-none rounded py-1 px-2 bg-pfOrange text-textSecondaryGrey text-xs"
@@ -54,13 +56,13 @@ const NotificationModal: FC<NotificationModalProps> = ({ isOpen, onClose }) => {
         </Box>
         {!!allNotifications.length ? (
           <Box className="flex flex-col gap-y-4 w-full">
-            {allNotifications.map((item, index) => (
+            {allNotifications?.map((item: any, index) => (
               <button
                 className="flex flex-row gap-x-3 items-center text-left rounded-lg py-3 px-4 text-xs text-textSecondaryGrey bg-textInitialGrey w-full"
                 key={index}
               >
-                {item.icon}
-                {item.text}
+                {item?.icon}
+                {item?.text}
               </button>
             ))}
           </Box>

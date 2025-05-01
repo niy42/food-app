@@ -12,6 +12,7 @@ const url = {
   uploadPhoto: `${apiUrl}/upload-photo`,
   changePassword: `${user}/change-password`,
   schedulePantry: `${pantry}/schedule`,
+  ServerSentEventUrl: `${user}/subscribe-events`
 };
 
 export interface CreateBusinessProps {
@@ -100,3 +101,10 @@ export const getStoreCreditBalance = () => {
 };
 
 // export const
+
+export const openAssetsEvent = (email: string) => {
+    const encodedEmail = btoa(email);
+
+  const events = new EventSource(`${url.ServerSentEventUrl}?email=${encodedEmail}`);
+  return events;
+};

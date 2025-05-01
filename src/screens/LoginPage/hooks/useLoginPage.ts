@@ -10,7 +10,7 @@ import {
   LoginFieldProps,
 } from "../login.constant";
 import { usePush } from "@/utils/usePush";
-import { login } from "@/service/admin.auth.service";
+import { login, socialLogin } from "@/service/admin.auth.service";
 import { setRole, setToken, setUser, setUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useToast } from "@/utils/useToast";
@@ -100,17 +100,17 @@ const useLoginPage = () => {
       try {
         const provider = new GoogleAuthProvider();
         const result = await signInWithPopup(googleAuth, provider);
-        const idToken = await result.user.getIdToken();
-  
-        // const response = await socialAuthenticationMutate({
-        //   idToken,
-        //   type: "GOOGLE",
-        //   ...(referralCode && { referralCode }),
-        // });
-  
-        // onSuccessfulLogin(response as LoginResponseProps);
-        // reduxDispatch(setKeepMeLoggedIn(keepMeLoggedIn));
-  
+        const idToken = await result?.user?.getIdToken();
+
+        console.log(idToken)
+
+        const response = await socialLogin({
+          idToken: idToken,
+          type: "google",
+        });
+
+        console.log(response)
+
         successToast("Successfully logged in with Google! 🎉");
       } catch {
         errorToast("Unable to complete your Google sign in");

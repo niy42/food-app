@@ -14,7 +14,9 @@ import {
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { getBusinessPantry, searchBusiness } from "@/service/business.service";
-import { getUserPantry } from "@/service/user.profile.service";
+import {
+  getUserPantry,
+} from "@/service/user.profile.service";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
 import { useFormValidator } from "@/utils/useFormValidator";
@@ -43,11 +45,11 @@ export const useDashboardLayout = () => {
 
   const openNotification = () => {
     setIsNotificationOpen(true);
-  }
+  };
 
-    const closeNotification = () => {
-      setIsNotificationOpen(false);
-    };
+  const closeNotification = () => {
+    setIsNotificationOpen(false);
+  };
 
   const { watch, setValue: setSearchValue } = formInstance;
   const search = watch("search");

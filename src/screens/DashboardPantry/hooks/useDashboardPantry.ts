@@ -3,7 +3,14 @@
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { useEffect, useState } from "react";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
-import { getPantries, getUserPantries, getVendors } from "@/service/pantry.service";
+import {
+  addToBusinessPantries,
+  getPantries,
+  getUserPantries,
+  getVendors,
+  removeFromBusinessPantries,
+} from "@/service/pantry.service";
+import { useToast } from "@/utils/useToast";
 
 const useDashboardPantry = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,8 +18,15 @@ const useDashboardPantry = () => {
   const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<any>(options[0]);
   const [vendorMeals, setVendorMeals] = useState<any>([]);
-  const [selectedMeal, setSelectedMeal] = useState<any>([]);
+  const [selectedMeal, setSelectedMeal] = useState<any[]>([]);
   const [vendors, setVendors] = useState([]);
+  const [isLoadingVendorPantries, setIsLoadingVendorPantries] = useState(false);
+  const [isLoadingVendors, setIsLoadingVendors] = useState(false);
+  const [filters, setFilters] = useState({});
+  const [savedMeals, setSaveMeals] = useState<any[]>([])
+  const [isSaving, setIsSaving] = useState(false)
+  const { successToast, errorToast } = useToast();
+
 
   const openModal = () => {
     setIsOpen(true);
@@ -69,6 +83,7 @@ const useDashboardPantry = () => {
       setVendorMeals([...vendorMeals, ...vendorDetails.meals]);
     } else {
       setSelectedVendor(selectedVendor.filter((item) => item !== id));
+
       setVendorMeals(
         vendorMeals.filter(
           (item: any) => item.vendorName !== vendorDetails.name
@@ -94,29 +109,95 @@ const useDashboardPantry = () => {
     }
   };
 
-  async function fetchUserPantries() {
-    const { data } = await getUserPantries();
-    console.log('---->',  data, '<-----')
-    // setVendors(data || []);
+  async function fetchPantries() {
+    if (!selectedVendor?.length) {
+      setVendorMeals([]);
+      return;
+    }
+
+    setIsLoadingVendorPantries(true);
+    const pantryPromises = selectedVendor.map((vendorId) =>
+      getPantries({ vendorBusinessId: vendorId, ...filters })
+    );
+    const results = await Promise.all(pantryPromises);
+
+    const combinedPantries = results.flatMap((result) => result.data || []);
+    setVendorMeals(combinedPantries);
+
+    setIsLoadingVendorPantries(false);
   }
 
+  useEffect(() => {
+    fetchPantries();
+  }, [selectedVendor, filters]);
 
-  async function fetchPantries() {
-    const { data } = await getPantries({vendorBusinessId: ''});
-    // console.log(data, '<-----')
-    // setVendors(data || []);
+  async function fetchUserPantries() {
+    const { data } = await getUserPantries();
+    const pantriesResponse = data?.map((item: any) => item?.pantryItem);
+
+    setSelectedMeal(pantriesResponse || []);
+    setSaveMeals(pantriesResponse)
+    const uniqueBusinesses = new Map();
+
+    for (const item of pantriesResponse) {
+      const businessId = pantriesResponse.business?.id;
+      if (!uniqueBusinesses.has(businessId)) {
+        uniqueBusinesses.set(businessId, item);
+      }
+    }
+
+    // Convert back to array if needed
+    const result = Array.from(uniqueBusinesses.values());
+
+    setSelectedVendor(result?.map((item) => item?.business?.id));
   }
 
   async function fetchVendors() {
+    setIsLoadingVendors(true);
     const { data } = await getVendors();
     setVendors(data || []);
+    setIsLoadingVendors(false);
   }
 
   useEffect(() => {
     fetchVendors();
-    fetchPantries()
-    fetchUserPantries()
+    fetchUserPantries();
   }, []);
+
+async function onSaveChanges() {
+  // Ensure each item has a unique identifier (e.g., `id`)
+  const savedIds = new Set(savedMeals.map(item => item.id));
+  const selectedIds = new Set(selectedMeal.map(item => item.id));
+
+  // Items to add (selected but not yet saved)
+  const toAdd = selectedMeal.filter(item => !savedIds.has(item.id));
+
+  // Items to remove (saved before but now unselected)
+  const toRemove = savedMeals.filter(item => !selectedIds.has(item.id));
+
+  setIsSaving(true);
+
+  try {
+    // Handle adding new items - collect all IDs to add
+    const idsToAdd = toAdd.map(item => item.id);
+    if (idsToAdd.length > 0) {
+      await addToBusinessPantries({ pantryItemIds: idsToAdd });
+    }
+
+    // Handle removing unselected items - collect all IDs to remove
+    const idsToRemove = toRemove.map(item => item.id);
+    if (idsToRemove.length > 0) {
+      await removeFromBusinessPantries({ pantryItemIds: idsToRemove });
+    }
+
+    successToast("Changes saved successfully")
+    setSaveMeals(selectedMeal);
+  } catch (err) {
+   errorToast("Failed to save changes:")
+  } finally {
+    setIsSaving(false);
+  }
+}
 
   return {
     openModal,
@@ -126,6 +207,7 @@ const useDashboardPantry = () => {
     alignDialog,
     offset,
     textFieldProps,
+    isSaving,
     onSelect,
     selectedPlan,
     handleClickRadio,
@@ -133,9 +215,12 @@ const useDashboardPantry = () => {
     vendorMeals,
     handleSelectedMeal,
     selectedMeal,
-    openSuccessModal,
     closeSuccessModal,
     isSuccessOpen,
+    isLoadingVendorPantries,
+    isLoadingVendors,
+    setFilters,
+    onSaveChanges,
   };
 };
 

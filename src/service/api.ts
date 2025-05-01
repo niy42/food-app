@@ -47,14 +47,11 @@ export async function request(
             reject(await res.json());
           });
         } else {
-          console.log(res);
           return !options.isDownload ? res.json() : res.blob();
         }
       })
       .then((jsonResponse) => {
         if (!jsonResponse.arrayBuffer) {
-          console.log(`%c RESPONSE OF ${url}: `, "color: green;");
-          console.log(jsonResponse);
           return jsonResponse;
         } else {
           const url = window.URL.createObjectURL(jsonResponse);
@@ -67,8 +64,6 @@ export async function request(
         }
       })
       .catch((err) => {
-        console.log(`%c ERROR OF ${url}: `, "color: red;");
-        console.log(err);
         if (err?.message === "Invalid token") {
           removeUserSession();
         }
@@ -97,13 +92,9 @@ export async function request(
         }
       })
       .then((jsonResponse) => {
-        console.log(`%c RESPONSE OF ${url}: `, "color: green;");
-        console.log(jsonResponse);
         return jsonResponse;
       })
       .catch((err) => {
-        console.log(`%c ERROR OF ${url}: `, "color: red;");
-        console.log(err);
         if (err.message === "Failed to fetch") {
           err.message = "Network connection error";
         }
