@@ -216,8 +216,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                   </Typography>
                 </Box>
                 <Typography className="block font-medium text-xs text-textInitialGrey w-[73%] my-2">
-                  Irish potatoes sauteed with seasoned minced gizzard, onions
-                  and fresh herbs.
+                  {meal?.description || ''}
                 </Typography>
               </Box>
               <Box className="flex flex-row items-center justify-between w-[73%]">

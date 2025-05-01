@@ -1,28 +1,59 @@
 import { Box, Typography } from "@mui/material";
 
 export const vendorFilterOptions = [
-  {
-    name: "Location",
-    title: "Select Location",
-    options: ["Maitama", "Kuje", "Lugbe"],
-  },
+  // {
+  //   name: "Location",
+  //   title: "Select Location",
+  //   options: ["Maitama", "Kuje", "Lugbe"],
+  //   key: "",
+  // },
   {
     name: "Dietary need",
     title: "Select Dietary need",
-    options: ["Diabetes/Sugar-free", "Halal", "Vegetarian", "Vegan"],
+    options: [
+      {
+        name: "Halal",
+        value: "HALAL",
+      },
+      {
+        name: "Diabetes/Sugar-free",
+        value: "DIABETES",
+      },
+      {
+        name: "Vegetarian",
+        value: "VEGETARIAN",
+      },
+      { name: "Vegan", value: "VEGAN" },
+    ],
+    key: "dietary",
   },
   {
     name: "Cuisine type",
     title: "Select Cuisine type",
-    options: ["Local", "Continental", "Fit Farm Meals"],
+    options: [
+      {
+        name: "Local",
+        value: "LOCAL",
+      },
+      {
+        name: "Continental",
+        value: "CONTINENTAL",
+      },
+      {
+        name: "Fit Farm Meals",
+        value: "FIT FARM MEALS",
+      },
+    ],
+    key: "cuisineType",
   },
   {
     name: "Preferred budget",
     title: "Select a budget",
+    key: "priceTier",
     options: [
       {
         name: "Standard",
-        value: "Standard",
+        value: "STANDARD",
         component: (
           <Box className="fex flex-col gap-y-2">
             <Typography className="text-sm text-textSecondaryGrey">
@@ -36,7 +67,8 @@ export const vendorFilterOptions = [
       },
       {
         name: "Deluxe",
-        value: "Deluxe",
+        value: "DELUXE",
+        key: "",
         component: (
           <Box>
             <Typography className="text-sm text-textSecondaryGrey">
@@ -50,7 +82,7 @@ export const vendorFilterOptions = [
       },
       {
         name: "Deluxe Extra",
-        value: "Deluxe Extra",
+        value: "DELUXE EXTRA",
         component: (
           <Box>
             <Typography className="text-sm text-textSecondaryGrey">
@@ -64,7 +96,7 @@ export const vendorFilterOptions = [
       },
       {
         name: "Premium",
-        value: "Premium",
+        value: "PREMIUM",
         component: (
           <Box>
             <Typography className="text-sm text-textSecondaryGrey">

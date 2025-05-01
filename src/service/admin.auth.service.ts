@@ -11,6 +11,7 @@ const url = {
   initiatePasswordReset: `${apiUrl}/password-reset/initiate`,
   verifyPasswordReset: `${apiUrl}/password-reset/verify`,
   finalizePasswordReset: `${apiUrl}/password-reset/finalize`,
+  socialAuth: `${apiUrl}/social`,
 };
 
 interface RegisterRequestBody {
@@ -57,4 +58,12 @@ export const verifyPasswordReset = (data: VerifyPasswordProps) => {
 
 export const finalizePasswordReset = (data: FinalizePasswordProps) => {
   return request(url.finalizePasswordReset, data, apiMethod.POST);
+};
+export const socialLogin = (data: {
+  idToken: string;
+  type: "google" | "apple";
+  inviteToken?: "";
+  isVendor?: boolean;
+}) => {
+  return request(url.socialAuth, data, apiMethod.POST);
 };
