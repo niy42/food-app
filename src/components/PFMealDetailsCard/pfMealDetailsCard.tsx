@@ -18,6 +18,7 @@ import CancelIcon from "@/assets/svg/cancel-light.svg";
 import SpicyIcon from "@/assets/svg/pepper.svg";
 import VeganIcon from "@/assets/svg/vegan.svg";
 import ClockIcon from "@/assets/svg/clock.svg";
+import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
 import StarIcon from "@/assets/svg/star.svg";
 import Product from "@/assets/image/qtyImage.jpg";
 import Image from "next/image";
@@ -221,7 +222,13 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                   </Typography>
                 </Box>
                 <Box className="flex flex-row items-center justify-between w-[73%]">
-                  <Typography className="flex flex-row gap-x-2 text-xs text-otpBorder">
+                  <Typography className="flex flex-row gap-x-2 text-xs items-center text-otpBorder">
+                    <ChefHeartIcon />
+                    <span>Festive Flavors Catering</span>
+                  </Typography>
+                </Box>
+                <Box className="flex flex-row items-center justify-between w-[73%]">
+                  <Typography className="flex items-center flex-row gap-x-2 text-xs text-otpBorder">
                     <ClockIcon />
                     Prep time: 20-30 mins
                   </Typography>
