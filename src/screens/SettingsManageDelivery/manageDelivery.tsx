@@ -12,7 +12,6 @@ import countries from "@/assets/json/countryCodes.json";
 import states from "@/assets/json/nigeriaState.json";
 import CountryFlag from "react-country-flag";
 import useUser from "@/utils/useUser";
-import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
 import { deliverySettings } from "@/service/business.service";
 import { useToast } from "@/utils/useToast";
 import AddIcon from "@/assets/svg/Add-icon.svg";
@@ -35,41 +34,17 @@ const ManageDelivery = () => {
   const [country, setCountry] = useState("");
   const { errorToast, successToast } = useToast();
   const [selectedDeliveries, setSelectedDeliveries] = useState<
-    { weekDay: any; deliveryTime: any }[]
+    { weekDay: string; deliveryTime: string }[]
   >([]);
-
-  const [daysOfTheWeek, setDaysOfTheWeek] = useState(
-    DAYS_OF_WEEK.map((item) => ({
-      ...item,
-      selected: false,
-      isOpen: false,
-    }))
-  );
-
-  const [squareMeals, setSquareMeals] = useState(
-    TIME_PERIODS.map((item) => ({
-      ...item,
-      selected: false,
-    }))
-  );
 
   const handleSelect = (i: number, option: any) => {
     i === 0 ? setState(option.name) : setCountry(option.name);
   };
 
-  // const handleChange = (e: any, day: any) => {
-  //   setDaysOfTheWeek(
-  //     daysOfTheWeek.map((item) => ({
-  //       ...item,
-  //       selected: item.value == day.value ? !day.selected : item.selected,
-  //     }))
-  //   );
-  // };
-
   function addNewLine() {
     const schedules = [
       ...selectedDeliveries,
-      { weekDay: null, deliveryTime: null },
+      { weekDay: '', deliveryTime: '' },
     ];
 
     setSelectedDeliveries(schedules);
@@ -82,14 +57,6 @@ const ManageDelivery = () => {
     setSelectedDeliveries(allSchedule.filter((item) => item));
   }
 
-  // const handlePeriodChange = (e: any, period: any) => {
-  //   setDaysOfTheWeek(
-  //     daysOfTheWeek.map((item) => ({
-  //       ...item,
-  //       period: item.value == e.value ? period.value : item.period,
-  //     }))
-  //   );
-  // };
 
   const handleUpdateDelivery = async () => {
     if (state === "" || country === "") {
@@ -98,18 +65,20 @@ const ManageDelivery = () => {
     if (address === "") {
       return errorToast("Enter your address");
     }
+    const schedules = selectedDeliveries.reduce((acc: any, { weekDay, deliveryTime }: { weekDay: string; deliveryTime: string }) => {
+  if (!acc?.[weekDay]) {
+    acc[weekDay] = [];
+  }
+  acc[weekDay].push(deliveryTime);
+  return acc;
+}, {});
     setIsLoading(true);
     try {
       const reqData = {
         address,
         state,
         country,
-        delivery_frequency: daysOfTheWeek
-          .filter((item) => item.selected)
-          .map((item) => item.value),
-        delivery_window: squareMeals
-          .filter((item) => item.selected)
-          .map((item) => item.value),
+        delivery_schedule: schedules
       };
       const { data } = await deliverySettings(reqData);
       setReduxUserBusiness(data);
@@ -121,21 +90,12 @@ const ManageDelivery = () => {
     setIsLoading(false);
   };
 
-  console.log(business)
-
   useEffect(() => {
-    setDaysOfTheWeek(
-      daysOfTheWeek.map((item) => ({
-        ...item,
-        selected: (business?.delivery_frequency || []).includes(item.value),
-      }))
-    );
-    setSquareMeals(
-      squareMeals.map((item) => ({
-        ...item,
-        selected: (business?.delivery_window || []).includes(item.value),
-      }))
-    );
+    const deliveryScheduleRes = Object.entries(business?.delivery_schedule || {})?.flatMap(([weekDay, deliveryTimes]) =>
+  deliveryTimes.map(deliveryTime => ({ weekDay, deliveryTime }))
+);
+
+setSelectedDeliveries(deliveryScheduleRes)
     setAddress(business?.address || "");
     setCountry(business?.country || "");
     setState(business?.state || "");
@@ -277,8 +237,35 @@ const ManageDelivery = () => {
             </Typography>
 
             <div className="my-4 flex flex-col gap-4">
-              {selectedDeliveries.map((_, index) => (
+              {selectedDeliveries.map((selectedDelivery, index) => (
                 <DeliveryOptionCard
+                  selectedDeliveries={selectedDeliveries}
+                  selectedWeekDay={selectedDelivery?.weekDay}
+                  deliverySchedules={selectedDelivery?.deliveryTime}
+                  onSelectDay={(selected) => {
+                    const filterItems = selectedDeliveries?.filter(
+                      (item) => item?.weekDay && item?.weekDay !== selected
+                    );
+                    setSelectedDeliveries([
+                      ...filterItems,
+                      {
+                        weekDay: selected,
+                        deliveryTime: "",
+                      },
+                    ]);
+                  }}
+                  onSelectDeliverySchedule={(selected) => {
+                    const filterItems = selectedDeliveries?.filter(
+                      (item) => item?.weekDay !== selectedDelivery?.weekDay
+                    );
+                    setSelectedDeliveries([
+                      ...filterItems,
+                      {
+                        weekDay: selectedDelivery?.weekDay,
+                        deliveryTime: selected,
+                      },
+                    ]);
+                  }}
                   key={index}
                   onRemoveRow={() => handleRemoveRow(index)}
                 />
@@ -303,8 +290,7 @@ const ManageDelivery = () => {
             onClick={handleUpdateDelivery}
             disabled={
               address === "" ||
-              !daysOfTheWeek.find((item) => !!item.selected) ||
-              !squareMeals.find((item) => !!item.selected) ||
+              !selectedDeliveries.find((item) => !!item.weekDay) ||
               state === "" ||
               country === ""
             }

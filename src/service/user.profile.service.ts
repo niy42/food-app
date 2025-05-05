@@ -7,12 +7,13 @@ const business = `${apiUrl}/business`;
 const pantry = `${user}/pantry`;
 const url = {
   businessProfile: `${business}/profile`,
-  storeCreditBalance: `${business}/credit-balance`,
+  storeCreditBalance: `${apiUrl}/meal-credit/balance`,
   userProfile: `${user}/profile`,
   uploadPhoto: `${apiUrl}/upload-photo`,
   changePassword: `${user}/change-password`,
   schedulePantry: `${pantry}/schedule`,
-  ServerSentEventUrl: `${user}/subscribe-events`
+  ServerSentEventUrl: `${user}/subscribe-events`,
+  storeCreditHistory: `${apiUrl}/meal-credit/history`
 };
 
 export interface CreateBusinessProps {
@@ -107,4 +108,8 @@ export const openAssetsEvent = (email: string) => {
 
   const events = new EventSource(`${url.ServerSentEventUrl}?email=${encodedEmail}`);
   return events;
+};
+
+export const getStoreCreditHistory = () => {
+  return request(url.storeCreditHistory, {}, apiMethod.GET);
 };

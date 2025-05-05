@@ -10,7 +10,6 @@ import { useState } from "react";
 import { deliverySettings } from "@/service/business.service";
 import useUser from "@/utils/useUser";
 import { useToast } from "@/utils/useToast";
-import { DAYS_OF_WEEK } from "@/constants";
 
 export const useDeliveryDetails = () => {
   const { infoToast } = useToast();
@@ -19,34 +18,11 @@ export const useDeliveryDetails = () => {
   const [address, setAddress] = useState("");
   const [state, setState] = useState("");
   const [country, setCountry] = useState("");
-  const [days, setDays] = useState<string[]>([]);
-  const [period, setPeriod] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [shouldPayNow, setShouldPayNow] = useState<boolean | null>(null);
-  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-  const [daysOfTheWeek, setDaysOfTheWeek] = useState(
-    DAYS_OF_WEEK.map((item) => ({
-      ...item,
-      selected: false,
-      isOpen: false,
-    }))
-  );
 
-   const [selectedDeliveries, setSelectedDeliveries] = useState<
-      { weekDay: any; deliveryTime: any }[]
-    >([]);
-
-  const handlePayNow = () => {
-    setShouldPayNow(true);
-  };
-
-  const handlePayLater = () => {
-    setShouldPayNow(false);
-  };
-
-  const toggleCalendarOpen = () => {
-    setIsCalendarOpen(!isCalendarOpen);
-  }
+  const [selectedDeliveries, setSelectedDeliveries] = useState<
+    { weekDay: string; deliveryTime: string }[]
+  >([]);
 
   const stateOptions = [
     {
@@ -83,20 +59,34 @@ export const useDeliveryDetails = () => {
   };
 
   const goToDashboard = async () => {
-    if (days.length < 1 || period.length < 1) {
+    if (selectedDeliveries.length < 1) {
       return infoToast("Select at least one delivery day or delivery window");
     }
     if (address === "") {
       return infoToast("Enter your address");
     }
+
+    const schedules = selectedDeliveries.reduce(
+      (
+        acc: any,
+        { weekDay, deliveryTime }: { weekDay: string; deliveryTime: string }
+      ) => {
+        if (!acc?.[weekDay]) {
+          acc[weekDay] = [];
+        }
+        acc[weekDay].push(deliveryTime);
+        return acc;
+      },
+      {}
+    );
+
     setIsLoading(true);
     try {
       const reqData = {
         address,
         state,
         country,
-        delivery_frequency: days,
-        delivery_window: period,
+        delivery_schedule: schedules,
       };
       const { data } = await deliverySettings(reqData);
       await setReduxUserBusiness(data);
@@ -116,38 +106,8 @@ export const useDeliveryDetails = () => {
     setCountry(option.value);
   };
 
-  const handleDayChange = (e: any, data: string) => {
-    if (!!days.find((d) => d === data)) {
-      setDays(days.filter((item) => item !== data));
-    } else {
-      setDays([...days, data]);
-    }
-  };
-
-  const handlePeriodChange = (e: any, data: string) => {
-    if (!!period.find((p) => p === data)) {
-      setPeriod(period.filter((item) => item !== data));
-    } else {
-      setPeriod([...period, data]);
-    }
-  };
-
   const handleSkip = () => {
     handleNavigation(DashboardRoutes.root);
-  };
-
-  const handleOpenFrequency = (clickedItem: any) => {
-    setDaysOfTheWeek(
-      daysOfTheWeek.map((item) => {
-        if (clickedItem.value === item.value) {
-          return {
-            ...item,
-            isOpen: !item.isOpen,
-          };
-        }
-        return item;
-      })
-    );
   };
 
   return {
@@ -159,20 +119,9 @@ export const useDeliveryDetails = () => {
     countryTextFieldProps,
     goToDashboard,
     setAddress,
-    handleDayChange,
-    handlePeriodChange,
     isLoading,
     handleSkip,
-    days,
-    period,
     address,
-    daysOfTheWeek,
-    handleOpenFrequency,
-    handlePayNow,
-    handlePayLater,
-    shouldPayNow,
-    toggleCalendarOpen,
-    isCalendarOpen,
     selectedDeliveries,
     setSelectedDeliveries,
   };

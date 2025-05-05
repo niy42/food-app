@@ -8,6 +8,8 @@ import { Badge, Typography } from "@mui/material";
 import { CashViewer } from "@/components/CashViewer";
 import { capitalizeFirstLetter, dateFormatter } from "@/utils/helpers";
 import classNames from "classnames";
+import { getStoreCreditHistory } from "@/service/user.profile.service";
+import { useEffect } from "react";
 
 interface SearchProps {
   search: string;
@@ -17,6 +19,17 @@ function useStoreCreditTransactions() {
     defaultValues: { search: "" },
     reValidateMode: "onChange",
   });
+
+  async function fetchStoreCreditHistory() {
+    const { data } = await getStoreCreditHistory();
+    console.log(data, "<-=----=====-");
+    // setStoreCreditBalance(data)
+    // setIsLoading(false)
+  }
+
+  useEffect(() => {
+    fetchStoreCreditHistory();
+  }, []);
 
   const headers = ["Source", "Date", "Status", "Amount", "Balance After"];
 
@@ -35,7 +48,12 @@ function useStoreCreditTransactions() {
         ),
         2: (
           <div className="!h-5 !w-5">
-            <Badge className={classNames("px-4 py-1 rounded-[20px]", storeCreditStatus(item?.status))}>
+            <Badge
+              className={classNames(
+                "px-4 py-1 rounded-[20px]",
+                storeCreditStatus(item?.status)
+              )}
+            >
               {capitalizeFirstLetter(item?.status)}
             </Badge>
           </div>

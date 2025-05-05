@@ -35,6 +35,15 @@ export interface UserBusiness {
   state?: string;
   updatedAt?: string;
   orderNotificationTime?: any;
+  delivery_schedule?: {
+    MON: string[];
+    TUE: string[];
+    WED: string[];
+    THUR: string[];
+    FRI: string[];
+    SAT: string[];
+    SUN: string[];
+  };
 }
 
 export interface PantryItem {
