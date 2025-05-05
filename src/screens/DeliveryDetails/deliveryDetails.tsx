@@ -35,13 +35,6 @@ const DeliveryDetails = () => {
     days,
     period,
     address,
-    // daysOfTheWeek,
-    // handleOpenFrequency,
-    // handlePayNow,
-    // handlePayLater,
-    // shouldPayNow,
-    // toggleCalendarOpen,
-    // isCalendarOpen,
     selectedDeliveries,
     setSelectedDeliveries,
   } = useDeliveryDetails();
@@ -49,7 +42,7 @@ const DeliveryDetails = () => {
   function addNewLine() {
     const schedules = [
       ...selectedDeliveries,
-      { weekDay: null, deliveryTime: null },
+      { weekDay: "", deliveryTime: "" },
     ];
 
     setSelectedDeliveries(schedules);
@@ -102,8 +95,35 @@ const DeliveryDetails = () => {
         </Typography>
 
         <div className="my-4 flex flex-col gap-4">
-          {selectedDeliveries.map((_, index) => (
+          {selectedDeliveries.map((selectedDelivery, index) => (
             <DeliveryOptionCard
+              selectedDeliveries={selectedDeliveries}
+              selectedWeekDay={selectedDelivery?.weekDay}
+              deliverySchedules={selectedDelivery?.deliveryTime}
+              onSelectDay={(selected) => {
+                const filterItems = selectedDeliveries?.filter(
+                  (item) => item?.weekDay && item?.weekDay !== selected
+                );
+                setSelectedDeliveries([
+                  ...filterItems,
+                  {
+                    weekDay: selected,
+                    deliveryTime: "",
+                  },
+                ]);
+              }}
+              onSelectDeliverySchedule={(selected) => {
+                const filterItems = selectedDeliveries?.filter(
+                  (item) => item?.weekDay !== selectedDelivery?.weekDay
+                );
+                setSelectedDeliveries([
+                  ...filterItems,
+                  {
+                    weekDay: selectedDelivery?.weekDay,
+                    deliveryTime: selected,
+                  },
+                ]);
+              }}
               key={index}
               onRemoveRow={() => handleRemoveRow(index)}
             />
