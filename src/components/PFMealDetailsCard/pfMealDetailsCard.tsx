@@ -19,8 +19,6 @@ import SpicyIcon from "@/assets/svg/pepper.svg";
 import VeganIcon from "@/assets/svg/vegan.svg";
 import ClockIcon from "@/assets/svg/clock.svg";
 import StarIcon from "@/assets/svg/star.svg";
-import PlusIcon from "@/assets/svg/plus.svg";
-import MinusIcon from "@/assets/svg/minus.svg";
 import Product from "@/assets/image/qtyImage.jpg";
 import Image from "next/image";
 import { addToCheckout } from "@/service/order.service";
@@ -44,16 +42,14 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   console.log(meal);
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedMeal, setSelectedMeal] = useState<any>(null);
   const [value, setValue] = useState(1);
   const [allegeNote, setAllegeNote] = useState("");
   const { successToast } = useToast();
 
-  const openModal = (item: any) => {
+  const openModal = () => {
     if (!meal?.isActive) {
       return;
     } else {
-      setSelectedMeal(item);
       setIsOpen(true);
     }
   };
@@ -235,7 +231,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               <Box>
                 {meal?.isActive && (
                   <CardActionArea
-                    onClick={() => openModal(meal)}
+                    onClick={() => openModal()}
                     className="bg-orange rounded-full h-9 w-9 flex items-center justify-center"
                   >
                     <AddIcon className="" />
