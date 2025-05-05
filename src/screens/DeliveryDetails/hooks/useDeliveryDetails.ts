@@ -18,8 +18,6 @@ export const useDeliveryDetails = () => {
   const [address, setAddress] = useState("");
   const [state, setState] = useState("");
   const [country, setCountry] = useState("");
-  const [days, setDays] = useState<string[]>([]);
-  const [period, setPeriod] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   const [selectedDeliveries, setSelectedDeliveries] = useState<
@@ -61,20 +59,34 @@ export const useDeliveryDetails = () => {
   };
 
   const goToDashboard = async () => {
-    if (days.length < 1 || period.length < 1) {
+    if (selectedDeliveries.length < 1) {
       return infoToast("Select at least one delivery day or delivery window");
     }
     if (address === "") {
       return infoToast("Enter your address");
     }
+
+    const schedules = selectedDeliveries.reduce(
+      (
+        acc: any,
+        { weekDay, deliveryTime }: { weekDay: string; deliveryTime: string }
+      ) => {
+        if (!acc?.[weekDay]) {
+          acc[weekDay] = [];
+        }
+        acc[weekDay].push(deliveryTime);
+        return acc;
+      },
+      {}
+    );
+
     setIsLoading(true);
     try {
       const reqData = {
         address,
         state,
         country,
-        delivery_frequency: days,
-        delivery_window: period,
+        delivery_schedule: schedules,
       };
       const { data } = await deliverySettings(reqData);
       await setReduxUserBusiness(data);
@@ -94,22 +106,6 @@ export const useDeliveryDetails = () => {
     setCountry(option.value);
   };
 
-  const handleDayChange = (e: any, data: string) => {
-    if (!!days.find((d) => d === data)) {
-      setDays(days.filter((item) => item !== data));
-    } else {
-      setDays([...days, data]);
-    }
-  };
-
-  const handlePeriodChange = (e: any, data: string) => {
-    if (!!period.find((p) => p === data)) {
-      setPeriod(period.filter((item) => item !== data));
-    } else {
-      setPeriod([...period, data]);
-    }
-  };
-
   const handleSkip = () => {
     handleNavigation(DashboardRoutes.root);
   };
@@ -123,12 +119,8 @@ export const useDeliveryDetails = () => {
     countryTextFieldProps,
     goToDashboard,
     setAddress,
-    handleDayChange,
-    handlePeriodChange,
     isLoading,
     handleSkip,
-    days,
-    period,
     address,
     selectedDeliveries,
     setSelectedDeliveries,

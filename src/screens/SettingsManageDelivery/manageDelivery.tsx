@@ -90,8 +90,6 @@ const ManageDelivery = () => {
     setIsLoading(false);
   };
 
-  console.log(business);
-
   useEffect(() => {
     const deliveryScheduleRes = Object.entries(business?.delivery_schedule || {})?.flatMap(([weekDay, deliveryTimes]) =>
   deliveryTimes.map(deliveryTime => ({ weekDay, deliveryTime }))
