@@ -30,7 +30,7 @@ export const Subscription = () => {
   };
 
   const gotoPaymentType = () => {
-    setTempSub(selectedValue.value)
+    setTempSub(selectedValue.value);
     const link = appendQueryParams(AuthRoutes.paymentType, {
       sub: btoa(selectedValue.value),
     });
@@ -42,14 +42,14 @@ export const Subscription = () => {
       <Typography className="!font-cormorant text-2xl font-bold text-textColor">
         Preferred budget
       </Typography>
-      <Typography className="font-medium text-xs text-textColorGray500 mb-6 mt-2">
+      <Typography className="font-medium text-xs text-textColorGray500 mb-10 mt-2">
         Let us know your preferred budget package
       </Typography>
       <Box className="h-[calc(100vh-280px)] overflow-y-auto">
         <form className=" flex flex-col gap-y-6">
           <RadioGroup
             value={selectedValue.id}
-            className="flex flex-col gap-y-2"
+            className="flex flex-col gap-y-4"
           >
             {menuItemSubData.map((item) => (
               <PFMenuItem
