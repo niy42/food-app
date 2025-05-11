@@ -42,14 +42,14 @@ export const Subscription = () => {
       <Typography className="!font-cormorant text-2xl font-bold text-textColor">
         Preferred budget
       </Typography>
-      <Typography className="font-medium text-xs text-textColorGray500 mb-10 mt-2">
+      <Typography className="font-medium text-xs text-textColorGray500 mb-10 md:mb-4 mt-2">
         Let us know your preferred budget package
       </Typography>
-      <Box className="h-[calc(100vh-280px)] overflow-y-auto">
+      <Box className="h-[calc(100vh-260px)] overflow-y-auto hide-scrollbar">
         <form className=" flex flex-col gap-y-6">
           <RadioGroup
             value={selectedValue.id}
-            className="flex flex-col gap-y-4"
+            className="flex flex-col gap-y-4 md:gap-y-2"
           >
             {menuItemSubData.map((item) => (
               <PFMenuItem
@@ -89,7 +89,7 @@ export const Subscription = () => {
           </PFButton>
         </form>
       </Box>
-      <Typography className="w-full text-center text-textColorGray500 mt-6 text-sm">
+      <Typography className="w-full text-center text-textColorGray500 md:mt-3 text-sm">
         <Link
           href={AuthRoutes.inviteMembers}
           className="font-bold text-textColor flex gap-2 items-center"
