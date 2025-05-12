@@ -95,7 +95,7 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
         ...textFieldProps,
       }}
       onSelect={props.onSelect}
-      dialogClassName="-mt-56 md:-mt-[235px] relative inset-0"
+      dialogClassName="absolute inset-0 z-[9999]"
       dialogWidth={320}
     />
   );
