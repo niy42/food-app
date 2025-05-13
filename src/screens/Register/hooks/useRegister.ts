@@ -112,7 +112,6 @@ const useRegister = () => {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(googleAuth, provider);
       const idToken = await result.user.getIdToken();
-
       // const response = await socialAuthenticationMutate({
       //   idToken,
       //   type: "GOOGLE",
