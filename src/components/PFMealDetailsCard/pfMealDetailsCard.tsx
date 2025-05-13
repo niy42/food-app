@@ -173,14 +173,17 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         className={`rounded-2xl relative text-white ${
           styles.bg_IMG
         } ${containerClassName} ${
-          !meal?.isActive && "opacity-60 cursor-not-allowed"
+          !meal?.isActive && "opacity-60 cursor-not-allowed overflow-hidden"
         }`}
         sx={{
-          width: 266,
+          width: "100%",
+          maxWidth: 266,
           height: 430,
           backgroundImage: `url(${
             encodeURI(meal?.imageUrl) || "../../assets/image/pf-default.jpg"
           })`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
         }}
       >
         <CardContent className="flex flex-col justify-between absolute h-full w-full p-3">
@@ -199,7 +202,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             )}
           </Box>
           <Box className="">
-            <Box className="flex items-end justify-between">
+            <Box className="relative flex items-end justify-between">
               <Box className="relative flex flex-col gap-y-2 flex-1">
                 <Box className="flex flex-col gap-y-2">
                   <Typography className="font-semibold">
@@ -216,30 +219,32 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                       Vegan
                     </Typography>
                   </Box>
-                  <Typography className="block font-medium text-xs text-textInitialGrey w-[73%] my-2">
+                  <Typography className="block font-medium text-xs text-textInitialGrey w-full sm:w-[73%] my-2">
                     {meal?.description || ""}
                   </Typography>
                 </Box>
-                <Box className="flex flex-row items-center justify-between w-[73%]">
-                  <Typography className="flex flex-row gap-x-2 text-xs text-otpBorder">
-                    <ClockIcon />
-                    Prep time: 20-30 mins
+                <Box className="flex items-center justify-between w-full sm:w-[73%]">
+                  <Typography className="flex items-start gap-x-2 text-xs text-otpBorder flex-wrap">
+                    <ClockIcon className="flex-shrink-0" />
+                    <span className="whitespace-normal break-words">
+                      Prep time: 20-30 mins
+                    </span>
                   </Typography>
                 </Box>
               </Box>
 
-              <Box>
+              <Box className="flex flex-col space-y-1 items-center absolute -bottom-2 md:bottom-0 right-0 pb-1 md:pb-0">
                 {meal?.isActive && (
                   <CardActionArea
                     onClick={() => openModal()}
-                    className="bg-orange rounded-full h-9 w-9 flex items-center justify-center"
+                    className="bg-orange rounded-full h-5 w-5 md:h-7 md:w-7 flex relative -right-3 md:right-0 items-center justify-center p-1"
                   >
-                    <AddIcon className="" />
+                    <AddIcon className="text-white h-3 w-3 md:h-5 md:w-5" />
                   </CardActionArea>
                 )}
-                <Typography className="flex flex-row gap-x-2 text-xs text-otpBorder mt-4">
-                  <StarIcon />
-                  4.5
+                <Typography className="flex flex-row items-center gap-x-1 sm:gap-x-2 text-xs sm:text-sm text-otpBorder mt-2 sm:mt-4">
+                  <StarIcon className="h-3 w-3 sm:h-4 sm:w-4" />
+                  <span>4.5</span>
                 </Typography>
               </Box>
             </Box>
@@ -252,7 +257,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         onClose={() => {
           setIsOpen(false);
         }}
-        className="rounded-2xl w-[690px]"
+        className="rounded-2xl w-full p-4 max-w-[690px]"
       >
         <Box className="flex flex-row justify-between">
           <Box className="flex flex-col gap-y-2 basis-[45%]">

@@ -517,30 +517,29 @@ const DashboardMenu = ({
                       <AddIcon className="text-xs" /> Add to menu
                     </button>
                   </div>
-                  <>
-                    {userPantry && !!userPantry?.length ? (
-                      <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-310px)] sm:h-[calc(100vh-430px)] overflow-y-auto hide-scrollbar">
-                        {userPantry.map((item: any, index: number) => (
-                          <PFMealDetailsCard
-                            containerClassName="flex-1 h-[200px]"
-                            data={item}
-                            key={index}
-                            setUserTabCheckout={setUserTabCheckout}
-                          />
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="flex-1 w-full h-full bg-white flex flex-col items-center justify-center text-center">
-                        <EmptyState className="h-[100px] w-[100px]" />
-                        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                          No Pantry yet.
-                        </Typography>
-                        <Typography className=" text-center text-xs text-textColorGray500">
-                          Go to your user pantry to add items to your pantry.
-                        </Typography>
-                      </div>
-                    )}
-                  </>
+
+                  {userPantry && !!userPantry.length ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 w-full h-full overflow-y-auto hide-scrollbar">
+                      {userPantry.map((item: any, index: number) => (
+                        <PFMealDetailsCard
+                          containerClassName="h-[200px] w-full"
+                          data={item}
+                          key={index}
+                          setUserTabCheckout={setUserTabCheckout}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex-1 w-full h-full bg-white flex flex-col items-center justify-center text-center">
+                      <EmptyState className="h-[100px] w-[100px]" />
+                      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                        No Pantry yet.
+                      </Typography>
+                      <Typography className="text-center text-xs text-textColorGray500">
+                        Go to your user pantry to add items to your pantry.
+                      </Typography>
+                    </div>
+                  )}
                 </div>
               </>
             )}

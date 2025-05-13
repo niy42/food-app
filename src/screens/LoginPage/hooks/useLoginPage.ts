@@ -96,26 +96,26 @@ const useLoginPage = () => {
     setIsLoading(false);
   };
 
-    const handleGoogleLogin = async () => {
-      try {
-        const provider = new GoogleAuthProvider();
-        const result = await signInWithPopup(googleAuth, provider);
-        const idToken = await result?.user?.getIdToken();
+  const handleGoogleLogin = async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(googleAuth, provider);
+      const idToken = await result?.user?.getIdToken();
 
-        console.log(idToken)
+      console.log(idToken);
 
-        const response = await socialLogin({
-          idToken: idToken,
-          type: "google",
-        });
+      const response = await socialLogin({
+        idToken: idToken,
+        type: "google",
+      });
 
-        console.log(response)
+      console.log(response);
 
-        successToast("Successfully logged in with Google! 🎉");
-      } catch {
-        errorToast("Unable to complete your Google sign in");
-      }
-    };
+      successToast("Successfully logged in with Google! 🎉");
+    } catch {
+      errorToast("Unable to complete your Google sign in");
+    }
+  };
 
   return {
     formInstance,
