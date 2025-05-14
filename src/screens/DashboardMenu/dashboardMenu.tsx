@@ -304,7 +304,7 @@ const DashboardMenu = ({
                                     height={100}
                                   />
                                   <button
-                                    className="absolute top-2 right-2 bg-white w-6 h-6 rounded-full flex items-center justify-center shadow-sm"
+                                    className="absolute top-2 right-2 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm"
                                     onClick={openModal}
                                   >
                                     <AddIcon className="text-gray-800 w-5 h-5" />
@@ -343,7 +343,7 @@ const DashboardMenu = ({
                                         "Festive Flavours Catering"}
                                     </Typography>
                                   </div>
-                                  <div className="mt-1">
+                                  <div className="mt-1 text-textColorGray500">
                                     <CashViewer
                                       amount={
                                         item?.pantryItem?.price ||
