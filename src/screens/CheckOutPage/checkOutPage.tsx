@@ -23,6 +23,8 @@ import BizLogo from "@/assets/svg/companyLogo.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
 import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
+import MobileProfileCard from "./components/mobileProfileCard";
+import Filter from "@/assets/svg/filter-empty.svg";
 
 const CheckOutPage = ({
   setUserTabCheckout,
@@ -93,12 +95,12 @@ const CheckOutPage = ({
     <>
       {isAdmin ? (
         <div>
-          <Typography className=" mb-4 text-lg !font-cormorant font-bold">
+          <Typography className="sm:hidden mb-4 text-lg !font-cormorant font-bold">
             Order checkout
           </Typography>
-          <div className="flex flex-row gap-x-6 sm:flex-col sm:h-[calc(100vh-200px)] sm:overflow-y-auto sm:gap-y-6">
-            <Box className="basis-[75%] sm:basis-[65%]">
-              <div className=" h-[70vh] sm:h-full">
+          <div className="flex flex-row gap-x-6 sm:flex-col sm:gap-y-6">
+            <Box className="basis-[75%] sm:hidden">
+              <div className=" h-[70vh]">
                 <PFTable
                   className="h-[calc(100vh-250px)] sm:h-full overflow-y-auto"
                   tableData={checkoutData}
@@ -118,6 +120,41 @@ const CheckOutPage = ({
                   isLoading={isCheckoutLoading}
                 />
               </div>
+            </Box>
+            <Box className="hidden sm:block ">
+              <Box className="flex flex-col gap-y-3">
+                <Box>
+                  <Typography className="text-xl !font-cormorant font-bold">
+                    Order checkout
+                  </Typography>
+                  <Typography className="text-xs text-textColorGray500">
+                    Manage meal order checkouts
+                  </Typography>
+                </Box>
+                <Box className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
+                  <PFTextField
+                    isSearch
+                    className="rounded-full"
+                    placeholder="Search an order"
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "80px !important",
+                      },
+                    }}
+                  />{" "}
+                  <PFIconButton
+                    shape={ButtonShapes.rounded}
+                    className="bg-pfOrange"
+                  >
+                    <Filter className="text-textColor text-sm" />
+                  </PFIconButton>
+                </Box>
+              </Box>
+              <Box className="mt-6">
+                {allCheckoutData.map((item: any, index: number) => (
+                  <MobileProfileCard key={index} checkout={item} />
+                ))}
+              </Box>
             </Box>
             <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
               <div className=" h-[70vh] sm:h-full">
@@ -312,7 +349,7 @@ const CheckOutPage = ({
         </div>
       </PFModal>
       <PaymentMethodModal
-        orderId={''}
+        orderId={""}
         isVisible={isOpenPayment}
         amount={
           isAdmin

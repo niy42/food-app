@@ -30,6 +30,7 @@ import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
+import ReviewModal from "@/components/RatingsCard/ratingsCard";
 
 const DashboardMenu = ({
   setUserTabPantry,
