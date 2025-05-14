@@ -17,8 +17,8 @@ import { useToast } from "@/utils/useToast";
 import useUser from "@/utils/useUser";
 import { useSearchParams } from "next/navigation";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { googleAuth } from "@/utils/firebase.config";
+// import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+// import { googleAuth } from "@/utils/firebase.config";
 
 const useLoginPage = () => {
   const { successToast, errorToast } = useToast();
@@ -96,26 +96,26 @@ const useLoginPage = () => {
     setIsLoading(false);
   };
 
-  const handleGoogleLogin = async () => {
-    try {
-      const provider = new GoogleAuthProvider();
-      const result = await signInWithPopup(googleAuth, provider);
-      const idToken = await result?.user?.getIdToken();
+  // const handleGoogleLogin = async () => {
+  //   try {
+  //     const provider = new GoogleAuthProvider();
+  //     const result = await signInWithPopup(googleAuth, provider);
+  //     const idToken = await result?.user?.getIdToken();
 
-      console.log(idToken);
+  //     console.log(idToken)
 
-      const response = await socialLogin({
-        idToken: idToken,
-        type: "google",
-      });
+  //     const response = await socialLogin({
+  //       idToken: idToken,
+  //       type: "google",
+  //     });
 
-      console.log(response);
+  //     console.log(response)
 
-      successToast("Successfully logged in with Google! 🎉");
-    } catch {
-      errorToast("Unable to complete your Google sign in");
-    }
-  };
+  //     successToast("Successfully logged in with Google! 🎉");
+  //   } catch {
+  //     errorToast("Unable to complete your Google sign in");
+  //   }
+  // };
 
   return {
     formInstance,
@@ -123,7 +123,7 @@ const useLoginPage = () => {
     onSubmit,
     isLoading,
     isEmployee,
-    handleGoogleLogin,
+    //handleGoogleLogin,
   };
 };
 

@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, Typography } from "@mui/material";
@@ -42,13 +41,11 @@ const DeliveryDetails = () => {
       ...selectedDeliveries,
       { weekDay: "", deliveryTime: "" },
     ];
-
     setSelectedDeliveries(schedules);
   }
 
   function handleRemoveRow(rowIndex: number) {
     const allSchedule = [...selectedDeliveries];
-
     delete allSchedule[rowIndex];
     setSelectedDeliveries(allSchedule.filter((item) => item));
   }
@@ -88,10 +85,9 @@ const DeliveryDetails = () => {
         </div>
       </div>
       <div className="mt-8 border border-solid border-otpBorder rounded py-3 px-4 w-[380px] sm:w-full">
-        <Typography className="font-medium">
+        <Typography className="text-xs md:text-sm text-textColorGray500">
           Manage Delivery Schedule & Time Frequency
         </Typography>
-
         <div className="my-4 flex flex-col gap-4">
           {selectedDeliveries.map((selectedDelivery, index) => (
             <DeliveryOptionCard
@@ -130,7 +126,7 @@ const DeliveryDetails = () => {
         <div className="w-full flex text-sm text-textColorGray500 mt-4">
           <div
             onClick={addNewLine}
-            className="flex flex-row gap-x-2 items-center p-2 rounded border border-solid border-textInitialGrey cursor-pointer"
+            className="flex flex-row gap-x-2 items-center p-2 rounded border border-solid border-orange cursor-pointer"
           >
             <Typography className="text-xs text-textColorGray500">
               Add delivery
@@ -139,39 +135,72 @@ const DeliveryDetails = () => {
           </div>
         </div>
       </div>
+      {/* Button container for larger screens */}
+      <Box
+        className="flex flex-row justify-between items-center w-full mt-4 sm:hidden"
+        sx={{
+          position: "sticky",
+          bottom: 16,
+          backgroundColor: "",
+          zIndex: 10,
+          padding: "0 16px",
+        }}
+      >
+        <Link
+          href={AuthRoutes.reviewPantry}
+          className="flex flex-row items-center text-sm font-medium text-textColorGray500 hover:text-black"
+          aria-label="Go back to pantry review"
+        >
+          <KeyboardBackspaceIcon className="mr-2" />
+          Back
+        </Link>
+        <button
+          className="text-sm font-medium text-textColorGray500 hover:text-black"
+          onClick={handleSkip}
+          aria-label="Skip delivery details"
+        >
+          Skip
+        </button>
+      </Box>
       <PFButton
-        className="mt-4 !min-h-7 sm:hidden"
+        className="mt-4 !bg-orange hidden md:flex !min-h-7 !text-white !text-sm !font-medium !px-4 !py-2 !rounded-full"
         onClick={goToDashboard}
         loading={isLoading}
         disabled={selectedDeliveries.length < 1 || address === ""}
       >
         Proceed to Dashboard
       </PFButton>
-      <div className="flex flex-row items-center justify-between text-sm mt-4 font-medium">
-        <Box className="w-full flex flex-row items-center justify-between">
-          <Link
-            href={AuthRoutes.reviewPantry}
-            className="flex flex-row items-center justify-center"
-          >
-            <KeyboardBackspaceIcon className="mr-2 text-sm font-medium" />
-            Back
-          </Link>
-          <button
-            className="w-full text-right text-textColorGray500 mt-6 text-sm"
-            onClick={handleSkip}
-          >
-            Skip
-          </button>
-        </Box>
+      {/* Button container for mobile screens */}
+      <Box
+        className="flex md:hidden flex-row justify-between items-center w-full px-10 pb-4"
+        sx={{
+          position: "fixed",
+          bottom: 16,
+          left: 0,
+          right: 0,
+          backgroundColor: "",
+          zIndex: 10,
+          paddingBottom: "8px",
+          boxSizing: "border-box",
+        }}
+      >
+        <Link
+          href={AuthRoutes.reviewPantry}
+          className="flex flex-row items-center text-sm font-medium text-[#4F4F4F] hover:text-black"
+          aria-label="Go back to pantry review"
+        >
+          <KeyboardBackspaceIcon className="mr-1 text-[#4F4F4F]" />
+          Back
+        </Link>
         <PFButton
-          className="mt-4 !min-h-7 hidden sm:block"
+          className="!min-h-7 !bg-orange !text-white !text-sm !font-medium !px-4 !py-2 !rounded-full ml-auto"
           onClick={goToDashboard}
           loading={isLoading}
           disabled={selectedDeliveries.length < 1 || address === ""}
         >
           Go to Dashboard
         </PFButton>
-      </div>
+      </Box>
     </div>
   );
 };
