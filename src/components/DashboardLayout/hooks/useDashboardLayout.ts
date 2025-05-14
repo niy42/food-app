@@ -14,9 +14,7 @@ import {
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { getBusinessPantry, searchBusiness } from "@/service/business.service";
-import {
-  getUserPantry,
-} from "@/service/user.profile.service";
+import { getUserPantry } from "@/service/user.profile.service";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
 import { useFormValidator } from "@/utils/useFormValidator";
@@ -35,7 +33,7 @@ export const useDashboardLayout = () => {
   const [teamTabGroup, setTeamTabGroup] = useState<any>(0);
   const [userTabOrder, setUserTabOrder] = useState<any>(0);
   const [userTabCheckout, setUserTabCheckout] = useState<any>(0);
-  const [searchResults, setSearchResults] = useState<any | null>(null);
+  const [searchResults, setSearchResults] = useState<any[] | null>(null);
 
   const { isAdmin, isEmployee } = useUser();
   const formInstance = useFormValidator<SearchProps>({
