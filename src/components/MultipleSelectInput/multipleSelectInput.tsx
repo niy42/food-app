@@ -50,7 +50,7 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
     if (e.key === "Enter") e.preventDefault();
   };
 
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement, Element>) => {
+  const handleBlur = (e: React.FocusEvent<HTMLTextAreaElement, Element>) => {
     if (e.currentTarget.value.trim()) addItem();
   };
 
@@ -86,10 +86,11 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
       <Typography className="pb-1">{label}</Typography>
       <Box
         ref={scrollableContainerRef}
-        className="border border-primary border-solid rounded min-h-[88px] min-w-full flex flex-row flex-wrap overflow-y-auto items-start p-3 bd-scrollbar"
+        className="relative border border-primary border-solid rounded min-h-[88px] min-w-full flex flex-row flex-wrap overflow-y-auto items-start p-3 bd-scrollbar"
       >
+        {/* Render selected items */}
         {!!items[0]?.length &&
-          items?.map((item, index) => (
+          items.map((item, index) => (
             <Box key={index}>
               <Box className="flex gap-2 bg-badgeBg items-center h-8 mr-3 mb-2 px-3 py-2 rounded-full">
                 <Typography className="font-medium !whitespace-nowrap text-textColor text-sm">
@@ -102,13 +103,25 @@ export const MultipleSelectInput: React.FC<MultipleSelectInputProps> = ({
               </Box>
             </Box>
           ))}
-        <input
-          placeholder={placeholder || "Type..."}
+
+        {/* Custom Placeholder (only shows when empty) */}
+        {items.length === 0 && value.length === 0 && (
+          <span className="absolute top-3 left-3 text-sm text-mutedText pointer-events-none">
+            {placeholder}
+          </span>
+        )}
+
+        {/* Textarea field */}
+        <textarea
           value={value}
-          className={classNames("!border-none !outline-none flex-1 bg-transparent", inputClassName)}
+          className={classNames(
+            "!border-none !outline-none flex-1 bg-transparent resize-none min-h-[36px] leading-tight",
+            inputClassName
+          )}
           onChange={(e) => setValue(e.target.value)}
-          onKeyDown={handleInputKeyDown}
+          onKeyDown={(e) => handleInputKeyDown(e as any)}
           onBlur={handleBlur}
+          rows={1}
           {...props}
         />
       </Box>
