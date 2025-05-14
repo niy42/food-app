@@ -343,7 +343,7 @@ const DashboardMenu = ({
                                         "Festive Flavours Catering"}
                                     </Typography>
                                   </div>
-                                  <div className="mt-1 text-textColorGray500">
+                                  <div className="mt-1 ">
                                     <CashViewer
                                       amount={
                                         item?.pantryItem?.price ||
@@ -351,8 +351,8 @@ const DashboardMenu = ({
                                         0
                                       }
                                       className="bg-white rounded-full px-2 py-0.5 inline-flex items-center"
-                                      valueClassName="font-semibold text-xs text-gray-800"
-                                      symbolClassName="font-semibold text-xs text-gray-800"
+                                      valueClassName="font-semibold text-xs text-textColorGray500"
+                                      symbolClassName="font-semibold text-xs text-textColorGray500"
                                       decimal={0}
                                     />
                                   </div>
