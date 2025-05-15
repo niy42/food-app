@@ -354,7 +354,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
           elevation={0}
         >
           <BottomNavigation
-            className="bg-transparent"
+            className="bg-background shadow-lg rounded-lg"
             showLabels
             value={value}
             onChange={handleChange}
