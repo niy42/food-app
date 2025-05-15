@@ -317,7 +317,7 @@ const DashboardMenu = ({
                                       letterSpacing: "-0.1px",
                                     }}
                                   >
-                                    {item?.pantryItem?.name || ""}
+                                    {item?.pantryItem?.name || mealData.name}
                                   </Typography>
                                   <Typography
                                     className="text-xs text-gray-500 line-clamp-1"
@@ -327,11 +327,10 @@ const DashboardMenu = ({
                                     }}
                                   >
                                     {item?.pantryItem?.vendor ||
-                                      mealData.description ||
-                                      "No description available"}{" "}
+                                      mealData.description}{" "}
                                   </Typography>
                                   {renderTags(true)}{" "}
-                                  <div className="flex items-center gap-x-1">
+                                  <div className="flex items-center gap-x-1 mt-2">
                                     <Image
                                       src={Chef}
                                       alt="chef-cap"
@@ -339,8 +338,7 @@ const DashboardMenu = ({
                                     />
                                     <Typography className="text-xs text-orange">
                                       {item?.pantryItem?.vendor ||
-                                        mealData.vendor ||
-                                        "Festive Flavours Catering"}
+                                        mealData.vendor}
                                     </Typography>
                                   </div>
                                   <div className="mt-1 ">
