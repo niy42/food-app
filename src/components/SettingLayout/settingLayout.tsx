@@ -255,7 +255,7 @@ const SettingLayout = () => {
         </div>
       </div>
       <Box className="hidden sm:block">
-        <MobileSetting />
+        <MobileSetting filteredFields={filteredFields} />
       </Box>
     </>
   );

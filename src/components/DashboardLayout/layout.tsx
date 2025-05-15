@@ -348,45 +348,47 @@ const Layout = ({ children }: { children: ReactNode }) => {
           {pathname.includes(DashboardRoutes.teams) && children}
           {pathname.includes(DashboardRoutes.settings) && children}
         </div>
-        <Paper
-          className="hidden sm:block bg-transparent"
-          sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}
-          elevation={0}
-        >
-          <BottomNavigation
-            className="bg-background shadow-lg rounded-lg"
-            showLabels
-            value={value}
-            onChange={handleChange}
+        {!pathname.includes(DashboardRoutes.settings) && (
+          <Paper
+            className="hidden sm:block bg-transparent"
+            sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}
+            elevation={0}
           >
-            {tabOptions.map((item, index) => (
-              <BottomNavigationAction
-                icon={item.icon}
-                label={capitalizeFirstLetters(item.name)}
-                key={index}
-                sx={{
-                  "& svg": {
-                    height: "20px !important",
-                    width: "48px !important",
-                  },
-                  "span.MuiBottomNavigationAction-label": {
-                    fontSize: "16px",
-                  },
-                  "&.Mui-selected": {
-                    color: "#2e0352",
+            <BottomNavigation
+              className="bg-background shadow-lg rounded-lg"
+              showLabels
+              value={value}
+              onChange={handleChange}
+            >
+              {tabOptions.map((item, index) => (
+                <BottomNavigationAction
+                  icon={item.icon}
+                  label={capitalizeFirstLetters(item.name)}
+                  key={index}
+                  sx={{
                     "& svg": {
-                      borderRadius: "20px",
-                      display: "inline-block",
-                      backgroundColor: "#f8c189 !important",
-                      paddingLeft: "16px",
-                      paddingRight: "16px",
+                      height: "20px !important",
+                      width: "48px !important",
                     },
-                  },
-                }}
-              />
-            ))}
-          </BottomNavigation>
-        </Paper>
+                    "span.MuiBottomNavigationAction-label": {
+                      fontSize: "16px",
+                    },
+                    "&.Mui-selected": {
+                      color: "#2e0352",
+                      "& svg": {
+                        borderRadius: "20px",
+                        display: "inline-block",
+                        backgroundColor: "#f8c189 !important",
+                        paddingLeft: "16px",
+                        paddingRight: "16px",
+                      },
+                    },
+                  }}
+                />
+              ))}
+            </BottomNavigation>
+          </Paper>
+        )}
       </div>
       <DashboardSearch
         isOpen={isSearchOpen}
