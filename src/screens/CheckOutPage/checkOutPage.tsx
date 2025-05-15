@@ -128,6 +128,7 @@ const CheckOutPage = ({
                   isLoadingPayment={isLoadingPayment}
                   totalAmount={checkoutTotalAmount}
                   checkoutTotalPaidAmount={checkoutTotalPaidAmount}
+                  isDisablePayment={!checkoutData?.length}
                 />
               </div>
             </Box>
@@ -269,6 +270,7 @@ const CheckOutPage = ({
                 <PFButton
                   className="w-full"
                   loading={isLoadingPayment}
+                  disabled={!checkoutData?.length}
                   onClick={() => {
                     setIsOpenPayment(true);
                   }}
