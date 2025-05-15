@@ -190,10 +190,10 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   // Meal data to pass to children
   const mealData = {
     name: meal?.name || "",
-    description: meal?.description || "",
+    description: meal?.description || "No description available",
     price: meal?.price || 0,
     imageUrl: meal?.imageUrl || "",
-    vendor: meal?.vendor || "Festive Flavours Catering",
+    vendor: meal?.vendor || "Festive Flavors Catering",
     isActive: meal?.isActive || false,
     isDiabetesSugarFree: meal?.isDiabetesSugarFree || false,
     isVegan: meal?.isVegan || false,
