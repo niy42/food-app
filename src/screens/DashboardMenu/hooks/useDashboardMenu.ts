@@ -71,13 +71,13 @@ const useDashboardMenu = ({
   const logoutUser = async (data?: string) => {
     await removeUserSession();
     await resetUserReduxData();
-    // Temporarily disable redirect for debugging
+
     console.log("Logout triggered, but redirect disabled");
-    // let link: string = AuthRoutes.login;
-    // if (data) {
-    //   link = appendQueryParams(AuthRoutes.login, { role: "employee" });
-    // }
-    // handleNavigation(link);
+    let link: string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
+    }
+    handleNavigation(link);
   };
 
   const fetchUserPantry = async () => {
