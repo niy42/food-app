@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -302,7 +303,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               <PFDropdown
                 textFieldProps={optionTextField}
                 isForm
-                options={optionList}
+                options={[]}
                 itemTextClassName="text-xs text-textColorGray500"
                 itemClassName="bg-[#F2F4F7] !py-2"
                 dialogWidth={300}
@@ -329,7 +330,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               <PFDropdown
                 textFieldProps={sidesTextField}
                 isForm
-                options={sideList}
+                options={[]}
                 itemTextClassName="text-xs text-textColorGray500"
                 itemClassName="bg-[#F2F4F7] !py-2"
               />
@@ -339,7 +340,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               textFieldProps={ingredientTextField}
               isMultipleSelect
               isForm
-              options={ingredientList}
+              options={[]}
               itemTextClassName="text-xs text-textColorGray500"
               itemClassName="bg-[#F2F4F7] !py-2"
             />
