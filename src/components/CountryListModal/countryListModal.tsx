@@ -80,18 +80,13 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
                 }}
               />
             )}
-            <Typography >
+            <Typography>
               {showDial && ` (${country.dial})`} {showName ? country.name : ""}
             </Typography>
           </Box>
         ),
         value: country?.code,
-        endIcon:
-          value?.value === country?.code ? (
-            <Check />
-          ) : (
-            <span />
-          ),
+        endIcon: value?.value === country?.code ? <Check /> : <span />,
       }))}
       value={defaultValue}
       textFieldProps={{
@@ -100,6 +95,8 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
         ...textFieldProps,
       }}
       onSelect={props.onSelect}
+      dialogClassName="absolute inset-0 z-[9999]"
+      dialogWidth={320}
     />
   );
 };
