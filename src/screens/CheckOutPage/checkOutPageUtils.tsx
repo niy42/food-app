@@ -49,6 +49,8 @@ const useCheckOutPageUtils = ({
   const [isLoadingPayment, setIsLoadingPayment] = useState(false)
   const { data: paymentReceived, error } = useServerEvent("paymentReceived");
 
+  console.log(allCheckoutData);
+
   const popup = new PaystackPop();
 
   const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;
