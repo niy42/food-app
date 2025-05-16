@@ -139,7 +139,7 @@ const useDashboardPantry = () => {
     setSaveMeals(pantriesResponse)
     const uniqueBusinesses = new Map();
 
-    for (const item of pantriesResponse) {
+    for (const item of pantriesResponse?.filter((ite: any) => ite?.business)) {
       const businessId = pantriesResponse.business?.id;
       if (!uniqueBusinesses.has(businessId)) {
         uniqueBusinesses.set(businessId, item);
@@ -148,8 +148,9 @@ const useDashboardPantry = () => {
 
     // Convert back to array if needed
     const result = Array.from(uniqueBusinesses.values());
+    const vendorBusiness =  result?.filter((item) => item?.business?.id)
 
-    setSelectedVendor(result?.map((item) => item?.business?.id));
+    setSelectedVendor(vendorBusiness?.map((item) => item?.business?.id));
   }
 
   async function fetchVendors() {
