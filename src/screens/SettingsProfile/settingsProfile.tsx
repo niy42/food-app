@@ -68,7 +68,7 @@ const SettingsProfile = () => {
           Make edits to your profile
         </Typography>
       </div>
-      <div className="mt-8 bg-white p-4 rounded-xl shadow-sm">
+      <div className="mt-8 sm:w-full w-fit bg-white p-4 rounded-xl shadow-sm">
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-row gap-x-3">
             {bizLogo ? (
