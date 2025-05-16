@@ -44,7 +44,7 @@ const ManageDelivery = () => {
   function addNewLine() {
     const schedules = [
       ...selectedDeliveries,
-      { weekDay: '', deliveryTime: '' },
+      { weekDay: "", deliveryTime: "" },
     ];
 
     setSelectedDeliveries(schedules);
@@ -57,7 +57,6 @@ const ManageDelivery = () => {
     setSelectedDeliveries(allSchedule.filter((item) => item));
   }
 
-
   const handleUpdateDelivery = async () => {
     if (state === "" || country === "") {
       return errorToast("Select a state or country");
@@ -65,20 +64,26 @@ const ManageDelivery = () => {
     if (address === "") {
       return errorToast("Enter your address");
     }
-    const schedules = selectedDeliveries.reduce((acc: any, { weekDay, deliveryTime }: { weekDay: string; deliveryTime: string }) => {
-  if (!acc?.[weekDay]) {
-    acc[weekDay] = [];
-  }
-  acc[weekDay].push(deliveryTime);
-  return acc;
-}, {});
+    const schedules = selectedDeliveries.reduce(
+      (
+        acc: any,
+        { weekDay, deliveryTime }: { weekDay: string; deliveryTime: string }
+      ) => {
+        if (!acc?.[weekDay]) {
+          acc[weekDay] = [];
+        }
+        acc[weekDay].push(deliveryTime);
+        return acc;
+      },
+      {}
+    );
     setIsLoading(true);
     try {
       const reqData = {
         address,
         state,
         country,
-        delivery_schedule: schedules
+        delivery_schedule: schedules,
       };
       const { data } = await deliverySettings(reqData);
       setReduxUserBusiness(data);
@@ -91,11 +96,13 @@ const ManageDelivery = () => {
   };
 
   useEffect(() => {
-    const deliveryScheduleRes = Object.entries(business?.delivery_schedule || {})?.flatMap(([weekDay, deliveryTimes]) =>
-  deliveryTimes.map(deliveryTime => ({ weekDay, deliveryTime }))
-);
+    const deliveryScheduleRes = Object.entries(
+      business?.delivery_schedule || {}
+    )?.flatMap(([weekDay, deliveryTimes]) =>
+      deliveryTimes.map((deliveryTime) => ({ weekDay, deliveryTime }))
+    );
 
-setSelectedDeliveries(deliveryScheduleRes)
+    setSelectedDeliveries(deliveryScheduleRes);
     setAddress(business?.address || "");
     setCountry(business?.country || "");
     setState(business?.state || "");
@@ -207,8 +214,8 @@ setSelectedDeliveries(deliveryScheduleRes)
   };
 
   return (
-    <div className="bg-white h-[calc(100vh-188px)] overflow-y-auto w-full hide-scrollbar rounded-2xl p-4">
-      <div className="flex flex-col gap-y-1">
+    <div className="bg-white h-[calc(100vh-188px)] sm:h-full overflow-y-auto w-full hide-scrollbar rounded-2xl p-4">
+      <div className="flex flex-col gap-y-1 sm:hidden">
         <Typography className="!font-cormorant font-semibold">
           Manage delivery
         </Typography>
@@ -216,12 +223,15 @@ setSelectedDeliveries(deliveryScheduleRes)
           Setup your delivery details
         </Typography>
       </div>
-      <div className="mt-8">
+      <div className="mt-8 sm:mt-0">
         <form>
           {isAdmin && (
-            <div className="mt-8 w-[380px] sm:w-full flex flex-col gap-y-2">
+            <div className="mt-8 sm:mt-0 w-[380px] sm:w-full flex flex-col gap-y-2">
               <PFTextField
                 value={address}
+                label="Delivery details"
+                labelOnTop
+                labelClassName="!text-sm !font-medium hidden sm:block !text-textSecondaryGrey"
                 inputClasses="text-base text-textColor"
                 onChange={(e: any) => setAddress(e.target.value)}
               />

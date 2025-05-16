@@ -46,19 +46,19 @@ const SettingSubscription = () => {
   return (
     <>
       <div className="h-full w-full bg-white rounded-2xl p-4 flex flex-col gap-y-6">
-        <div className="flex flex-row sm:flex-col items-center sm:items-start justify-between sm:gap-y-1">
+        <div className="flex flex-row sm:flex-col items-center sm:items-start justify-between sm:hidden">
           <div className="flex flex-col gap-y-1">
             <Typography className="font-bold !font-cormorant">
               Manage subscriptions
             </Typography>
-            <Typography className="text-xs text-textColorGray500 sm:hidden">
+            <Typography className="text-xs text-textColorGray500">
               Control how meals are subscribed for and specifically for team
               groups
             </Typography>
           </div>
-          <PFButton className="sm:w-full">Save changes</PFButton>
+          <PFButton className="sm:hidden">Save changes</PFButton>
         </div>
-        <div className="flex flex-col w-[45%] sm:w-full gap-y-4 sm:mt-3">
+        <div className="flex flex-col w-[45%] sm:w-full gap-y-4 sm:mt-0">
           <PFDropdown
             options={options.map((item) => ({
               ...item,
@@ -73,89 +73,79 @@ const SettingSubscription = () => {
             itemTextClassName="text-xs font-medium text-textSecondaryGrey"
             value={selectedPlan}
           />
-          <div className="flex flex-col w-full gap-y-1">
-            <div className="flex flex-row sm:flex-col sm:gap-y-1 items-center justify-between text-xs sm:mb-3">
-              <Typography className="text-xs">
-                Payment type:{" "}
-                <span className="font-semibold">
-                  {business?.management_percentage === 100 ||
-                  business?.member_percentage === 100
-                    ? "Solo"
-                    : "Split"}{" "}
-                  payment
-                </span>
-              </Typography>
-              <button
-                className="underline sm:text-start sm:w-full"
-                onClick={openPaymentModal}
-              >
-                Edit payment type
-              </button>
-            </div>
-            <Typography className="text-xs ml-3 sm:ml-0">
-              Management:{" "}
-              <span className="font-medium">
-                {business?.management_percentage || 0}%
-              </span>
-            </Typography>
-            <Typography className="text-xs ml-3 sm:ml-0">
-              Team members:{" "}
-              <span className="font-medium">
-                {business?.member_percentage || 0}%
-              </span>
-            </Typography>
-          </div>
         </div>
         <div className="flex flex-col gap-y-1">
           <Typography className="!font-cormorant text-xs font-bold">
             Group payment type
           </Typography>
-          <div className="sm:block grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-4 w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-460px)] overflow-y-auto hide-scrollbar">
-            {groups && !!groups?.length ? (
-              groups.map((groupItem: GroupProps, index: number) => (
-                <div
-                  className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-1 h-32"
-                  key={index}
+          <div className="sm:block grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-4 w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-460px)] sm:h-full overflow-y-auto hide-scrollbar">
+            <div className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-1 h-32">
+              <div className="flex flex-row items-center justify-between">
+                <span className="bg-otpBorder p-1 text-xs rounded-2xl">
+                  {business?.member_percentage === 100 ? "Solo" : "Split"}{" "}
+                  payment
+                </span>
+                <button
+                  className="text-xs underline"
+                  onClick={openPaymentModal}
                 >
-                  <div className="flex flex-row items-center justify-between">
-                    <span className="bg-otpBorder p-1 text-xs rounded-2xl">
-                      {groupItem.member_percentage === 100 ? "Solo" : "Split"}{" "}
-                      payment
-                    </span>
-                    <button
-                      className="text-xs underline"
-                      onClick={() => openGroupPaymentModal(groupItem)}
-                    >
-                      Edit
-                    </button>
-                  </div>
-                  <Typography className="text-xs font-semibold">
-                    {capitalizeFirstLetter(groupItem.name)}
-                  </Typography>
-                  <Typography className="text-xs">
-                    Management:{" "}
-                    <span className="font-semibold">
-                      {groupItem.management_percentage}%
-                    </span>
-                  </Typography>
-                  <Typography className="text-xs">
-                    Team members:{" "}
-                    <span className="font-semibold">
-                      {groupItem.member_percentage}%
-                    </span>
-                  </Typography>
-                </div>
-              ))
-            ) : (
-              <div className="h-full w-full flex items-center justify-center">
-                <Typography className="text-center text-xs text-textColorGray500 font-medium">
-                  You have no Group payment yet.
-                </Typography>
+                  Edit
+                </button>
               </div>
-            )}
+              <Typography className="text-xs font-semibold">Others</Typography>
+              <Typography className="text-xs">
+                Management:{" "}
+                <span className="font-semibold">
+                  {business?.management_percentage}%
+                </span>
+              </Typography>
+              <Typography className="text-xs">
+                Team members:{" "}
+                <span className="font-semibold">
+                  {business?.member_percentage}%
+                </span>
+              </Typography>
+            </div>
+            {groups && !!groups?.length
+              ? groups.map((groupItem: GroupProps, index: number) => (
+                  <div
+                    className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-1 h-32"
+                    key={index}
+                  >
+                    <div className="flex flex-row items-center justify-between">
+                      <span className="bg-otpBorder p-1 text-xs rounded-2xl">
+                        {groupItem.member_percentage === 100 ? "Solo" : "Split"}{" "}
+                        payment
+                      </span>
+                      <button
+                        className="text-xs underline"
+                        onClick={() => openGroupPaymentModal(groupItem)}
+                      >
+                        Edit
+                      </button>
+                    </div>
+                    <Typography className="text-xs font-semibold">
+                      {capitalizeFirstLetter(groupItem.name)}
+                    </Typography>
+                    <Typography className="text-xs">
+                      Management:{" "}
+                      <span className="font-semibold">
+                        {groupItem.management_percentage}%
+                      </span>
+                    </Typography>
+                    <Typography className="text-xs">
+                      Team members:{" "}
+                      <span className="font-semibold">
+                        {groupItem.member_percentage}%
+                      </span>
+                    </Typography>
+                  </div>
+                ))
+              : null}
           </div>
         </div>
       </div>
+      <PFButton className="hidden w-full sm:block mt-8">Save changes</PFButton>
       <PFModal isOpen={isPaymentModalOpen} onClose={closePaymentModal}>
         <div className="flex flex-col gap-y-4">
           <div className="flex flex-row items-start justify-between">
