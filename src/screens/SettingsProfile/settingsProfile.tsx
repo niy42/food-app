@@ -181,8 +181,8 @@ const SettingsProfile = () => {
                   isForm
                   showDial
                   showFlag
-                  alignDialog={{ vertical: "bottom", horizontal: "left" }}
-                  offset={{ vertical: 4, horizontal: 0 }}
+                  alignDialog={alignDialog}
+                  offset={offset}
                   searchPlaceholder="Search by country name"
                   textFieldProps={textFieldProps}
                   onSelect={onSelect}
