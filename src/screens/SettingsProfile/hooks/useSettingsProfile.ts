@@ -101,15 +101,12 @@ const useSettingsProfile = () => {
 
   const { setValue } = formInstance;
 
-  const alignDialog: { vertical: "top"; horizontal: "center" } = {
-    vertical: "top",
-    horizontal: "center",
+  const alignDialog: { vertical: "bottom"; horizontal: "left" } = {
+    vertical: "bottom",
+    horizontal: "left",
   };
 
-  const offset: any = {
-    horizontal: 100,
-    vertical: -50,
-  };
+  const offset: any = { vertical: 4, horizontal: 0 };
 
   const textFieldProps: PFTextFieldProps = {
     className: "w-[80px] sm:w-[60px] !border-0 text-xs !border-b-0",

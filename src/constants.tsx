@@ -231,17 +231,15 @@ export const TABLE_FIELDS = [
   },
 ];
 
+//? We would add a field here called respComponent
+//? only if a new component for responsiveness is to be created!
+
 export const SETTINGS_FIELDS = [
   {
     value: "Profile",
     icon: <Profile />,
     component: <SettingsProfile />,
   },
-  // {
-  //   value: "Pantry",
-  //   icon: <Pantry />,
-  //   component: <SettingPantry />,
-  // },
   {
     value: "Meal Credit",
     icon: <StoreCreditCoin />,

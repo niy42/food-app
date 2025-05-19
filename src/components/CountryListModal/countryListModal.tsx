@@ -24,7 +24,14 @@ interface CountryListModalProps extends Omit<DropdownProps, "options"> {
   textFieldProps?: TextFieldProps;
   label?: string;
   variant?: "filled" | "outlined" | "standard";
+  dialogWidth2?: number;
   value?: any;
+  dialogPosition?: {
+    top?: number;
+    left?: number;
+    right?: number;
+    bottom?: number;
+  };
 }
 
 export const CountryListModal: React.FC<CountryListModalProps> = ({
@@ -80,18 +87,13 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
                 }}
               />
             )}
-            <Typography >
+            <Typography>
               {showDial && ` (${country.dial})`} {showName ? country.name : ""}
             </Typography>
           </Box>
         ),
         value: country?.code,
-        endIcon:
-          value?.value === country?.code ? (
-            <Check />
-          ) : (
-            <span />
-          ),
+        endIcon: value?.value === country?.code ? <Check /> : <span />,
       }))}
       value={defaultValue}
       textFieldProps={{
@@ -100,6 +102,8 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
         ...textFieldProps,
       }}
       onSelect={props.onSelect}
+      dialogClassName={props.dialogClassName}
+      dialogWidth2={props.dialogWidth2}
     />
   );
 };
