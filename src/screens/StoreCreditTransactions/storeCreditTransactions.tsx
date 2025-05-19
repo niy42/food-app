@@ -11,6 +11,8 @@ import styles from "./storeCreditTransactions.module.css";
 import { PFDatePicker } from "@/components/PFDatePicker";
 import { PFTable } from "@/components/PFTable";
 import Avatar from "@/assets/image/Avatar.png";
+import Date from "@/assets/image/Date.png";
+import Money from "@/assets/image/money-2.png";
 import Image from "next/image";
 import { storeCreditStatusMobile } from "./storeCreditTransactions.constants";
 import { capitalizeFirstLetter } from "@/utils/helpers";
@@ -113,7 +115,7 @@ export const StoreCreditTransaction = () => {
         </div>
 
         {/* Transaction List (Card Format - Mobile) */}
-        <div className="space-y-3 hidden sm:block">
+        <div className="space-y-1 hidden sm:block bg-gray-200 p-1 rounded-lg">
           {tableData.length > 0
             ? tableData.map((row: any, index: number) => {
                 const { source, date, status, amount, balance } =
@@ -128,8 +130,8 @@ export const StoreCreditTransaction = () => {
                       <Image src={Avatar} alt="doc" height={35} width={35} />
                     </div>
                     {/* Transaction Details */}
-                    <div className="flex-1 flex flex-col space-y-1 w-full">
-                      <div className="relative flex items-center justify-between w-full mb-6">
+                    <div className="flex-1 flex flex-col space-y-2 w-full">
+                      <div className="relative flex items-center justify-between w-full mb-3">
                         <Typography className="text-sm font-medium text-[#3F2A6D]">
                           {source}
                         </Typography>
@@ -145,12 +147,19 @@ export const StoreCreditTransaction = () => {
                           </Badge>
                         </div>
                       </div>
-                      <Typography className="text-xs text-[#A3A3A3]">
-                        {date}
-                      </Typography>
-                      <Typography className="text-xs text-[#3F2A6D]">
-                        Amount: {amount} Balance: {balance}
-                      </Typography>
+                      {/* Date and Amount */}
+                      <div className="flex items-center gap-2">
+                        <Image src={Date} alt="date" height={15} width={15} />
+                        <Typography className="text-xs text-[#A3A3A3]">
+                          {date}
+                        </Typography>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Image src={Money} alt="money" height={15} width={15} />
+                        <Typography className="text-xs text-[#3F2A6D]">
+                          Amount: {amount} Balance: {balance}
+                        </Typography>
+                      </div>
                     </div>
                   </div>
                 );
