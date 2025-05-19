@@ -71,20 +71,24 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
     const pageData = tableData.slice(startIndex, startIndex + rowsPerPage);
     setTableData(pageData);
   };
+  const REDIRECT_AFTER_LOGOUT = false;
 
-  const logoutUser = async (data?: string) => {
+  /*const logoutUser = async (data?: string) => {
     await removeUserSession();
     await resetUserReduxData();
     let link: string = AuthRoutes.login;
     if (data) {
       link = appendQueryParams(AuthRoutes.login, { role: "employee" });
     }
-    handleNavigation(link);
-  };
+
+    if (REDIRECT_AFTER_LOGOUT) {
+      handleNavigation(link);
+    }
+  };*/
 
   const onSelect = (value: any) => {
     if (value === "logout") {
-      logoutUser();
+      //logoutUser();
     }
   };
 
@@ -238,7 +242,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
       >
         <FilterCalendar
           onConfirm={(e) => {
-            setActiveFilters({...activeFilters, date: e as any })
+            setActiveFilters({ ...activeFilters, date: e as any });
             onDateClose();
           }}
         />
