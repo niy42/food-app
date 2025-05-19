@@ -14,7 +14,20 @@ import SettingsNotification from "./screens/SettingsNotifications/settingsNotifi
 import SettingSubscription from "./screens/SettingSubscription/settingSubscription";
 import MealSchedule from "./screens/MealSchedule/mealSchedule";
 import StoreCreditCoin from "@/assets/svg/coins-light.svg";
-import { StoreCreditTransactions } from "./screens/StoreCreditTransactions";
+//import { StoreCreditTransactions } from "./screens/StoreCreditTransactions";
+import dynamic from "next/dynamic";
+import { ComponentType } from "react";
+interface DynamicImport<T = any> {
+  (): Promise<{ default: ComponentType<T> }>;
+}
+
+const StoreCreditTransactions: ComponentType = dynamic(
+  (() =>
+    import("./screens/StoreCreditTransactions/storeCreditTransactions").then(
+      (mod) => mod.StoreCreditTransactions as ComponentType
+    )) as DynamicImport,
+  { ssr: false }
+);
 
 export const ITEMS_PER_PAGE = 10;
 

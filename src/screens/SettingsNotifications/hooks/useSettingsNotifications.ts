@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
 import { useEffect, useState } from "react";
 import { NOTIFICATION_TIMING } from "../settings.notification.constant";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";

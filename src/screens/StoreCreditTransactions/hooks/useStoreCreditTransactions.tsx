@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
 import { useFormValidator } from "@/utils/useFormValidator";
 import {
   storeCreditsData,
@@ -14,7 +16,7 @@ import { useEffect } from "react";
 interface SearchProps {
   search: string;
 }
-function useStoreCreditTransactions() {
+const useStoreCreditTransaction = () => {
   const formInstance = useFormValidator<SearchProps>({
     defaultValues: { search: "" },
     reValidateMode: "onChange",
@@ -78,9 +80,7 @@ function useStoreCreditTransactions() {
     });
   };
 
-  const tableData = formatTableData();
+  return { formInstance, headers, tableData: formatTableData() };
+};
 
-  return { formInstance, headers, tableData };
-}
-
-export default useStoreCreditTransactions;
+export default useStoreCreditTransaction;
