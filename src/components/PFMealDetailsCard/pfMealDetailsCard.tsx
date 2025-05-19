@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -20,6 +21,7 @@ import SugarFreeIcon from "@/assets/svg/sugar-free.svg";
 import SpicyIcon from "@/assets/svg/pepper.svg";
 import VeganIcon from "@/assets/svg/vegan.svg";
 import ClockIcon from "@/assets/svg/clock.svg";
+import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
 import StarIcon from "@/assets/svg/star.svg";
 import Product from "@/assets/image/qtyImage.jpg";
 import Image from "next/image";
@@ -418,7 +420,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               <PFDropdown
                 textFieldProps={optionTextField}
                 isForm
-                options={optionList}
+                options={[]}
                 itemTextClassName="text-xs text-textColorGray500"
                 itemClassName="bg-[#F2F4F7] !py-2"
                 dialogWidth={300}
@@ -443,7 +445,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               <PFDropdown
                 textFieldProps={sidesTextField}
                 isForm
-                options={sideList}
+                options={[]}
                 itemTextClassName="text-xs text-textColorGray500"
                 itemClassName="bg-[#F2F4F7] !py-2"
               />
@@ -453,7 +455,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               textFieldProps={ingredientTextField}
               isMultipleSelect
               isForm
-              options={ingredientList}
+              options={[]}
               itemTextClassName="text-xs text-textColorGray500"
               itemClassName="bg-[#F2F4F7] !py-2"
             />

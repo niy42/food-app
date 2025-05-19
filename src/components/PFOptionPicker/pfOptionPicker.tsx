@@ -11,6 +11,7 @@ import { PFModal } from "../PFModal";
 
 export interface PFOptionPickerProps {
   hasRadio?: boolean;
+  isOptionOpen: boolean;
   className?: string;
   buttonClassName?: string;
   orientation?: "horizontal" | "vertical";
@@ -38,6 +39,7 @@ export const PFOptionPicker: FC<PFOptionPickerProps> = ({
   onSelect,
   orientation,
   buttonIcon,
+  isOptionOpen = false,
   hasRadio = true,
   buttonClassName,
   options = [],
@@ -50,7 +52,7 @@ export const PFOptionPicker: FC<PFOptionPickerProps> = ({
     headerContent,
   } = {},
 }) => {
-  const [isOpen, setIsOpen] = useState<boolean>(true);
+  const [isOpen, setIsOpen] = useState<boolean>(isOptionOpen);
   const [current, setCurrent] = useState<number>(0);
 
   const getModalStyle = () => {

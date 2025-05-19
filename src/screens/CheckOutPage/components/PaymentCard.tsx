@@ -17,6 +17,7 @@ export interface PaymentCardProps {
   totalAmount: number;
   checkoutTotalPaidAmount: number;
   isLoadingPayment?: boolean;
+  isDisablePayment?: boolean;
 }
 
 const PaymentCard: FC<PaymentCardProps> = ({
@@ -24,6 +25,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
   totalAmount,
   isLoadingPayment,
   checkoutTotalPaidAmount,
+  isDisablePayment,
 }) => {
   const { business } = useUser();
   const { push } = useRouter();
@@ -142,6 +144,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
       <div className="bg-white rounded-lg shadow-md p-4">
         <PFButton
           loading={isLoadingPayment}
+          disabled={isDisablePayment}
           className="bg-orange text-center w-full py-2 rounded-full text-white"
           onClick={() => handlePay()}
         >
