@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { AuthRoutes } from "./routes/auth.routes";
 import Notification from "@/assets/svg/bell.svg";
 import FAQ from "@/assets/svg/help-circle.svg";
@@ -24,7 +25,7 @@ interface DynamicImport<T = any> {
 const StoreCreditTransactions: ComponentType = dynamic(
   (() =>
     import("./screens/StoreCreditTransactions/storeCreditTransactions").then(
-      (mod) => mod.StoreCreditTransactions as ComponentType
+      (mod) => mod.StoreCreditTransaction as ComponentType
     )) as DynamicImport,
   { ssr: false }
 );
