@@ -12,7 +12,7 @@ import styles from "./storeCreditTransactions.module.css";
 import { PFDatePicker } from "@/components/PFDatePicker";
 import { PFTable } from "@/components/PFTable";
 import Avatar from "@/assets/image/Avatar.png";
-import Date from "@/assets/image/Date.png";
+import Date from "@/assets/image/date.png";
 import Money from "@/assets/image/money-2.png";
 import Image from "next/image";
 import { storeCreditStatusMobile } from "./storeCreditTransactions.constants";
