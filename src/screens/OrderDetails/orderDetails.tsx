@@ -12,7 +12,6 @@ import useUser from "@/utils/useUser";
 import { setDashboardTab } from "@/utils/utils";
 
 const OrderDetails = ({ id }: { id: number | string }) => {
-  console.log(id);
   const {
     tableData,
     headers,
@@ -22,11 +21,14 @@ const OrderDetails = ({ id }: { id: number | string }) => {
     orderDetailsData,
     employeeHeaders,
   } = useOrderDetails({ id });
+
   const { isAdmin } = useUser();
+
   return (
     <>
-      <div className="flex flex-col gap-y-5">
-        <div className="flex flex-row items-center gap-x-2">
+      <div className="flex flex-col gap-y-5 px-4 sm:px-6 lg:px-8 w-full max-w-full overflow-x-hidden">
+        {/* Arrow Row with top spacing */}
+        <div className="mt-6 sm:mt-10 mb-3">
           <ArrowLeft
             onClick={() => {
               setDashboardTab("orders");
@@ -34,29 +36,32 @@ const OrderDetails = ({ id }: { id: number | string }) => {
             }}
             className="cursor-pointer"
           />
-          <Typography className="font-bold !font-cormorant">
+        </div>
+
+        {/* Order Title & Status Row */}
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-y-3">
+          <Typography className="font-bold !font-cormorant text-base sm:text-lg">
             Order {isAdmin ? `#${orderDetailsData?.bd_invoice_id}` : "details"}
           </Typography>
+
           <PFBadge
-            className={`flex flex-row items-center rounded-full ml-2 border border-solid ${
+            className={`inline-flex flex-row w-fit items-center rounded-full border border-solid px-2 py-0.5 text-sm font-medium ${
               orderDetailsData?.processed
-                ? "!border-success700"
-                : "border-warning700"
-            } pl-1 pr-[7px] text-sm font-medium ${
-              orderDetailsData?.processed
-                ? "text-success500"
-                : "text-warning700"
+                ? "text-success500 border-success700"
+                : "text-warning700 border-warning700"
             }`}
           >
             <span
-              className={`h-1 w-1 rounded-full ${
+              className={`h-2 w-2 rounded-full mr-1 ${
                 orderDetailsData?.processed ? "bg-success500" : "bg-warning500"
-              } mr-1`}
+              }`}
             />
             {orderDetailsData?.processed ? "Completed" : "Ongoing"}
           </PFBadge>
         </div>
-        <div>
+
+        {/* Table Section */}
+        <div className="w-full overflow-x-auto">
           <PFTable
             isCollapse
             isCondense
@@ -66,6 +71,8 @@ const OrderDetails = ({ id }: { id: number | string }) => {
           />
         </div>
       </div>
+
+      {/* Modal */}
       <RemoveOrderModal
         isOpen={isModalOpen}
         onClose={onCloseModal}
