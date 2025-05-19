@@ -85,28 +85,28 @@ export const StoreCreditTransaction = () => {
             <PFDatePicker />
           </div>
         </div>
-        <div className="sm:grid sm:grid-cols-1 hidden gap-3 mb-4">
-          <div className="bg-[#E6F5E9] p-3 rounded-lg">
+        <div className="sm:grid sm:grid-cols-1 hidden gap-3 mb-4 !font-jost">
+          <div className="bg-[#F6FEF9] p-3 rounded-lg">
             <Typography className="text-xs text-[#A3A3A3]">
               Meal Credit Available
             </Typography>
-            <Typography className="text-lg font-bold text-[#3F2A6D]">
+            <Typography className="text-[16px] font-semibold text-[#12B76A]">
               {summaryData.available}
             </Typography>
           </div>
-          <div className="bg-[#FFEFE6] p-3 rounded-lg">
+          <div className="bg-[#FCE6D0] p-3 rounded-lg">
             <Typography className="text-xs text-[#A3A3A3]">
               Meal Credit Used
             </Typography>
-            <Typography className="text-lg font-bold text-[#3F2A6D]">
+            <Typography className="text-[16px] font-semibold text-[#C96D10]">
               {summaryData.used}
             </Typography>
           </div>
-          <div className="bg-[#E6F0FA] p-3 rounded-lg">
+          <div className="bg-[#F6FEF9] p-3 rounded-lg">
             <Typography className="text-xs text-[#A3A3A3]">
               Meal Credit Received
             </Typography>
-            <Typography className="text-lg font-bold text-[#3F2A6D]">
+            <Typography className="text-[16px] font-semibold text-[#0BA5EC]">
               {summaryData.received}
             </Typography>
           </div>
@@ -123,29 +123,28 @@ export const StoreCreditTransaction = () => {
                     key={index}
                     className="bg-white w-full p-3 rounded-lg flex flex-col items-start gap-3 border border-gray-200 shadow-sm"
                   >
-                    <div className="relative flex items-center justify-between w-full">
-                      {/* Icon */}
-                      <div className="text-gray-500">
-                        <Image src={Avatar} alt="doc" height={35} width={35} />
-                      </div>
-                      {/* Status Badge */}
-                      <div className="!h-1 !w-1 absolute right-16 top-0">
-                        <Badge
-                          className={classNames(
-                            "px-4 py-1 rounded-[20px] text-xs font-medium",
-                            storeCreditStatusMobile(status)
-                          )}
-                        >
-                          {capitalizeFirstLetter(status)}
-                        </Badge>
-                      </div>
+                    {/* Icon */}
+                    <div className="text-gray-500">
+                      <Image src={Avatar} alt="doc" height={35} width={35} />
                     </div>
-
                     {/* Transaction Details */}
-                    <div className="flex-1 flex flex-col space-y-1">
-                      <Typography className="text-sm font-medium text-[#3F2A6D]">
-                        {source}
-                      </Typography>
+                    <div className="flex-1 flex flex-col space-y-1 w-full">
+                      <div className="relative flex items-center justify-between w-full mb-6">
+                        <Typography className="text-sm font-medium text-[#3F2A6D]">
+                          {source}
+                        </Typography>
+                        {/* Status Badge */}
+                        <div className="!h-1 !w-1 absolute -top-1 right-14">
+                          <Badge
+                            className={classNames(
+                              "px-4 py-1 rounded-[20px] text-xs font-medium",
+                              storeCreditStatusMobile(status)
+                            )}
+                          >
+                            {capitalizeFirstLetter(status)}
+                          </Badge>
+                        </div>
+                      </div>
                       <Typography className="text-xs text-[#A3A3A3]">
                         {date}
                       </Typography>
