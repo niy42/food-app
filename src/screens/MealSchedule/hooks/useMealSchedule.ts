@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
 import { useEffect, useState } from "react";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
