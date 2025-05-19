@@ -24,7 +24,14 @@ interface CountryListModalProps extends Omit<DropdownProps, "options"> {
   textFieldProps?: TextFieldProps;
   label?: string;
   variant?: "filled" | "outlined" | "standard";
+  dialogWidth2?: number;
   value?: any;
+  dialogPosition?: {
+    top?: number;
+    left?: number;
+    right?: number;
+    bottom?: number;
+  };
 }
 
 export const CountryListModal: React.FC<CountryListModalProps> = ({
@@ -95,8 +102,8 @@ export const CountryListModal: React.FC<CountryListModalProps> = ({
         ...textFieldProps,
       }}
       onSelect={props.onSelect}
-      dialogClassName="absolute inset-0 z-[9999]"
-      dialogWidth={320}
+      dialogClassName={props.dialogClassName}
+      dialogWidth2={props.dialogWidth2}
     />
   );
 };
