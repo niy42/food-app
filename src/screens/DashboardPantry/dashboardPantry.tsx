@@ -80,7 +80,12 @@ const DashboardPantry = () => {
                       </div>
                     }
                     endItem={
-                      <button className="py-1 px-2 bg-orange  rounded-[32px]">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                        }}
+                        className="py-1 px-2 bg-orange  rounded-[32px]"
+                      >
                         <Typography className="!text-[10px] text-white">
                           View
                         </Typography>

@@ -30,6 +30,7 @@ import { useToast } from "@/utils/useToast";
 import { PFDropdown } from "../PFDropdown";
 import { PFTextArea } from "../PFTextArea/pfTextArea";
 import { formatAmount } from "@/utils/formatAmount";
+import { PFButton } from "../PFButton";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
@@ -430,6 +431,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                   textFieldProps={{
                     label: "Quantity",
                     labelOnTop: true,
+                    labelClassName: "text-xs text-textColorGray500 mb-2",
                   }}
                   isForm
                   value={value}
@@ -459,31 +461,25 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               itemTextClassName="text-xs text-textColorGray500"
               itemClassName="bg-[#F2F4F7] !py-2"
             />
-            <Box>
-              <Typography className="text-textColorGray500 font-medium">
+
+            <Box className="flex flex-col gap-x-4 mt-5">
+            <Box className="mb-5">
+              <Typography className="!text-sm text-textColorGray500 font-medium">
                 Note Allergy
               </Typography>
 
               <Box className="mt-2">
-                <PFTextArea
-                  value={allegeNote}
-                  onChange={(e) => setAllegeNote(e.target.value)}
-                  className="!font-light !text-sm !bg-transparent"
-                  minRows={3}
-                />
+                {allegeNote}
               </Box>
             </Box>
-            <Box className="flex flex-row gap-x-2 mt-5">
-              <button
+              <PFButton
                 className="flex-1 font-semibold text-xs text-white bg-orange rounded-full py-[12px] px-3"
                 onClick={handleAddToCheckout}
+                disabled
+                loading={isLoading}
               >
-                {isLoading ? (
-                  <CircularProgress className="text-white" size={24} />
-                ) : (
-                  `Add to checkout ₦${formatAmount(meal?.price)}`
-                )}
-              </button>
+                { `Add to checkout ₦${formatAmount(meal?.price)}`}
+              </PFButton>
             </Box>
           </Box>
         </Box>

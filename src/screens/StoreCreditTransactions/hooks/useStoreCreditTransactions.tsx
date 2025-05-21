@@ -2,10 +2,7 @@
 "use client";
 
 import { useFormValidator } from "@/utils/useFormValidator";
-import {
-  storeCreditsData,
-  storeCreditStatus,
-} from "../storeCreditTransactions.constants";
+import { storeCreditStatus } from "../storeCreditTransactions.constants";
 import { Badge, Typography } from "@mui/material";
 import { CashViewer } from "@/components/CashViewer";
 import { capitalizeFirstLetter, dateFormatter } from "@/utils/helpers";
@@ -36,7 +33,7 @@ const useStoreCreditTransaction = () => {
   const headers = ["Source", "Date", "Status", "Amount", "Balance After"];
 
   const formatTableData = () => {
-    return storeCreditsData.map((item: any) => {
+    return [].map((item: any) => {
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center py-2.5">

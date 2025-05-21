@@ -35,8 +35,9 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
                 .includes(item?.value)
           )}
           dialogWidth={200}
-          itemClassName="!py-1.5"
+          itemClassName="!py-1"
           onSelect={onSelectDay}
+          itemTextClassName="text-sm"
         />
       </Box>
       <Box className="flex-1">
@@ -44,9 +45,10 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
           isForm
           options={TIME_PERIODS}
           dialogWidth={250}
-          itemClassName="!py-1.5"
+          itemClassName="!py-1"
           value={deliverySchedules}
           onSelect={onSelectDeliverySchedule}
+          itemTextClassName="text-sm"
         />
       </Box>
       <CancelIcon onClick={onRemoveRow} />

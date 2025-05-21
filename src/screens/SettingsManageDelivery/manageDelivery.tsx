@@ -194,6 +194,7 @@ const ManageDelivery = () => {
             inputClasses: "text-base text-textColor",
           }}
           maxHeight={330}
+          autoSearchFocus={true}
           dialogWidth={380}
           offset={{ vertical: -10, horizontal: horizontalNum }}
           itemClassName={`${styles.removePaddingSec}`}
@@ -202,6 +203,7 @@ const ManageDelivery = () => {
           options={options}
           onSelect={(value: any, option: any) => handleSelect(i, option)}
           value={i === 0 ? state : country}
+          itemTextClassName="text-sm font-[400]"
         />
       );
     }
@@ -242,7 +244,7 @@ const ManageDelivery = () => {
           )}
 
           <div className="mt-8 border border-solid border-otpBorder rounded py-3 px-4 w-[380px] sm:w-full">
-            <Typography className="font-medium">
+            <Typography className="font-medium !text-[15px]">
               Manage Delivery Schedule & Time Frequency
             </Typography>
 

@@ -60,7 +60,7 @@ const SettingsProfile = () => {
   }
 
   return (
-    <div className="h-full w-full rounded-2xl p-4">
+    <div className="h-full w-full rounded-2xl p-4 bg-white">
       <div className="flex flex-col gap-y-1 p-1">
         <Typography className="!font-cormorant font-semibold">
           Profile
@@ -69,7 +69,7 @@ const SettingsProfile = () => {
           Make edits to your profile
         </Typography>
       </div>
-      <div className="mt-8 sm:w-full w-fit bg-white p-4 rounded-xl shadow-sm">
+      <div className="mt-4 sm:w-full w-fit bg-white p-4 rounded-xl shadow-sm">
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-row gap-x-3">
             {bizLogo ? (
@@ -218,7 +218,7 @@ const SettingsProfile = () => {
             )}
           </div>
           <PFButton
-            className="mt-8 !h-10 w-full"
+            className="mt-8 !h-10 px-10"
             type="submit"
             loading={isLoading}
           >

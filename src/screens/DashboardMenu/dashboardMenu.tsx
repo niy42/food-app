@@ -394,7 +394,11 @@ const DashboardMenu = ({
             </div>
             <div className="flex flex-col gap-y-4 h-[calc(100vh-196px)] overflow-y-auto bg-white rounded-2xl p-4 hide-scrollbar">
               {teamMembers?.length ? (
-                teamMembers.map((member, index) => (
+                teamMembers?. sort((a, b) => {
+                  if (a.invitee && !b.invitee) return -1;
+                  if (!a.invitee && b.invitee) return 1;
+                  return 0;
+                })?.map((member, index) => (
                   <PFMenuItem
                     className="p-0"
                     menuItemClassName="flex-1 flex flex-row gap-x-3 p-0"

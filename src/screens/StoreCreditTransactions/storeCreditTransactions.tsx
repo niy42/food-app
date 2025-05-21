@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Badge, Typography } from "@mui/material";
+import { Badge, Box, Typography } from "@mui/material";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import useStoreCreditTransaction from "@/screens/StoreCreditTransactions/hooks/useStoreCreditTransactions";
 import { ITEMS_PER_PAGE } from "@/constants";
@@ -17,6 +17,7 @@ import Money from "@/assets/image/money-2.png";
 import Image from "next/image";
 import { storeCreditStatusMobile } from "./storeCreditTransactions.constants";
 import { capitalizeFirstLetter } from "@/utils/helpers";
+import { CashViewer } from "@/components/CashViewer";
 export const StoreCreditTransaction = () => {
   const { headers, formInstance, tableData } = useStoreCreditTransaction();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
@@ -36,10 +37,10 @@ export const StoreCreditTransaction = () => {
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
       <EmptyState className="h-[100px] w-[100px]" />
       <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-        No transaction
+        No meal credit
       </Typography>
       <Typography className="text-center text-xs font-medium text-textColor">
-        You don’t have any credit note transaction yet.
+        You don’t have any meal credit transaction yet.
       </Typography>
     </div>
   );
@@ -52,12 +53,13 @@ export const StoreCreditTransaction = () => {
   return (
     <div
       className={classNames(
-        "h-full w-full rounded-2xl p-4 sm:p-6",
+        "h-full w-full rounded-2xl p-4 sm:p-6 bg-white",
         styles.storeCreditRoot
       )}
     >
-      {/* Header Section */}
-      <div className="mb-4">
+    <div className="flex items-center justify-between">
+        {/* Header Section */}
+        <div className="mb-4">
         <Typography className="font-bold !font-cormorant text-lg sm:text-xl text-[#3F2A6D]">
           Meal Credits
         </Typography>
@@ -66,9 +68,8 @@ export const StoreCreditTransaction = () => {
         </Typography>
       </div>
 
-      <div className="bg-white p-4 rounded-xl shadow-md">
-        {/* Search Bar */}
-        <div className="mb-4">
+          {/* Search Bar */}
+          <div className="mb-4 flex items-center gap-2">
           <BDTextField
             name="search"
             className={classNames(
@@ -84,10 +85,18 @@ export const StoreCreditTransaction = () => {
               },
             }}
           />
-          <div className="sm:hidden block min-w-40 mt-2">
+          <div className="sm:hidden block min-w-40">
             <PFDatePicker />
           </div>
         </div>
+    </div>
+
+      <div className="p-4">
+    <div className="flex gap-4">
+      <HeaderDetailsCard className="bg-[#F6FEF9]" title="Meal Credit Available" value={0} valueClassName="text-[#12B76A]" />
+      <HeaderDetailsCard className="bg-[#FCE6D0]" title="Meal Credit Used" value={0} valueClassName="text-[#C96D10]" />
+      <HeaderDetailsCard className="bg-[#F5FBFF]" title="Meal Credit Received" value={0} valueClassName="text-[#0BA5EC]" />
+    </div>
         <div className="sm:grid sm:grid-cols-1 hidden gap-3 mb-4 !font-jost">
           <div className="bg-[#F6FEF9] p-3 rounded-lg">
             <Typography className="text-xs text-[#A3A3A3]">
@@ -174,6 +183,7 @@ export const StoreCreditTransaction = () => {
             className="h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto"
             tableData={tableData}
             emptyState={tableEmptyState}
+            bodyRowClassName="h-full"
             headers={headers}
             isCondense
             isCollapse
@@ -203,3 +213,16 @@ export const StoreCreditTransaction = () => {
     </div>
   );
 };
+
+
+function HeaderDetailsCard({className, title, value, valueClassName}: {className?: string; title: string; value: number | string; valueClassName?: string}){
+
+  return(
+    <div className={classNames("flex-1 p-4 rounded-md", className)}>
+      <Typography className="text-xs font-normal text-[#667085]">{title}</Typography>
+      <Box>
+        <CashViewer amount={value} valueClassName={classNames("text-sm", valueClassName)} symbolClassName={classNames("text-sm", valueClassName)} />
+      </Box>
+    </div>
+  )
+}

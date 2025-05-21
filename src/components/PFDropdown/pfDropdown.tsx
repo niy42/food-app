@@ -114,6 +114,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
     right?: number;
     bottom?: number;
   };
+  autoSearchFocus?: boolean;
 }
 
 export const PFDropdown = <T extends DropdownValue = DropdownValue>(
@@ -149,6 +150,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     hasClose,
     menuListClassName,
     dialogPosition,
+    autoSearchFocus = true,
   } = props;
 
   const {
@@ -261,6 +263,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                 handleSearch={handleSearch}
                 inputClassName={searchInputClassName}
                 containerClassName={searchContainerClassName}
+                autoFocus={autoSearchFocus}
                 placeholder={
                   searchPlaceholder || (title ? `Search ${title}` : "Search")
                 }
@@ -375,6 +378,7 @@ interface SelectSearchProps {
   placeholder?: string;
   inputClassName?: string;
   containerClassName?: string;
+  autoFocus?: boolean;
 }
 
 const DropdownSearch: React.FC<SelectSearchProps> = ({
@@ -383,6 +387,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
   placeholder,
   inputClassName,
   containerClassName,
+  autoFocus
 }) => {
   return (
     <Box className={classNames("bg-mistGray w-full", containerClassName)}>
@@ -390,6 +395,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
         // isSearch
         value={value}
         placeholder={placeholder}
+        autoFocus={autoFocus}
         onChange={handleSearch}
         className={inputClassName}
       />

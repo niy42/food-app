@@ -7,7 +7,7 @@ import EmptyState from "@/assets/svg/empty-orders-state.svg";
 import DP from "@/assets/image/user-default.png";
 
 const ProfileCard = ({ teamMember }: { teamMember: any }) => {
-  
+
   // const orderRecord = [
   //   {
   //     id: 1,
@@ -76,7 +76,7 @@ const ProfileCard = ({ teamMember }: { teamMember: any }) => {
               Phone number
             </span>
             <span className="text-textColor text-sm font-medium">
-              {teamMember?.invitee?.phone_no || ""}
+              {teamMember?.invitee?.phone_no || "N/A"}
             </span>
           </div>
           <div className="flex flex-col">
@@ -93,7 +93,7 @@ const ProfileCard = ({ teamMember }: { teamMember: any }) => {
           <div className="flex flex-col">
             <span className=" text-xs text-textColorGray500">Role</span>
             <span className="text-textColor text-sm font-medium">
-              {teamMember?.role?.name || ""}
+              {teamMember?.role?.name || "staff"}
             </span>
           </div>
           <div className="flex flex-col">
