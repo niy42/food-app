@@ -267,7 +267,7 @@ const DashboardMenu = ({
                       {pantry.map((item: any, index: number) => (
                         <PFMealDetailsCard
                           containerClassName="flex-1 h-[300px]"
-                          data={item}
+                          pantryItem={item?.pantryItem}
                           key={index}
                           setUserTabCheckout={setUserTabCheckout}
                         />
@@ -283,7 +283,7 @@ const DashboardMenu = ({
                         >
                           <PFMealDetailsCard
                             containerClassName="h-[300px] w-full flex flex-col"
-                            data={item}
+                            pantryItem={item?.pantryItem}
                             setUserTabCheckout={setUserTabCheckout}
                             sx={{
                               backgroundImage: "none",
@@ -581,7 +581,7 @@ const DashboardMenu = ({
                       {userPantry.map((item: any, index: number) => (
                         <PFMealDetailsCard
                           containerClassName="h-[200px] w-full"
-                          data={item}
+                          pantryItem={item?.pantryItem}
                           key={index}
                           setUserTabCheckout={setUserTabCheckout}
                         />
