@@ -31,11 +31,13 @@ import { PFDropdown } from "../PFDropdown";
 import { PFTextArea } from "../PFTextArea/pfTextArea";
 import { formatAmount } from "@/utils/formatAmount";
 import { PFButton } from "../PFButton";
+import CheckedIcon from "@/assets/svg/checked-mark.svg";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
-  data?: any;
+  pantryItem?: any;
   setUserTabCheckout: Dispatch<any>;
+  onSelect?: () => void;
   children?: (props: {
     openModal: () => void;
     renderTags: (isCustomLayout?: boolean) => React.ReactNode;
@@ -53,16 +55,19 @@ export interface PFMealDetailsCardProps {
     };
   }) => React.ReactNode; // Custom children to render inside the card
   sx?: any; // Allow custom sx styles to override defaults
+  isSelected?: boolean;
 }
 
 export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   containerClassName,
-  data,
+  pantryItem,
   setUserTabCheckout,
   children,
+  onSelect,
+  isSelected,
   sx,
 }) => {
-  const meal = data?.pantryItem;
+  const meal = pantryItem;
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [value, setValue] = useState(1);
@@ -222,101 +227,24 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     labelClassName: "text-xs text-textColorGray500 mb-2",
   };
 
-  const optionList = [
-    {
-      name: "Mashed Irish Potatoes with Grilled Chicken",
-      value: "Mashed Irish Potatoes with Grilled Chicken",
-    },
-    {
-      name: "Fried Irish Potato Cubes with Beef Stir-fry",
-      value: "Fried Irish Potato Cubes with Beef Stir-fry",
-    },
-    {
-      name: "Irish Potato Porridge with Smoked Fish",
-      value: "Irish Potato Porridge with Smoked Fish",
-    },
-    {
-      name: "Roasted Irish Potatoes with Lamb Chops",
-      value: "Roasted Irish Potatoes with Lamb Chops",
-    },
-    {
-      name: "Creamy Irish Potato & Vegetable Stew with Turkey",
-      value: "Creamy Irish Potato & Vegetable Stew with Turkey",
-    },
-  ];
-
-  const sideList = [
-    {
-      name: "Steamed Vegetables",
-      value: "Steamed Vegetables",
-    },
-    {
-      name: "Coleslaw",
-      value: "Coleslaw",
-    },
-    {
-      name: "Plantain (Fried or Baked)",
-      value: "Plantain (Fried or Baked)",
-    },
-    {
-      name: "Garlic Bread",
-      value: "Garlic Bread",
-    },
-    {
-      name: "Garden Salad",
-      value: "Garden Salad",
-    },
-    {
-      name: "Grilled Corn on the Cob",
-      value: "Grilled Corn on the Cob",
-    },
-  ];
-
-  const ingredientList = [
-    {
-      name: "Onions",
-      value: "Onions",
-    },
-    {
-      name: "Garlic",
-      value: "Garlic",
-    },
-    {
-      name: "Salt",
-      value: "Salt",
-    },
-    {
-      name: "Pepper",
-      value: "Pepper",
-    },
-    {
-      name: "Chili or Spicy Ingredients",
-      value: "Chili or Spicy Ingredients",
-    },
-    {
-      name: "Tomatoes",
-      value: "Tomatoes",
-    },
-  ];
-
   // Conditionally render children or default layout
   return (
     <>
       <Card
-        className={`rounded-2xl relative ${
-          children ? "" : "text-white " + styles.bg_IMG // Apply bg_IMG only for default layout
-        } ${containerClassName} ${
+        className={`shadow-none rounded-2xl relative
+
+        ${containerClassName} ${
           !meal?.isActive && "opacity-60 cursor-not-allowed overflow-hidden"
         }`}
         sx={{
           width: "100%",
-          maxWidth: 266,
-          height: 430,
-          backgroundImage: children
-            ? "none"
-            : `url(${
-                encodeURI(meal?.imageUrl) || "../../assets/image/pf-default.jpg"
-              })`,
+          minWidth: 266,
+          height: 550,
+          // backgroundImage: children
+          //   ? "none"
+          //   : `url(${
+          //       encodeURI(meal?.imageUrl) || "../../assets/image/pf-default.jpg"
+          //     })`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           ...sx, // Allow custom sx styles to override
@@ -328,25 +256,36 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         ) : (
           // Default layout
           <>
-            <CardContent className="flex flex-col justify-between absolute h-full w-full p-3">
-              <Box className="flex justify-end w-full">
-                {meal?.isActive ? (
-                  <CashViewer
-                    amount={meal?.price}
-                    className="bg-white text-textColor text-xs py-1 px-2 rounded-full"
-                    valueClassName="font-semibold"
-                    symbolClassName="font-semibold"
+            <CardContent className="flex flex-col h-full w-full p-3 shadow-none">
+              <Box className="flex-1 relative">
+                <Box className="flex justify-end w-full relative z-10 mt-2 pr-2">
+                  {meal?.isActive ? (
+                    <CashViewer
+                      amount={meal?.price}
+                      className="bg-white text-textColor text-xs py-1 px-2 rounded-full"
+                      valueClassName="font-semibold"
+                      symbolClassName="font-semibold"
+                    />
+                  ) : (
+                    <Typography className="font-semibold bg-white text-error700 text-xs py-1 px-2 rounded-full">
+                      Inactive
+                    </Typography>
+                  )}
+                </Box>
+                <Box className="absolute top-0 bottom-0 left-0 w-full h-full">
+                  <Image
+                    src={meal?.imageUrl || Product}
+                    alt=""
+                    height={600}
+                    width={800}
+                    className="object-cover rounded-2xl h-full"
                   />
-                ) : (
-                  <Typography className="font-semibold bg-white text-error700 text-xs py-1 px-2 rounded-full">
-                    Inactive
-                  </Typography>
-                )}
+                </Box>
               </Box>
-              <Box className="">
-                <Box className="relative flex items-end justify-between">
-                  <Box className="relative flex flex-col gap-y-2 flex-1">
-                    <Box className="flex flex-col gap-y-2">
+              <Box className="relative h-[130px]">
+                <Box className="relative flex h-full justify-between">
+                  <Box className="relative flex flex-col justify-content-between gap-y-2 flex-1">
+                    <Box className="flex flex-col gap-y-2 mt-2">
                       <Typography className="font-semibold">
                         {meal?.name}
                       </Typography>
@@ -369,10 +308,20 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                   <Box className="flex flex-col space-y-1 items-center absolute -bottom-2 md:bottom-0 right-0 pb-1 md:pb-0">
                     {meal?.isActive && (
                       <CardActionArea
-                        onClick={() => openModal()}
+                        onClick={() => {
+                          if (onSelect) {
+                            onSelect?.();
+                            return;
+                          }
+                          openModal();
+                        }}
                         className="bg-orange rounded-full h-5 w-5 md:h-7 md:w-7 flex relative -right-3 md:right-0 items-center justify-center p-1"
                       >
-                        <AddIcon className="text-white h-3 w-3 md:h-5 md:w-5" />
+                        {isSelected ? (
+                          <CheckedIcon className="text-white" />
+                        ) : (
+                          <AddIcon className="text-white h-3 w-3 md:h-5 md:w-5" />
+                        )}
                       </CardActionArea>
                     )}
                     <Typography className="flex flex-row items-center gap-x-1 sm:gap-x-2 text-xs sm:text-sm text-otpBorder mt-2 sm:mt-4">
@@ -383,7 +332,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 </Box>
               </Box>
             </CardContent>
-            <Box className={`${styles.Linear_gradient_card} h-full w-full`} />
+            {/* <Box className={`${styles.Linear_gradient_card} h-full w-full`} /> */}
           </>
         )}
       </Card>
@@ -463,22 +412,20 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             />
 
             <Box className="flex flex-col gap-x-4 mt-5">
-            <Box className="mb-5">
-              <Typography className="!text-sm text-textColorGray500 font-medium">
-                Note Allergy
-              </Typography>
+              <Box className="mb-5">
+                <Typography className="!text-sm text-textColorGray500 font-medium">
+                  Note Allergy
+                </Typography>
 
-              <Box className="mt-2">
-                {allegeNote}
+                <Box className="mt-2">{allegeNote}</Box>
               </Box>
-            </Box>
               <PFButton
                 className="flex-1 font-semibold text-xs text-white bg-orange rounded-full py-[12px] px-3"
                 onClick={handleAddToCheckout}
                 disabled
                 loading={isLoading}
               >
-                { `Add to checkout ₦${formatAmount(meal?.price)}`}
+                {`Add to checkout ₦${formatAmount(meal?.price)}`}
               </PFButton>
             </Box>
           </Box>
