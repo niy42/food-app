@@ -44,7 +44,7 @@ const ManageDelivery = () => {
   function addNewLine() {
     const schedules = [
       ...selectedDeliveries,
-      { weekDay: '', deliveryTime: '' },
+      { weekDay: "", deliveryTime: "" },
     ];
 
     setSelectedDeliveries(schedules);
@@ -57,7 +57,6 @@ const ManageDelivery = () => {
     setSelectedDeliveries(allSchedule.filter((item) => item));
   }
 
-
   const handleUpdateDelivery = async () => {
     if (state === "" || country === "") {
       return errorToast("Select a state or country");
@@ -65,20 +64,26 @@ const ManageDelivery = () => {
     if (address === "") {
       return errorToast("Enter your address");
     }
-    const schedules = selectedDeliveries.reduce((acc: any, { weekDay, deliveryTime }: { weekDay: string; deliveryTime: string }) => {
-  if (!acc?.[weekDay]) {
-    acc[weekDay] = [];
-  }
-  acc[weekDay].push(deliveryTime);
-  return acc;
-}, {});
+    const schedules = selectedDeliveries.reduce(
+      (
+        acc: any,
+        { weekDay, deliveryTime }: { weekDay: string; deliveryTime: string }
+      ) => {
+        if (!acc?.[weekDay]) {
+          acc[weekDay] = [];
+        }
+        acc[weekDay].push(deliveryTime);
+        return acc;
+      },
+      {}
+    );
     setIsLoading(true);
     try {
       const reqData = {
         address,
         state,
         country,
-        delivery_schedule: schedules
+        delivery_schedule: schedules,
       };
       const { data } = await deliverySettings(reqData);
       setReduxUserBusiness(data);
@@ -91,11 +96,13 @@ const ManageDelivery = () => {
   };
 
   useEffect(() => {
-    const deliveryScheduleRes = Object.entries(business?.delivery_schedule || {})?.flatMap(([weekDay, deliveryTimes]) =>
-  deliveryTimes.map(deliveryTime => ({ weekDay, deliveryTime }))
-);
+    const deliveryScheduleRes = Object.entries(
+      business?.delivery_schedule || {}
+    )?.flatMap(([weekDay, deliveryTimes]) =>
+      deliveryTimes.map((deliveryTime) => ({ weekDay, deliveryTime }))
+    );
 
-setSelectedDeliveries(deliveryScheduleRes)
+    setSelectedDeliveries(deliveryScheduleRes);
     setAddress(business?.address || "");
     setCountry(business?.country || "");
     setState(business?.state || "");
@@ -187,6 +194,7 @@ setSelectedDeliveries(deliveryScheduleRes)
             inputClasses: "text-base text-textColor",
           }}
           maxHeight={330}
+          autoSearchFocus={true}
           dialogWidth={380}
           offset={{ vertical: -10, horizontal: horizontalNum }}
           itemClassName={`${styles.removePaddingSec}`}
@@ -195,6 +203,7 @@ setSelectedDeliveries(deliveryScheduleRes)
           options={options}
           onSelect={(value: any, option: any) => handleSelect(i, option)}
           value={i === 0 ? state : country}
+          itemTextClassName="text-sm font-[400]"
         />
       );
     }
@@ -207,8 +216,8 @@ setSelectedDeliveries(deliveryScheduleRes)
   };
 
   return (
-    <div className="bg-white h-[calc(100vh-188px)] overflow-y-auto w-full hide-scrollbar rounded-2xl p-4">
-      <div className="flex flex-col gap-y-1">
+    <div className="bg-white h-[calc(100vh-188px)] sm:h-full overflow-y-auto w-full hide-scrollbar rounded-2xl p-4">
+      <div className="flex flex-col gap-y-1 sm:hidden">
         <Typography className="!font-cormorant font-semibold">
           Manage delivery
         </Typography>
@@ -216,12 +225,15 @@ setSelectedDeliveries(deliveryScheduleRes)
           Setup your delivery details
         </Typography>
       </div>
-      <div className="mt-8">
+      <div className="mt-8 sm:mt-0">
         <form>
           {isAdmin && (
-            <div className="mt-8 w-[380px] sm:w-full flex flex-col gap-y-2">
+            <div className="mt-8 sm:mt-0 w-[380px] sm:w-full flex flex-col gap-y-2">
               <PFTextField
                 value={address}
+                label="Delivery details"
+                labelOnTop
+                labelClassName="!text-sm !font-medium hidden sm:block !text-textSecondaryGrey"
                 inputClasses="text-base text-textColor"
                 onChange={(e: any) => setAddress(e.target.value)}
               />
@@ -232,7 +244,7 @@ setSelectedDeliveries(deliveryScheduleRes)
           )}
 
           <div className="mt-8 border border-solid border-otpBorder rounded py-3 px-4 w-[380px] sm:w-full">
-            <Typography className="font-medium">
+            <Typography className="font-medium !text-[15px]">
               Manage Delivery Schedule & Time Frequency
             </Typography>
 

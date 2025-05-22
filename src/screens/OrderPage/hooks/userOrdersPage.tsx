@@ -12,7 +12,6 @@ import ChevronRight from "@/assets/svg/rightCircleIcon.svg";
 import { Typography } from "@mui/material";
 import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import { getDialogRenderPosition } from "@/utils/getDalogRenderPosition";
-import { TABLE_FIELDS } from "@/constants";
 import { DropdownOptionProps } from "@/utils/interfaces";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
@@ -332,7 +331,7 @@ const useOrdersPage = ({
   ];
 
   const formatTableData = (status?: "ongoing" | "completed") =>
-    TABLE_FIELDS.map((item) => {
+    [].map((item: any) => {
       const dataStatus = status ? status : item.status;
       const options = dropdownOptions(Number(item.id), dataStatus);
       return {

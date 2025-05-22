@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { PFButton } from "@/components/PFButton";
@@ -32,6 +33,18 @@ const SettingsProfile = () => {
   } = useSettingsProfile();
   const { isAdmin, user } = useUser();
   const { handleSubmit, control } = formInstance;
+  const [dialogWidth2, setDialogWidth2] = React.useState<number>(300);
+  const [dialogPosition, setDialogPosition] = React.useState<{
+    top?: number;
+    left?: number;
+    right?: number;
+    bottom?: number;
+  }>({
+    top: 345,
+    left: 45,
+    right: 0,
+    bottom: 0,
+  });
   let imageDesc;
 
   if (isAdmin) {
@@ -47,8 +60,8 @@ const SettingsProfile = () => {
   }
 
   return (
-    <div className="bg-white h-full w-full rounded-2xl p-4">
-      <div className="flex flex-col gap-y-1">
+    <div className="h-full w-full rounded-2xl p-4 bg-white">
+      <div className="flex flex-col gap-y-1 p-1">
         <Typography className="!font-cormorant font-semibold">
           Profile
         </Typography>
@@ -56,7 +69,7 @@ const SettingsProfile = () => {
           Make edits to your profile
         </Typography>
       </div>
-      <div className="mt-8">
+      <div className="mt-4 sm:w-full w-fit bg-white p-4 rounded-xl shadow-sm">
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-row gap-x-3">
             {bizLogo ? (
@@ -96,7 +109,7 @@ const SettingsProfile = () => {
                     onClick={() => {
                       if (!isImageLoading) handleUploadClick();
                     }}
-                    className="cursor-pointer px-[10px] py-1 border border-gray-300 rounded-full text-xs font-semibold shadow-sm bg-white hover:bg-gray-100 focus:outline-none"
+                    className="cursor-pointer px-[10px] py-2 border bg-pfOrange border-gray-300 rounded-full text-xs font-semibold shadow-sm hover:bg-gray-100 focus:outline-none"
                   >
                     {isImageLoading ? (
                       <CircularProgress className="text-white" size={24} />
@@ -170,12 +183,14 @@ const SettingsProfile = () => {
                   showDial
                   showFlag
                   alignDialog={alignDialog}
+                  offset={offset}
                   searchPlaceholder="Search by country name"
                   textFieldProps={textFieldProps}
                   onSelect={onSelect}
                   value={selectedCountry}
-                  offset={offset}
                   dialogBodyClassName="!h-[300px]"
+                  dialogWidth2={dialogWidth2}
+                  dialogPosition={dialogPosition}
                 />
               }
             />
@@ -203,7 +218,7 @@ const SettingsProfile = () => {
             )}
           </div>
           <PFButton
-            className="mt-8 !h-10 w-[145px]"
+            className="mt-8 !h-10 px-10"
             type="submit"
             loading={isLoading}
           >
