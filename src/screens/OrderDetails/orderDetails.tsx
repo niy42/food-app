@@ -10,6 +10,7 @@ import RemoveOrderModal from "@/components/RemoveOrderModal/removeOrderModal";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import useUser from "@/utils/useUser";
 import { setDashboardTab } from "@/utils/utils";
+import { CashViewer } from "@/components/CashViewer";
 
 const OrderDetails = ({ id }: { id: number | string }) => {
   const {
@@ -24,9 +25,18 @@ const OrderDetails = ({ id }: { id: number | string }) => {
 
   const { isAdmin } = useUser();
 
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-US", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
   return (
     <>
-      <div className="flex flex-col gap-y-5 px-4 sm:px-6 lg:px-8 w-full max-w-full overflow-x-hidden">
+      <div className="flex flex-col gap-y-5 px-4 sm:px-0 lg:px-8 w-full max-w-full overflow-x-hidden">
         {/* Arrow Row with top spacing */}
         <div className="mt-6 sm:mt-10 mb-3">
           <ArrowLeft
@@ -60,8 +70,117 @@ const OrderDetails = ({ id }: { id: number | string }) => {
           </PFBadge>
         </div>
 
-        {/* Table Section */}
-        <div className="w-full overflow-x-auto">
+        {/* Mobile Layout for Small Screens (≤768px) */}
+        <div className="hidden bg-white rounded-lg shadow-md p-4 sm:flex sm:flex-col gap-y-4">
+          {/* Amount */}
+          <div className="flex justify-between items-center">
+            <CashViewer
+              amount={orderDetailsData?.amount || 0}
+              decimal={2}
+              className="font-bold text-lg"
+            />
+            <button className="text-red-500 text-sm">Cancel order</button>
+          </div>
+
+          {/* Meals Ordered and Delivery Window */}
+          <div className="flex justify-between text-sm">
+            <div>
+              <Typography className="text-textColorGray500">
+                Meals ordered
+              </Typography>
+              <Typography className="font-medium">
+                {orderDetailsData?.meals || "0"}
+              </Typography>
+            </div>
+            <div>
+              <Typography className="text-textColorGray500">
+                Delivery window
+              </Typography>
+              <Typography className="font-medium">
+                {orderDetailsData?.deliveryWindow || "N/A"}
+              </Typography>
+            </div>
+          </div>
+
+          {/* Date */}
+          <div>
+            <Typography className="text-textColorGray500 text-sm">
+              Date
+            </Typography>
+            <Typography className="font-medium">
+              {orderDetailsData?.date
+                ? formatDate(orderDetailsData.date)
+                : "N/A"}
+            </Typography>
+          </div>
+
+          {/* Ordered By */}
+          <div>
+            <Typography className="text-gray-500 text-sm">
+              Ordered by
+            </Typography>
+            <div className="flex items-center mt-1">
+              {/* Placeholder for avatars */}
+              <div className="flex -space-x-2">
+                {orderDetailsData?.orderedBy?.length > 0 ? (
+                  orderDetailsData.orderedBy
+                    .slice(0, 3)
+                    .map((user: any, index: number) => {
+                      // Check if user is valid
+                      if (!user || typeof user !== "object") {
+                        return (
+                          <div
+                            key={`fallback-${index}`}
+                            className="w-8 h-8 rounded-full bg-gray-700 border-2 border-white"
+                            aria-label="User avatar"
+                          />
+                        );
+                      }
+
+                      return user.avatarUrl &&
+                        typeof user.avatarUrl === "string" ? (
+                        <img
+                          key={user.id || index}
+                          src={user.avatarUrl}
+                          alt={
+                            user.name ? `${user.name}'s avatar` : "User avatar"
+                          }
+                          className="w-8 h-8 rounded-full border-2 border-white object-cover"
+                          onError={(e) => {
+                            e.currentTarget.src =
+                              "/assets/image/user-default.png";
+                          }}
+                        />
+                      ) : (
+                        <div
+                          key={user.id || index}
+                          className="w-8 h-8 rounded-full bg-gray-700 border-2 border-white"
+                          aria-label={
+                            user.name ? `${user.name}'s avatar` : "User avatar"
+                          }
+                        />
+                      );
+                    })
+                ) : (
+                  <div className="text-sm text-gray-500">
+                    No users available
+                  </div>
+                )}
+              </div>
+              <Typography className="ml-2 text-sm">
+                +{orderDetailsData?.orderedBy?.length - 3 || 0} others
+              </Typography>
+            </div>
+          </div>
+
+          {/* View Team Members Link */}
+          <button className="font-bold text-sm text-left mt-2">
+            View team members order breakdowns &nbsp; →
+          </button>
+        </div>
+
+        {/* Table Section for Large Screens (>768px) */}
+        <div className="block sm:hidden w-full overflow-x-auto">
           <PFTable
             isCollapse
             isCondense

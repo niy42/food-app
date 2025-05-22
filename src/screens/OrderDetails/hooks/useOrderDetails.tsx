@@ -78,7 +78,7 @@ const useOrderDetails = ({ id }: { id: number | string }) => {
                 className="w-8 h-8 rounded-full"
               />
               <Typography className="text-xs text-textColor font-medium">
-                {`${orderDetailsData.first_name} ${orderDetailsData.last_name}`}
+                {`${orderDetailsData?.first_name} ${orderDetailsData?.last_name}`}
               </Typography>
             </div>
           )}
@@ -131,7 +131,13 @@ const useOrderDetails = ({ id }: { id: number | string }) => {
   ];
 
   const headers = ["Name.", "Meal selected", "Amount paid", "Amount", ""];
-  const employeeHeaders = ["Date.", "Meal ordered (Qty)", "Delivery window", "Amount", ""];
+  const employeeHeaders = [
+    "Date.",
+    "Meal ordered (Qty)",
+    "Delivery window",
+    "Amount",
+    "",
+  ];
 
   const handleFetchOrderById = async () => {
     try {
