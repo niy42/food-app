@@ -71,7 +71,7 @@ const OrderDetails = ({ id }: { id: number | string }) => {
         </div>
 
         {/* Mobile Layout for Small Screens (≤768px) */}
-        <div className="hidden bg-white rounded-lg shadow-md p-4 sm:flex sm:flex-col gap-y-4">
+        <div className="hidden bg-white rounded-lg shadow-md p-4 sm:flex sm:flex-col gap-y-8">
           {/* Amount */}
           <div className="flex justify-between items-center">
             <CashViewer
