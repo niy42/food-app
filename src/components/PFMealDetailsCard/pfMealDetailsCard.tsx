@@ -117,7 +117,9 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     isHalal: meal?.isHalal || false,
   };
 
-  const renderTags = (isCustomLayout: boolean = false) => {
+  const renderTags: (isCustomLayout?: boolean) => React.ReactNode = (
+    isCustomLayout: boolean = false
+  ) => {
     const tags = [];
 
     // Debug log to inspect meal properties
@@ -133,16 +135,14 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       tags.push(
         <Typography
           key="diabetes-sugar-free"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
+          className={`flex flex-row gap-x-1 items-center text-xs text-light py-0.5 px-2 rounded-full ${
             isCustomLayout
               ? "bg-gray-100 text-red-500"
-              : "bg-textInitialGrey text-textColorGray500"
+              : "bg-textInitialGrey text-textColor"
           }`}
         >
           <Halal className="h-3.5 w-3.5" />
-          <span style={{ fontFamily: "Inter, sans-serif", fontWeight: 500 }}>
-            Halal
-          </span>
+          <span style={{ fontWeight: 300 }}>Halal</span>
         </Typography>
       );
     }
@@ -155,13 +155,11 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
             isCustomLayout
               ? "bg-gray-100 text-red-500"
-              : "bg-textInitialGrey text-textColorGray500"
+              : "bg-textInitialGrey text-textColor"
           }`}
         >
           <SugarFreeIcon className="h-3.5 w-3.5" />
-          <span style={{ fontFamily: "Inter, sans-serif", fontWeight: 500 }}>
-            Diabetes/Sugar-free
-          </span>
+          <span style={{ fontWeight: 300 }}>Diabetes/Sugar-free</span>
         </Typography>
       );
     }
@@ -171,10 +169,10 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       tags.push(
         <Typography
           key="vegan"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
+          className={`flex flex-row gap-x-1 items-center text-xs font-light py-0.5 px-2 rounded-full ${
             isCustomLayout
               ? "bg-gray-100 text-green-600"
-              : "bg-textInitialGrey text-textColorGray500"
+              : "bg-textInitialGrey text-textColor"
           }`}
         >
           <VeganIcon className="h-3.5 w-3.5" />
@@ -188,10 +186,10 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       tags.push(
         <Typography
           key="vegetarian"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
+          className={`flex flex-row gap-x-1 items-center text-xs font-light py-0.5 px-2 rounded-full ${
             isCustomLayout
               ? "bg-gray-100 text-green-600"
-              : "bg-textInitialGrey text-textColorGray500"
+              : "bg-textInitialGrey text-textColor"
           }`}
         >
           <VegetarianIcon className="h-3.5 w-3.5" />
@@ -220,7 +218,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       console.log("No tags rendered for meal:", meal);
       return (
         <Box className="flex flex-row gap-x-2 flex-wrap">
-          <Typography className="text-xs text-textColorGray500">
+          <Typography className="text-xs text-textColor">
             No dietary tags available
           </Typography>
         </Box>
@@ -279,11 +277,11 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
               {/* Content Section */}
               <Box className="flex flex-col gap-y-2 mt-4">
-                <Typography className="font-bold text-black text-[16px] leading-[22px]">
+                <Typography className="font-bold text-textColor text-[16px] leading-[22px]">
                   {meal?.name || "Spicy Jollof Bliss Mix"}
                 </Typography>
 
-                <Typography className="text-gray-600 font-light text-[12px] leading-[16px]">
+                <Typography className="text-textColor font-light text-[12px] leading-[16px]">
                   {meal?.description ||
                     "A flavorful Nigerian rice dish, perfectly cooked with spices, served with marinated chicken and crispy vegetables."}
                 </Typography>
@@ -297,11 +295,11 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 </Box>
 
                 {/* Footer Actions */}
-                <Box className="relative flex items-center justify-between mt-2">
-                  <Typography className="flex items-center gap-x-1 text-gray-600 text-[12px] leading-[16px]">
+                <Box className="relative flex items-center text-textColor justify-between mt-2">
+                  <Typography className="flex items-center gap-x-1 text-[12px] leading-[16px]">
                     <ClockIcon className="h-4 w-4 flex-shrink-0" />
                     <span>Prep time: 20-30 mins</span>
-                    <Typography className="flex items-center gap-x-1 text-gray-600 text-[12px]">
+                    <Typography className="flex items-center gap-x-1 text-[12px]">
                       <StarIcon className="h-4 w-4" />
                       <span>4.5</span>
                     </Typography>

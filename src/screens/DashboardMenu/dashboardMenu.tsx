@@ -148,7 +148,7 @@ const DashboardMenu = ({
               </div>
             </div>
           </div>
-          <div className="basis-[75%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
+          <div className="basis-[80%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
             {/* <Typography className="text-xl !font-cormorant font-bold">
               Team&apos;s favourites
             </Typography> */}
@@ -310,7 +310,7 @@ const DashboardMenu = ({
                                 </div>
                                 <div className="flex flex-col gap-y-2 mt-2">
                                   <Typography
-                                    className="font-semibold text-sm text-purple-700 leading-tight"
+                                    className="font-semibold text-sm text-textColor leading-tight"
                                     style={{
                                       letterSpacing: "-0.1px",
                                     }}
@@ -318,7 +318,7 @@ const DashboardMenu = ({
                                     {item?.pantryItem?.name || mealData.name}
                                   </Typography>
                                   <Typography
-                                    className="text-xs text-gray-500 line-clamp-1"
+                                    className="text-xs text-textColorGray500 line-clamp-1"
                                     style={{
                                       fontFamily: "Inter, sans-serif",
                                       letterSpacing: "-0.1px",
@@ -379,7 +379,7 @@ const DashboardMenu = ({
             </div>
           </div>
           {/* DESKTOP VIEW BLOCK */}
-          <div className="basis-[25%] flex flex-col justify-start gap-y-4 sm:hidden">
+          <div className="basis-[20%] flex flex-col justify-start gap-y-4 sm:hidden">
             <div className="flex flex-row items-center justify-between">
               <Typography className="text-xl !font-cormorant font-bold">
                 Team members ({teamMembers?.length})
