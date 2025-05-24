@@ -261,27 +261,25 @@ const DashboardMenu = ({
                   </div>
                 ) : !!pantry?.length ? (
                   <>
-                    {/* DESKTOP VIEW */}
-                    <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_24px*2)_+_24px)]">
+                    {/* Desktop view */}
+                    <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-full auto-rows-fr min-w-[900px] mx-auto ">
                       {pantry.map((item: any, index: number) => (
-                        <PFMealDetailsCard
-                          containerClassName="flex-1 h-[300px]"
-                          data={item}
-                          key={index}
-                          setUserTabCheckout={setUserTabCheckout}
-                        />
+                        <div className="h-full" key={index}>
+                          <PFMealDetailsCard
+                            containerClassName="h-full"
+                            data={item}
+                            setUserTabCheckout={setUserTabCheckout}
+                          />
+                        </div>
                       ))}
                     </div>
 
-                    {/* MOBILE VIEW */}
-                    <div className="hidden sm:grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] sm:h-[400px] overflow-y-auto">
+                    {/* Mobile View */}
+                    <div className="hidden sm:grid grid-cols-2 gap-3 sm:w-full h-full overflow-y-auto">
                       {pantry.map((item: any, index: number) => (
-                        <div
-                          key={index}
-                          className="w-[170px] bg-white p-2 rounded-lg"
-                        >
+                        <div key={index} className="bg-white p-2 rounded-lg">
                           <PFMealDetailsCard
-                            containerClassName="h-[300px] w-full flex flex-col"
+                            containerClassName="h-auto w-full flex flex-col"
                             data={item}
                             setUserTabCheckout={setUserTabCheckout}
                             sx={{
@@ -329,7 +327,9 @@ const DashboardMenu = ({
                                     {item?.pantryItem?.vendor ||
                                       mealData.description}{" "}
                                   </Typography>
-                                  {renderTags(true)}{" "}
+                                  <Box className="flex flex-wrap gap-2 my-1">
+                                    {renderTags()}
+                                  </Box>
                                   <div className="flex items-center gap-x-1 mt-2">
                                     <Image
                                       src={Chef}
