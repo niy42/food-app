@@ -1,3 +1,9 @@
+type Tags = {
+  name: string;
+  bgColor: string;
+  textColor: string;
+};
+
 export const optionTextField = {
   label: "Select Option",
   labelOnTop: true,
@@ -91,4 +97,19 @@ export const ingredientList = [
     name: "Tomatoes",
     value: "Tomatoes",
   },
+];
+
+export const tags: Tags[] = [
+  {
+    name: "Vegetarian Meal",
+    bgColor: "bg-purple-100",
+    textColor: "text-purple-800",
+  },
+  {
+    name: "Local Dish",
+    bgColor: "bg-pfOrange",
+    textColor: "text-orange",
+  },
+  { name: "Gluten-Free", bgColor: "bg-blue-100", textColor: "text-blue-800" },
+  { name: "Spicy", bgColor: "bg-red-100", textColor: "text-red-800" },
 ];

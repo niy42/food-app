@@ -30,7 +30,6 @@ import Image from "next/image";
 import { addToCheckout } from "@/service/order.service";
 import { useToast } from "@/utils/useToast";
 import { PFDropdown } from "../PFDropdown";
-import { PFTextArea } from "../PFTextArea/pfTextArea";
 import { formatAmount } from "@/utils/formatAmount";
 import {
   ingredientList,
@@ -39,6 +38,7 @@ import {
   optionTextField,
   sideList,
   sidesTextField,
+  tags,
 } from "./pfMealCard.constant";
 
 export interface PFMealDetailsCardProps {
@@ -326,99 +326,164 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       <PFModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
-        className="rounded-2xl w-full p-4 max-w-[690px]"
+        className="rounded-2xl w-full p-6 max-w-[900px] bg-white shadow-lg"
       >
-        <Box className="flex flex-row justify-between">
-          <Box className="flex flex-col gap-y-2 basis-[45%]">
-            <Image
-              src={meal?.imageUrl || Product}
-              alt="qty-image"
-              className="rounded-lg object-cover h-[300px]"
-              width={260}
-              height={160}
-            />
-            <Box className="mb-1 flex flex-row gap-x-6 text-textColorGray500 justify-between pr-10">
-              <Typography className="text-xs">Vegetarian Meal</Typography>
-              <Typography className="text-xs">45 mins</Typography>
+        <Box className="flex flex-row gap-x-6">
+          {/* Left Section - Image and Description */}
+          <Box className="flex flex-col gap-y-4 basis-[45%] w-full">
+            <Box className="w-[350px] h-[250px] overflow-hidden rounded-lg">
+              <Image
+                src={meal?.imageUrl || Product}
+                alt="meal-image"
+                className="w-full h-full object-cover rounded-lg"
+                width={350}
+                height={250}
+              />
+            </Box>
+            <Box className="flex justify-between items-center w-full flex-row text-textColorGray500">
+              <Typography className="text-xs rounded-full py-1">
+                Local Dish
+              </Typography>
+              <Typography className="text-xs text-textColorGray500">
+                45 mins
+              </Typography>
             </Box>
 
-            <Typography className="text-textColorGray500 font-semibold mt-6">
+            <Typography className="text-2xl font-bold text-textColor !font-cormorant">
               {meal?.name}
             </Typography>
-            <Typography>{meal?.description}</Typography>
+            <Typography className="text-sm text-textColorGray600">
+              {meal?.description ||
+                "A delightful mix of Nigerian spices and flavors, served with a side of grilled chicken and vegetables."}
+            </Typography>
+            <Box className="flex flex-wrap gap-2">
+              {tags.slice(0, 2).map((tag, index: number) => (
+                <Typography
+                  key={index}
+                  className={`text-xs ${tag.bgColor} ${tag.textColor} rounded-full px-3 py-1 w-fit`}
+                >
+                  {tag.name}
+                </Typography>
+              ))}
+              {tags.length > 2 && (
+                <Typography className="text-xs bg-gray-50 text-textColorGray600 rounded-full px-3 py-1 w-fit">
+                  +{tags.length - 2} more
+                </Typography>
+              )}
+            </Box>
           </Box>
 
+          {/* Right Section - Options and Checkout */}
           <Box className="flex flex-col gap-y-6 basis-[55%]">
             <Box className="w-full flex justify-end">
-              <CancelIcon onClick={() => setIsOpen(false)} />
+              <CancelIcon
+                onClick={() => setIsOpen(false)}
+                className="text-textColorGray500 cursor-pointer"
+              />
             </Box>
 
-            <Box className="flex flex-row gap-x-2 items-end">
-              <PFDropdown
-                textFieldProps={optionTextField}
-                isForm
-                options={[]}
-                itemTextClassName="text-xs text-textColorGray500"
-                itemClassName="bg-[#F2F4F7] !py-2"
-                dialogWidth={300}
-              />
-              <Box className="basis-[170px]">
+            <Box className="flex flex-row gap-x-4 items-center">
+              {/* Select Option */}
+              <Box className="flex-1">
+                <Typography className="text-xs text-textColorGray500 mb-1">
+                  Select Option
+                </Typography>
                 <PFDropdown
                   textFieldProps={{
-                    label: "Quantity",
-                    labelOnTop: true,
+                    label: "Choose an option",
+                    labelOnTop: false,
+                    className: "border border-gray-300 rounded-md text-sm",
                   }}
                   isForm
-                  value={value}
-                  options={[0, 1, 2, 3, 4, 5, 6]}
-                  onSelect={(event) => setValue(event)}
-                  itemTextClassName="text-xs text-textColorGray500"
-                  itemClassName="bg-[#F2F4F7] !py-2"
+                  options={[]}
+                  itemTextClassName="text-sm text-textColorGray600"
+                  itemClassName="bg-white !py-2"
+                  dialogWidth={300}
                 />
+              </Box>
+
+              {/* Quantity */}
+              <Box>
+                <Typography className="text-xs text-textColorGray500 mb-1">
+                  Quantity
+                </Typography>
+                <Box className="flex items-center gap-x-2">
+                  <Typography className="w-16 h-8 flex items-center justify-center border border-gray-300 rounded-md text-sm text-textColorGray600">
+                    {value}
+                  </Typography>
+                  <button
+                    onClick={() => setValue(Math.max(1, value - 1))}
+                    className="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md text-textColorGray600 text-lg"
+                  >
+                    -
+                  </button>
+                  <button
+                    onClick={() => setValue(value + 1)}
+                    className="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md text-textColorGray600 text-lg"
+                  >
+                    +
+                  </button>
+                </Box>
               </Box>
             </Box>
 
+            {/* Select Side */}
             <Box>
+              <Typography className="text-xs text-textColorGray500 mb-1">
+                Select Side
+              </Typography>
               <PFDropdown
-                textFieldProps={sidesTextField}
+                textFieldProps={{
+                  label: "Choose side",
+                  labelOnTop: false,
+                  className: "border border-gray-300 rounded-md text-sm",
+                }}
                 isForm
                 options={[]}
-                itemTextClassName="text-xs text-textColorGray500"
-                itemClassName="bg-[#F2F4F7] !py-2"
+                itemTextClassName="text-sm text-textColorGray600"
+                itemClassName="bg-white !py-2"
               />
             </Box>
 
-            <PFDropdown
-              textFieldProps={ingredientTextField}
-              isMultipleSelect
-              isForm
-              options={[]}
-              itemTextClassName="text-xs text-textColorGray500"
-              itemClassName="bg-[#F2F4F7] !py-2"
-            />
+            {/* Remove Ingredients */}
             <Box>
-              <Typography className="text-textColorGray500 font-medium">
-                Note Allergy
+              <Typography className="text-xs text-textColorGray500 mb-1">
+                {ingredientTextField?.label}
               </Typography>
-
-              <Box className="mt-2">
-                <PFTextArea
-                  value={allegeNote}
-                  onChange={(e) => setAllegeNote(e.target.value)}
-                  className="!font-light !text-sm !bg-transparent"
-                  minRows={3}
-                />
-              </Box>
+              <PFDropdown
+                textFieldProps={{
+                  label: "Choose ingredients",
+                  labelOnTop: false,
+                  className: "border border-gray-300 rounded-md text-sm",
+                }}
+                isMultipleSelect
+                isForm
+                options={[]}
+                itemTextClassName="text-sm text-textColorGray600"
+                itemClassName="bg-white !py-2"
+              />
             </Box>
-            <Box className="flex flex-row gap-x-2 mt-5">
+
+            {/* Note Allergy */}
+            <Box className="w-full mt-16 text-textColorGray500">
+              <Typography className="text-xs mb-1">Note Allergy</Typography>
+              <Typography className="text-xs">
+                Lorem ipsum dolor sit amet consectetur, Egestas donec morbi sed
+                quis cursus habitasse nibh. Mi cursus ultricies dolor sit vitae
+                id tincidunt nunc. Rhoncus arcu venenatis velit.
+              </Typography>
+            </Box>
+
+            {/* Add to Checkout Button */}
+            <Box>
               <button
-                className="flex-1 font-semibold text-xs text-white bg-orange rounded-full py-[12px] px-3"
+                className="w-full font-medium text-sm text-white bg-orange rounded-full py-2 px-4"
                 onClick={handleAddToCheckout}
               >
                 {isLoading ? (
                   <CircularProgress className="text-white" size={24} />
                 ) : (
-                  `Add to checkout ₦${formatAmount(meal?.price)}`
+                  `Add to Checkout - ₦${formatAmount(meal?.price)}`
                 )}
               </button>
             </Box>
