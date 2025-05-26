@@ -375,7 +375,10 @@ const DashboardTeams = ({
                                   </Typography>
                                 </div>
                               </div>
-                              <OptionsIcon />
+                              <OptionsIcon
+                                onClick={openOptionsModal}
+                                className="cursor-pointer"
+                              />
                             </div>
                             <div className="flex flex-row items-center justify-between">
                               <Typography className="rounded-2xl px-3 py-1 bg-tabBadge font-medium text-sm">
