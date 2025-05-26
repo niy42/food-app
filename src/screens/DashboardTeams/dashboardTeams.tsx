@@ -4,7 +4,7 @@
 import ChevronRightIcon from "@/assets/svg/chevron-right.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
-import { Box, Checkbox, Typography } from "@mui/material";
+import { Box, CardActionArea, Checkbox, Typography } from "@mui/material";
 import React, { ReactNode, Dispatch } from "react";
 import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
@@ -62,6 +62,45 @@ const DashboardTeams = ({
   } = useDashboardTeam({
     setTeamTabGroup,
   });
+
+  const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
+
+  const openOptionsModal = () => {
+    setIsOptionsModalOpen(true);
+  };
+
+  const closeOptionsModal = () => {
+    setIsOptionsModalOpen(false);
+  };
+
+  const OptionsModalContent = ({ onClose }: { onClose: () => void }) => {
+    const options = [
+      "View details",
+      "Pause order",
+      "Move to another group",
+      "Remove from group",
+      "Make inactive",
+      "Remove team member",
+    ];
+
+    return (
+      <Box className="flex flex-col rounded-t-lg w-full px-0 py-2 m-0">
+        {options.map((option, index) => (
+          <Typography
+            key={index}
+            className="py-2 px-4 text-sm text-textColor hover:bg-gray-100 cursor-pointer"
+            sx={{ textAlign: "left" }}
+            onClick={() => {
+              console.log(`${option} clicked`);
+              onClose();
+            }}
+          >
+            {option}
+          </Typography>
+        ))}
+      </Box>
+    );
+  };
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
@@ -303,7 +342,10 @@ const DashboardTeams = ({
                             )}
                           </button>
                         </div>
-                        <OptionsIcon />
+                        <OptionsIcon
+                          onClick={openOptionsModal}
+                          className="cursor-pointer"
+                        />
                       </div>
                     </div>
                     {mobileOpenValue === index &&
@@ -370,6 +412,14 @@ const DashboardTeams = ({
                       )}
                   </div>
                 ))}
+                <Box className="absolute right-5 bottom-20 flex items-center gap-x-2">
+                  <CardActionArea
+                    onClick={() => console.log("Add new team group")}
+                    className="bg-orange rounded-full h-14 w-14 flex items-center justify-center"
+                  >
+                    <AddIcon className="text-white h-6 w-6" />
+                  </CardActionArea>
+                </Box>
               </div>
             ) : (
               <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11">
@@ -417,6 +467,28 @@ const DashboardTeams = ({
             teamMembers={teamMembers}
           />
         </Box>
+        <PFModal
+          isOpen={isOptionsModalOpen}
+          onClose={closeOptionsModal}
+          className="p-0 rounded-t-xl w-full max-w-none m-0"
+          modalStyle={{
+            position: "fixed",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-end",
+            justifyContent: "stretch",
+            margin: 0,
+            paddingBottom: 15,
+            top: "auto",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: "auto",
+          }}
+          defaultTop={false}
+        >
+          <OptionsModalContent onClose={closeOptionsModal} />
+        </PFModal>
         <PFModal
           isOpen={isCreateTeamModalOpen}
           onClose={closeTeamModal}
