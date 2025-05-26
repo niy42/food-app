@@ -14,6 +14,7 @@ import PFCustomTable from "@/components/PFCustomTable/pfCustomTable";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import InviteIcon from "@/assets/svg/user-plus.svg";
 import AddIcon from "@/assets/svg/plus.svg";
+import XIcon from "@/assets/svg/x.svg";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
@@ -71,6 +72,13 @@ const DashboardTeams = ({
 
   const closeOptionsModal = () => {
     setIsOptionsModalOpen(false);
+  };
+
+  const [isActionButtonsVisible, setIsActionButtonsVisible] =
+    React.useState(false);
+
+  const toggleActionButtons = () => {
+    setIsActionButtonsVisible((prev) => !prev);
   };
 
   const OptionsModalContent = ({ onClose }: { onClose: () => void }) => {
@@ -375,10 +383,17 @@ const DashboardTeams = ({
                                   </Typography>
                                 </div>
                               </div>
-                              <OptionsIcon
-                                onClick={openOptionsModal}
-                                className="cursor-pointer"
-                              />
+                              {isOptionsModalOpen ? (
+                                <OptionsIcon
+                                  onClick={closeOptionsModal}
+                                  className="cursor-pointer"
+                                />
+                              ) : (
+                                <OptionsIcon
+                                  onClick={openOptionsModal}
+                                  className="cursor-pointer"
+                                />
+                              )}
                             </div>
                             <div className="flex flex-row items-center justify-between">
                               <Typography className="rounded-2xl px-3 py-1 bg-tabBadge font-medium text-sm">
@@ -416,11 +431,46 @@ const DashboardTeams = ({
                   </div>
                 ))}
                 <Box className="absolute right-5 bottom-20 flex items-center gap-x-2">
+                  {isActionButtonsVisible && (
+                    <Box className="absolute bottom-16 right-10 w-full flex justify-center">
+                      <div className="relative flex flex-col w-auto max-w-[600px] gap-y-2">
+                        <button
+                          className="absolute -right-6 bottom-8 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"
+                          onClick={() => {
+                            openInviteTeamModal();
+                            toggleActionButtons();
+                          }}
+                        >
+                          <InviteIcon className="h-4 w-4" />
+                          Invite team member
+                        </button>
+                        <button
+                          className="absolute -right-10 bottom-0 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"
+                          onClick={() => {
+                            openTeamModal();
+                            toggleActionButtons();
+                          }}
+                        >
+                          <AddIcon className="h-4 w-4" />
+                          Create team group
+                        </button>
+                      </div>
+                    </Box>
+                  )}
                   <CardActionArea
-                    onClick={() => console.log("Add new team group")}
+                    onClick={toggleActionButtons}
                     className="bg-orange rounded-full h-14 w-14 flex items-center justify-center"
+                    aria-label={
+                      isActionButtonsVisible
+                        ? "Hide action buttons"
+                        : "Show action buttons"
+                    }
                   >
-                    <AddIcon className="text-white h-6 w-6" />
+                    {isActionButtonsVisible ? (
+                      <XIcon className="text-white h-6 w-6" />
+                    ) : (
+                      <AddIcon className="text-white h-6 w-6" />
+                    )}
                   </CardActionArea>
                 </Box>
               </div>
@@ -431,7 +481,7 @@ const DashboardTeams = ({
                   <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
                     No team member or team group
                   </Typography>
-                  <Typography className=" text-center text-xs font-medium text-textColor">
+                  <Typography className="text-center text-xs font-medium text-textColor">
                     You don’t have any team member or team group available yet.
                     Click either buttons to create one
                   </Typography>
