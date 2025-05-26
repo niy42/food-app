@@ -276,7 +276,7 @@ const DashboardMenu = ({
                     </div>
 
                     {/* Mobile View */}
-                    <div className="hidden sm:grid grid-cols-2 gap-3 sm:w-full h-full overflow-y-auto">
+                    <div className="hidden sm:grid grid-cols-2 gap-3 sm:w-full h-full overflow-y-auto pb-24">
                       {pantry.map((item: any, index: number) => (
                         <div key={index} className="bg-white p-2 rounded-lg">
                           <PFMealDetailsCard
