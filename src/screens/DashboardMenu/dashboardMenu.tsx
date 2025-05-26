@@ -331,7 +331,7 @@ const DashboardMenu = ({
                                   <Box className="flex flex-wrap gap-2 my-1">
                                     {renderTags()}
                                   </Box>
-                                  <div className="flex items-center gap-x-1 mt-2">
+                                  <div className="flex items-center gap-x-1 mt-2 w-full">
                                     <Image
                                       src={Chef}
                                       alt="chef-cap"

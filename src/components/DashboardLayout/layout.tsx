@@ -350,7 +350,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </div>
         {!pathname.includes(DashboardRoutes.settings) && (
           <Paper
-            className="hidden sm:block bg-transparent"
+            className="hidden sm:block bg-transparent border-t-4 border-t-gray-200"
             sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}
             elevation={0}
           >
