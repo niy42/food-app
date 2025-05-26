@@ -324,11 +324,11 @@ const DashboardTeams = ({
                                   width={100}
                                   height={100}
                                 />
-                                <div className="flex flex-col">
-                                  <Typography className="font-medium sm:truncate sm:w-[50px]">
+                                <div className="flex flex-col w-full">
+                                  <Typography className="font-medium sm:text-nowrap sm:w-[100px]">
                                     {itemMembers?.name || ""}
                                   </Typography>
-                                  <Typography className="text-xs text-textColorGray500 sm:truncate sm:w-[50px]">
+                                  <Typography className="text-xs text-textColorGray500 sm:text-nowrap sm:w-[150px]">
                                     {itemMembers?.email || ""}
                                   </Typography>
                                 </div>
