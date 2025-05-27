@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
+
 import ChevronRightIcon from "@/assets/svg/chevron-right.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
@@ -25,6 +26,7 @@ import KeyboardArrowDownIcon from "@/assets/svg/dropdown-chevron-down.svg";
 import OptionsIcon from "@/assets/svg/optionsIcon.svg";
 import Image from "next/image";
 import DP from "@/assets/image/user-default.png";
+import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActions";
 
 interface TeamMemberOption {
   id: string;
@@ -64,7 +66,11 @@ const DashboardTeams = ({
     setTeamTabGroup,
   });
 
+  const { handleClickGroup, alignDialog, offset, groupOptionsArray } =
+    useCustomTableActions();
+
   const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
+  const [group, setGroup] = React.useState<any>(null);
 
   const openOptionsModal = () => {
     setIsOptionsModalOpen(true);
@@ -350,10 +356,20 @@ const DashboardTeams = ({
                             )}
                           </button>
                         </div>
-                        <OptionsIcon
-                          onClick={openOptionsModal}
-                          className="cursor-pointer"
-                        />
+                        <div>
+                          <PFDropdown
+                            options={groupOptionsArray}
+                            triggerComponent={
+                              <button onClick={() => handleClickGroup(group)}>
+                                <OptionsIcon className="cursor-pointer" />
+                              </button>
+                            }
+                            itemClassName="!px-0 !py-0"
+                            itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+                            alignDialog={alignDialog}
+                            offset={offset}
+                          />
+                        </div>
                       </div>
                     </div>
                     {mobileOpenValue === index &&

@@ -42,6 +42,7 @@ import DeleteGroupModal from "./Modals/DeleteGroupModal/deleteGroupModal";
 
 interface TeamMember {
   name: string;
+  email?: string;
   status: string;
   isChecked?: boolean;
   orderStatus: string;
