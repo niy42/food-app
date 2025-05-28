@@ -270,6 +270,7 @@ const DashboardMenu = ({
                             containerClassName="h-full"
                             data={item}
                             setUserTabCheckout={setUserTabCheckout}
+                            onClick={() => console.log("Test")}
                           />
                         </div>
                       ))}
@@ -304,7 +305,10 @@ const DashboardMenu = ({
                                   />
                                   <button
                                     className="absolute top-2 right-2 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm"
-                                    onClick={openModal}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      openModal();
+                                    }}
                                   >
                                     <AddIcon className="text-gray-800 w-5 h-5" />
                                   </button>

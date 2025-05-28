@@ -13,7 +13,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import styles from "./pfMediaDetailsCard.module.css";
 import AddIcon from "@mui/icons-material/Add";
-import CloseIcon from "@mui/icons-material/Close"; // Added for modal close button
+import CloseIcon from "@mui/icons-material/Close";
 import { CashViewer } from "../CashViewer";
 import { PFModal } from "../PFModal";
 import Halal from "@/assets/svg/waiterlogo.svg";
@@ -62,6 +62,7 @@ export interface PFMealDetailsCardProps {
       isHalal?: boolean;
     };
   }) => React.ReactNode;
+  onClick?: () => void;
   sx?: any;
 }
 
@@ -557,7 +558,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     <>
       <Card
         className={`rounded-2xl relative ${
-          children ? "" : "text-white " + styles.bg_IMG
+          children ? "" : "text-white "
         } ${containerClassName} ${
           !meal?.isActive && "opacity-60 cursor-not-allowed overflow-hidden"
         }`}
@@ -567,6 +568,18 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           height: "100%",
           backgroundColor: "#FFFFFF",
           ...sx,
+        }}
+        role="button"
+        tabIndex={0}
+        onClick={(e: React.MouseEvent) => {
+          e.stopPropagation();
+          openModal();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal();
+          }
         }}
       >
         {children ? (
@@ -635,7 +648,10 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                   <Box className="absolute right-0 bottom-3 flex items-center gap-x-2">
                     {meal?.isActive && (
                       <CardActionArea
-                        onClick={() => openModal()}
+                        onClick={(e: React.MouseEvent) => {
+                          e.stopPropagation();
+                          openModal();
+                        }}
                         className="bg-orange rounded-full h-12 w-12 flex items-center justify-center"
                         aria-label="Open meal details"
                       >
