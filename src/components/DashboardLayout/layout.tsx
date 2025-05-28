@@ -363,7 +363,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
               {tabOptions.map((item, index) => (
                 <BottomNavigationAction
                   icon={item.icon}
-                  label={capitalizeFirstLetters(item.name)}
+                  label={item.value}
                   key={index}
                   sx={{
                     "& svg": {
@@ -372,6 +372,10 @@ const Layout = ({ children }: { children: ReactNode }) => {
                     },
                     "span.MuiBottomNavigationAction-label": {
                       fontSize: "16px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "4px"
                     },
                     "&.Mui-selected": {
                       color: "#2e0352",
