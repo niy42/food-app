@@ -9,7 +9,6 @@ import Review from "@/assets/image/meal-review.jpg";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
 import { PFButton } from "@/components/PFButton";
-import SelectiveMealCard from "@/components/SelectiveMealCard/selectiveMealCard";
 import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilter";
 import useDashboardPantry from "./hooks/useDashboardPantry";
 // import { vendorPantry } from "./dashboardPantry.constant";
@@ -17,6 +16,7 @@ import SuccessfulPantryModal from "@/components/SuccessfulPantryModal/successful
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import PantryEmptyState from "@/assets/svg/myPantry-empty.svg";
 import { DataRenderer } from "@/components/DataRenderer";
+import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 
 const DashboardPantry = () => {
   const {
@@ -41,7 +41,7 @@ const DashboardPantry = () => {
   return (
     <>
       <div className="flex flex-row gap-x-5 w-full h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)]">
-        <div className="flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[285px]">
+        <div className="flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
           <div className="flex flex-col gap-y-2">
             <Typography className="!font-cormorant font-bold">
               Vendors
@@ -80,7 +80,12 @@ const DashboardPantry = () => {
                       </div>
                     }
                     endItem={
-                      <button className="py-1 px-2 bg-orange  rounded-[32px]">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                        }}
+                        className="py-1 px-2 bg-orange  rounded-[32px]"
+                      >
                         <Typography className="!text-[10px] text-white">
                           View
                         </Typography>
@@ -123,13 +128,21 @@ const DashboardPantry = () => {
             }
           >
             {() => (
-              <div className="grid sm:grid-cols-[repeat(2,_minmax(0,_1fr))] grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] sm:w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] w-[calc((3_*_min(1fr)+_16px*2)_+_16px)] h-[calc(100vh-256px)] overflow-y-auto hide-scrollbar">
+              <div className="grid sm:grid-cols-[repeat(1,_minmax(0,_1fr))] grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] sm:w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] w-[calc((3_*_min(1fr)+_16px*2)_+_16px)] h-[calc(100vh-256px)] overflow-y-auto hide-scrollbar">
                 {vendorMeals.map((meal: any, index: number) => (
-                  <SelectiveMealCard
+                  <PFMealDetailsCard
+                    containerClassName="flex-1 h-[300px]"
                     key={index}
-                    meal={meal}
-                    handleSelectedMeal={handleSelectedMeal}
-                    selectedMeal={selectedMeal}
+                    pantryItem={meal}
+                    isSelected={
+                      !!(selectedMeal || [])
+                        .map((item: any) => item.id)
+                        .includes(meal.id)
+                    }
+                    setUserTabCheckout={() => {}}
+                    onSelect={() => {
+                      handleSelectedMeal(meal);
+                    }}
                   />
                 ))}
               </div>

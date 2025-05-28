@@ -156,12 +156,12 @@ const SettingLayout = () => {
     <>
       <div className="h-[calc(100vh-156px)] sm:hidden flex flex-row gap-x-6 sm:gap-x-2">
         <div className="h-full flex flex-col">
-          <div className="flex flex-col gap-y-4">
+          <div className="flex flex-col gap-y-4 justify-between flex-1">
             <Box
               sx={{
-                flexGrow: 1,
+                // flexGrow: 1,
                 display: "flex",
-                height: "100%",
+                // height: "100%",
               }}
             >
               <Tabs
@@ -230,7 +230,7 @@ const SettingLayout = () => {
               </div>
             </div>
           </div>
-          <Typography className="text-xs text-textSecondaryGrey h-full w-[266px] sm:w-[150px] font-medium flex items-end">
+          <Typography className="text-xs mt-4 text-textSecondaryGrey w-[266px] sm:w-[150px] font-medium flex items-end">
             &copy; Copyright 2024.{" "}
             <span className="inline sm:hidden">Pocketfood Inc.</span>
           </Typography>
