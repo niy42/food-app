@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
 import { paymentSettings } from "@/service/payment.service";

@@ -75,6 +75,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   maxHeight?: number;
   minWidth?: number;
   dialogWidth?: number;
+  dialogWidth2?: number;
   maxDialogWidth?: number;
   title?: string;
 
@@ -106,6 +107,14 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
     vertical?: number;
     horizontal?: number;
   };
+
+  dialogPosition?: {
+    top?: number;
+    left?: number;
+    right?: number;
+    bottom?: number;
+  };
+  autoSearchFocus?: boolean;
 }
 
 export const PFDropdown = <T extends DropdownValue = DropdownValue>(
@@ -128,6 +137,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     titleClassName,
     dialogClassName,
     dialogBodyClassName,
+    dialogWidth2,
     itemTextClassName,
     showSelectedOnActionDialog,
     itemClassName,
@@ -139,6 +149,8 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogActionClassNames,
     hasClose,
     menuListClassName,
+    dialogPosition,
+    autoSearchFocus = true,
   } = props;
 
   const {
@@ -212,13 +224,13 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         PaperProps={{
           className: classNames("!rounded-lg", dialogClassName),
           sx: {
-            width: dialogWidth,
+            width: dialogWidth2 ?? dialogWidth,
             position: "absolute",
-            top: anchorPosition.top,
-            left: anchorPosition.left,
-            right: anchorPosition.right,
-            bottom: anchorPosition.bottom,
-            minWidth: dialogWidth,
+            top: dialogPosition?.top ?? anchorPosition.top,
+            left: dialogPosition?.left ?? anchorPosition.left,
+            right: dialogPosition?.right ?? anchorPosition.right,
+            bottom: dialogPosition?.bottom ?? anchorPosition.bottom,
+            minWidth: dialogWidth2 ?? dialogWidth,
             maxWidth: triggerWidth,
             maxHeight: dialogHeight,
             margin: 0,
@@ -251,6 +263,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                 handleSearch={handleSearch}
                 inputClassName={searchInputClassName}
                 containerClassName={searchContainerClassName}
+                autoFocus={autoSearchFocus}
                 placeholder={
                   searchPlaceholder || (title ? `Search ${title}` : "Search")
                 }
@@ -335,7 +348,11 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                 {isMultipleSelect ? (
                   <Box className="flex flex-1 gap-1 overflow-x-scroll whitespace-nowrap py-1">
                     {multipleSelectionData.map((item: any, index: number) => (
-                      <Typography className="text-xs" key={index}>{`${item?.name}${multipleSelectionData?.length - 1 === index ? '.' : ','}`}</Typography>
+                      <Typography className="text-xs" key={index}>{`${
+                        item?.name
+                      }${
+                        multipleSelectionData?.length - 1 === index ? "." : ","
+                      }`}</Typography>
                     ))}
                   </Box>
                 ) : (
@@ -361,6 +378,7 @@ interface SelectSearchProps {
   placeholder?: string;
   inputClassName?: string;
   containerClassName?: string;
+  autoFocus?: boolean;
 }
 
 const DropdownSearch: React.FC<SelectSearchProps> = ({
@@ -369,6 +387,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
   placeholder,
   inputClassName,
   containerClassName,
+  autoFocus
 }) => {
   return (
     <Box className={classNames("bg-mistGray w-full", containerClassName)}>
@@ -376,6 +395,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
         // isSearch
         value={value}
         placeholder={placeholder}
+        autoFocus={autoFocus}
         onChange={handleSearch}
         className={inputClassName}
       />
