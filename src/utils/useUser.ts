@@ -38,7 +38,7 @@ const useUser = () => {
         })
       );
     },
-    [setUserData, reduxDispatch, user]
+    [reduxDispatch, user]
   );
 
   const setReduxUserBusiness = useCallback(
@@ -50,7 +50,7 @@ const useUser = () => {
         })
       );
     },
-    [setUserBusiness, business, reduxDispatch]
+    [business, reduxDispatch]
   );
 
   const handleFetchUser = useCallback(async () => {

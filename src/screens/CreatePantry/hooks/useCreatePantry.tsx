@@ -141,13 +141,7 @@ const useCreatePantry = () => {
         console.log(error);
       }
     },
-    [
-      getSettingPantry,
-      setAllPantry,
-      allPantry,
-      selectedCategory,
-      selectedPlan.value,
-    ]
+    [setAllPantry, allPantry, selectedCategory, selectedPlan.value]
   );
 
   const handleFetchPantryCategory = async () => {

@@ -487,7 +487,7 @@ const useOrdersPage = ({
         };
       });
     },
-    [status, alignDialog, dropdownOptions, offset, triggerComponent]
+    [alignDialog, dropdownOptions, offset, triggerComponent]
   );
 
   const [stateTableData, setStateTableData] = useState([]);
