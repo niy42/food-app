@@ -633,13 +633,13 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
                 {/* Footer Actions */}
                 <Box className="relative flex items-center text-textColor justify-between mt-2">
-                  <Typography className="flex items-center gap-x-1 text-[12px] leading-[16px]">
+                  <Typography className="flex items-center gap-x-2 text-[12px] leading-[16px]">
                     <ClockIcon
                       className="h-4 w-4 flex-shrink-0"
                       theme="primary"
                     />
                     <span>Prep time: 20-30 mins</span>
-                    <Typography className="flex items-center gap-x-1 text-[12px]">
+                    <Typography className="flex items-center gap-x-2 text-[12px]">
                       <StarIcon className="h-4 w-4" theme="primary" />
                       <span>4.5</span>
                     </Typography>
