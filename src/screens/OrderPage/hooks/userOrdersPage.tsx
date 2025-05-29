@@ -415,80 +415,80 @@ const useOrdersPage = ({
       };
     });
 
-  const employeeFormatTableData = (
-    employeeOrderData: any,
-    status?: "ongoing" | "completed"
-  ) => {
-    let employeeOrderDataValue;
-    if (status) {
-      employeeOrderDataValue = employeeOrderData.filter(
-        (item: any) => item.status === status
-      );
-    } else {
-      employeeOrderDataValue = employeeOrderData;
-    }
-    return employeeOrderDataValue.map((item: any) => {
-      const dataStatus = status ? status : item.status;
-      const options = dropdownOptions(item.id, dataStatus);
-      return {
-        0: (
-          <Typography className="text-xs !text-textColor py-3">
-            {item.date}
-          </Typography>
-        ),
-        1: (
-          <div className="flex flex-col gap-y-1 py-3">
-            {item.meal.map((itemMeal: any, index: number) => (
-              <Typography className="text-xs !text-textColor" key={index}>
-                {itemMeal}
-              </Typography>
-            ))}
-          </div>
-        ),
-        2: (
-          <Typography className="text-xs !text-textColor py-3">
-            {item.time}
-          </Typography>
-        ),
-        3: (
-          <CashViewer
-            className="text-xs"
-            amount={item.amount}
-            valueClassName="!text-textColor"
-            symbolClassName="!text-textColor"
-          />
-        ),
-        4: (
-          <div className="flex">
-            <PFBadge
-              className={`${
-                orderStatusColors(dataStatus)?.badge
-              } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
-            >
-              <span
-                className={`${
-                  orderStatusColors(dataStatus)?.dot
-                } h-[6px] w-[6px] rounded-full`}
-              />
-              {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
-            </PFBadge>
-          </div>
-        ),
-        5: (
-          <div className="!h-5 !w-5 py-3">
-            <PFDropdown
-              options={options as DropdownOptionProps<string>}
-              triggerComponent={triggerComponent}
-              itemClassName="!px-0 !py-0"
-              itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
-              alignDialog={alignDialog}
-              offset={offset}
+  const employeeFormatTableData = useCallback(
+    (employeeOrderData: any, status?: "ongoing" | "completed") => {
+      let employeeOrderDataValue;
+      if (status) {
+        employeeOrderDataValue = employeeOrderData.filter(
+          (item: any) => item.status === status
+        );
+      } else {
+        employeeOrderDataValue = employeeOrderData;
+      }
+      return employeeOrderDataValue.map((item: any) => {
+        const dataStatus = status ? status : item.status;
+        const options = dropdownOptions(item.id, dataStatus);
+        return {
+          0: (
+            <Typography className="text-xs !text-textColor py-3">
+              {item.date}
+            </Typography>
+          ),
+          1: (
+            <div className="flex flex-col gap-y-1 py-3">
+              {item.meal.map((itemMeal: any, index: number) => (
+                <Typography className="text-xs !text-textColor" key={index}>
+                  {itemMeal}
+                </Typography>
+              ))}
+            </div>
+          ),
+          2: (
+            <Typography className="text-xs !text-textColor py-3">
+              {item.time}
+            </Typography>
+          ),
+          3: (
+            <CashViewer
+              className="text-xs"
+              amount={item.amount}
+              valueClassName="!text-textColor"
+              symbolClassName="!text-textColor"
             />
-          </div>
-        ),
-      };
-    });
-  };
+          ),
+          4: (
+            <div className="flex">
+              <PFBadge
+                className={`${
+                  orderStatusColors(dataStatus)?.badge
+                } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+              >
+                <span
+                  className={`${
+                    orderStatusColors(dataStatus)?.dot
+                  } h-[6px] w-[6px] rounded-full`}
+                />
+                {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
+              </PFBadge>
+            </div>
+          ),
+          5: (
+            <div className="!h-5 !w-5 py-3">
+              <PFDropdown
+                options={options as DropdownOptionProps<string>}
+                triggerComponent={triggerComponent}
+                itemClassName="!px-0 !py-0"
+                itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+                alignDialog={alignDialog}
+                offset={offset}
+              />
+            </div>
+          ),
+        };
+      });
+    },
+    [status, alignDialog, dropdownOptions, offset, triggerComponent]
+  );
 
   const [stateTableData, setStateTableData] = useState([]);
 

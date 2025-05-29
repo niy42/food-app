@@ -118,28 +118,37 @@ const useCreatePantry = () => {
     }
   };
 
-  const handleFetchSystemPantries = async (props?: FilterPantryProps) => {
-    try {
-      const { data } = await getSettingPantry({
-        priceTier: selectedPlan.value,
-        category:
-          selectedCategory && selectedCategory.name !== "All meals"
-            ? selectedCategory.name
-            : "",
-        ...props,
-      });
-      console.log("System Pantry", data);
+  const handleFetchSystemPantries = useCallback(
+    async (props?: FilterPantryProps) => {
+      try {
+        const { data } = await getSettingPantry({
+          priceTier: selectedPlan.value,
+          category:
+            selectedCategory && selectedCategory.name !== "All meals"
+              ? selectedCategory.name
+              : "",
+          ...props,
+        });
+        console.log("System Pantry", data);
 
-      const newData = data.filter(
-        (pantryItem: any) =>
-          !allPantry.some((appItem: any) => appItem.id === pantryItem.id)
-      );
+        const newData = data.filter(
+          (pantryItem: any) =>
+            !allPantry.some((appItem: any) => appItem.id === pantryItem.id)
+        );
 
-      setAllPantry([...allPantry, ...newData]);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+        setAllPantry([...allPantry, ...newData]);
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    [
+      getSettingPantry,
+      setAllPantry,
+      allPantry,
+      selectedCategory,
+      selectedPlan.value,
+    ]
+  );
 
   const handleFetchPantryCategory = async () => {
     try {

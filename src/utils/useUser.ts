@@ -29,23 +29,29 @@ const useUser = () => {
   const { user, business } = useSelector((state: StateProps) => state.user);
   const reduxDispatch = useDispatch();
 
-  const setReduxUser = (newUserData: NewUserProps) => {
-    reduxDispatch(
-      setUserData({
-        ...user,
-        ...newUserData,
-      })
-    );
-  };
+  const setReduxUser = useCallback(
+    (newUserData: NewUserProps) => {
+      reduxDispatch(
+        setUserData({
+          ...user,
+          ...newUserData,
+        })
+      );
+    },
+    [setUserData, reduxDispatch, user]
+  );
 
-  const setReduxUserBusiness = (newBusinessData: UserBusiness) => {
-    reduxDispatch(
-      setUserBusiness({
-        ...business,
-        ...newBusinessData,
-      })
-    );
-  };
+  const setReduxUserBusiness = useCallback(
+    (newBusinessData: UserBusiness) => {
+      reduxDispatch(
+        setUserBusiness({
+          ...business,
+          ...newBusinessData,
+        })
+      );
+    },
+    [setUserBusiness, business, reduxDispatch]
+  );
 
   const handleFetchUser = useCallback(async () => {
     try {
