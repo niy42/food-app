@@ -138,7 +138,7 @@ const useOrdersPage = ({
         endIcon: <span />,
       },
     ],
-    []
+    [handleNavigation]
   );
 
   const filterDropdownOptions = [
