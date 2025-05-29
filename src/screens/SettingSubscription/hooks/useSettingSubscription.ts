@@ -207,7 +207,11 @@ const useSettingSubscription = () => {
       }
     }
     fetchGroups();
-  }, []);
+  }, [
+    business?.management_percentage,
+    business?.member_percentage,
+    selectedGroupPlan,
+  ]);
 
   return {
     selectedPlan,

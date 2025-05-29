@@ -4,7 +4,6 @@ import React, { useState, useCallback } from "react";
 import Star from "@/assets/image/star.png";
 import Image from "next/image";
 import Link from "next/link";
-import pantry from "@/assets/image/pantry.jpg";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard"; // Import new component
@@ -115,7 +114,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
             <div className="text-gray-600">No meals available</div>
           ) : (
             <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-fit auto-rows-fr !min-w-[1000px]">
-              {displayedItems.map((item: any, index: number) => (
+              {displayedItems.map((item: string, index: number) => (
                 <div className="h-fit w-full" key={index}>
                   <PFMealDetailsCard
                     containerClassName="h-fit w-auto"

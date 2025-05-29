@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect, useState, Dispatch } from "react";
+import { useEffect, useState, Dispatch, useCallback } from "react";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 
 const useDashboardTeam = ({
@@ -20,7 +20,7 @@ const useDashboardTeam = ({
     setMobileOpenValue(num === mobileOpenValue ? null : num);
   };
 
-  const handleFetchTeamGroup = async () => {
+  const handleFetchTeamGroup = useCallback(async () => {
     setIsGroupLoading(true);
     try {
       const { data } = await getTeamGroups();
@@ -50,7 +50,8 @@ const useDashboardTeam = ({
               isChecked: false,
               name: `${item.first_name} ${item.last_name}`,
               status: item.isActive ? "Active" : "Inactive",
-              orderStatus: item.unverifed && !!item.orderPausedTill ? "Off" : "On",
+              orderStatus:
+                item.unverifed && !!item.orderPausedTill ? "Off" : "On",
               role: item.role.name,
               email: item.email,
               image: item.avatarUrl,
@@ -65,9 +66,9 @@ const useDashboardTeam = ({
       console.log(error);
     }
     setIsGroupLoading(false);
-  };
+  }, [setTeamTabGroup]);
 
-  const getTeamMembers = async () => {
+  const getTeamMembers = useCallback(async () => {
     setIsGroupLoading(true);
     try {
       const { data } = await FetchTeamMembers({});
@@ -84,7 +85,7 @@ const useDashboardTeam = ({
       console.log(error);
     }
     setIsGroupLoading(false);
-  };
+  }, []);
 
   const openTeamModal = () => {
     setIsCreateTeamModalOpen(true);
@@ -110,7 +111,7 @@ const useDashboardTeam = ({
     if (!teamMembers) {
       getTeamMembers();
     }
-  }, []);
+  }, [handleFetchTeamGroup, teamGroups, teamMembers, getTeamMembers]);
 
   return {
     teamGroups,

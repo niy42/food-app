@@ -106,7 +106,12 @@ const ManageDelivery = () => {
     setAddress(business?.address || "");
     setCountry(business?.country || "");
     setState(business?.state || "");
-  }, []);
+  }, [
+    business?.address,
+    business?.country,
+    business?.delivery_schedule,
+    business?.state,
+  ]);
 
   const DoubleDropDown = () => {
     const dropdowns = [];

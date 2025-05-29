@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { usePathname } from "next/navigation";
@@ -52,7 +52,7 @@ export const useDashboardLayout = () => {
   const { watch, setValue: setSearchValue } = formInstance;
   const search = watch("search");
 
-  const handleFetchUserPantry = async () => {
+  const handleFetchUserPantry = useCallback(async () => {
     try {
       if (isEmployee) {
         const { data } = await getUserPantry({});
@@ -62,9 +62,9 @@ export const useDashboardLayout = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [isEmployee]);
 
-  const handleFetchBusinessPantry = async () => {
+  const handleFetchBusinessPantry = useCallback(async () => {
     try {
       const { data } = await getBusinessPantry();
       if (isAdmin) {
@@ -74,9 +74,9 @@ export const useDashboardLayout = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [isAdmin]);
 
-  const handleFetchTeamMember = async () => {
+  const handleFetchTeamMember = useCallback(async () => {
     try {
       const { data } = await FetchTeamMembers({});
       setTeamTabGroup(data.teamMembers?.length);
@@ -84,18 +84,18 @@ export const useDashboardLayout = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, []);
 
-  const handleFetchTeamGroups = async () => {
+  const handleFetchTeamGroups = useCallback(async () => {
     try {
       const { data } = await getTeamGroups();
       return data;
     } catch (error) {
       console.log(error);
     }
-  };
+  }, []);
 
-  const handleFetchUserOrders = async () => {
+  const handleFetchUserOrders = useCallback(async () => {
     try {
       const { data } = await getBusinessOrders();
       setUserTabOrder(data.length);
@@ -103,9 +103,9 @@ export const useDashboardLayout = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, []);
 
-  const handleFetchCheckout = async () => {
+  const handleFetchCheckout = useCallback(async () => {
     try {
       const { data } = await fetchCheckout();
       setUserTabCheckout(data.length);
@@ -113,7 +113,7 @@ export const useDashboardLayout = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, []);
   const [value, setValue] = useState<number | boolean>(0);
 
   const section = getDashboardTab();
@@ -180,9 +180,9 @@ export const useDashboardLayout = () => {
           break;
       }
     }
-  }, [pathname, section]);
+  }, [pathname, section, isEmployee]);
 
-  const handleSearchFunc = async () => {
+  const handleSearchFunc = useCallback(async () => {
     try {
       const { data } = await searchBusiness({ keyword: search });
       const { businessPantry, teamMembers } = data;
@@ -207,7 +207,7 @@ export const useDashboardLayout = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [search]);
 
   useEffect(() => {
     if (!userTabPantry) {
@@ -217,7 +217,14 @@ export const useDashboardLayout = () => {
       handleFetchUserOrders();
       handleFetchCheckout();
     }
-  }, []);
+  }, [
+    userTabPantry,
+    handleFetchUserPantry,
+    handleFetchCheckout,
+    handleFetchTeamGroups,
+    handleFetchTeamMember,
+    handleFetchUserOrders,
+  ]);
 
   useEffect(() => {
     if (search !== "") {
@@ -227,7 +234,7 @@ export const useDashboardLayout = () => {
     } else {
       setSearchResults(null);
     }
-  }, [search]);
+  }, [search, handleSearchFunc]);
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();

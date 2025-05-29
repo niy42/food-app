@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
 import {
   addToBusinessPantries,
@@ -12,7 +12,37 @@ import {
 } from "@/service/pantry.service";
 import { useToast } from "@/utils/useToast";
 
-const useDashboardPantry = () => {
+type DashboardPantryHook = {
+  openModal: () => void;
+  closeModal: () => void;
+  isOpen: boolean;
+  handleClickRadio: (vendor: any) => void;
+  selectedVendor: any[];
+  isSaving: boolean;
+  vendors: any[];
+  selectedMeal: any[];
+  closeSuccessModal: () => void;
+  isSuccessOpen: boolean;
+  isLoadingVendors: boolean;
+  setFilters: (filters: any) => void;
+  onSaveChanges: () => void;
+  alignDialog: {
+    vertical?: "top" | "bottom" | "center" | "screen";
+    horizontal?: "left" | "right" | "center" | "screen";
+  };
+  offset: {
+    vertical: number;
+    horizontal: number;
+  };
+  textFieldProps: PFTextFieldProps;
+  onSelect: (value: any, option: any) => Promise<void>;
+  selectedPlan: any;
+  vendorMeals: any[];
+  handleSelectedMeal: (mealDetails: any) => void;
+  isLoadingVendorPantries: boolean;
+};
+
+const useDashboardPantry = (): DashboardPantryHook => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
@@ -108,7 +138,7 @@ const useDashboardPantry = () => {
     }
   };
 
-  async function fetchPantries() {
+  const fetchPantries = useCallback(async () => {
     if (!selectedVendor?.length) {
       setVendorMeals([]);
       return;
@@ -124,11 +154,11 @@ const useDashboardPantry = () => {
     setVendorMeals(combinedPantries);
 
     setIsLoadingVendorPantries(false);
-  }
+  }, [filters, selectedVendor]);
 
   useEffect(() => {
     fetchPantries();
-  }, [selectedVendor, filters]);
+  }, [selectedVendor, filters, fetchPantries]);
 
   async function fetchUserPantries() {
     const { data } = await getUserPantries();

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Typography } from "@mui/material";
@@ -124,16 +124,16 @@ const useMemberDetailsUtils = ({ id }: { id: number }) => {
     setStateTableData(formatTableData());
   };
 
-  const handleFetchTeamMember = async () => {
+  const handleFetchTeamMember = useCallback(async () => {
     try {
       const { data } = await FetchTeamMembersById({ teamMemberId: id });
       setTeamMember(data);
     } catch (error) {}
-  };
+  }, [id]);
 
   useEffect(() => {
     handleFetchTeamMember();
-  }, []);
+  }, [handleFetchTeamMember]);
 
   return {
     headers,

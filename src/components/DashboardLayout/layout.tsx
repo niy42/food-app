@@ -36,7 +36,6 @@ import DashboardMenu from "@/screens/DashboardMenu/dashboardMenu";
 import DashboardTeams from "@/screens/DashboardTeams/dashboardTeams";
 import OrderPage from "@/screens/OrderPage/orderPage";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
-import { capitalizeFirstLetters } from "@/utils/utils";
 import Link from "next/link";
 import DynamicCheckout from "@/screens/CheckOutPage/dynamicCheckout";
 import { BDTextField } from "../FormFields/BDTextField";

@@ -2,7 +2,7 @@
 import BacktoPantryPage from "@/screens/DashboardPantry/backtoPantry";
 
 const Page = () => {
-  const setUserTabPantry = (value: React.SetStateAction<number>) => {};
+  const setUserTabPantry = () => {};
   return <BacktoPantryPage setUserTabPantry={setUserTabPantry} />;
 };
 

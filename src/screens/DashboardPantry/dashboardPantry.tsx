@@ -4,8 +4,6 @@ import { Typography } from "@mui/material";
 import React from "react";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
-import Image from "next/image";
-import Review from "@/assets/image/meal-review.jpg";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
 import { PFButton } from "@/components/PFButton";
@@ -13,13 +11,13 @@ import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilt
 import useDashboardPantry from "./hooks/useDashboardPantry";
 // import { vendorPantry } from "./dashboardPantry.constant";
 import SuccessfulPantryModal from "@/components/SuccessfulPantryModal/successfulPantryModal";
-import EmptyState from "@/assets/svg/orders-empty.svg";
+//import EmptyState from "@/assets/svg/orders-empty.svg";
 import PantryEmptyState from "@/assets/svg/myPantry-empty.svg";
 import { DataRenderer } from "@/components/DataRenderer";
-import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
-import { Dashboard } from "@mui/icons-material";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { usePush } from "@/utils/usePush";
+// import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
+// import { Dashboard } from "@mui/icons-material";
+// import { DashboardRoutes } from "@/routes/dashboard.routes";
+//import { usePush } from "@/utils/usePush";
 import Link from "next/link";
 
 const DashboardPantry = () => {
@@ -29,19 +27,19 @@ const DashboardPantry = () => {
     isOpen,
     handleClickRadio,
     selectedVendor,
-    vendorMeals,
+    //vendorMeals,
     isSaving,
     vendors,
-    handleSelectedMeal,
+    //handleSelectedMeal,
     selectedMeal,
     closeSuccessModal,
     isSuccessOpen,
-    isLoadingVendorPantries,
+    //isLoadingVendorPantries,
     isLoadingVendors,
     setFilters,
     onSaveChanges,
   } = useDashboardPantry();
-  const { handleNavigation } = usePush();
+  //const { handleNavigation } = usePush();
 
   return (
     <>

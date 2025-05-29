@@ -8,7 +8,7 @@ import {
   resetUserData,
 } from "@/redux/slice/user.slice";
 import { getUserProfile } from "@/service/user.profile.service";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { getRole } from "./utils";
 
 export interface NewUserProps {
@@ -47,7 +47,7 @@ const useUser = () => {
     );
   };
 
-  const handleFetchUser = async () => {
+  const handleFetchUser = useCallback(async () => {
     try {
       const { data } = await getUserProfile();
       const { ownedBusiness, ...rest } = data;
@@ -56,7 +56,7 @@ const useUser = () => {
     } catch (error: any) {
       console.log(error);
     }
-  };
+  }, [setReduxUser, setReduxUserBusiness]);
 
   const resetUserReduxData = () => {
     reduxDispatch(resetUserData());
@@ -70,7 +70,7 @@ const useUser = () => {
     if (!user?.first_name) {
       handleFetchUser();
     }
-  }, []);
+  }, [handleFetchUser, user?.first_name]);
 
   return {
     user,

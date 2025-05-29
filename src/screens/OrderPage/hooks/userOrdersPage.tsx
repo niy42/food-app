@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useEffect, useState, Dispatch } from "react";
+import React, { useEffect, useState, Dispatch, useCallback } from "react";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
@@ -144,30 +144,33 @@ const useOrdersPage = ({
           Date
         </button>
       ),
-      endIcon: (activeFilters?.date?.startDate || activeFilters?.date?.endDate) ? (
-        <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
-          <Typography className="flex gap-3 text-xs">
-            {activeFilters?.date?.startDate && (
-              <span>
-                {dayjs(activeFilters?.date?.startDate).format("MMM D")}
-              </span>
-            )}
-            {activeFilters?.date?.endDate && (
-              <span>- {dayjs(activeFilters?.date?.endDate).format("MMM D")}</span>
-            )}
-          </Typography>
-          <CloseIcon
-            onClick={() =>
-              setActiveFilters({
-                ...activeFilters,
-                date: { startDate: null, endDate: null },
-              })
-            }
-          />
-        </div>
-      ) : (
-        <ChevronRight />
-      ),
+      endIcon:
+        activeFilters?.date?.startDate || activeFilters?.date?.endDate ? (
+          <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
+            <Typography className="flex gap-3 text-xs">
+              {activeFilters?.date?.startDate && (
+                <span>
+                  {dayjs(activeFilters?.date?.startDate).format("MMM D")}
+                </span>
+              )}
+              {activeFilters?.date?.endDate && (
+                <span>
+                  - {dayjs(activeFilters?.date?.endDate).format("MMM D")}
+                </span>
+              )}
+            </Typography>
+            <CloseIcon
+              onClick={() =>
+                setActiveFilters({
+                  ...activeFilters,
+                  date: { startDate: null, endDate: null },
+                })
+              }
+            />
+          </div>
+        ) : (
+          <ChevronRight />
+        ),
     },
     {
       name: "Team",
@@ -195,7 +198,7 @@ const useOrdersPage = ({
           maxHeight={400}
           options={teamMembers?.map((item: any) => ({
             ...item,
-            value: {name: item?.email, item},
+            value: { name: item?.email, item },
             name: item?.email,
           }))}
           dialogActionClick={(e) => {
@@ -255,7 +258,9 @@ const useOrdersPage = ({
       ),
       endIcon: activeFilters?.group ? (
         <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
-          <Typography className="text-xs">{(activeFilters?.group as any)?.[0]?.name || ""}</Typography>
+          <Typography className="text-xs">
+            {(activeFilters?.group as any)?.[0]?.name || ""}
+          </Typography>
           <CloseIcon
             onClick={() => setActiveFilters({ ...activeFilters, group: null })}
           />
@@ -364,20 +369,20 @@ const useOrdersPage = ({
           />
         ),
         5: (
-         <div className="flex">
-           <PFBadge
-            className={`${
-              orderStatusColors(dataStatus)?.badge
-            } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
-          >
-            <span
+          <div className="flex">
+            <PFBadge
               className={`${
-                orderStatusColors(dataStatus)?.dot
-              } h-[6px] w-[6px] rounded-full`}
-            />
-            {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
-          </PFBadge>
-         </div>
+                orderStatusColors(dataStatus)?.badge
+              } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+            >
+              <span
+                className={`${
+                  orderStatusColors(dataStatus)?.dot
+                } h-[6px] w-[6px] rounded-full`}
+              />
+              {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
+            </PFBadge>
+          </div>
         ),
         6: (
           <div className="flex flex-row gap-x-2 items-center justify-center py-3">
@@ -456,17 +461,17 @@ const useOrdersPage = ({
         4: (
           <div className="flex">
             <PFBadge
-            className={`${
-              orderStatusColors(dataStatus)?.badge
-            } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
-          >
-            <span
               className={`${
-                orderStatusColors(dataStatus)?.dot
-              } h-[6px] w-[6px] rounded-full`}
-            />
-            {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
-          </PFBadge>
+                orderStatusColors(dataStatus)?.badge
+              } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+            >
+              <span
+                className={`${
+                  orderStatusColors(dataStatus)?.dot
+                } h-[6px] w-[6px] rounded-full`}
+              />
+              {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
+            </PFBadge>
           </div>
         ),
         5: (
@@ -524,7 +529,7 @@ const useOrdersPage = ({
     );
   };
 
-  const handleFetchOrders = async () => {
+  const handleFetchOrders = useCallback(async () => {
     try {
       const { data } = await getBusinessOrders();
       const ordersData = data.map((item: any) => ({
@@ -548,11 +553,11 @@ const useOrdersPage = ({
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [employeeFormatTableData, setUserTabOrder]);
 
   useEffect(() => {
     handleFetchOrders();
-  }, []);
+  }, [handleFetchOrders]);
 
   return {
     headers: isAdmin ? headers : employeeHeaders,
