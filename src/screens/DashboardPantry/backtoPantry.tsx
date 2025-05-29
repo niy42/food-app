@@ -113,62 +113,68 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
           {displayedItems.length === 0 ? (
             <div className="text-gray-600">No meals available</div>
           ) : (
-            <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-fit auto-rows-fr !min-w-[1000px]">
-              {displayedItems.map((item: string, index: number) => (
-                <div className="h-fit w-full" key={index}>
-                  <PFMealDetailsCard
-                    containerClassName="h-fit w-auto"
-                    data={item}
-                    setUserTabCheckout={setUserTabPantry}
+            <>
+              <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-fit auto-rows-fr !min-w-[1000px]">
+                {displayedItems.map((item: string, index: number) => (
+                  <div className="h-fit w-full" key={index}>
+                    <PFMealDetailsCard
+                      containerClassName="h-fit w-auto"
+                      data={item}
+                      setUserTabCheckout={setUserTabPantry}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 flex justify-between items-center w-full">
+                {/*<span className="text-gray-600 text-sm">{getShowingInfo()}</span>*/}
+                <div className="mt-6 w-full">
+                  <Pagination
+                    count={Math.max(1, Math.ceil(totalItems / rowsPerPage))}
+                    page={currentPage + 1}
+                    onChange={handlePageChange}
+                    renderItem={(item) => {
+                      const baseClass =
+                        "!rounded-0 !border-0 !border-none !h-10 text-sm font-medium";
+                      const prevClass =
+                        "!bg-sky-100 text-gray-800 !rounded-l-lg w-20 relative -left-[300px]";
+                      const nextClass =
+                        "!bg-sky-100 text-gray-800 !rounded-r-lg w-20 relative -right-[300px]";
+                      const selectedClass =
+                        "!bg-orange-100 text-orange-600 w-10";
+                      const defaultClass = "!bg-sky-100 text-gray-800 w-10";
+
+                      return (
+                        <PaginationItem
+                          slots={{
+                            previous: () => "Previous",
+                            next: () => "Next",
+                          }}
+                          {...item}
+                          className={classNames(baseClass, {
+                            [prevClass]: item.type === "previous",
+                            [nextClass]: item.type === "next",
+                            [selectedClass]: item.selected,
+                            [defaultClass]:
+                              item.type !== "previous" &&
+                              item.type !== "next" &&
+                              !item.selected,
+                          })}
+                        />
+                      );
+                    }}
+                    className="flex justify-center items-center"
+                    sx={{
+                      "& .MuiPagination-ul": {
+                        justifyContent: "center",
+                        position: "relative",
+                        gap: 1.5,
+                      },
+                    }}
                   />
                 </div>
-              ))}
-            </div>
+              </div>
+            </>
           )}
-          <div className="mt-6 flex justify-between items-center w-full">
-            {/*<span className="text-gray-600 text-sm">{getShowingInfo()}</span>*/}
-            <div className="mt-6 w-full">
-              <Pagination
-                count={Math.max(1, Math.ceil(totalItems / rowsPerPage))}
-                page={currentPage + 1}
-                onChange={handlePageChange}
-                renderItem={(item) => {
-                  const baseClass =
-                    "!rounded-0 !border-0 !border-none !h-10 text-sm font-medium";
-                  const prevClass =
-                    "!bg-sky-100 text-gray-800 !rounded-l-lg w-20 relative -left-[300px]";
-                  const nextClass =
-                    "!bg-sky-100 text-gray-800 !rounded-r-lg w-20 relative -right-[300px]";
-                  const selectedClass = "!bg-orange-100 text-orange-600 w-10";
-                  const defaultClass = "!bg-sky-100 text-gray-800 w-10";
-
-                  return (
-                    <PaginationItem
-                      slots={{ previous: () => "Previous", next: () => "Next" }}
-                      {...item}
-                      className={classNames(baseClass, {
-                        [prevClass]: item.type === "previous",
-                        [nextClass]: item.type === "next",
-                        [selectedClass]: item.selected,
-                        [defaultClass]:
-                          item.type !== "previous" &&
-                          item.type !== "next" &&
-                          !item.selected,
-                      })}
-                    />
-                  );
-                }}
-                className="flex justify-center items-center"
-                sx={{
-                  "& .MuiPagination-ul": {
-                    justifyContent: "center",
-                    position: "relative",
-                    gap: 1.5,
-                  },
-                }}
-              />
-            </div>
-          </div>
         </div>
 
         {/* Sidebar */}
