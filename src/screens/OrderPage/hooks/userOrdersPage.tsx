@@ -1,6 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useEffect, useState, Dispatch, useCallback } from "react";
+import React, {
+  useEffect,
+  useState,
+  Dispatch,
+  useCallback,
+  useMemo,
+} from "react";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
@@ -99,38 +105,41 @@ const useOrdersPage = ({
     );
     setIsDateOpen(true);
   };
-  const dropdownOptions = (id: number, status: string) => [
-    {
-      name: "View order",
-      value: "View order",
-      component: (
-        <button
-          className="w-full flex flex-row items-center justify-start text-xs font-medium text-textSecondaryGrey gap-x-2"
-          onClick={() =>
-            handleNavigation(`${DashboardRoutes.orderDetails}/${id}`)
-          }
-        >
-          <OrderIcon className="text-xs" />
-          View order
-        </button>
-      ),
-      endIcon: <span />,
-    },
-    status === "ongoing" && {
-      name: "Cancel order",
-      value: "Cancel order",
-      component: (
-        <button
-          className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2 text-error500"
-          onClick={onOpenCancelOrder}
-        >
-          <CancelIcon />
-          Cancel order
-        </button>
-      ),
-      endIcon: <span />,
-    },
-  ];
+  const dropdownOptions = useCallback(
+    (id: number, status: string) => [
+      {
+        name: "View order",
+        value: "View order",
+        component: (
+          <button
+            className="w-full flex flex-row items-center justify-start text-xs font-medium text-textSecondaryGrey gap-x-2"
+            onClick={() =>
+              handleNavigation(`${DashboardRoutes.orderDetails}/${id}`)
+            }
+          >
+            <OrderIcon className="text-xs" />
+            View order
+          </button>
+        ),
+        endIcon: <span />,
+      },
+      status === "ongoing" && {
+        name: "Cancel order",
+        value: "Cancel order",
+        component: (
+          <button
+            className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2 text-error500"
+            onClick={onOpenCancelOrder}
+          >
+            <CancelIcon />
+            Cancel order
+          </button>
+        ),
+        endIcon: <span />,
+      },
+    ],
+    []
+  );
 
   const filterDropdownOptions = [
     {
@@ -271,23 +280,33 @@ const useOrdersPage = ({
     },
   ];
 
-  const triggerComponent = (
-    <button className="h-5 w-5 flex items-center justify-center">...</button>
+  const triggerComponent = useMemo(
+    () => (
+      <button className="h-5 w-5 flex items-center justify-center">...</button>
+    ),
+    []
   );
 
   const alignDialog: {
     vertical?: "top" | "bottom" | "center" | "screen";
     horizontal?: "left" | "right" | "center" | "screen";
-  } = {
-    vertical: "bottom",
-    horizontal: "right",
-  };
+  } = useMemo(
+    () => ({
+      vertical: "bottom",
+      horizontal: "right",
+    }),
+    []
+  );
+
   const offset: {
     vertical?: number;
     horizontal?: number;
-  } = {
-    horizontal: 100,
-  };
+  } = useMemo(
+    () => ({
+      horizontal: 100,
+    }),
+    []
+  );
 
   const triggerFilterComponent = (
     <button className="bg-white sm:hidden text-xs flex flex-row gap-x-[6px] items-center justify-center rounded-full py-[5px] px-3">
