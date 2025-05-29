@@ -230,7 +230,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
 
   return (
     <>
-      <div className="py-10 sm:py-4 px-[60px] sm:px-4 flex flex-col gap-y-8 h-screen sm:w-[100vw-32px]">
+      <div className="py-10 sm:py-4 px-[15px] sm:px-4 flex flex-col gap-y-8 h-screen sm:w-[100vw-32px]">
         <div className="flex flex-row justify-between sm:hidden">
           <div className="w-[125px] h-10">
             <Link href={DashboardRoutes.root}>
@@ -334,11 +334,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
           </div>
         </div>
         <div>
-          {" "}
           {pathname.includes("/dashboard") &&
             !pathname.includes(DashboardRoutes.settings) &&
             !pathname.includes(DashboardRoutes.teams) &&
             !pathname.includes(DashboardRoutes.orderDetails) &&
+            !pathname.includes(DashboardRoutes.backtoPantry) &&
             tabOptions.map((item, index) => (
               <CustomTabPanel value={value} index={index} key={item.name}>
                 {item.component}
@@ -347,6 +347,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
           {pathname.includes(DashboardRoutes.orderDetails) && children}
           {pathname.includes(DashboardRoutes.teams) && children}
           {pathname.includes(DashboardRoutes.settings) && children}
+          {pathname.includes(DashboardRoutes.backtoPantry) && children}
         </div>
         {!pathname.includes(DashboardRoutes.settings) && (
           <Paper
@@ -375,7 +376,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      gap: "4px"
+                      gap: "4px",
                     },
                     "&.Mui-selected": {
                       color: "#2e0352",

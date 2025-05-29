@@ -23,10 +23,9 @@ const useDashboardPantry = () => {
   const [isLoadingVendorPantries, setIsLoadingVendorPantries] = useState(false);
   const [isLoadingVendors, setIsLoadingVendors] = useState(false);
   const [filters, setFilters] = useState({});
-  const [savedMeals, setSaveMeals] = useState<any[]>([])
-  const [isSaving, setIsSaving] = useState(false)
+  const [savedMeals, setSaveMeals] = useState<any[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
   const { successToast, errorToast } = useToast();
-
 
   const openModal = () => {
     setIsOpen(true);
@@ -136,7 +135,7 @@ const useDashboardPantry = () => {
     const pantriesResponse = data?.map((item: any) => item?.pantryItem);
 
     setSelectedMeal(pantriesResponse || []);
-    setSaveMeals(pantriesResponse)
+    setSaveMeals(pantriesResponse);
     const uniqueBusinesses = new Map();
 
     for (const item of pantriesResponse?.filter((ite: any) => ite?.business)) {
@@ -148,7 +147,7 @@ const useDashboardPantry = () => {
 
     // Convert back to array if needed
     const result = Array.from(uniqueBusinesses.values());
-    const vendorBusiness =  result?.filter((item) => item?.business?.id)
+    const vendorBusiness = result?.filter((item) => item?.business?.id);
 
     setSelectedVendor(vendorBusiness?.map((item) => item?.business?.id));
   }
@@ -156,7 +155,7 @@ const useDashboardPantry = () => {
   async function fetchVendors() {
     setIsLoadingVendors(true);
     const { data } = await getVendors();
-    setVendors(data || []);
+    setVendors(data || [{ name: "Test", value: "view" }]);
     setIsLoadingVendors(false);
   }
 
@@ -165,40 +164,40 @@ const useDashboardPantry = () => {
     fetchUserPantries();
   }, []);
 
-async function onSaveChanges() {
-  // Ensure each item has a unique identifier (e.g., `id`)
-  const savedIds = new Set(savedMeals.map(item => item.id));
-  const selectedIds = new Set(selectedMeal.map(item => item.id));
+  async function onSaveChanges() {
+    // Ensure each item has a unique identifier (e.g., `id`)
+    const savedIds = new Set(savedMeals.map((item) => item.id));
+    const selectedIds = new Set(selectedMeal.map((item) => item.id));
 
-  // Items to add (selected but not yet saved)
-  const toAdd = selectedMeal.filter(item => !savedIds.has(item.id));
+    // Items to add (selected but not yet saved)
+    const toAdd = selectedMeal.filter((item) => !savedIds.has(item.id));
 
-  // Items to remove (saved before but now unselected)
-  const toRemove = savedMeals.filter(item => !selectedIds.has(item.id));
+    // Items to remove (saved before but now unselected)
+    const toRemove = savedMeals.filter((item) => !selectedIds.has(item.id));
 
-  setIsSaving(true);
+    setIsSaving(true);
 
-  try {
-    // Handle adding new items - collect all IDs to add
-    const idsToAdd = toAdd.map(item => item.id);
-    if (idsToAdd.length > 0) {
-      await addToBusinessPantries({ pantryItemIds: idsToAdd });
+    try {
+      // Handle adding new items - collect all IDs to add
+      const idsToAdd = toAdd.map((item) => item.id);
+      if (idsToAdd.length > 0) {
+        await addToBusinessPantries({ pantryItemIds: idsToAdd });
+      }
+
+      // Handle removing unselected items - collect all IDs to remove
+      const idsToRemove = toRemove.map((item) => item.id);
+      if (idsToRemove.length > 0) {
+        await removeFromBusinessPantries({ pantryItemIds: idsToRemove });
+      }
+
+      successToast("Changes saved successfully");
+      setSaveMeals(selectedMeal);
+    } catch (err) {
+      errorToast("Failed to save changes:");
+    } finally {
+      setIsSaving(false);
     }
-
-    // Handle removing unselected items - collect all IDs to remove
-    const idsToRemove = toRemove.map(item => item.id);
-    if (idsToRemove.length > 0) {
-      await removeFromBusinessPantries({ pantryItemIds: idsToRemove });
-    }
-
-    successToast("Changes saved successfully")
-    setSaveMeals(selectedMeal);
-  } catch (err) {
-   errorToast("Failed to save changes:")
-  } finally {
-    setIsSaving(false);
   }
-}
 
   return {
     openModal,

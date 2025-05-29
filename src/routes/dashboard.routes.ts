@@ -8,4 +8,7 @@ export enum DashboardRoutes {
   checkout = `${DashboardRoutes.root}/checkout`,
   settings = `${DashboardRoutes.root}/settings`,
   settingProfile = `${DashboardRoutes.settings}/profile`,
+  backtoPantry = `${DashboardRoutes.root}/back-to-pantry`,
+  dashboardPantry = `${DashboardRoutes.root}/pantry`,
+  dashboardPantryDetails = `${DashboardRoutes.dashboardPantry}/details`,
 }
