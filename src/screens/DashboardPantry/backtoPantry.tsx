@@ -6,10 +6,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
-import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard"; // Import new component
+import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard";
+import Box from "@/assets/svg/box-icon.svg";
+import Calendar from "@/assets/svg/calendar-icon.svg";
 import useDashboardMenu from "../DashboardMenu/hooks/useDashboardMenu";
 import { Pagination, PaginationItem } from "@mui/material";
 import classNames from "classnames";
+import { PFTextField } from "@/components/PFTextField/pfTextField";
 
 interface BacktoPantryPageProps {
   setUserTabPantry: React.Dispatch<React.SetStateAction<number>>;
@@ -87,7 +90,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen bg-purple-100 p-2">
+    <div className="relative min-h-screen bg-bgColor p-2">
       {/* Header with PFPlaceCard */}
       <Link href={DashboardRoutes.root}>
         <button className="text-textColor mb-2 hover:underline">
@@ -105,11 +108,13 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
           <h3 className="text-base font-semibold mb-2">
             Meals from this Vendor
           </h3>
-          <input
-            type="text"
+          <PFTextField
+            isSearch
             placeholder="Search Vendors"
-            className="w-full border border-gray-300 rounded-md px-3 py-2 mb-4 text-sm"
+            className="w-full"
+            inputClasses="px-3 py-2 text-sm border border-gray-300 rounded-md"
           />
+
           {displayedItems.length === 0 ? (
             <div className="text-gray-600">No meals available</div>
           ) : (
@@ -181,12 +186,18 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
         <div className="w-full flex flex-col gap-6">
           <div className="bg-white flex flex-col gap-y-3 rounded-xl shadow p-3 !font-cormorant">
             <h4 className="text-sm font-semibold mb-2">Vendor Information</h4>
-            <p className="text-sm flex flex-col gap-y-2">
-              <span className="font-semibold">Operational Days:</span>
+            <div className="text-sm flex flex-col gap-y-2">
+              <div className="flex items-center justify-start space-x-1">
+                <Calendar className="h-4 w-4" />
+                <span className="font-semibold">Operational Days:</span>
+              </div>
               <span>Mon - Fri: 8am - 6pm</span>
-            </p>
+            </div>
             <p className="text-sm flex flex-col gap-y-2">
-              <span className="font-semibold">Packaging:</span>
+              <div className="flex items-center justify-start space-x-1">
+                <Box className="h-5 w-5" />
+                <span className="font-semibold">Packaging:</span>
+              </div>
               <span>Eco-friendly, biodegradable containers</span>
             </p>
           </div>

@@ -122,10 +122,10 @@ const useCreatePantry = () => {
     async (props?: FilterPantryProps) => {
       try {
         const { data } = await getSettingPantry({
-          priceTier: selectedPlan.value,
+          priceTier: selectedPlan?.value,
           category:
-            selectedCategory && selectedCategory.name !== "All meals"
-              ? selectedCategory.name
+            selectedCategory && selectedCategory?.name !== "All meals"
+              ? selectedCategory?.name
               : "",
           ...props,
         });
@@ -141,7 +141,7 @@ const useCreatePantry = () => {
         console.log(error);
       }
     },
-    [setAllPantry, allPantry, selectedCategory, selectedPlan.value]
+    [setAllPantry, allPantry, selectedCategory, selectedPlan?.value]
   );
 
   const handleFetchPantryCategory = async () => {
