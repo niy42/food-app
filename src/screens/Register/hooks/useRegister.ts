@@ -128,7 +128,7 @@ const useRegister = () => {
 
   useEffect(() => {
     if (invitedEmail) setValue("email", invitedEmail);
-  }, []);
+  }, [invitedEmail, setValue]);
 
   return {
     formInstance,

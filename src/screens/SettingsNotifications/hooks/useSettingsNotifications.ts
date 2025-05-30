@@ -81,7 +81,11 @@ const useSettingsNotifications = () => {
         (item) => item.value === business?.orderNotificationTime
       ) || NOTIFICATION_TIMING[0]
     );
-  }, []);
+  }, [
+    business?.allowEmailNotification,
+    business?.allowPushNotification,
+    business?.orderNotificationTime,
+  ]);
 
   return {
     alignDialog,

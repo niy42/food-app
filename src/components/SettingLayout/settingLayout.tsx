@@ -122,7 +122,7 @@ const SettingLayout = () => {
           break;
       }
     }
-  }, [tab]);
+  }, [tab, isEmployee]);
 
   const filterSettingsFields = (fields: any) => {
     return fields

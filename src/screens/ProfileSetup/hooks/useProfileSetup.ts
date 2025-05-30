@@ -192,7 +192,7 @@ const useProfileSetup = () => {
         setDefaultValue(dataValue);
       }
     }
-  }, []);
+  }, [user?.role?.name, isEmployee]);
 
   return {
     selectedCountry,

@@ -149,7 +149,7 @@ const DashboardMenu = ({
               </div>
             </div>
           </div>
-          <div className="basis-[75%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
+          <div className="basis-[80%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
             {/* <Typography className="text-xl !font-cormorant font-bold">
               Team&apos;s favourites
             </Typography> */}
@@ -262,28 +262,27 @@ const DashboardMenu = ({
                   </div>
                 ) : !!pantry?.length ? (
                   <>
-                    {/* DESKTOP VIEW */}
-                    <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_24px*2)_+_24px)]">
+                    {/* Desktop view */}
+                    <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-full auto-rows-fr min-w-[900px] mx-auto ">
                       {pantry.map((item: any, index: number) => (
-                        <PFMealDetailsCard
-                          containerClassName="flex-1 h-[300px]"
-                          pantryItem={item?.pantryItem}
-                          key={index}
-                          setUserTabCheckout={setUserTabCheckout}
-                        />
+                        <div className="h-full" key={index}>
+                          <PFMealDetailsCard
+                            containerClassName="h-full"
+                            data={item}
+                            setUserTabCheckout={setUserTabCheckout}
+                            onClick={() => console.log("Test")}
+                          />
+                        </div>
                       ))}
                     </div>
 
-                    {/* MOBILE VIEW */}
-                    <div className="hidden sm:grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] sm:h-[400px] overflow-y-auto">
+                    {/* Mobile View */}
+                    <div className="hidden sm:grid grid-cols-2 gap-3 sm:w-full h-full overflow-y-auto pb-24">
                       {pantry.map((item: any, index: number) => (
-                        <div
-                          key={index}
-                          className="w-[170px] bg-white p-2 rounded-lg"
-                        >
+                        <div key={index} className="bg-white p-2 rounded-lg">
                           <PFMealDetailsCard
-                            containerClassName="h-[300px] w-full flex flex-col"
-                            pantryItem={item?.pantryItem}
+                            containerClassName="h-auto w-full flex flex-col"
+                            data={item}
                             setUserTabCheckout={setUserTabCheckout}
                             sx={{
                               backgroundImage: "none",
@@ -306,14 +305,17 @@ const DashboardMenu = ({
                                   />
                                   <button
                                     className="absolute top-2 right-2 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm"
-                                    onClick={openModal}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      openModal();
+                                    }}
                                   >
                                     <AddIcon className="text-gray-800 w-5 h-5" />
                                   </button>
                                 </div>
                                 <div className="flex flex-col gap-y-2 mt-2">
                                   <Typography
-                                    className="font-semibold text-sm text-purple-700 leading-tight"
+                                    className="font-semibold text-sm text-textColor leading-tight"
                                     style={{
                                       letterSpacing: "-0.1px",
                                     }}
@@ -321,7 +323,7 @@ const DashboardMenu = ({
                                     {item?.pantryItem?.name || mealData.name}
                                   </Typography>
                                   <Typography
-                                    className="text-xs text-gray-500 line-clamp-1"
+                                    className="text-xs text-textColorGray500 line-clamp-1"
                                     style={{
                                       fontFamily: "Inter, sans-serif",
                                       letterSpacing: "-0.1px",
@@ -330,8 +332,10 @@ const DashboardMenu = ({
                                     {item?.pantryItem?.vendor ||
                                       mealData.description}{" "}
                                   </Typography>
-                                  {renderTags(true)}{" "}
-                                  <div className="flex items-center gap-x-1 mt-2">
+                                  <Box className="flex flex-wrap gap-2 my-1">
+                                    {renderTags()}
+                                  </Box>
+                                  <div className="flex items-center gap-x-1 mt-2 w-full">
                                     <Image
                                       src={Chef}
                                       alt="chef-cap"
@@ -380,7 +384,7 @@ const DashboardMenu = ({
             </div>
           </div>
           {/* DESKTOP VIEW BLOCK */}
-          <div className="basis-[25%] flex flex-col justify-start gap-y-4 sm:hidden">
+          <div className="basis-[20%] flex flex-col justify-start gap-y-4 sm:hidden">
             <div className="flex flex-row items-center justify-between">
               <Typography className="text-xl !font-cormorant font-bold">
                 Team members ({teamMembers?.length})
@@ -394,11 +398,7 @@ const DashboardMenu = ({
             </div>
             <div className="flex flex-col gap-y-4 h-[calc(100vh-196px)] overflow-y-auto bg-white rounded-2xl p-4 hide-scrollbar">
               {teamMembers?.length ? (
-                teamMembers?. sort((a, b) => {
-                  if (a.invitee && !b.invitee) return -1;
-                  if (!a.invitee && b.invitee) return 1;
-                  return 0;
-                })?.map((member, index) => (
+                teamMembers.map((member, index) => (
                   <PFMenuItem
                     className="p-0"
                     menuItemClassName="flex-1 flex flex-row gap-x-3 p-0"
@@ -581,7 +581,7 @@ const DashboardMenu = ({
                       {userPantry.map((item: any, index: number) => (
                         <PFMealDetailsCard
                           containerClassName="h-[200px] w-full"
-                          pantryItem={item?.pantryItem}
+                          data={item}
                           key={index}
                           setUserTabCheckout={setUserTabCheckout}
                         />

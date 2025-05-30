@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "node ./node_modules/next/dist/bin/next build",
-    "start": "node ./node_modules/next/dist/bin/next start -p $PORT",
+    "preview": "next build && next start",
+    "start": "node ./node_modules/next/dist/bin/next start",
     "lint": "next lint",
     "build:tailwind": "npx tailwindcss -i ./src/styles/globals.css -o ./src/output.css --watch"
   },

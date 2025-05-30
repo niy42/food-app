@@ -16,7 +16,9 @@ const config: Config = {
       colors: {
         textColor: "#2e0352",
         bgColor: "#f2ebff",
+        textColorGray400: "#9ca3af",
         textColorGray500: "#667085",
+        textColorGray600: "#4b5563",
         textColorGray900: "#101828",
         trashRed: "#D92D20",
         background: "var(--background)",

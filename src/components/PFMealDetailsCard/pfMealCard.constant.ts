@@ -1,0 +1,115 @@
+type Tags = {
+  name: string;
+  bgColor: string;
+  textColor: string;
+};
+
+export const optionTextField = {
+  label: "Select Option",
+  labelOnTop: true,
+  labelClassName: "text-xs text-textColorGray500 mb-2",
+};
+
+export const sidesTextField = {
+  label: "Sides",
+  labelOnTop: true,
+  labelClassName: "text-xs text-textColorGray500 mb-2",
+};
+
+export const ingredientTextField = {
+  label: "Would you like to remove any ingredient?",
+  labelOnTop: true,
+  labelClassName: "text-xs text-textColorGray500 mb-2",
+};
+
+export const optionList = [
+  {
+    name: "Mashed Irish Potatoes with Grilled Chicken",
+    value: "Mashed Irish Potatoes with Grilled Chicken",
+  },
+  {
+    name: "Fried Irish Potato Cubes with Beef Stir-fry",
+    value: "Fried Irish Potato Cubes with Beef Stir-fry",
+  },
+  {
+    name: "Irish Potato Porridge with Smoked Fish",
+    value: "Irish Potato Porridge with Smoked Fish",
+  },
+  {
+    name: "Roasted Irish Potatoes with Lamb Chops",
+    value: "Roasted Irish Potatoes with Lamb Chops",
+  },
+  {
+    name: "Creamy Irish Potato & Vegetable Stew with Turkey",
+    value: "Creamy Irish Potato & Vegetable Stew with Turkey",
+  },
+];
+
+export const sideList = [
+  {
+    name: "Steamed Vegetables",
+    value: "Steamed Vegetables",
+  },
+  {
+    name: "Coleslaw",
+    value: "Coleslaw",
+  },
+  {
+    name: "Plantain (Fried or Baked)",
+    value: "Plantain (Fried or Baked)",
+  },
+  {
+    name: "Garlic Bread",
+    value: "Garlic Bread",
+  },
+  {
+    name: "Garden Salad",
+    value: "Garden Salad",
+  },
+  {
+    name: "Grilled Corn on the Cob",
+    value: "Grilled Corn on the Cob",
+  },
+];
+
+export const ingredientList = [
+  {
+    name: "Onions",
+    value: "Onions",
+  },
+  {
+    name: "Garlic",
+    value: "Garlic",
+  },
+  {
+    name: "Salt",
+    value: "Salt",
+  },
+  {
+    name: "Pepper",
+    value: "Pepper",
+  },
+  {
+    name: "Chili or Spicy Ingredients",
+    value: "Chili or Spicy Ingredients",
+  },
+  {
+    name: "Tomatoes",
+    value: "Tomatoes",
+  },
+];
+
+export const tags: Tags[] = [
+  {
+    name: "Vegetarian Meal",
+    bgColor: "bg-purple-100",
+    textColor: "text-purple-800",
+  },
+  {
+    name: "Local Dish",
+    bgColor: "bg-pfOrange",
+    textColor: "text-orange",
+  },
+  { name: "Gluten-Free", bgColor: "bg-blue-100", textColor: "text-blue-800" },
+  { name: "Spicy", bgColor: "bg-red-100", textColor: "text-red-800" },
+];

@@ -3,7 +3,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { pantryCategories } from "@/constants";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
@@ -37,13 +37,13 @@ const useCreatePantry = () => {
   const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
   const [allPantryCategories, setAllPantryCategories] = useState<any>([]);
-  const [vendorPantries, setVendorPantries] = useState<any[]>([])
+  const [vendorPantries, setVendorPantries] = useState<any[]>([]);
   const [allPantry, setAllPantry] = useState<any>([]);
   const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
   const [vendors, setVendors] = useState([]);
-  const [isLoadingVendor, setIsLoadingVendor] = useState(false)
-  const [filters, setFilters] = useState({})
-  const [isLoadingVendorPantries, setIsLoadingVendorPantries] = useState(false)
+  const [isLoadingVendor, setIsLoadingVendor] = useState(false);
+  const [filters, setFilters] = useState({});
+  const [isLoadingVendorPantries, setIsLoadingVendorPantries] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
   );
@@ -118,28 +118,31 @@ const useCreatePantry = () => {
     }
   };
 
-  const handleFetchSystemPantries = async (props?: FilterPantryProps) => {
-    try {
-      const { data } = await getSettingPantry({
-        priceTier: selectedPlan.value,
-        category:
-          selectedCategory && selectedCategory.name !== "All meals"
-            ? selectedCategory.name
-            : "",
-        ...props,
-      });
-      console.log("System Pantry", data);
+  const handleFetchSystemPantries = useCallback(
+    async (props?: FilterPantryProps) => {
+      try {
+        const { data } = await getSettingPantry({
+          priceTier: selectedPlan.value,
+          category:
+            selectedCategory && selectedCategory.name !== "All meals"
+              ? selectedCategory.name
+              : "",
+          ...props,
+        });
+        console.log("System Pantry", data);
 
-      const newData = data.filter(
-        (pantryItem: any) =>
-          !allPantry.some((appItem: any) => appItem.id === pantryItem.id)
-      );
+        const newData = data.filter(
+          (pantryItem: any) =>
+            !allPantry.some((appItem: any) => appItem.id === pantryItem.id)
+        );
 
-      setAllPantry([...allPantry, ...newData]);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+        setAllPantry([...allPantry, ...newData]);
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    [setAllPantry, allPantry, selectedCategory, selectedPlan.value]
+  );
 
   const handleFetchPantryCategory = async () => {
     try {
@@ -160,12 +163,12 @@ const useCreatePantry = () => {
     handleNavigation(AuthRoutes.reviewPantry);
   };
 
-  const handleInitFetches = async () => {
+  const handleInitFetches = useCallback(async () => {
     await handleFetchSystemPantries();
     await handleFetchPantryCategory();
     const tempSelectedPantry = getTempPantry();
     setSelectedPastries(tempSelectedPantry);
-  };
+  }, [handleFetchSystemPantries]);
 
   const handleClickRadio = (vendorDetails: any) => {
     const id = vendorDetails.id;
@@ -191,38 +194,38 @@ const useCreatePantry = () => {
     }
   };
 
-    async function fetchVendors() {
-      setIsLoadingVendor(true)
-      const { data } = await getVendors();
-      setVendors(data || []);
-      setIsLoadingVendor(false)
-    }
-  async function fetchPantries() {
-    if(!selectedVendor?.length) {
-      setVendorPantries([])
+  const fetchVendors = useCallback(async () => {
+    setIsLoadingVendor(true);
+    const { data } = await getVendors();
+    setVendors(data || []);
+    setIsLoadingVendor(false);
+  }, []);
+  const fetchPantries = useCallback(async () => {
+    if (!selectedVendor?.length) {
+      setVendorPantries([]);
       return;
     }
+    setIsLoadingVendorPantries(true);
+    const pantryPromises = selectedVendor.map((vendorId) =>
+      getPantries({ vendorBusinessId: vendorId, ...filters })
+    );
+    const results = await Promise.all(pantryPromises);
 
-    setIsLoadingVendorPantries(true)
-      const pantryPromises = selectedVendor.map((vendorId) =>
-    getPantries({ vendorBusinessId: vendorId, ...filters })
-  );
-     const results = await Promise.all(pantryPromises);
+    const combinedPantries = results.flatMap((result) => result.data || []);
 
-      const combinedPantries = results.flatMap(result => result.data || []);
+    setVendorPantries(combinedPantries);
 
-      setVendorPantries(combinedPantries)
+    setIsLoadingVendorPantries(false);
+  }, [selectedVendor, filters]);
 
-  setIsLoadingVendorPantries(false)
-
-  }
-
-  useEffect(() => {fetchPantries()}, [selectedVendor, filters])
+  useEffect(() => {
+    fetchPantries();
+  }, [selectedVendor, filters, fetchPantries]);
 
   useEffect(() => {
     handleInitFetches();
     fetchVendors();
-  }, []);
+  }, [handleInitFetches, fetchVendors]);
 
   return {
     handleNavigation,

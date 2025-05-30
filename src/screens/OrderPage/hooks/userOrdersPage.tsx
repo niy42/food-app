@@ -1,6 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useEffect, useState, Dispatch } from "react";
+import React, {
+  useEffect,
+  useState,
+  Dispatch,
+  useCallback,
+  useMemo,
+} from "react";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
@@ -99,38 +105,41 @@ const useOrdersPage = ({
     );
     setIsDateOpen(true);
   };
-  const dropdownOptions = (id: number, status: string) => [
-    {
-      name: "View order",
-      value: "View order",
-      component: (
-        <button
-          className="w-full flex flex-row items-center justify-start text-xs font-medium text-textSecondaryGrey gap-x-2"
-          onClick={() =>
-            handleNavigation(`${DashboardRoutes.orderDetails}/${id}`)
-          }
-        >
-          <OrderIcon className="text-xs" />
-          View order
-        </button>
-      ),
-      endIcon: <span />,
-    },
-    status === "ongoing" && {
-      name: "Cancel order",
-      value: "Cancel order",
-      component: (
-        <button
-          className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2 text-error500"
-          onClick={onOpenCancelOrder}
-        >
-          <CancelIcon />
-          Cancel order
-        </button>
-      ),
-      endIcon: <span />,
-    },
-  ];
+  const dropdownOptions = useCallback(
+    (id: number, status: string) => [
+      {
+        name: "View order",
+        value: "View order",
+        component: (
+          <button
+            className="w-full flex flex-row items-center justify-start text-xs font-medium text-textSecondaryGrey gap-x-2"
+            onClick={() =>
+              handleNavigation(`${DashboardRoutes.orderDetails}/${id}`)
+            }
+          >
+            <OrderIcon className="text-xs" />
+            View order
+          </button>
+        ),
+        endIcon: <span />,
+      },
+      status === "ongoing" && {
+        name: "Cancel order",
+        value: "Cancel order",
+        component: (
+          <button
+            className="w-full flex flex-row items-center justify-start text-xs font-medium gap-x-2 text-error500"
+            onClick={onOpenCancelOrder}
+          >
+            <CancelIcon />
+            Cancel order
+          </button>
+        ),
+        endIcon: <span />,
+      },
+    ],
+    [handleNavigation]
+  );
 
   const filterDropdownOptions = [
     {
@@ -144,30 +153,33 @@ const useOrdersPage = ({
           Date
         </button>
       ),
-      endIcon: (activeFilters?.date?.startDate || activeFilters?.date?.endDate) ? (
-        <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
-          <Typography className="flex gap-3 text-xs">
-            {activeFilters?.date?.startDate && (
-              <span>
-                {dayjs(activeFilters?.date?.startDate).format("MMM D")}
-              </span>
-            )}
-            {activeFilters?.date?.endDate && (
-              <span>- {dayjs(activeFilters?.date?.endDate).format("MMM D")}</span>
-            )}
-          </Typography>
-          <CloseIcon
-            onClick={() =>
-              setActiveFilters({
-                ...activeFilters,
-                date: { startDate: null, endDate: null },
-              })
-            }
-          />
-        </div>
-      ) : (
-        <ChevronRight />
-      ),
+      endIcon:
+        activeFilters?.date?.startDate || activeFilters?.date?.endDate ? (
+          <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
+            <Typography className="flex gap-3 text-xs">
+              {activeFilters?.date?.startDate && (
+                <span>
+                  {dayjs(activeFilters?.date?.startDate).format("MMM D")}
+                </span>
+              )}
+              {activeFilters?.date?.endDate && (
+                <span>
+                  - {dayjs(activeFilters?.date?.endDate).format("MMM D")}
+                </span>
+              )}
+            </Typography>
+            <CloseIcon
+              onClick={() =>
+                setActiveFilters({
+                  ...activeFilters,
+                  date: { startDate: null, endDate: null },
+                })
+              }
+            />
+          </div>
+        ) : (
+          <ChevronRight />
+        ),
     },
     {
       name: "Team",
@@ -195,7 +207,7 @@ const useOrdersPage = ({
           maxHeight={400}
           options={teamMembers?.map((item: any) => ({
             ...item,
-            value: {name: item?.email, item},
+            value: { name: item?.email, item },
             name: item?.email,
           }))}
           dialogActionClick={(e) => {
@@ -255,7 +267,9 @@ const useOrdersPage = ({
       ),
       endIcon: activeFilters?.group ? (
         <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
-          <Typography className="text-xs">{(activeFilters?.group as any)?.[0]?.name || ""}</Typography>
+          <Typography className="text-xs">
+            {(activeFilters?.group as any)?.[0]?.name || ""}
+          </Typography>
           <CloseIcon
             onClick={() => setActiveFilters({ ...activeFilters, group: null })}
           />
@@ -266,23 +280,33 @@ const useOrdersPage = ({
     },
   ];
 
-  const triggerComponent = (
-    <button className="h-5 w-5 flex items-center justify-center">...</button>
+  const triggerComponent = useMemo(
+    () => (
+      <button className="h-5 w-5 flex items-center justify-center">...</button>
+    ),
+    []
   );
 
   const alignDialog: {
     vertical?: "top" | "bottom" | "center" | "screen";
     horizontal?: "left" | "right" | "center" | "screen";
-  } = {
-    vertical: "bottom",
-    horizontal: "right",
-  };
+  } = useMemo(
+    () => ({
+      vertical: "bottom",
+      horizontal: "right",
+    }),
+    []
+  );
+
   const offset: {
     vertical?: number;
     horizontal?: number;
-  } = {
-    horizontal: 100,
-  };
+  } = useMemo(
+    () => ({
+      horizontal: 100,
+    }),
+    []
+  );
 
   const triggerFilterComponent = (
     <button className="bg-white sm:hidden text-xs flex flex-row gap-x-[6px] items-center justify-center rounded-full py-[5px] px-3">
@@ -364,20 +388,20 @@ const useOrdersPage = ({
           />
         ),
         5: (
-         <div className="flex">
-           <PFBadge
-            className={`${
-              orderStatusColors(dataStatus)?.badge
-            } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
-          >
-            <span
+          <div className="flex">
+            <PFBadge
               className={`${
-                orderStatusColors(dataStatus)?.dot
-              } h-[6px] w-[6px] rounded-full`}
-            />
-            {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
-          </PFBadge>
-         </div>
+                orderStatusColors(dataStatus)?.badge
+              } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+            >
+              <span
+                className={`${
+                  orderStatusColors(dataStatus)?.dot
+                } h-[6px] w-[6px] rounded-full`}
+              />
+              {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
+            </PFBadge>
+          </div>
         ),
         6: (
           <div className="flex flex-row gap-x-2 items-center justify-center py-3">
@@ -410,80 +434,80 @@ const useOrdersPage = ({
       };
     });
 
-  const employeeFormatTableData = (
-    employeeOrderData: any,
-    status?: "ongoing" | "completed"
-  ) => {
-    let employeeOrderDataValue;
-    if (status) {
-      employeeOrderDataValue = employeeOrderData.filter(
-        (item: any) => item.status === status
-      );
-    } else {
-      employeeOrderDataValue = employeeOrderData;
-    }
-    return employeeOrderDataValue.map((item: any) => {
-      const dataStatus = status ? status : item.status;
-      const options = dropdownOptions(item.id, dataStatus);
-      return {
-        0: (
-          <Typography className="text-xs !text-textColor py-3">
-            {item.date}
-          </Typography>
-        ),
-        1: (
-          <div className="flex flex-col gap-y-1 py-3">
-            {item.meal.map((itemMeal: any, index: number) => (
-              <Typography className="text-xs !text-textColor" key={index}>
-                {itemMeal}
-              </Typography>
-            ))}
-          </div>
-        ),
-        2: (
-          <Typography className="text-xs !text-textColor py-3">
-            {item.time}
-          </Typography>
-        ),
-        3: (
-          <CashViewer
-            className="text-xs"
-            amount={item.amount}
-            valueClassName="!text-textColor"
-            symbolClassName="!text-textColor"
-          />
-        ),
-        4: (
-          <div className="flex">
-            <PFBadge
-            className={`${
-              orderStatusColors(dataStatus)?.badge
-            } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
-          >
-            <span
-              className={`${
-                orderStatusColors(dataStatus)?.dot
-              } h-[6px] w-[6px] rounded-full`}
+  const employeeFormatTableData = useCallback(
+    (employeeOrderData: any, status?: "ongoing" | "completed") => {
+      let employeeOrderDataValue;
+      if (status) {
+        employeeOrderDataValue = employeeOrderData.filter(
+          (item: any) => item.status === status
+        );
+      } else {
+        employeeOrderDataValue = employeeOrderData;
+      }
+      return employeeOrderDataValue.map((item: any) => {
+        const dataStatus = status ? status : item.status;
+        const options = dropdownOptions(item.id, dataStatus);
+        return {
+          0: (
+            <Typography className="text-xs !text-textColor py-3">
+              {item.date}
+            </Typography>
+          ),
+          1: (
+            <div className="flex flex-col gap-y-1 py-3">
+              {item.meal.map((itemMeal: any, index: number) => (
+                <Typography className="text-xs !text-textColor" key={index}>
+                  {itemMeal}
+                </Typography>
+              ))}
+            </div>
+          ),
+          2: (
+            <Typography className="text-xs !text-textColor py-3">
+              {item.time}
+            </Typography>
+          ),
+          3: (
+            <CashViewer
+              className="text-xs"
+              amount={item.amount}
+              valueClassName="!text-textColor"
+              symbolClassName="!text-textColor"
             />
-            {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
-          </PFBadge>
-          </div>
-        ),
-        5: (
-          <div className="!h-5 !w-5 py-3">
-            <PFDropdown
-              options={options as DropdownOptionProps<string>}
-              triggerComponent={triggerComponent}
-              itemClassName="!px-0 !py-0"
-              itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
-              alignDialog={alignDialog}
-              offset={offset}
-            />
-          </div>
-        ),
-      };
-    });
-  };
+          ),
+          4: (
+            <div className="flex">
+              <PFBadge
+                className={`${
+                  orderStatusColors(dataStatus)?.badge
+                } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+              >
+                <span
+                  className={`${
+                    orderStatusColors(dataStatus)?.dot
+                  } h-[6px] w-[6px] rounded-full`}
+                />
+                {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
+              </PFBadge>
+            </div>
+          ),
+          5: (
+            <div className="!h-5 !w-5 py-3">
+              <PFDropdown
+                options={options as DropdownOptionProps<string>}
+                triggerComponent={triggerComponent}
+                itemClassName="!px-0 !py-0"
+                itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+                alignDialog={alignDialog}
+                offset={offset}
+              />
+            </div>
+          ),
+        };
+      });
+    },
+    [alignDialog, dropdownOptions, offset, triggerComponent]
+  );
 
   const [stateTableData, setStateTableData] = useState([]);
 
@@ -524,7 +548,7 @@ const useOrdersPage = ({
     );
   };
 
-  const handleFetchOrders = async () => {
+  const handleFetchOrders = useCallback(async () => {
     try {
       const { data } = await getBusinessOrders();
       const ordersData = data.map((item: any) => ({
@@ -548,11 +572,11 @@ const useOrdersPage = ({
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [employeeFormatTableData, setUserTabOrder]);
 
   useEffect(() => {
     handleFetchOrders();
-  }, []);
+  }, [handleFetchOrders]);
 
   return {
     headers: isAdmin ? headers : employeeHeaders,

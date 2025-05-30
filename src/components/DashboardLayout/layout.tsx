@@ -36,7 +36,6 @@ import DashboardMenu from "@/screens/DashboardMenu/dashboardMenu";
 import DashboardTeams from "@/screens/DashboardTeams/dashboardTeams";
 import OrderPage from "@/screens/OrderPage/orderPage";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
-import { capitalizeFirstLetters } from "@/utils/utils";
 import Link from "next/link";
 import DynamicCheckout from "@/screens/CheckOutPage/dynamicCheckout";
 import { BDTextField } from "../FormFields/BDTextField";
@@ -230,7 +229,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
 
   return (
     <>
-      <div className="py-10 sm:py-4 px-[60px] sm:px-4 flex flex-col gap-y-8 h-screen sm:w-[100vw-32px]">
+      <div className="py-10 sm:py-4 px-[15px] sm:px-4 flex flex-col gap-y-8 h-screen sm:w-[100vw-32px]">
         <div className="flex flex-row justify-between sm:hidden">
           <div className="w-[125px] h-10">
             <Link href={DashboardRoutes.root}>
@@ -334,11 +333,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
           </div>
         </div>
         <div>
-          {" "}
           {pathname.includes("/dashboard") &&
             !pathname.includes(DashboardRoutes.settings) &&
             !pathname.includes(DashboardRoutes.teams) &&
             !pathname.includes(DashboardRoutes.orderDetails) &&
+            !pathname.includes(DashboardRoutes.backtoPantry) &&
             tabOptions.map((item, index) => (
               <CustomTabPanel value={value} index={index} key={item.name}>
                 {item.component}
@@ -347,10 +346,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
           {pathname.includes(DashboardRoutes.orderDetails) && children}
           {pathname.includes(DashboardRoutes.teams) && children}
           {pathname.includes(DashboardRoutes.settings) && children}
+          {pathname.includes(DashboardRoutes.backtoPantry) && children}
         </div>
         {!pathname.includes(DashboardRoutes.settings) && (
           <Paper
-            className="hidden sm:block bg-transparent"
+            className="hidden sm:block bg-transparent border-t-4 border-t-gray-200"
             sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}
             elevation={0}
           >
@@ -363,7 +363,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
               {tabOptions.map((item, index) => (
                 <BottomNavigationAction
                   icon={item.icon}
-                  label={capitalizeFirstLetters(item.name)}
+                  label={item.value}
                   key={index}
                   sx={{
                     "& svg": {
@@ -372,6 +372,10 @@ const Layout = ({ children }: { children: ReactNode }) => {
                     },
                     "span.MuiBottomNavigationAction-label": {
                       fontSize: "16px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "4px",
                     },
                     "&.Mui-selected": {
                       color: "#2e0352",

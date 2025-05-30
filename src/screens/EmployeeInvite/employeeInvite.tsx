@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import EmployeeInviteSvg from "@/assets/svg/employeeInvite.svg";
 import CompanyLogo from "@/assets/svg/companyLogo.svg";
 import { Typography } from "@mui/material";
@@ -34,7 +34,7 @@ const EmployeeInvite = () => {
     handleNavigation(formattedLink);
   };
 
-  const handleVerifyToken = async () => {
+  const handleVerifyToken = useCallback(async () => {
     setIsLoading(true);
     try {
       const { data } = await verifyInvite(token);
@@ -48,11 +48,11 @@ const EmployeeInvite = () => {
       console.log(error);
     }
     setIsLoading(false);
-  };
+  }, [setReduxUser, setReduxUserBusiness, token]);
 
   useEffect(() => {
     handleVerifyToken();
-  }, [token]);
+  }, [token, handleVerifyToken]);
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-start mt-[30px]">

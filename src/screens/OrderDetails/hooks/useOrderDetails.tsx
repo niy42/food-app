@@ -6,7 +6,7 @@ import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { PFDropdown } from "@/components/PFDropdown";
 import { Typography } from "@mui/material";
 import TableAvatar from "@/assets/image/tableAvatar.jpg";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { getSingleOrder } from "@/service/order.service";
 import useUser from "@/utils/useUser";
@@ -142,7 +142,7 @@ const useOrderDetails = ({ id }: { id: number | string }) => {
     "",
   ];
 
-  const handleFetchOrderById = async () => {
+  const handleFetchOrderById = useCallback(async () => {
     try {
       const { data } = await getSingleOrder({ orderId: Number(id) });
       const orderMeal = {
@@ -157,11 +157,11 @@ const useOrderDetails = ({ id }: { id: number | string }) => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     handleFetchOrderById();
-  }, []);
+  }, [handleFetchOrderById]);
 
   return {
     tableData,

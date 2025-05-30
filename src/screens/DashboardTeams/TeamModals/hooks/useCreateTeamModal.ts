@@ -92,7 +92,7 @@ const useCreateTeamModal = ({
         selectedGroup?.management_percentage === "100" ? 1 : 2
       );
     }
-  }, []);
+  }, [selectedGroup]);
 
   return {
     selectedTeamMembers,

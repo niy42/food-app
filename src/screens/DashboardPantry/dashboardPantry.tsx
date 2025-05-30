@@ -4,8 +4,6 @@ import { Typography } from "@mui/material";
 import React from "react";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
-import Image from "next/image";
-import Review from "@/assets/image/meal-review.jpg";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
 import { PFButton } from "@/components/PFButton";
@@ -13,10 +11,14 @@ import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilt
 import useDashboardPantry from "./hooks/useDashboardPantry";
 // import { vendorPantry } from "./dashboardPantry.constant";
 import SuccessfulPantryModal from "@/components/SuccessfulPantryModal/successfulPantryModal";
-import EmptyState from "@/assets/svg/orders-empty.svg";
+//import EmptyState from "@/assets/svg/orders-empty.svg";
 import PantryEmptyState from "@/assets/svg/myPantry-empty.svg";
 import { DataRenderer } from "@/components/DataRenderer";
-import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
+// import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
+// import { Dashboard } from "@mui/icons-material";
+// import { DashboardRoutes } from "@/routes/dashboard.routes";
+//import { usePush } from "@/utils/usePush";
+import Link from "next/link";
 
 const DashboardPantry = () => {
   const {
@@ -25,18 +27,19 @@ const DashboardPantry = () => {
     isOpen,
     handleClickRadio,
     selectedVendor,
-    vendorMeals,
+    //vendorMeals,
     isSaving,
     vendors,
-    handleSelectedMeal,
+    //handleSelectedMeal,
     selectedMeal,
     closeSuccessModal,
     isSuccessOpen,
-    isLoadingVendorPantries,
+    //isLoadingVendorPantries,
     isLoadingVendors,
     setFilters,
     onSaveChanges,
   } = useDashboardPantry();
+  //const { handleNavigation } = usePush();
 
   return (
     <>
@@ -80,16 +83,16 @@ const DashboardPantry = () => {
                       </div>
                     }
                     endItem={
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                        }}
-                        className="py-1 px-2 bg-orange  rounded-[32px]"
-                      >
-                        <Typography className="!text-[10px] text-white">
-                          View
-                        </Typography>
-                      </button>
+                      <Link href={"/dashboard/back-to-pantry"}>
+                        <button
+                          onClick={() => console.log("View Vendor")}
+                          className="py-1 px-2 bg-orange  rounded-[32px]"
+                        >
+                          <Typography className="!text-[10px] text-white">
+                            View
+                          </Typography>
+                        </button>
+                      </Link>
                     }
                     endClassName="self-center"
                     centerClassName="flex-1"
@@ -115,7 +118,7 @@ const DashboardPantry = () => {
             </div>
           </div>
 
-          <DataRenderer
+          {/*<DataRenderer
             isLoading={isLoadingVendorPantries}
             isEmpty={!vendorMeals.length}
             renderEmpty={
@@ -133,7 +136,7 @@ const DashboardPantry = () => {
                   <PFMealDetailsCard
                     containerClassName="flex-1 h-[300px]"
                     key={index}
-                    pantryItem={meal}
+                    {...meal}
                     isSelected={
                       !!(selectedMeal || [])
                         .map((item: any) => item.id)
@@ -147,7 +150,7 @@ const DashboardPantry = () => {
                 ))}
               </div>
             )}
-          </DataRenderer>
+          </DataRenderer>*/}
         </div>
         <div className="w-[285px] flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
           <Typography className="!font-cormorant font-bold">
@@ -161,15 +164,7 @@ const DashboardPantry = () => {
                   className="!p-0"
                   // onClick={() => handleToggleMenu(item)}
                   menuItemClassName="flex flex-row gap-x-4 border border-solid border-textInitialGrey rounded-lg !px-2"
-                  startItem={
-                    <Image
-                      src={item?.imageUrl || Review}
-                      alt="review-img"
-                      className="!w-7 !h-7 object-cover rounded"
-                      width={100}
-                      height={100}
-                    />
-                  }
+                  startItem={""}
                   centerItem={
                     <Typography className="font-medium text-sm">
                       {item?.name || ""}

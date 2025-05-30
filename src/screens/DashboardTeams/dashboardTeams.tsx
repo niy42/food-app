@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
+
 import ChevronRightIcon from "@/assets/svg/chevron-right.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
-import { Box, Checkbox, Typography } from "@mui/material";
+import { Box, CardActionArea, Checkbox, Typography } from "@mui/material";
 import React, { ReactNode, Dispatch } from "react";
 import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
@@ -14,6 +15,7 @@ import PFCustomTable from "@/components/PFCustomTable/pfCustomTable";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import InviteIcon from "@/assets/svg/user-plus.svg";
 import AddIcon from "@/assets/svg/plus.svg";
+import XIcon from "@/assets/svg/x.svg";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
@@ -24,6 +26,7 @@ import KeyboardArrowDownIcon from "@/assets/svg/dropdown-chevron-down.svg";
 import OptionsIcon from "@/assets/svg/optionsIcon.svg";
 import Image from "next/image";
 import DP from "@/assets/image/user-default.png";
+import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActions";
 
 interface TeamMemberOption {
   id: string;
@@ -62,6 +65,56 @@ const DashboardTeams = ({
   } = useDashboardTeam({
     setTeamTabGroup,
   });
+
+  const { handleClickGroup, alignDialog, offset, groupOptionsArray } =
+    useCustomTableActions();
+
+  const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
+  const [group, setGroup] = React.useState<any>(null);
+
+  const openOptionsModal = () => {
+    setIsOptionsModalOpen(true);
+  };
+
+  const closeOptionsModal = () => {
+    setIsOptionsModalOpen(false);
+  };
+
+  const [isActionButtonsVisible, setIsActionButtonsVisible] =
+    React.useState(false);
+
+  const toggleActionButtons = () => {
+    setIsActionButtonsVisible((prev) => !prev);
+  };
+
+  const OptionsModalContent = ({ onClose }: { onClose: () => void }) => {
+    const options = [
+      "View details",
+      "Pause order",
+      "Move to another group",
+      "Remove from group",
+      "Make inactive",
+      "Remove team member",
+    ];
+
+    return (
+      <Box className="flex flex-col rounded-t-lg w-full px-0 py-2 m-0">
+        {options.map((option, index) => (
+          <Typography
+            key={index}
+            className="py-2 px-4 text-sm text-textColor hover:bg-gray-100 cursor-pointer"
+            sx={{ textAlign: "left" }}
+            onClick={() => {
+              console.log(`${option} clicked`);
+              onClose();
+            }}
+          >
+            {option}
+          </Typography>
+        ))}
+      </Box>
+    );
+  };
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
@@ -303,7 +356,20 @@ const DashboardTeams = ({
                             )}
                           </button>
                         </div>
-                        <OptionsIcon />
+                        <div>
+                          <PFDropdown
+                            options={groupOptionsArray}
+                            triggerComponent={
+                              <button onClick={() => handleClickGroup(group)}>
+                                <OptionsIcon className="cursor-pointer" />
+                              </button>
+                            }
+                            itemClassName="!px-0 !py-0"
+                            itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+                            alignDialog={alignDialog}
+                            offset={offset}
+                          />
+                        </div>
                       </div>
                     </div>
                     {mobileOpenValue === index &&
@@ -324,16 +390,26 @@ const DashboardTeams = ({
                                   width={100}
                                   height={100}
                                 />
-                                <div className="flex flex-col">
-                                  <Typography className="font-medium sm:truncate sm:w-[50px]">
+                                <div className="flex flex-col w-full">
+                                  <Typography className="font-medium sm:text-nowrap sm:w-[100px]">
                                     {itemMembers?.name || ""}
                                   </Typography>
-                                  <Typography className="text-xs text-textColorGray500 sm:truncate sm:w-[50px]">
+                                  <Typography className="text-xs text-textColorGray500 sm:text-nowrap sm:w-[150px]">
                                     {itemMembers?.email || ""}
                                   </Typography>
                                 </div>
                               </div>
-                              <OptionsIcon />
+                              {isOptionsModalOpen ? (
+                                <OptionsIcon
+                                  onClick={closeOptionsModal}
+                                  className="cursor-pointer"
+                                />
+                              ) : (
+                                <OptionsIcon
+                                  onClick={openOptionsModal}
+                                  className="cursor-pointer"
+                                />
+                              )}
                             </div>
                             <div className="flex flex-row items-center justify-between">
                               <Typography className="rounded-2xl px-3 py-1 bg-tabBadge font-medium text-sm">
@@ -370,6 +446,49 @@ const DashboardTeams = ({
                       )}
                   </div>
                 ))}
+                <Box className="absolute right-5 bottom-20 flex items-center gap-x-2">
+                  {isActionButtonsVisible && (
+                    <Box className="absolute bottom-16 right-10 w-full flex justify-center">
+                      <div className="relative flex flex-col w-auto max-w-[600px] gap-y-2">
+                        <button
+                          className="absolute -right-6 bottom-8 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"
+                          onClick={() => {
+                            openInviteTeamModal();
+                            toggleActionButtons();
+                          }}
+                        >
+                          <InviteIcon className="h-4 w-4" />
+                          Invite team member
+                        </button>
+                        <button
+                          className="absolute -right-10 bottom-0 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"
+                          onClick={() => {
+                            openTeamModal();
+                            toggleActionButtons();
+                          }}
+                        >
+                          <AddIcon className="h-4 w-4" />
+                          Create team group
+                        </button>
+                      </div>
+                    </Box>
+                  )}
+                  <CardActionArea
+                    onClick={toggleActionButtons}
+                    className="bg-orange rounded-full h-14 w-14 flex items-center justify-center"
+                    aria-label={
+                      isActionButtonsVisible
+                        ? "Hide action buttons"
+                        : "Show action buttons"
+                    }
+                  >
+                    {isActionButtonsVisible ? (
+                      <XIcon className="text-white h-6 w-6" />
+                    ) : (
+                      <AddIcon className="text-white h-6 w-6" />
+                    )}
+                  </CardActionArea>
+                </Box>
               </div>
             ) : (
               <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white py-11">
@@ -378,7 +497,7 @@ const DashboardTeams = ({
                   <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
                     No team member or team group
                   </Typography>
-                  <Typography className=" text-center text-xs font-medium text-textColor">
+                  <Typography className="text-center text-xs font-medium text-textColor">
                     You don’t have any team member or team group available yet.
                     Click either buttons to create one
                   </Typography>
@@ -417,6 +536,28 @@ const DashboardTeams = ({
             teamMembers={teamMembers}
           />
         </Box>
+        <PFModal
+          isOpen={isOptionsModalOpen}
+          onClose={closeOptionsModal}
+          className="p-0 rounded-t-xl w-full max-w-none m-0"
+          modalStyle={{
+            position: "fixed",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-end",
+            justifyContent: "stretch",
+            margin: 0,
+            paddingBottom: 15,
+            top: "auto",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: "auto",
+          }}
+          defaultTop={false}
+        >
+          <OptionsModalContent onClose={closeOptionsModal} />
+        </PFModal>
         <PFModal
           isOpen={isCreateTeamModalOpen}
           onClose={closeTeamModal}
