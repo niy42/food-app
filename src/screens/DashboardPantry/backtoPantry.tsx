@@ -13,6 +13,7 @@ import useDashboardMenu from "../DashboardMenu/hooks/useDashboardMenu";
 import { Pagination, PaginationItem } from "@mui/material";
 import classNames from "classnames";
 import BackArrow from "@/assets/svg/back-arrow.svg";
+import SearchIcon from "@/assets/svg/searchIcon.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 
 interface BacktoPantryPageProps {
@@ -82,7 +83,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
       description:
         "Specializing in authentic Nigerian Cuisine with a modern twist. Enjoy flavors of home.",
       imageUrl: pantry?.src,
-      rating: 4.5,
+      rating: 5.5,
       reviews: 215,
       isVegetarian: true,
       isVegan: true,
@@ -117,6 +118,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
             placeholder="Search Vendors"
             className="w-full"
             inputClasses="px-3 py-2 text-sm border border-gray-300 rounded-md"
+            endIcon={<SearchIcon className="text-textColorGray500" />}
           />
 
           {displayedItems.length === 0 ? (
