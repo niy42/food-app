@@ -12,6 +12,7 @@ import Calendar from "@/assets/svg/calendar-icon.svg";
 import useDashboardMenu from "../DashboardMenu/hooks/useDashboardMenu";
 import { Pagination, PaginationItem } from "@mui/material";
 import classNames from "classnames";
+import BackArrow from "@/assets/svg/back-arrow.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 
 interface BacktoPantryPageProps {
@@ -93,9 +94,12 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
     <div className="relative min-h-screen bg-bgColor p-2">
       {/* Header with PFPlaceCard */}
       <Link href={DashboardRoutes.root}>
-        <button className="text-textColor mb-2 hover:underline">
-          ← Back to pantry
-        </button>
+        <div className="flex gap-x-1 align-middle items-center justify-start mb-2 ">
+          <BackArrow className="h-4 w-4" />
+          <button className="text-textColor hover:underline">
+            Back to pantry
+          </button>
+        </div>
       </Link>
       <div className="bg-white rounded-xl shadow-md p-4 mb-6">
         <PFPlaceCard data={vendorData} containerClassName="w-full" />
