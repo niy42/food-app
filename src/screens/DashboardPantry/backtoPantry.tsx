@@ -94,7 +94,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
     <div className="relative min-h-screen bg-bgColor p-2">
       {/* Header with PFPlaceCard */}
       <Link href={DashboardRoutes.root}>
-        <div className="flex gap-x-1 align-middle items-center justify-start mb-2 ">
+        <div className="flex gap-x-2 align-middle items-center justify-start mb-2 ">
           <BackArrow className="h-4 w-4" />
           <button className="text-textColor hover:underline">
             Back to pantry
@@ -192,14 +192,14 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
             <h4 className="text-sm font-semibold mb-2">Vendor Information</h4>
             <div className="text-sm flex flex-col gap-y-2">
               <div className="flex items-center justify-start space-x-1">
-                <Calendar className="h-4 w-4" />
+                <Calendar className="h-3 w-3" />
                 <span className="font-semibold">Operational Days:</span>
               </div>
               <span>Mon - Fri: 8am - 6pm</span>
             </div>
             <p className="text-sm flex flex-col gap-y-2">
               <div className="flex items-center justify-start space-x-1">
-                <Box className="h-5 w-5" />
+                <Box className="h-3 w-3" />
                 <span className="font-semibold">Packaging:</span>
               </div>
               <span>Eco-friendly, biodegradable containers</span>

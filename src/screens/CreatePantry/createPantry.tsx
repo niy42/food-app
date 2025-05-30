@@ -207,7 +207,7 @@ const CreatePantry = () => {
             endIcon={<SearchIcon className="text-textColorGray500" />}
           />
           <DataRenderer
-            isLoading={isLoadingVendor}
+            isLoading={false}
             isEmpty={!vendors?.length}
             emptyTitle="Vendors"
             emptySubTitle="No vendor found"
