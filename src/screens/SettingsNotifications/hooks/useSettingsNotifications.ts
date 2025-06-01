@@ -33,7 +33,7 @@ const useSettingsNotifications = () => {
     inputClasses: "!h-8",
     label: "When do you want to be notified before an order takes place",
     labelOnTop: true,
-    labelClassName: "text-xs text-textColorGray500 font-medium",
+  labelClassName: "text-xs text-textColorGray500 font-medium !mb-2",
     value: selectedPlan?.name,
   };
 

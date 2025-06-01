@@ -99,11 +99,11 @@ const useSettingSubscription = () => {
     inputClasses: "!h-8",
     label: "Preferred budget",
     labelOnTop: true,
-    labelClassName: "text-xs text-textColorGray500 font-medium",
+    labelClassName: "text-xs text-textColorGray500 font-medium !mb-1",
     errorText:
       "Please note that your pantry would be updated when your budget is changed",
     errorTextClassName:
-      "!mt-0 text-xs !text-textColorGray500 !font-light sm:hidden",
+      "!mt-0 !sm:mt-1 text-xs !text-textColorGray500 !font-light",
   };
 
   const onSelect = (value: any, option: any) => {

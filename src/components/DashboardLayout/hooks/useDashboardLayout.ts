@@ -149,7 +149,6 @@ export const useDashboardLayout = () => {
   };
 
   useEffect(() => {
-    if (pathname.includes(DashboardRoutes.settings)) setValue(false);
     if (section) {
       switch (section) {
         case "menu":
@@ -180,6 +179,7 @@ export const useDashboardLayout = () => {
           break;
       }
     }
+    if (pathname.includes(DashboardRoutes.settings)) setValue(false);
   }, [pathname, section, isEmployee]);
 
   const handleSearchFunc = useCallback(async () => {
@@ -219,11 +219,11 @@ export const useDashboardLayout = () => {
     }
   }, [
     userTabPantry,
-    handleFetchUserPantry,
-    handleFetchCheckout,
-    handleFetchTeamGroups,
-    handleFetchTeamMember,
-    handleFetchUserOrders,
+    // handleFetchUserPantry,
+    // handleFetchCheckout,
+    // handleFetchTeamGroups,
+    // handleFetchTeamMember,
+    // handleFetchUserOrders,
   ]);
 
   useEffect(() => {

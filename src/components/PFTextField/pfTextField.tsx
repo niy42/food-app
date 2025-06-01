@@ -113,19 +113,13 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
         )}
         <MUITextField
           ref={ref}
-          placeholder={
-            labelOnTop
-              ? placeholder
-              : typeof label === "string"
-              ? label
-              : placeholder
-          }
+          placeholder={placeholder}
           className={classNames(
             "!text-textColor",
             { "bd-text-field": !isSearch },
             className
           )}
-          label={labelOnTop ? label : undefined}
+          // label={labelOnTop ? label : undefined}
           variant={variant}
           type={showPassword ? "text" : type}
           InputLabelProps={{ ...props.InputLabelProps }}

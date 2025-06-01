@@ -75,15 +75,14 @@ const SettingSubscription = () => {
           />
         </div>
         <div className="flex flex-col gap-y-1">
-          <Typography className="!font-cormorant text-xs font-bold">
+          <Typography className="!font-cormorant !font-bold">
             Group payment type
           </Typography>
           <div className="sm:block grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-4 w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-460px)] sm:h-full overflow-y-auto hide-scrollbar">
-            <div className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-1 h-32">
+            <div className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-2 h-32">
               <div className="flex flex-row items-center justify-between">
-                <span className="bg-otpBorder p-1 text-xs rounded-2xl">
-                  {business?.member_percentage === 100 ? "Solo" : "Split"}{" "}
-                  payment
+                <span className="bg-otpBorder p-1 px-2 text-xs rounded-2xl">
+                  Default
                 </span>
                 <button
                   className="text-xs underline"
@@ -92,7 +91,9 @@ const SettingSubscription = () => {
                   Edit
                 </button>
               </div>
-              <Typography className="text-xs font-semibold">Others</Typography>
+              <Typography className="text-xs font-semibold">
+                {business?.member_percentage === 100 ? "Solo" : "Split"} payment
+              </Typography>
               <Typography className="text-xs">
                 Management:{" "}
                 <span className="font-semibold">

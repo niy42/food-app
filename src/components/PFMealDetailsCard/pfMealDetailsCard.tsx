@@ -16,16 +16,6 @@ import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
 import { CashViewer } from "../CashViewer";
 import { PFModal } from "../PFModal";
-import Halal from "@/assets/svg/waiterlogo.svg";
-import VegetarianIcon from "@/assets/svg/vegetarian.svg";
-import SugarFreeIcon from "@/assets/svg/sugar-free.svg";
-import SpicyIcon from "@/assets/svg/pepper.svg";
-import VeganIcon from "@/assets/svg/vegan.svg";
-import ClockIcon from "@/assets/svg/clock.svg";
-import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
-import StarIcon from "@/assets/svg/star.svg";
-import Product from "@/assets/image/qtyImage.jpg";
-import ChefImage from "@/assets/svg/chef-hat.svg";
 import Image from "next/image";
 import { addToCheckout } from "@/service/order.service";
 import { useToast } from "@/utils/useToast";
@@ -40,6 +30,13 @@ import {
   sidesTextField,
   tags,
 } from "./pfMealCard.constant";
+import ClockIcon from "@/assets/svg/clock.svg";
+import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
+import StarIcon from "@/assets/svg/star.svg";
+import Product from "@/assets/image/qtyImage.jpg";
+import ChefImage from "@/assets/svg/chef-hat.svg";
+import usePfMealCard from "./hooks/usePfMealCard";
+import { PFTextArea } from "../PFTextArea/pfTextArea";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
@@ -74,153 +71,17 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   sx,
 }) => {
   const meal = data?.pantryItem;
-  const [isOpen, setIsOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [value, setValue] = useState(1);
-  const { successToast } = useToast();
-
-  const openModal = () => {
-    if (!meal?.isActive) {
-      return;
-    } else {
-      setIsOpen(true);
-    }
-  };
-
-  const handleAddToCheckout = async () => {
-    setIsLoading(true);
-    const reqData = {
-      pantryItemId: meal.id,
-      quantity: value,
-    };
-    try {
-      await addToCheckout(reqData);
-      setIsOpen(false);
-      setUserTabCheckout((prev: number) => prev + 1);
-      successToast("Meal added to checkout!");
-    } catch (error) {
-      console.log(error);
-    }
-    setIsLoading(false);
-  };
-
-  const mealData = {
-    name: meal?.name || "",
-    description: meal?.description || "No description available",
-    price: meal?.price || 0,
-    imageUrl: meal?.imageUrl || "",
-    vendor: meal?.vendor || "Festive Flavors Catering",
-    isActive: meal?.isActive || false,
-    isDiabetesSugarFree: meal?.isDiabetesSugarFree || false,
-    isVegan: meal?.isVegan || false,
-    isVegetarian: meal?.isVegetarian || false,
-    isSpicy: meal?.isSpicy || false,
-    isHalal: meal?.isHalal || false,
-  };
-
-  const renderTags: (isCustomLayout?: boolean) => React.ReactNode = (
-    isCustomLayout: boolean = false
-  ) => {
-    const tags = [];
-
-    console.log("Meal properties for tags:", {
-      isDiabetesSugarFree: meal?.isDiabetesSugarFree,
-      isVegan: meal?.isVegan,
-      isVegetarian: meal?.isVegetarian,
-      isSpicy: meal?.isSpicy,
-    });
-
-    if (!meal?.isHalal) {
-      tags.push(
-        <Typography
-          key="halal"
-          className={`flex flex-row gap-x-1 items-center text-xs text-light py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-red-500"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <Halal className="h-3.5 w-3.5" theme="primary" />
-          <span style={{ fontWeight: 300 }}>Halal</span>
-        </Typography>
-      );
-    }
-
-    if (!meal?.isDiabetesSugarFree) {
-      tags.push(
-        <Typography
-          key="diabetes-sugar-free"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-red-500"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <SugarFreeIcon className="h-3.5 w-3.5" theme="primary" />
-          <span style={{ fontWeight: 300 }}>Diabetes/Sugar-free</span>
-        </Typography>
-      );
-    }
-
-    if (!meal?.isVegan) {
-      tags.push(
-        <Typography
-          key="vegan"
-          className={`flex flex-row gap-x-1 items-center text-xs font-light py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-green-600"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <VeganIcon className="h-3.5 w-3.5" theme="primary" />
-          Vegan
-        </Typography>
-      );
-    }
-
-    if (!meal?.isVegetarian) {
-      tags.push(
-        <Typography
-          key="vegetarian"
-          className={`flex flex-row gap-x-1 items-center text-xs font-light py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-green-600"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <VegetarianIcon className="h-3.5 w-3.5" theme="primary" />
-          Vegetarian
-        </Typography>
-      );
-    }
-
-    if (!meal?.isSpicy) {
-      tags.push(
-        <Typography
-          key="spicy"
-          className={
-            "flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full bg-textInitialGrey text-textColorGray500"
-          }
-        >
-          <SpicyIcon className="h-3.5 w-3.5" theme="primary" />
-          Spicy
-        </Typography>
-      );
-    }
-
-    if (tags.length === 0) {
-      console.log("No tags rendered for meal:", meal);
-      return (
-        <Box className="flex flex-row gap-x-2 flex-wrap">
-          <Typography className="text-xs text-textColor">
-            No dietary tags available
-          </Typography>
-        </Box>
-      );
-    }
-
-    return <Box className="flex flex-row gap-x-2 flex-wrap">{tags}</Box>;
-  };
+  const {
+    isLoading,
+    value,
+    setValue,
+    openModal,
+    handleAddToCheckout,
+    mealData,
+    renderTags,
+    isOpen,
+    setIsOpen,
+  } = usePfMealCard({ meal, setUserTabCheckout });
 
   // Modal Content for Desktop
   const DesktopModalContent = () => (
@@ -236,14 +97,14 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             height={250}
           />
         </Box>
-        <Box className="flex justify-between items-center w-full flex-row text-textColorGray500">
+        {/* <Box className="flex justify-between items-center w-full flex-row text-textColorGray500">
           <Typography className="text-xs rounded-full py-1">
             Local Dish
           </Typography>
           <Typography className="text-xs text-textColorGray500">
             45 mins
           </Typography>
-        </Box>
+        </Box> */}
 
         <Typography className="text-2xl font-bold text-textColor !font-cormorant">
           {meal?.name}
@@ -253,19 +114,23 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             "A delightful mix of Nigerian spices and flavors, served with a side of grilled chicken and vegetables."}
         </Typography>
         <Box className="flex flex-wrap gap-2">
-          {tags.slice(0, 2).map((tag, index: number) => (
-            <Typography
-              key={index}
-              className={`text-xs ${tag.bgColor} ${tag.textColor} rounded-full px-3 py-1 w-fit`}
-            >
-              {tag.name}
-            </Typography>
-          ))}
-          {tags.length > 2 && (
+          {renderTags() && !!renderTags()?.length
+            ? renderTags()
+                .slice(0, 2)
+                .map((tag: any, index: number) => (
+                  <Typography
+                    key={index}
+                    className={`text-xs ${tag.bgColor} ${tag.textColor} rounded-full px-3 py-1 w-fit`}
+                  >
+                    {tag.name}
+                  </Typography>
+                ))
+            : renderTags()}
+          {/* {tags.length > 2 && (
             <Typography className="text-xs bg-gray-50 text-textColorGray600 rounded-full px-3 py-1 w-fit">
               +{tags.length - 2} more
             </Typography>
-          )}
+          )} */}
         </Box>
       </Box>
 
@@ -364,12 +229,18 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
         {/* Note Allergy */}
         <Box className="w-full mt-16 text-textColorGray500">
-          <Typography className="text-xs mb-1">Note Allergy</Typography>
+          <PFTextArea
+            placeholder="Note Allergy"
+            className="text-xs"
+            minRows={4}
+            maxRows={4}
+          />
+          {/* <Typography className="text-xs mb-1">Note Allergy</Typography>
           <Typography className="text-xs">
             Lorem ipsum dolor sit amet consectetur, Egestas donec morbi sed quis
             cursus habitasse nibh. Mi cursus ultricies dolor sit vitae id
             tincidunt nunc. Rhoncus arcu venenatis velit.
-          </Typography>
+          </Typography> */}
         </Box>
 
         {/* Add to Checkout Button */}
@@ -619,30 +490,35 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 </Typography>
 
                 <Typography className="text-textColor font-light text-[12px] leading-[16px]">
-                  {meal?.description ||
-                    "A flavorful Nigerian rice dish, perfectly cooked with spices, served with marinated chicken and crispy vegetables."}
+                  {meal?.description}
                 </Typography>
 
                 <Box className="flex flex-wrap gap-2 my-1">{renderTags()}</Box>
-                <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
-                  <ChefImage className="h-4 w-4" theme="primary" />
-                  <Typography className="text-[12px]">
-                    {meal?.vendor || "Festive Flavors Catering"}
-                  </Typography>
-                </Box>
+                {meal?.vendor && (
+                  <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
+                    <ChefImage className="h-4 w-4" theme="primary" />
+                    <Typography className="text-[12px]">
+                      {meal?.vendor}
+                    </Typography>
+                  </Box>
+                )}
 
                 {/* Footer Actions */}
                 <Box className="relative flex items-center text-textColor justify-between mt-2">
                   <Typography className="flex items-center gap-x-2 text-[12px] leading-[16px]">
-                    <ClockIcon
-                      className="h-4 w-4 flex-shrink-0"
-                      theme="primary"
-                    />
-                    <span>Prep time: 20-30 mins</span>
-                    <Typography className="flex items-center gap-x-2 text-[12px]">
+                    {meal?.preparation_time && (
+                      <>
+                        <ClockIcon
+                          className="h-4 w-4 flex-shrink-0"
+                          theme="primary"
+                        />
+                        <span>Prep time: {meal?.preparation_time} mins</span>
+                      </>
+                    )}
+                    {/* <Typography className="flex items-center gap-x-2 text-[12px]">
                       <StarIcon className="h-4 w-4" theme="primary" />
                       <span>4.5</span>
-                    </Typography>
+                    </Typography> */}
                   </Typography>
 
                   <Box className="absolute right-0 bottom-3 flex items-center gap-x-2">
