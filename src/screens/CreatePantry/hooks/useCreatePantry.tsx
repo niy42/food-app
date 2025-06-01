@@ -201,17 +201,6 @@ const useCreatePantry = () => {
         );
         return prevPantry.filter((item: any) => !vendorMealIds.has(item.id));
       });
-
-      // setVendorMeals(
-      //   vendorMeals.filter(
-      //     (item: any) => item.vendorName !== vendorDetails.name
-      //   )
-      // );
-      // setSelectedMeal(
-      //   selectedMeal.filter(
-      //     (item: any) => item.vendorName !== vendorDetails.name
-      //   )
-      // );
     }
   };
 
@@ -226,34 +215,10 @@ const useCreatePantry = () => {
     }
   };
 
-  // const fetchPantries = useCallback(async () => {
-  //   if (!selectedVendor?.length) {
-  //     setVendorPantries([]);
-  //     return;
-  //   }
-  //   setIsLoadingVendorPantries(true);
-  //   const pantryPromises = selectedVendor.map((vendorId) =>
-  //     getPantries({ vendorBusinessId: vendorId, ...filters })
-  //   );
-  //   const results = await Promise.all(pantryPromises);
-
-  //   const combinedPantries = results.flatMap((result) => result.data || []);
-
-  //   setVendorPantries(combinedPantries);
-
-  //   setIsLoadingVendorPantries(false);
-  // }, [selectedVendor, filters]);
-
-  // useEffect(() => {
-  //   fetchPantries();
-  // }, []);
-  // // }, [selectedVendor, filters, fetchPantries]);
-
   useEffect(() => {
     handleInitFetches();
     fetchVendors();
   }, []);
-  // }, [handleInitFetches, fetchVendors]);
 
   const renderTags = (taggedMeal: any, isCustomLayout?: boolean) => {
     const tags = [];
