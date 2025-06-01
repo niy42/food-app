@@ -40,7 +40,6 @@ const VendorSelectFilter: FC<VendorSelectFilterProps> = ({
     cuisineType: "",
     dietary: "",
   });
-  console.log(filters);
 
   return (
     <PFModal

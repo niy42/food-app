@@ -174,8 +174,6 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogHeight,
   } = useDropdown<T>(props);
 
-  console.log(multipleSelection);
-
   const multipleSelectionData = multipleSelection.map((item) =>
     JSON.parse(item)
   );
