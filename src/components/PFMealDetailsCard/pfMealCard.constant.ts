@@ -33,6 +33,7 @@ interface PantryItem {
   preparation_time: string | null;
   price: number;
   price_tier: string[];
+  tags?: Tags[];
   updatedAt: string;
 }
 

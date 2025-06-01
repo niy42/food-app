@@ -352,18 +352,26 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           {meal?.description || "No description available"}
         </Typography>
         <Box className="flex flex-wrap gap-2">
-          {tags.slice(0, 2).map((tag, index: number) => (
-            <Typography
-              key={index}
-              className={`text-xs ${tag.bgColor} ${tag.textColor} rounded-full px-3 py-1 w-fit`}
-            >
-              {tag.name}
+          {(meal?.tags ?? []).length === 0 ? (
+            <Typography className="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1 w-fit">
+              No tags available
             </Typography>
-          ))}
-          {tags.length > 2 && (
-            <Typography className="text-xs bg-gray-50 text-textColorGray600 rounded-full px-3 py-1 w-fit">
-              +{tags.length - 2} more
-            </Typography>
+          ) : (
+            <>
+              {(meal?.tags ?? []).slice(0, 2).map((tag, index: number) => (
+                <Typography
+                  key={index}
+                  className={`text-xs ${tag.bgColor} ${tag.textColor} rounded-full px-3 py-1 w-fit`}
+                >
+                  {tag.name || "No available tag"}
+                </Typography>
+              ))}
+              {(meal?.tags?.length ?? 0) > 2 && (
+                <Typography className="text-xs bg-gray-50 text-textColorGray600 rounded-full px-3 py-1 w-fit">
+                  +{(meal?.tags ?? []).length - 2} more
+                </Typography>
+              )}
+            </>
           )}
         </Box>
       </Box>
