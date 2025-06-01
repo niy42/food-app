@@ -348,7 +348,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
           {pathname.includes(DashboardRoutes.settings) && children}
           {pathname.includes(DashboardRoutes.backtoPantry) && children}
         </div>
-        {!pathname.includes(DashboardRoutes.settings) && (
+        {pathname !== DashboardRoutes.settings && (
           <Paper
             className="hidden sm:block bg-transparent border-t-4 border-t-gray-200"
             sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}

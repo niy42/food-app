@@ -238,7 +238,7 @@ const ManageDelivery = () => {
                 value={address}
                 label="Delivery details"
                 labelOnTop
-                labelClassName="!text-sm !font-medium hidden sm:block !text-textSecondaryGrey"
+                labelClassName="!text-sm !font-medium hidden sm:block !text-textSecondaryGrey mb-1"
                 inputClasses="text-base text-textColor"
                 onChange={(e: any) => setAddress(e.target.value)}
               />
