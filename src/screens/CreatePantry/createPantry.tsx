@@ -46,6 +46,7 @@ const CreatePantry = () => {
     setFilters,
     openModal,
   } = useCreatePantry();
+  console.log("Is loading vendor: ", isLoadingVendor);
 
   return (
     <>
@@ -90,7 +91,7 @@ const CreatePantry = () => {
 
             <div className="flex-1">
               <DataRenderer
-                isLoading={isLoadingVendorPantries}
+                isLoading={false}
                 // isEmpty
                 renderEmpty={
                   <div className="bg-white w-full h-fll rounded-lg flex items-center justify-center">
@@ -214,7 +215,7 @@ const CreatePantry = () => {
           >
             {() => (
               <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-197px)] overflow-y-auto hide-scrollbar">
-                {vendors.map((vendorItem: any, index) => (
+                {vendors.map((vendorItem: any, index: number) => (
                   <PFMenuItem
                     key={index}
                     className="!p-0"

@@ -52,7 +52,7 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
       vendor?.description ||
       "Specializing in authentic Nigerian Cuisine with a modern twist. Enjoy flavors of home.",
     imageUrl: vendor?.imageUrl || pantry.src,
-    rating: vendor?.rating || 4.5,
+    rating: vendor?.rating || 5.5,
     reviews: vendor?.reviews || 215,
     isVegetarian: vendor?.isVegetarian || true,
     isVegan: vendor?.isVegan || true,

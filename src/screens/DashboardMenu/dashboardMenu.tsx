@@ -5,16 +5,16 @@
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Box, Skeleton, Typography } from "@mui/material";
-import Link from "next/link";
+//import Link from "next/link";
 import React, { Dispatch } from "react";
 import DP from "@/assets/image/user-default.png";
 import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
-import ArrowRight from "@/assets/svg/arrow-right.svg";
+//import ArrowRight from "@/assets/svg/arrow-right.svg";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
-import Pantry from "@/assets/image/pf-default.jpg";
+//import Pantry from "@/assets/image/pf-default.jpg";
 import Settings from "@/assets/svg/settings.svg";
-import PlusIcon from "@/assets/svg/plus.svg";
+//import PlusIcon from "@/assets/svg/plus.svg";
 import Chef from "@/assets/image/chef.png";
 import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
@@ -31,7 +31,7 @@ import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
-import ReviewModal from "@/components/RatingsCard/ratingsCard";
+//import ReviewModal from "@/components/RatingsCard/ratingsCard";
 
 const DashboardMenu = ({
   setUserTabPantry,
@@ -59,6 +59,7 @@ const DashboardMenu = ({
   } = useDashboardMenu({
     setUserTabPantry,
   });
+  console.log("Pantry from backend: ", pantry);
 
   const USERS_LOGOUT_OPTIONS = [
     {
@@ -330,7 +331,8 @@ const DashboardMenu = ({
                                     }}
                                   >
                                     {item?.pantryItem?.vendor ||
-                                      mealData.description}{" "}
+                                      mealData.description ||
+                                      ""}{" "}
                                   </Typography>
                                   <Box className="flex flex-wrap gap-2 my-1">
                                     {renderTags()}
@@ -342,8 +344,9 @@ const DashboardMenu = ({
                                       className="h-3 w-3"
                                     />
                                     <Typography className="text-xs text-orange">
-                                      {item?.pantryItem?.vendor ||
-                                        mealData.vendor}
+                                      {item?.pantryItem?.business?.name ||
+                                        mealData.vendor ||
+                                        "Unknown Vendor"}
                                     </Typography>
                                   </div>
                                   <div className="mt-1 ">

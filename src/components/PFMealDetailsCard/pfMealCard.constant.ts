@@ -4,6 +4,47 @@ type Tags = {
   textColor: string;
 };
 
+interface PantryItem {
+  allergy_note: string | null;
+  bd_branch_id: string | null;
+  bd_product_id: string;
+  business: { name: string } | null;
+  category: string;
+  createdAt: string;
+  cuisine_type: string | null;
+  deletedAt: string | null;
+  description: string;
+  dietary: object | null;
+  id: number;
+  imageUrl: string;
+  isActive: boolean;
+  isDiabetic: boolean;
+  isGlutenIntolerantOrSensitive: boolean;
+  isHalal: boolean;
+  isKosher: boolean;
+  isLactoseIntolerant: boolean;
+  isPescatarian: boolean;
+  isSugarFree: boolean;
+  isVegan: boolean;
+  isVegetarian: boolean;
+  isSpicy: boolean;
+  rating?: number | null;
+  name: string;
+  preparation_time: string | null;
+  price: number;
+  price_tier: string[];
+  updatedAt: string;
+}
+
+export interface PantryData {
+  createdAt: string;
+  deletedAt: string | null;
+  id: number;
+  is_favorite: boolean;
+  updatedAt: string;
+  pantryItem: PantryItem;
+}
+
 export const optionTextField = {
   label: "Select Option",
   labelOnTop: true,
