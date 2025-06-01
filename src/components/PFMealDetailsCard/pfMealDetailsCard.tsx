@@ -497,7 +497,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
   // Modal Content for Mobile
   const MobileModalContent = () => (
-    <Box className="flex flex-col w-full">
+    <Box className="flex flex-col w-full rounded-lg overflow-y-auto pt-6">
       {/* Image Section */}
       <Box className="w-full h-[200px] overflow-hidden">
         <Image
@@ -619,8 +619,17 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           </Typography>
         </Box>
 
-        {/* Add to Checkout Button */}
         <Box className="mt-4">
+          <button
+            className="w-full font-medium shadow-md text-sm text-black border border-gray-200 bg-white rounded-full py-2 px-4"
+            onClick={() => setIsOpen(false)}
+            aria-label="Cancel"
+          >
+            Cancel
+          </button>
+        </Box>
+        {/* Add to Checkout Button */}
+        <Box className="-mt-2">
           <button
             className="w-full font-medium text-sm text-white bg-orange rounded-full py-2 px-4"
             onClick={handleAddToCheckout}
