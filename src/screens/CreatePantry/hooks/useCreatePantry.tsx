@@ -23,6 +23,12 @@ import {
   getPantries,
 } from "@/service/pantry.service";
 import { useToast } from "@/utils/useToast";
+import Halal from "@/assets/svg/waiterlogo.svg";
+import VegetarianIcon from "@/assets/svg/vegetarian.svg";
+import SugarFreeIcon from "@/assets/svg/sugar-free.svg";
+import SpicyIcon from "@/assets/svg/pepper.svg";
+import VeganIcon from "@/assets/svg/vegan.svg";
+import { Box, Typography } from "@mui/material";
 
 const useCreatePantry = () => {
   const searchParams = useSearchParams();
@@ -118,31 +124,28 @@ const useCreatePantry = () => {
     }
   };
 
-  const handleFetchSystemPantries = useCallback(
-    async (props?: FilterPantryProps) => {
-      try {
-        const { data } = await getSettingPantry({
-          priceTier: selectedPlan.value,
-          category:
-            selectedCategory && selectedCategory.name !== "All meals"
-              ? selectedCategory.name
-              : "",
-          ...props,
-        });
-        console.log("System Pantry", data);
+  const handleFetchSystemPantries = async (props?: FilterPantryProps) => {
+    try {
+      const { data } = await getSettingPantry({
+        priceTier: selectedPlan.value,
+        category:
+          selectedCategory && selectedCategory.name !== "All meals"
+            ? selectedCategory.name
+            : "",
+        ...props,
+      });
 
+      setAllPantry((prevPantry: any) => {
         const newData = data.filter(
           (pantryItem: any) =>
-            !allPantry.some((appItem: any) => appItem.id === pantryItem.id)
+            !prevPantry.some((appItem: any) => appItem.id === pantryItem.id)
         );
-
-        setAllPantry([...allPantry, ...newData]);
-      } catch (error) {
-        console.log(error);
-      }
-    },
-    [setAllPantry, allPantry, selectedCategory, selectedPlan.value]
-  );
+        return [...prevPantry, ...newData];
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const handleFetchPantryCategory = async () => {
     try {
@@ -168,7 +171,7 @@ const useCreatePantry = () => {
     await handleFetchPantryCategory();
     const tempSelectedPantry = getTempPantry();
     setSelectedPastries(tempSelectedPantry);
-  }, [handleFetchSystemPantries]);
+  }, []);
 
   const handleClickRadio = (vendorDetails: any) => {
     const id = vendorDetails.id;
@@ -178,9 +181,27 @@ const useCreatePantry = () => {
         return;
       }
       setSelectedVendor([...selectedVendor, id]);
-      // setVendorMeals([...vendorMeals, ...vendorDetails.meals]);
+      setAllPantry((prevPantry: any) => {
+        const filteredNewData = vendorDetails?.menu
+          ?.filter(
+            (pantryItem: any) =>
+              !prevPantry.some((appItem: any) => appItem.id === pantryItem.id)
+          )
+          .map((pantryItem: any) => ({
+            ...pantryItem,
+            business: { name: vendorDetails.name },
+          }));
+        return [...prevPantry, ...filteredNewData];
+      });
     } else {
       setSelectedVendor(selectedVendor.filter((item) => item !== id));
+      setAllPantry((prevPantry: any[]) => {
+        const vendorMealIds = new Set(
+          vendorDetails?.menu?.map((meal: any) => meal.id)
+        );
+        return prevPantry.filter((item: any) => !vendorMealIds.has(item.id));
+      });
+
       // setVendorMeals(
       //   vendorMeals.filter(
       //     (item: any) => item.vendorName !== vendorDetails.name
@@ -194,38 +215,139 @@ const useCreatePantry = () => {
     }
   };
 
-  const fetchVendors = useCallback(async () => {
-    setIsLoadingVendor(true);
-    const { data } = await getVendors();
-    setVendors(data || []);
-    setIsLoadingVendor(false);
-  }, []);
-  const fetchPantries = useCallback(async () => {
-    if (!selectedVendor?.length) {
-      setVendorPantries([]);
-      return;
+  const fetchVendors = async () => {
+    try {
+      setIsLoadingVendor(true);
+      const { data } = await getVendors();
+      setVendors(data || []);
+      setIsLoadingVendor(false);
+    } catch (error) {
+      console.log(error);
     }
-    setIsLoadingVendorPantries(true);
-    const pantryPromises = selectedVendor.map((vendorId) =>
-      getPantries({ vendorBusinessId: vendorId, ...filters })
-    );
-    const results = await Promise.all(pantryPromises);
+  };
 
-    const combinedPantries = results.flatMap((result) => result.data || []);
+  // const fetchPantries = useCallback(async () => {
+  //   if (!selectedVendor?.length) {
+  //     setVendorPantries([]);
+  //     return;
+  //   }
+  //   setIsLoadingVendorPantries(true);
+  //   const pantryPromises = selectedVendor.map((vendorId) =>
+  //     getPantries({ vendorBusinessId: vendorId, ...filters })
+  //   );
+  //   const results = await Promise.all(pantryPromises);
 
-    setVendorPantries(combinedPantries);
+  //   const combinedPantries = results.flatMap((result) => result.data || []);
 
-    setIsLoadingVendorPantries(false);
-  }, [selectedVendor, filters]);
+  //   setVendorPantries(combinedPantries);
 
-  useEffect(() => {
-    fetchPantries();
-  }, [selectedVendor, filters, fetchPantries]);
+  //   setIsLoadingVendorPantries(false);
+  // }, [selectedVendor, filters]);
+
+  // useEffect(() => {
+  //   fetchPantries();
+  // }, []);
+  // // }, [selectedVendor, filters, fetchPantries]);
 
   useEffect(() => {
     handleInitFetches();
     fetchVendors();
-  }, [handleInitFetches, fetchVendors]);
+  }, []);
+  // }, [handleInitFetches, fetchVendors]);
+
+  const renderTags = (taggedMeal: any, isCustomLayout?: boolean) => {
+    const tags = [];
+
+    if (taggedMeal?.isHalal) {
+      tags.push(
+        <Typography
+          key="halal"
+          className={`flex flex-row gap-x-1 items-center text-xs text-light py-0.5 px-2 rounded-full ${
+            isCustomLayout
+              ? "bg-gray-100 text-red-500"
+              : "bg-textInitialGrey text-textColor"
+          }`}
+        >
+          <Halal className="h-3.5 w-3.5" theme="primary" />
+          <span style={{ fontWeight: 300 }}>Halal</span>
+        </Typography>
+      );
+    }
+
+    if (taggedMeal?.isDiabetesSugarFree) {
+      tags.push(
+        <Typography
+          key="diabetes-sugar-free"
+          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
+            isCustomLayout
+              ? "bg-gray-100 text-red-500"
+              : "bg-textInitialGrey text-textColor"
+          }`}
+        >
+          <SugarFreeIcon className="h-3.5 w-3.5" theme="primary" />
+          <span style={{ fontWeight: 300 }}>Diabetes/Sugar-free</span>
+        </Typography>
+      );
+    }
+
+    if (taggedMeal?.isVegan) {
+      tags.push(
+        <Typography
+          key="vegan"
+          className={`flex flex-row gap-x-1 items-center text-xs font-light py-0.5 px-2 rounded-full ${
+            isCustomLayout
+              ? "bg-gray-100 text-green-600"
+              : "bg-textInitialGrey text-textColor"
+          }`}
+        >
+          <VeganIcon className="h-3.5 w-3.5" theme="primary" />
+          Vegan
+        </Typography>
+      );
+    }
+
+    if (taggedMeal?.isVegetarian) {
+      tags.push(
+        <Typography
+          key="vegetarian"
+          className={`flex flex-row gap-x-1 items-center text-xs font-light py-0.5 px-2 rounded-full ${
+            isCustomLayout
+              ? "bg-gray-100 text-green-600"
+              : "bg-textInitialGrey text-textColor"
+          }`}
+        >
+          <VegetarianIcon className="h-3.5 w-3.5" theme="primary" />
+          Vegetarian
+        </Typography>
+      );
+    }
+
+    if (taggedMeal?.isSpicy) {
+      tags.push(
+        <Typography
+          key="spicy"
+          className={
+            "flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full bg-textInitialGrey text-textColorGray500"
+          }
+        >
+          <SpicyIcon className="h-3.5 w-3.5" theme="primary" />
+          Spicy
+        </Typography>
+      );
+    }
+
+    if (tags.length === 0) {
+      return (
+        <Box className="flex flex-row gap-x-2 flex-wrap">
+          <Typography className="text-xs text-textColor">
+            No dietary tags available
+          </Typography>
+        </Box>
+      );
+    }
+
+    return <Box className="flex flex-row gap-x-2 flex-wrap">{tags}</Box>;
+  };
 
   return {
     handleNavigation,
@@ -257,6 +379,7 @@ const useCreatePantry = () => {
     isLoadingVendorPantries,
     setFilters,
     openModal,
+    renderTags,
   };
 };
 
