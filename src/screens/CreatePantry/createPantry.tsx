@@ -19,8 +19,6 @@ import SearchIcon from "@/assets/svg/searchIcon.svg";
 // import { vendorPantry } from "../DashboardPantry/dashboardPantry.constant";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilter";
-import SpicyIcon from "@/assets/svg/pepper.svg";
-import VeganIcon from "@/assets/svg/vegan.svg";
 import MealHat from "@/assets/svg/chef-hat.svg";
 import { DataRenderer } from "@/components/DataRenderer";
 
@@ -33,7 +31,7 @@ const CreatePantry = () => {
     handleClickPastries,
     backLink,
     allPantryCategories,
-    // allPantry,
+    allPantry,
     handleGoToReviewPantry,
     handleClickRadio,
     selectedVendor,
@@ -41,10 +39,10 @@ const CreatePantry = () => {
     isLoadingVendor,
     isOpen,
     vendors,
-    vendorPantries,
     isLoadingVendorPantries,
     setFilters,
     openModal,
+    renderTags,
   } = useCreatePantry();
   console.log("Is loading vendor: ", isLoadingVendor);
 
@@ -109,7 +107,7 @@ const CreatePantry = () => {
               >
                 {() => (
                   <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] overflow-y-auto sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-420px)] sm:h-[calc(100vh-420px)] hide-scrollbar">
-                    {vendorPantries.map((item: any, index: number) => (
+                    {allPantry.map((item: any, index: number) => (
                       <div
                         className="flex flex-col gap-y-2 basis-[23%] sm:basis-[48%] flex-1"
                         key={index}
@@ -145,12 +143,10 @@ const CreatePantry = () => {
                           {item.name}
                         </Typography>
                         <Typography className="text-[9px] text-textColorGray500">
-                          A rich blend of seasoned Irish potatoes, minced to
-                          perfection. served with tender, spiced gizzard and
-                          crunchy toppings
+                          {item?.description}
                         </Typography>
                         <Box className="flex flex-row sm:flex-col  gap-2">
-                          <Typography className="flex flex-row gap-x-2 items-center text-xs py-1 px-2 bg-textInitialGrey text-textColorGray500 rounded-lg">
+                          {/* <Typography className="flex flex-row gap-x-2 items-center text-xs py-1 px-2 bg-textInitialGrey text-textColorGray500 rounded-lg">
                             <SpicyIcon />
                             Spicy
                           </Typography>
@@ -158,12 +154,15 @@ const CreatePantry = () => {
                             {" "}
                             <VeganIcon />
                             Vegan
-                          </Typography>
+                          </Typography> */}
+                          {renderTags(item)}
                         </Box>
-                        <Typography className="flex flex-row gap-x-1 items-center text-textOrange500 text-[9px] font-medium">
-                          <MealHat className="text-textOrange500" /> Festive
-                          Kitchen
-                        </Typography>
+                        {item?.business?.name && (
+                          <Typography className="flex flex-row gap-x-1 items-center text-textOrange500 text-[9px] font-medium">
+                            <MealHat className="text-textOrange500" />{" "}
+                            {item?.business?.name}
+                          </Typography>
+                        )}
                         <CashViewer
                           amount={item.price}
                           valueClassName="text-xs font-medium text-textColorGray500"
