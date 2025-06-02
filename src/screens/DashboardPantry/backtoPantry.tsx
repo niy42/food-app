@@ -16,7 +16,7 @@ import BackArrow from "@/assets/svg/back-arrow.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { DataRenderer } from "@/components/DataRenderer";
-import EmptyState from "@/assets/svg/orders-empty.svg";
+//import EmptyState from "@/assets/svg/orders-empty.svg";
 
 interface BacktoPantryPageProps {
   setUserTabPantry: React.Dispatch<React.SetStateAction<number>>;
