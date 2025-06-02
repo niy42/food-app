@@ -48,7 +48,7 @@ import {
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
-  data?: PantryData;
+  data?: any;
   setUserTabCheckout: Dispatch<any>;
   children?: (props: {
     openModal: () => void;
@@ -356,7 +356,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             </Typography>
           ) : (
             <>
-              {(meal?.tags ?? []).slice(0, 2).map((tag, index: number) => (
+              {(meal?.tags ?? []).slice(0, 2).map((tag: any, index: number) => (
                 <Typography
                   key={index}
                   className={`text-xs ${tag.bgColor} ${tag.textColor} rounded-full px-3 py-1 w-fit`}
