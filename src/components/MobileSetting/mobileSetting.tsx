@@ -99,7 +99,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
     if (value !== null) {
       setValue(null);
     } else {
-      handleNavigation(DashboardRoutes.menu);
+      handleNavigation(DashboardRoutes.root);
     }
   };
 
