@@ -346,7 +346,7 @@ const DashboardMenu = ({
                                     <Typography className="text-xs text-orange">
                                       {item?.pantryItem?.business?.name ||
                                         mealData.vendor ||
-                                        "Unknown Vendor"}
+                                        ""}
                                     </Typography>
                                   </div>
                                   <div className="mt-1 ">

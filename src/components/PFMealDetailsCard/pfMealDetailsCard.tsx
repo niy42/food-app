@@ -113,24 +113,24 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   };
 
   const mealData = {
-    name: meal?.name || "Unnamed Meal",
-    description: meal?.description || "No description available",
+    name: meal?.name || "",
+    description: meal?.description || "",
     price: meal?.price || 0,
     imageUrl:
       typeof meal?.imageUrl === "string"
         ? meal?.imageUrl
         : (Product as StaticImageData).src || "",
-    vendor: meal?.business?.name || "Unknown Vendor",
+    vendor: meal?.business?.name || "",
     isActive: meal?.isActive || false,
     isDiabetesSugarFree: meal?.isSugarFree || false,
     isVegan: meal?.isVegan || false,
     isVegetarian: meal?.isVegetarian || false,
-    isSpicy: meal?.isSpicy || false, // needs back end update
+    isSpicy: meal?.isSpicy || false,
     isHalal: meal?.isHalal || false,
   };
 
   const renderStars = (rating: number | null) => {
-    if (rating == null) return <span>N/A</span>;
+    if (rating == null) return <span>{""}</span>;
     const maxStars = 5;
     const fullStars = Math.min(maxStars, Math.floor(rating));
     const halfStar = rating % 1 >= 0.5;
@@ -315,9 +315,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       <Box className="flex flex-row gap-x-2 flex-wrap">{tags}</Box>
     ) : (
       <Box className="flex flex-row gap-x-2 flex-wrap">
-        <Typography className="text-xs text-textColor">
-          No dietary tags available
-        </Typography>
+        <Typography className="text-xs text-textColor">{""}</Typography>
       </Box>
     );
   };
@@ -338,23 +336,23 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         </Box>
         <Box className="flex justify-between items-center w-full flex-row text-textColorGray500">
           <Typography className="text-xs rounded-full py-1">
-            {meal?.category || "Uncategorized"}
+            {meal?.category || ""}
           </Typography>
           <Typography className="text-xs text-textColorGray500">
-            {meal?.preparation_time || "N/A"} mins
+            {meal?.preparation_time || ""} mins
           </Typography>
         </Box>
 
         <Typography className="text-2xl font-bold text-textColor !font-cormorant">
-          {meal?.name || "Unnamed Meal"}
+          {meal?.name || ""}
         </Typography>
         <Typography className="text-sm text-textColorGray600">
-          {meal?.description || "No description available"}
+          {meal?.description || ""}
         </Typography>
         <Box className="flex flex-wrap gap-2">
           {(meal?.tags ?? []).length === 0 ? (
             <Typography className="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1 w-fit">
-              No tags available
+              {""}
             </Typography>
           ) : (
             <>
@@ -363,7 +361,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                   key={index}
                   className={`text-xs ${tag.bgColor} ${tag.textColor} rounded-full px-3 py-1 w-fit`}
                 >
-                  {tag.name || "No available tag"}
+                  {tag.name || ""}
                 </Typography>
               ))}
               {(meal?.tags?.length ?? 0) > 2 && (
@@ -473,7 +471,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         <Box className="w-full mt-16 text-textColorGray500">
           <Typography className="text-xs mb-1">Note Allergy</Typography>
           <Typography className="text-xs">
-            {meal?.allergy_note || "No allergy information available"}
+            {meal?.allergy_note || ""}
           </Typography>
         </Box>
 
@@ -514,19 +512,19 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         {/* Header: Category and Prep Time */}
         <Box className="flex justify-between items-center w-full text-textColorGray500">
           <Typography className="text-xs font-semibold text-[#6B46C1]">
-            {meal?.category || "Uncategorized"}
+            {meal?.category || ""}
           </Typography>
           <Typography className="text-xs text-textColorGray500">
-            {meal?.preparation_time || "N/A"} mins
+            {meal?.preparation_time || ""} mins
           </Typography>
         </Box>
 
         {/* Title and Description */}
         <Typography className="text-xl font-bold text-textColor !font-cormorant">
-          {meal?.name || "Unnamed Meal"}
+          {meal?.name || ""}
         </Typography>
         <Typography className="text-sm text-textColorGray600">
-          {meal?.description || "No description available"}
+          {meal?.description || ""}
         </Typography>
 
         {/* Select Option */}
@@ -615,7 +613,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         <Box className="w-full mt-16 text-textColorGray500">
           <Typography className="text-xs mb-1">Note Allergy</Typography>
           <Typography className="text-xs">
-            {meal?.allergy_note || "No allergy information available"}
+            {meal?.allergy_note || ""}
           </Typography>
         </Box>
 
@@ -707,18 +705,18 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               {/* Content Section */}
               <Box className="flex flex-col gap-y-2 mt-4">
                 <Typography className="font-bold text-textColor text-[16px] leading-[22px]">
-                  {meal?.name || "Unnamed Meal"}
+                  {meal?.name || ""}
                 </Typography>
 
                 <Typography className="text-textColor font-light text-[12px] leading-[16px]">
-                  {meal?.description || "No description available"}
+                  {meal?.description || ""}
                 </Typography>
 
                 <Box className="flex flex-wrap gap-2 my-1">{renderTags()}</Box>
                 <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
                   <ChefImage className="h-4 w-4" theme="primary" />
                   <Typography className="text-[12px]">
-                    {meal?.business?.name || "Unknown Vendor"}
+                    {meal?.business?.name || ""}
                   </Typography>
                 </Box>
 
