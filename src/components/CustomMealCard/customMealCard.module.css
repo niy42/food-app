@@ -1,0 +1,25 @@
+.bg_IMG {
+  /* background-image: url("../../assets/image/card-image.png") !important; */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+}
+.Linear_gradient_card {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, #330453 75%);
+}
+
+      /*// className={`rounded-2xl relative text-white ${
+      //   styles.bg_IMG
+      // } ${containerClassName} ${
+      //   !meal?.isActive && "opacity-60 cursor-not-allowed"
+      // }`}
+      // sx={{
+      //   maxWidth: 360,
+      //   height: 400,
+      //   backgroundImage: `url(${
+      //     meal?.imageUrl || "../../assets/image/pf-default.jpg"
+      //   })`,
+      // }} */

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { Typography } from "@mui/material";
-import React from "react";
+import { Box, Typography } from "@mui/material";
+import React, { Dispatch } from "react";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import Checkbox from "@/assets/svg/Checkbox.svg";
@@ -9,37 +9,45 @@ import SearchIcon from "@/assets/svg/searchIcon.svg";
 import { PFButton } from "@/components/PFButton";
 import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilter";
 import useDashboardPantry from "./hooks/useDashboardPantry";
-// import { vendorPantry } from "./dashboardPantry.constant";
 import SuccessfulPantryModal from "@/components/SuccessfulPantryModal/successfulPantryModal";
-//import EmptyState from "@/assets/svg/orders-empty.svg";
+import EmptyState from "@/assets/svg/orders-empty.svg";
 import PantryEmptyState from "@/assets/svg/myPantry-empty.svg";
+import DeleteIcon from "@/assets/svg/trash-2.svg";
 import { DataRenderer } from "@/components/DataRenderer";
-// import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
-// import { Dashboard } from "@mui/icons-material";
-// import { DashboardRoutes } from "@/routes/dashboard.routes";
-//import { usePush } from "@/utils/usePush";
 import Link from "next/link";
+import CustomMealCard from "@/components/CustomMealCard/customMealCard";
+import DefaultImage from "@/assets/image/pf-default.jpg";
+import Image from "next/image";
+import { CashViewer } from "@/components/CashViewer";
+import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
 
-const DashboardPantry = () => {
+const DashboardPantry = ({
+  setUserTabPantry,
+}: {
+  setUserTabPantry: Dispatch<any>;
+}) => {
   const {
     openModal,
     closeModal,
     isOpen,
     handleClickRadio,
     selectedVendor,
-    //vendorMeals,
+    vendorMeals,
     isSaving,
     vendors,
-    //handleSelectedMeal,
+    handleSelectedMeal,
     selectedMeal,
     closeSuccessModal,
     isSuccessOpen,
-    //isLoadingVendorPantries,
+    isLoadingVendorPantries,
     isLoadingVendors,
     setFilters,
     onSaveChanges,
-  } = useDashboardPantry();
-  //const { handleNavigation } = usePush();
+  } = useDashboardPantry({
+    setUserTabPantry,
+  });
+
+  // console.log(vendorMeals);
 
   return (
     <>
@@ -118,7 +126,7 @@ const DashboardPantry = () => {
             </div>
           </div>
 
-          {/*<DataRenderer
+          <DataRenderer
             isLoading={isLoadingVendorPantries}
             isEmpty={!vendorMeals.length}
             renderEmpty={
@@ -133,24 +141,23 @@ const DashboardPantry = () => {
             {() => (
               <div className="grid sm:grid-cols-[repeat(1,_minmax(0,_1fr))] grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] sm:w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] w-[calc((3_*_min(1fr)+_16px*2)_+_16px)] h-[calc(100vh-256px)] overflow-y-auto hide-scrollbar">
                 {vendorMeals.map((meal: any, index: number) => (
-                  <PFMealDetailsCard
+                  <CustomMealCard
                     containerClassName="flex-1 h-[300px]"
                     key={index}
-                    {...meal}
+                    data={meal}
                     isSelected={
                       !!(selectedMeal || [])
                         .map((item: any) => item.id)
                         .includes(meal.id)
                     }
-                    setUserTabCheckout={() => {}}
-                    onSelect={() => {
+                    onClick={() => {
                       handleSelectedMeal(meal);
                     }}
                   />
                 ))}
               </div>
             )}
-          </DataRenderer>*/}
+          </DataRenderer>
         </div>
         <div className="w-[285px] flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
           <Typography className="!font-cormorant font-bold">
@@ -164,13 +171,39 @@ const DashboardPantry = () => {
                   className="!p-0"
                   // onClick={() => handleToggleMenu(item)}
                   menuItemClassName="flex flex-row gap-x-4 border border-solid border-textInitialGrey rounded-lg !px-2"
-                  startItem={""}
-                  centerItem={
-                    <Typography className="font-medium text-sm">
-                      {item?.name || ""}
-                    </Typography>
+                  startItem={
+                    <Image
+                      src={item?.imageUrl || DefaultImage}
+                      alt={item?.name || "Meal Image"}
+                      // fill
+                      width={100}
+                      height={100}
+                      style={{ objectFit: "cover" }}
+                      className="h-[90px] w-[76px] rounded object-cover"
+                    />
                   }
-                  endClassName="self-start"
+                  centerItem={
+                    <Box className="flex flex-col gap-y-2">
+                      <Typography className="font-semibold text-sm">
+                        {item?.name || ""}
+                      </Typography>
+                      <Typography className="flex flex-row gap-x-1 items-center !text-[10px] !text-primary300">
+                        <ChefHeartIcon />
+                        {item?.business?.name || ""}
+                      </Typography>{" "}
+                      <CashViewer
+                        amount={item.price}
+                        valueClassName="!text-xs !text-textColorGray500"
+                        symbolClassName="!text-xs !text-textColorGray500"
+                      />
+                    </Box>
+                  }
+                  endItem={
+                    <button onClick={() => handleSelectedMeal(item)}>
+                      <DeleteIcon className="!text-trashRed" />
+                    </button>
+                  }
+                  endClassName="self-center"
                   centerClassName="flex-1"
                 />
               ))

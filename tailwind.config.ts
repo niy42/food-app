@@ -34,6 +34,7 @@ const config: Config = {
         badgeSecondary: "#F6AC62",
         tableGrey: "#F9FAFB",
         primary50: "#FAD6B0",
+        primary300: "#f3983a",
         warning50: "#FFFAEB",
         warning500: "#F79009",
         error50: "#fef3f2",

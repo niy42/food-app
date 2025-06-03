@@ -37,6 +37,7 @@ import Product from "@/assets/image/qtyImage.jpg";
 import ChefImage from "@/assets/svg/chef-hat.svg";
 import usePfMealCard from "./hooks/usePfMealCard";
 import { PFTextArea } from "../PFTextArea/pfTextArea";
+import DefaultImage from "@/assets/image/pf-default.jpg";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
@@ -70,7 +71,8 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   children,
   sx,
 }) => {
-  const meal = data?.pantryItem;
+  const meal = !!data?.pantryItem ? data?.pantryItem : data;
+
   const {
     isLoading,
     value,
@@ -460,7 +462,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             <CardContent className="flex flex-col p-3">
               <Box className="relative w-full h-[170px] rounded-lg overflow-hidden">
                 <Image
-                  src={meal?.imageUrl || "../../assets/image/pf-default.jpg"}
+                  src={meal?.imageUrl || DefaultImage}
                   alt={meal?.name || "Meal Image"}
                   fill
                   style={{ objectFit: "cover" }}

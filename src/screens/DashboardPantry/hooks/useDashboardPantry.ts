@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
-import { useCallback, useEffect, useState } from "react";
+import { Dispatch, useCallback, useEffect, useState } from "react";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
 import {
   addToBusinessPantries,
@@ -42,7 +42,11 @@ type DashboardPantryHook = {
   isLoadingVendorPantries: boolean;
 };
 
-const useDashboardPantry = (): DashboardPantryHook => {
+const useDashboardPantry = ({
+  setUserTabPantry,
+}: {
+  setUserTabPantry: Dispatch<any>;
+}): DashboardPantryHook => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
@@ -130,9 +134,9 @@ const useDashboardPantry = (): DashboardPantryHook => {
     const id = mealDetails.id;
     const ifMealExist = selectedMeal.map((item: any) => item.id).includes(id);
     if (!ifMealExist) {
-      setSelectedMeal([...selectedMeal, mealDetails]);
+      setSelectedMeal((prev) => [...selectedMeal, mealDetails]);
     } else {
-      setSelectedMeal(
+      setSelectedMeal((prev) =>
         selectedMeal.filter((item: any) => item.id !== mealDetails.id)
       );
     }
@@ -212,17 +216,21 @@ const useDashboardPantry = (): DashboardPantryHook => {
       const idsToAdd = toAdd.map((item) => item.id);
       if (idsToAdd.length > 0) {
         await addToBusinessPantries({ pantryItemIds: idsToAdd });
+        console.log(selectedMeal?.length);
+        setUserTabPantry(selectedMeal?.length);
       }
 
       // Handle removing unselected items - collect all IDs to remove
       const idsToRemove = toRemove.map((item) => item.id);
       if (idsToRemove.length > 0) {
         await removeFromBusinessPantries({ pantryItemIds: idsToRemove });
+        setUserTabPantry(selectedMeal?.length);
       }
 
       successToast("Changes saved successfully");
       setSaveMeals(selectedMeal);
     } catch (err) {
+      console.log(err);
       errorToast("Failed to save changes:");
     } finally {
       setIsSaving(false);
