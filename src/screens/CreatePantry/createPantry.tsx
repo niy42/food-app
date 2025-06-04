@@ -190,7 +190,7 @@ const CreatePantry = () => {
                 onClick={handleGoToReviewPantry}
               >
                 Review pantry (
-                {!!selectedPastries?.length ? selectedPastries?.length : "0"})
+                {!!selectedPastries?.length ? selectedPastries?.length : 0})
               </button>
             </div>
           </div>
