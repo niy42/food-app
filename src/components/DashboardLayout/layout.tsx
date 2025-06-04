@@ -193,12 +193,12 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Pantry{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            {0}
+            {userPantry || 0}
           </PFBadge>
         </Typography>
       ),
       icon: <Pantry className="h-3 w-3 text-textColor" />,
-      component: <DashboardPantry />,
+      component: <DashboardPantry setUserTabPantry={setUserTabPantry} />,
       isAdminOnly: true,
     },
     {
