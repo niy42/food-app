@@ -76,7 +76,7 @@ const useUser = () => {
     if (!user?.first_name) {
       handleFetchUser();
     }
-  }, []);
+  }, [handleFetchUser, user?.first_name]);
 
   return {
     user,

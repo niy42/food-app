@@ -12,6 +12,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import useUser from "@/utils/useUser";
 import { setDashboardTab } from "@/utils/utils";
 import { CashViewer } from "@/components/CashViewer";
+import Image from "next/image";
 
 const OrderDetails = ({ id }: { id: number | string }) => {
   const {
@@ -140,7 +141,7 @@ const OrderDetails = ({ id }: { id: number | string }) => {
 
                       return user.avatarUrl &&
                         typeof user.avatarUrl === "string" ? (
-                        <img
+                        <Image
                           key={user.id || index}
                           src={user.avatarUrl}
                           alt={
