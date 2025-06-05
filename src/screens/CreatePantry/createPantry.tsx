@@ -21,6 +21,8 @@ import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import VendorSelectFilter from "@/components/VendorSelectFilter/vendorSelectFilter";
 import MealHat from "@/assets/svg/chef-hat.svg";
 import { DataRenderer } from "@/components/DataRenderer";
+import SpicyIcon from "@/assets/svg/pepper.svg";
+import VeganIcon from "@/assets/svg/vegan.svg";
 
 const CreatePantry = () => {
   const {
@@ -42,8 +44,9 @@ const CreatePantry = () => {
     isLoadingVendorPantries,
     setFilters,
     openModal,
-    renderTags,
+    //renderTags,
   } = useCreatePantry();
+  console.log("Is loading vendor: ", isLoadingVendor);
 
   return (
     <>
@@ -88,7 +91,7 @@ const CreatePantry = () => {
 
             <div className="flex-1">
               <DataRenderer
-                isLoading={isLoadingVendorPantries}
+                isLoading={false}
                 // isEmpty
                 renderEmpty={
                   <div className="bg-white w-full h-fll rounded-lg flex items-center justify-center">
@@ -145,7 +148,7 @@ const CreatePantry = () => {
                           {item?.description}
                         </Typography>
                         <Box className="flex flex-row sm:flex-col  gap-2">
-                          {/* <Typography className="flex flex-row gap-x-2 items-center text-xs py-1 px-2 bg-textInitialGrey text-textColorGray500 rounded-lg">
+                          <Typography className="flex flex-row gap-x-2 items-center text-xs py-1 px-2 bg-textInitialGrey text-textColorGray500 rounded-lg">
                             <SpicyIcon />
                             Spicy
                           </Typography>
@@ -153,8 +156,8 @@ const CreatePantry = () => {
                             {" "}
                             <VeganIcon />
                             Vegan
-                          </Typography> */}
-                          {renderTags(item)}
+                          </Typography>
+                          {/*{renderTags(item)*/}
                         </Box>
                         {item?.business?.name && (
                           <Typography className="flex flex-row gap-x-1 items-center text-textOrange500 text-[9px] font-medium">
@@ -187,7 +190,7 @@ const CreatePantry = () => {
                 onClick={handleGoToReviewPantry}
               >
                 Review pantry (
-                {!!selectedPastries?.length ? selectedPastries?.length : "0"})
+                {!!selectedPastries?.length ? selectedPastries?.length : 0})
               </button>
             </div>
           </div>
@@ -206,14 +209,14 @@ const CreatePantry = () => {
             endIcon={<SearchIcon className="text-textColorGray500" />}
           />
           <DataRenderer
-            isLoading={isLoadingVendor}
+            isLoading={false}
             isEmpty={!vendors?.length}
             emptyTitle="Vendors"
             emptySubTitle="No vendor found"
           >
             {() => (
               <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-197px)] overflow-y-auto hide-scrollbar">
-                {vendors.map((vendorItem: any, index) => (
+                {vendors.map((vendorItem: any, index: number) => (
                   <PFMenuItem
                     key={index}
                     className="!p-0"

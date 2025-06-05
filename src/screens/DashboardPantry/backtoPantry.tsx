@@ -6,12 +6,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
-import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard"; // Import new component
+import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard";
+import Box from "@/assets/svg/box-icon.svg";
+import Calendar from "@/assets/svg/calendar-icon.svg";
 import useDashboardMenu from "../DashboardMenu/hooks/useDashboardMenu";
 import { Pagination, PaginationItem, Typography } from "@mui/material";
 import classNames from "classnames";
-import BackIcon from "@/assets/svg/arrow-left.svg";
-
+import BackArrow from "@/assets/svg/back-arrow.svg";
+import SearchIcon from "@/assets/svg/searchIcon.svg";
+import { PFTextField } from "@/components/PFTextField/pfTextField";
+import { DataRenderer } from "@/components/DataRenderer";
 interface BacktoPantryPageProps {
   setUserTabPantry: React.Dispatch<React.SetStateAction<number>>;
 }
@@ -79,7 +83,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
       description:
         "Specializing in authentic Nigerian Cuisine with a modern twist. Enjoy flavors of home.",
       imageUrl: pantry?.src,
-      rating: 4.5,
+      rating: 5.5,
       reviews: 215,
       isVegetarian: true,
       isVegan: true,
@@ -88,13 +92,15 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen bg-purple-100 p-2">
+    <div className="relative min-h-screen bg-bgColor p-2">
       {/* Header with PFPlaceCard */}
       <Link href={DashboardRoutes.root}>
-        <button className="text-textColor mb-2 flex flex-row gap-x-3 items-center">
-          <BackIcon />
-          <Typography className="!font-cormorant">Back to pantry</Typography>
-        </button>
+        <div className="flex gap-x-2 align-middle items-center justify-start mb-2 ">
+          <BackArrow className="h-4 w-4" />
+          <button className="text-textColor hover:underline">
+            Back to pantry
+          </button>
+        </div>
       </Link>
       <div className="bg-white rounded-xl shadow-md p-4 mb-6">
         <PFPlaceCard data={vendorData} containerClassName="w-full" />
@@ -103,92 +109,100 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
       {/* Main Content */}
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Meals Section */}
-        <div className="bg-white rounded-xl shadow p-4 w-[80%]">
+        <div className="w-full bg-white rounded-xl shadow p-4">
           <h3 className="text-base font-semibold mb-2">
             Meals from this Vendor
           </h3>
-          <input
-            type="text"
+          <PFTextField
             placeholder="Search Vendors"
-            className="w-full border border-gray-300 rounded-md px-3 py-2 mb-4 text-sm"
+            className="w-full"
+            inputClasses="px-3 py-2 text-sm border border-gray-300 rounded-md"
+            endIcon={<SearchIcon className="text-textColorGray500" />}
           />
-          {displayedItems.length === 0 ? (
-            <div className="text-gray-600">No meals available</div>
-          ) : (
-            <>
-              <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-fit auto-rows-fr">
-                {displayedItems.map((item: string, index: number) => (
-                  <div className="h-fit" key={index}>
-                    <PFMealDetailsCard
-                      containerClassName="h-fit"
-                      data={item}
-                      setUserTabCheckout={setUserTabPantry}
+
+          <DataRenderer isLoading={displayedItems.length ? false : true}>
+            {() => (
+              <>
+                <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-fit auto-rows-fr !min-w-[1000px]">
+                  {displayedItems.map((item: string, index: number) => (
+                    <div className="h-fit w-full" key={index}>
+                      <PFMealDetailsCard
+                        containerClassName="h-fit w-auto"
+                        data={item}
+                        setUserTabCheckout={setUserTabPantry}
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 flex justify-between items-center w-full">
+                  {/*<span className="text-gray-600 text-sm">{getShowingInfo()}</span>*/}
+                  <div className="mt-6 w-full">
+                    <Pagination
+                      count={Math.max(1, Math.ceil(totalItems / rowsPerPage))}
+                      page={currentPage + 1}
+                      onChange={handlePageChange}
+                      renderItem={(item) => {
+                        const baseClass =
+                          "!rounded-0 !border-0 !border-none !h-10 text-sm font-medium";
+                        const prevClass =
+                          "!bg-sky-100 text-gray-800 !rounded-l-lg w-20 relative -left-[300px]";
+                        const nextClass =
+                          "!bg-sky-100 text-gray-800 !rounded-r-lg w-20 relative -right-[300px]";
+                        const selectedClass =
+                          "!bg-orange-100 text-orange-600 w-10";
+                        const defaultClass = "!bg-sky-100 text-gray-800 w-10";
+
+                        return (
+                          <PaginationItem
+                            slots={{
+                              previous: () => "Previous",
+                              next: () => "Next",
+                            }}
+                            {...item}
+                            className={classNames(baseClass, {
+                              [prevClass]: item.type === "previous",
+                              [nextClass]: item.type === "next",
+                              [selectedClass]: item.selected,
+                              [defaultClass]:
+                                item.type !== "previous" &&
+                                item.type !== "next" &&
+                                !item.selected,
+                            })}
+                          />
+                        );
+                      }}
+                      className="flex justify-center items-center"
+                      sx={{
+                        "& .MuiPagination-ul": {
+                          justifyContent: "center",
+                          position: "relative",
+                          gap: 1.5,
+                        },
+                      }}
                     />
                   </div>
-                ))}
-              </div>
-              <div className="mt-6 flex justify-between items-center w-full">
-                {/*<span className="text-gray-600 text-sm">{getShowingInfo()}</span>*/}
-                <div className="mt-6 w-full">
-                  <Pagination
-                    count={Math.max(1, Math.ceil(totalItems / rowsPerPage))}
-                    page={currentPage + 1}
-                    onChange={handlePageChange}
-                    renderItem={(item) => {
-                      const baseClass =
-                        "!rounded-0 !border-0 !border-none !h-10 text-sm font-medium";
-                      const prevClass =
-                        "!bg-sky-100 text-gray-800 !rounded-l-lg w-20 relative -left-[300px]";
-                      const nextClass =
-                        "!bg-sky-100 text-gray-800 !rounded-r-lg w-20 relative -right-[300px]";
-                      const selectedClass =
-                        "!bg-orange-100 text-orange-600 w-10";
-                      const defaultClass = "!bg-sky-100 text-gray-800 w-10";
-
-                      return (
-                        <PaginationItem
-                          slots={{
-                            previous: () => "Previous",
-                            next: () => "Next",
-                          }}
-                          {...item}
-                          className={classNames(baseClass, {
-                            [prevClass]: item.type === "previous",
-                            [nextClass]: item.type === "next",
-                            [selectedClass]: item.selected,
-                            [defaultClass]:
-                              item.type !== "previous" &&
-                              item.type !== "next" &&
-                              !item.selected,
-                          })}
-                        />
-                      );
-                    }}
-                    className="flex justify-center items-center"
-                    sx={{
-                      "& .MuiPagination-ul": {
-                        justifyContent: "center",
-                        position: "relative",
-                        gap: 1.5,
-                      },
-                    }}
-                  />
                 </div>
-              </div>
-            </>
-          )}
+              </>
+            )}
+          </DataRenderer>
         </div>
 
         {/* Sidebar */}
-        <div className="w-[20%] flex flex-col gap-6">
+        <div className="w-full flex flex-col gap-6">
           <div className="bg-white flex flex-col gap-y-3 rounded-xl shadow p-3 !font-cormorant">
             <h4 className="text-sm font-semibold mb-2">Vendor Information</h4>
-            <p className="text-sm flex flex-col gap-y-2">
-              <span className="font-semibold">Operational Days:</span>
+            <div className="text-sm flex flex-col gap-y-2">
+              <div className="flex items-center justify-start space-x-1">
+                <Calendar className="h-3 w-3" />
+                <span className="font-semibold">Operational Days:</span>
+              </div>
               <span>Mon - Fri: 8am - 6pm</span>
-            </p>
+            </div>
             <p className="text-sm flex flex-col gap-y-2">
-              <span className="font-semibold">Packaging:</span>
+              <div className="flex items-center justify-start space-x-1">
+                <Box className="h-3 w-3" />
+                <span className="font-semibold">Packaging:</span>
+              </div>
               <span>Eco-friendly, biodegradable containers</span>
             </p>
           </div>

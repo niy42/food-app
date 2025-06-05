@@ -3,7 +3,7 @@
 
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Typography } from "@mui/material";
-import React from "react";
+import React, { ReactNode } from "react";
 import DefaultImage from "@/assets/image/pf-default.jpg";
 import Delete from "@/assets/svg/trash-2.svg";
 import Image from "next/image";
@@ -16,7 +16,7 @@ import usePantryReview from "./hooks/usePantryReview";
 import { AuthRoutes } from "@/routes/auth.routes";
 import CircularProgress from "@mui/material/CircularProgress";
 
-const PantryReview = () => {
+const PantryReview = (): ReactNode => {
   const {
     openModal,
     closeModal,

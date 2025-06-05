@@ -7,8 +7,7 @@ import { Box, CardActionArea, Typography } from "@mui/material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Image from "next/image";
-import Link from "next/link";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
+import Place from "@/assets/svg/place.svg";
 import pantry from "@/assets/image/pantry.jpg";
 import Star from "@/assets/image/star.png";
 import Halal from "@/assets/svg/waiterlogo.svg";
@@ -53,7 +52,7 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
       vendor?.description ||
       "Specializing in authentic Nigerian Cuisine with a modern twist. Enjoy flavors of home.",
     imageUrl: vendor?.imageUrl || pantry.src,
-    rating: vendor?.rating || 4.5,
+    rating: vendor?.rating || 5.5,
     reviews: vendor?.reviews || 215,
     isVegetarian: vendor?.isVegetarian || true,
     isVegan: vendor?.isVegan || true,
@@ -313,9 +312,12 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
                   <Typography className="text-lg font-semibold text-textColor">
                     {vendorData.name}
                   </Typography>
-                  <Typography className="text-textColorGray500 text-sm">
-                    {vendorData.location}
-                  </Typography>
+                  <div className="flex gap-x-1 items-center justify-start">
+                    <Place className="h-4 w-4 cursor-pointer" />
+                    <Typography className="text-sm text-textColorGray600">
+                      {vendorData.location}
+                    </Typography>
+                  </div>
                   <Typography className="mt-2 text-sm text-textColorGray600">
                     {vendorData.description}
                   </Typography>
