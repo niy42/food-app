@@ -46,7 +46,6 @@ const CreatePantry = () => {
     openModal,
     //renderTags,
   } = useCreatePantry();
-  console.log("Is loading vendor: ", isLoadingVendor);
 
   return (
     <>
