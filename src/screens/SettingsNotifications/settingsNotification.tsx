@@ -4,6 +4,7 @@ import React from "react";
 import { NOTIFICATION_TIMING } from "./settings.notification.constant";
 import Check from "@/assets/svg/check.svg";
 import useSettingsNotifications from "./hooks/useSettingsNotifications";
+import { PFButton } from "@/components/PFButton";
 
 const SettingsNotification = () => {
   const {
@@ -16,6 +17,8 @@ const SettingsNotification = () => {
     onEmailChange,
     pushValue,
     emailValue,
+    handleNotificationChanges,
+    isLoading,
   } = useSettingsNotifications();
 
   return (
@@ -65,6 +68,9 @@ const SettingsNotification = () => {
             }}
           />
         </FormGroup>
+        <PFButton onClick={handleNotificationChanges} loading={isLoading}>
+          Save changes
+        </PFButton>
       </div>
     </div>
   );

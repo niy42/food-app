@@ -8,6 +8,7 @@
     "preview": "next build && next start",
     "start": "node ./node_modules/next/dist/bin/next start",
     "lint": "next lint",
+    "lint:fix": "next lint --fix",
     "build:tailwind": "npx tailwindcss -i ./src/styles/globals.css -o ./src/output.css --watch"
   },
   "dependencies": {

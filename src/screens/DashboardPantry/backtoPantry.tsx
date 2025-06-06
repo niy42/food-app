@@ -16,16 +16,21 @@ import BackArrow from "@/assets/svg/back-arrow.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { DataRenderer } from "@/components/DataRenderer";
+import { useBackToPantry } from "./hooks/useBackToPantry";
 interface BacktoPantryPageProps {
   setUserTabPantry: React.Dispatch<React.SetStateAction<number>>;
+  id: string;
 }
 
 const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   setUserTabPantry,
+  id,
 }) => {
   const { pantry } = useDashboardMenu({
     setUserTabPantry,
   });
+
+  const { vendorDetails } = useBackToPantry({ id });
 
   // Pagination state
   const [currentPage, setPage] = useState(0);
@@ -78,8 +83,8 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   // Static vendor data
   const vendorData = {
     vendor: {
-      name: "Festive Flavors Catering",
-      location: "Maitama, Abuja · Catering Service",
+      name: vendorDetails?.name,
+      location: vendorDetails?.address,
       description:
         "Specializing in authentic Nigerian Cuisine with a modern twist. Enjoy flavors of home.",
       imageUrl: pantry?.src,

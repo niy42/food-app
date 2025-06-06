@@ -21,6 +21,7 @@ import Image from "next/image";
 import CompanyLogo from "@/assets/svg/pf-logo.svg";
 import { CashViewer } from "@/components/CashViewer";
 import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 const DashboardPantry = ({
   setUserTabPantry,
@@ -50,7 +51,7 @@ const DashboardPantry = ({
 
   return (
     <>
-      <div className="sm:bg-white relative flex flex-row sm:flex-col gap-5 w-full h-[calc(100vh-200px)] sm:h-full">
+      <div className="sm:bg-white relative flex flex-row sm:flex-col gap-5 w-full h-[calc(100vh-160px)] sm:h-full">
         {/* Vendor Selection Section */}
         <div className="sm:flex sm:flex-col sm:gap-y-4 sm:bg-white sm:p-4 sm:pt-12 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
           <div className="absolute sm:left-4 sm:-top-8 hidden sm:block">
@@ -147,11 +148,10 @@ const DashboardPantry = ({
                         </div>
                       }
                       endItem={
-                        <Link href={"/dashboard/back-to-pantry"}>
-                          <button
-                            onClick={() => console.log("View Vendor")}
-                            className="py-1 px-2 bg-orange rounded-[32px]"
-                          >
+                        <Link
+                          href={`${DashboardRoutes.backtoPantry}/${vendorItem?.id}`}
+                        >
+                          <button className="py-1 px-2 bg-orange rounded-[32px]">
                             <Typography className="!text-[10px] text-white">
                               View
                             </Typography>
@@ -169,7 +169,7 @@ const DashboardPantry = ({
         </div>
 
         {/* Mobile Meal Selection Section */}
-        <div className="z-0 flex-1 py-6 px-7 sm:px-4 rounded-2xl flex flex-col gap-y-6">
+        <div className="z-0 flex-1 sm:px-4 rounded-2xl flex flex-col gap-y-6 h-full">
           <div className="sm:bg-purple-50 sm:rounded-b-lg sm:rounded-t-xl sm:p-3 sm:flex-1 sm:pb-20">
             <DataRenderer
               isLoading={isLoadingVendorPantries}
@@ -184,7 +184,7 @@ const DashboardPantry = ({
               }
             >
               {() => (
-                <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] sm:w-full h-[calc(100vh-256px)] sm:h-[calc(100vh-260px)] overflow-y-auto hide-scrollbar">
+                <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] sm:w-full h-[calc(100vh-160px)] sm:h-[calc(100vh-260px)] overflow-y-auto hide-scrollbar">
                   {vendorMeals.map((meal: any, index: number) => (
                     <div
                       key={index}
