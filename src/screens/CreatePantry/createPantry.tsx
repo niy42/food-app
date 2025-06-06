@@ -46,7 +46,6 @@ const CreatePantry = () => {
     openModal,
     //renderTags,
   } = useCreatePantry();
-  console.log("Is loading vendor: ", isLoadingVendor);
 
   return (
     <>
@@ -91,7 +90,7 @@ const CreatePantry = () => {
 
             <div className="flex-1">
               <DataRenderer
-                isLoading={false}
+                isLoading={isLoadingVendorPantries}
                 // isEmpty
                 renderEmpty={
                   <div className="bg-white w-full h-fll rounded-lg flex items-center justify-center">
@@ -209,7 +208,7 @@ const CreatePantry = () => {
             endIcon={<SearchIcon className="text-textColorGray500" />}
           />
           <DataRenderer
-            isLoading={false}
+            isLoading={isLoadingVendor}
             isEmpty={!vendors?.length}
             emptyTitle="Vendors"
             emptySubTitle="No vendor found"

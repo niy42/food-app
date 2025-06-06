@@ -576,7 +576,7 @@ const useOrdersPage = ({
 
   useEffect(() => {
     handleFetchOrders();
-  }, []);
+  }, [handleFetchOrders]);
 
   return {
     headers: isAdmin ? headers : employeeHeaders,

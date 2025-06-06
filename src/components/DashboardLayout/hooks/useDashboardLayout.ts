@@ -219,11 +219,11 @@ export const useDashboardLayout = () => {
     }
   }, [
     userTabPantry,
-    // handleFetchUserPantry,
-    // handleFetchCheckout,
-    // handleFetchTeamGroups,
-    // handleFetchTeamMember,
-    // handleFetchUserOrders,
+    handleFetchUserPantry,
+    handleFetchCheckout,
+    handleFetchTeamGroups,
+    handleFetchTeamMember,
+    handleFetchUserOrders,
   ]);
 
   useEffect(() => {

@@ -10,7 +10,7 @@ import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard";
 import Box from "@/assets/svg/box-icon.svg";
 import Calendar from "@/assets/svg/calendar-icon.svg";
 import useDashboardMenu from "../DashboardMenu/hooks/useDashboardMenu";
-import { Pagination, PaginationItem, Typography } from "@mui/material";
+import { Pagination, PaginationItem } from "@mui/material";
 import classNames from "classnames";
 import BackArrow from "@/assets/svg/back-arrow.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
