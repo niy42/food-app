@@ -237,10 +237,10 @@ function GroupRow({
                         imageLink={member?.image || DP}
                       />
                       <div className="flex flex-col">
-                        <Typography className="text-sm">
+                        <Typography className="!text-sm">
                           {member.name}
                         </Typography>
-                        <Typography className="text-sm">
+                        <Typography className="!text-[10px] !text-textColorGray500">
                           {member?.email}
                         </Typography>
                       </div>

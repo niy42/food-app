@@ -13,6 +13,7 @@ const useSettingsNotifications = () => {
   const [selectedPlan, setSelectedPlan] = useState(NOTIFICATION_TIMING[0]);
   const [pushValue, setPushValue] = useState(true);
   const [emailValue, setEmailValue] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const { errorToast, successToast } = useToast();
 
   const alignDialog: {
@@ -33,7 +34,7 @@ const useSettingsNotifications = () => {
     inputClasses: "!h-8",
     label: "When do you want to be notified before an order takes place",
     labelOnTop: true,
-  labelClassName: "text-xs text-textColorGray500 font-medium !mb-2",
+    labelClassName: "text-xs text-textColorGray500 font-medium !mb-2",
     value: selectedPlan?.name,
   };
 
@@ -44,6 +45,7 @@ const useSettingsNotifications = () => {
     email: boolean;
     push: boolean;
   }) => {
+    setIsLoading(true);
     try {
       const reqData = {
         allowEmailNotification: email,
@@ -57,6 +59,7 @@ const useSettingsNotifications = () => {
       console.log(error);
       errorToast(error.message);
     }
+    setIsLoading(false);
   };
 
   const onSelect = (value: any, option: any) => {
@@ -64,13 +67,15 @@ const useSettingsNotifications = () => {
   };
 
   const onPushChange = () => {
-    handleNotification({ email: emailValue, push: !pushValue });
     setPushValue(!pushValue);
   };
 
   const onEmailChange = () => {
-    handleNotification({ email: !emailValue, push: pushValue });
     setEmailValue(!emailValue);
+  };
+
+  const handleNotificationChanges = () => {
+    handleNotification({ email: emailValue, push: pushValue });
   };
 
   useEffect(() => {
@@ -97,6 +102,8 @@ const useSettingsNotifications = () => {
     onEmailChange,
     pushValue,
     emailValue,
+    handleNotificationChanges,
+    isLoading,
   };
 };
 

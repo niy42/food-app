@@ -52,7 +52,7 @@ const EmployeeInvite = () => {
 
   useEffect(() => {
     handleVerifyToken();
-  }, [token, handleVerifyToken]);
+  }, []);
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-start mt-[30px]">

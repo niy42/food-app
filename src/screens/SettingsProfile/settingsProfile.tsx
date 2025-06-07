@@ -30,6 +30,7 @@ const SettingsProfile = () => {
     isImageLoading,
     fileInputRef,
     handleRemoveImage,
+    isImageDeletingLoading,
   } = useSettingsProfile();
   const { isAdmin, user } = useUser();
   const { handleSubmit, control } = formInstance;
@@ -61,14 +62,14 @@ const SettingsProfile = () => {
 
   return (
     <div className="h-full w-full rounded-2xl p-4 bg-white">
-      <div className="flex flex-col gap-y-1 p-1">
+      {/* <div className="flex flex-col gap-y-1 p-1">
         <Typography className="!font-cormorant font-semibold">
           Profile
         </Typography>
         <Typography className="text-xs text-textColorGray500">
           Make edits to your profile
         </Typography>
-      </div>
+      </div> */}
       <div className="mt-4 sm:w-full w-fit bg-white p-4 rounded-xl shadow-sm">
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-row gap-x-3">
@@ -137,7 +138,11 @@ const SettingsProfile = () => {
                   onClick={handleRemoveImage}
                   disabled={!bizLogo}
                 >
-                  Remove {isAdmin ? "logo" : "picture"}
+                  {isImageDeletingLoading ? (
+                    <CircularProgress className="text-white" size={24} />
+                  ) : (
+                    `Remove ${isAdmin ? "logo" : "picture"}`
+                  )}
                 </button>
               </div>
             </div>
