@@ -331,7 +331,7 @@ const DashboardPantry = ({
         closeModal={closeModal}
         onFilter={(event) => setFilters(event || {})}
         isOpen={isOpen}
-        pfModalClassName="sm:left-0 !w-full"
+        pfModalClassName="sm:left-0 w-full"
       />
       <SuccessfulPantryModal
         isOpen={isSuccessOpen}
