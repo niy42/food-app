@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, Typography } from "@mui/material";
-import React, { Dispatch } from "react";
+import React, { Dispatch, useState } from "react";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import Checkbox from "@/assets/svg/Checkbox.svg";
@@ -21,6 +21,7 @@ import Image from "next/image";
 import CompanyLogo from "@/assets/svg/pf-logo.svg";
 import { CashViewer } from "@/components/CashViewer";
 import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
+import { PFModal } from "@/components/PFModal";
 
 const DashboardPantry = ({
   setUserTabPantry,
@@ -48,22 +49,101 @@ const DashboardPantry = ({
     setUserTabPantry,
   });
 
+  // State to control the vendor list modal
+  const [isVendorModalOpen, setIsVendorModalOpen] = useState(false);
+
+  const handleOpenVendorModal = () => {
+    setIsVendorModalOpen(true);
+  };
+
+  const handleCloseVendorModal = () => {
+    setIsVendorModalOpen(false);
+  };
+
+  // Shared vendor list rendering logic (Mobile and Desktop)
+  const renderVendorList = () => (
+    <>
+      <PFTextField
+        placeholder="Search Vendors"
+        endIcon={<SearchIcon className="text-textColorGray500" />}
+        className="mb-4"
+      />
+      <DataRenderer isLoading={isLoadingVendors}>
+        {() => (
+          <div className="flex flex-col gap-y-2 sm:gap-y-6 sm:h-auto sm:max-h-max max-h-[50vh] overflow-y-auto hide-scrollbar">
+            {vendors.map((vendorItem: any, index: number) => (
+              <PFMenuItem
+                key={index}
+                className="!p-0"
+                onClick={() => {
+                  handleClickRadio(vendorItem);
+                }}
+                menuItemClassName={`flex flex-row gap-x-4 border border-solid ${
+                  !selectedVendor.includes(vendorItem?.id)
+                    ? "border-textInitialGrey"
+                    : "border-orange"
+                } rounded-lg !px-2`}
+                startItem={
+                  <div className="flex flex-row gap-x-4 items-center">
+                    {selectedVendor.includes(vendorItem?.id) ? (
+                      <Checkbox />
+                    ) : (
+                      <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
+                    )}
+                    <Typography className="font-medium text-sm">
+                      {vendorItem?.name || ""}
+                    </Typography>
+                  </div>
+                }
+                endItem={
+                  <Link href={"/dashboard/back-to-pantry"}>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                      }}
+                      className="py-1 px-2 bg-orange rounded-[32px]"
+                    >
+                      <Typography className="!text-[10px] text-white">
+                        View
+                      </Typography>
+                    </button>
+                  </Link>
+                }
+                endClassName="self-center"
+                centerClassName="flex-1"
+              />
+            ))}
+
+            <div className="hidden sm:flex w-full mt-2 mx-auto items-center justify-center">
+              <PFButton
+                loading={isSaving}
+                className="!h-11 w-full"
+                onClick={onSaveChanges}
+              >
+                Save changes
+              </PFButton>
+            </div>
+          </div>
+        )}
+      </DataRenderer>
+    </>
+  );
+
   return (
     <>
       <div className="sm:bg-white relative flex flex-row sm:flex-col gap-5 w-full h-[calc(100vh-200px)] sm:h-full">
         {/* Vendor Selection Section */}
         <div className="sm:flex sm:flex-col sm:gap-y-4 sm:bg-white sm:p-4 sm:pt-12 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
           <div className="absolute sm:left-4 sm:-top-8 hidden sm:block">
-            <CompanyLogo className="h-36 w-36 " />
-          </div>{" "}
+            <CompanyLogo className="h-36 w-36" />
+          </div>
           <div className="flex flex-col gap-y-2 sm:mt-10">
             <Typography className="!font-cormorant font-bold sm:text-xl">
               Select Dishes For Your Pantry
             </Typography>
-
-            <div className="sm:mt-5 flex flex-col space-y-2 ">
+            <div className="sm:mt-5 flex flex-col space-y-2">
               <Typography className="!font-cormorant font-bold text-xl hidden sm:block">
-                Vendor
+                Vendors
               </Typography>
               <Typography className="text-xs text-textColorGray500">
                 Select a max from 3 vendors to your pantry
@@ -71,26 +151,11 @@ const DashboardPantry = ({
             </div>
           </div>
           <div className="sm:-mt-2 sm:flex sm:items-center sm:gap-x-2 hidden">
-            <div className="relative flex-1">
-              <select
-                className="appearance-none w-full border border-solid border-otpBorder rounded-lg p-2 pr-8 text-sm text-textColorGray500"
-                onChange={(e) => {
-                  const selected = vendors.find(
-                    (v: any) => v.id === e.target.value
-                  );
-                  if (selected) handleClickRadio(selected);
-                }}
-                value={selectedVendor.length ? selectedVendor[0] : ""}
-              >
-                <option value="" disabled>
-                  Select Vendors
-                </option>
-                {vendors.map((vendorItem: any) => (
-                  <option key={vendorItem.id} value={vendorItem.id}>
-                    {vendorItem.name}
-                  </option>
-                ))}
-              </select>
+            <div
+              className="relative flex-1 border border-solid border-otpBorder rounded-lg p-2 text-sm text-textColorGray500 cursor-pointer"
+              onClick={handleOpenVendorModal}
+            >
+              <span>Select Vendors</span>
               <div className="absolute inset-y-0 right-2 flex items-center pointer-events-none">
                 <svg
                   className="w-4 h-4 text-textColorGray500"
@@ -114,58 +179,8 @@ const DashboardPantry = ({
               <FilterIcon className="text-textColorGray500" />
             </button>
           </div>
-          {/* Show the original vendor list on desktop */}
-          <div className="sm:hidden block">
-            <PFTextField
-              placeholder="Search Vendors"
-              endIcon={<SearchIcon className="text-textColorGray500" />}
-              className="mb-4"
-            />
-            <DataRenderer isLoading={isLoadingVendors}>
-              {() => (
-                <div className="flex flex-col gap-y-2 h-[calc(100vh-306px)] overflow-y-auto hide-scrollbar">
-                  {vendors.map((vendorItem: any, index: number) => (
-                    <PFMenuItem
-                      key={index}
-                      className="!p-0"
-                      onClick={() => handleClickRadio(vendorItem)}
-                      menuItemClassName={`flex flex-row gap-x-4 border border-solid ${
-                        !selectedVendor.includes(vendorItem?.id)
-                          ? "border-textInitialGrey"
-                          : "border-orange"
-                      } rounded-lg !px-2`}
-                      startItem={
-                        <div className="flex flex-row gap-x-4 items-center">
-                          {selectedVendor.includes(vendorItem?.id) ? (
-                            <Checkbox />
-                          ) : (
-                            <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
-                          )}
-                          <Typography className="font-medium text-sm">
-                            {vendorItem?.name || ""}
-                          </Typography>
-                        </div>
-                      }
-                      endItem={
-                        <Link href={"/dashboard/back-to-pantry"}>
-                          <button
-                            onClick={() => console.log("View Vendor")}
-                            className="py-1 px-2 bg-orange rounded-[32px]"
-                          >
-                            <Typography className="!text-[10px] text-white">
-                              View
-                            </Typography>
-                          </button>
-                        </Link>
-                      }
-                      endClassName="self-center"
-                      centerClassName="flex-1"
-                    />
-                  ))}
-                </div>
-              )}
-            </DataRenderer>
-          </div>
+          {/* Desktop Vendor List */}
+          <div className="sm:hidden block">{renderVendorList()}</div>
         </div>
 
         {/* Mobile Meal Selection Section */}
@@ -254,7 +269,7 @@ const DashboardPantry = ({
                       </Typography>
                       <CashViewer
                         amount={item.price}
-                        valueClassName="!text-xs !text-textColorGray500 "
+                        valueClassName="!text-xs !text-textColorGray500"
                         symbolClassName="!text-xs !text-textColorGray500"
                       />
                     </Box>
@@ -287,10 +302,36 @@ const DashboardPantry = ({
         </div>
       </div>
 
+      {/* Vendor List Modal */}
+      <PFModal
+        isOpen={isVendorModalOpen}
+        onClose={handleCloseVendorModal}
+        width="100%"
+        radius="8px"
+        modalStyle={{
+          height: "auto",
+          borderRadius: "8px",
+          alignItems: "flex-end",
+          willChange: "transform",
+          transition: "transform 0.3s ease-in-out",
+        }}
+      >
+        <div className="sm:mt-1 flex flex-col space-y-2 sm:mb-4">
+          <Typography className="!font-cormorant font-bold text-xl">
+            Vendors
+          </Typography>
+          <Typography className="text-xs text-textColorGray500">
+            Select a max from 3 vendors to your pantry
+          </Typography>
+        </div>
+        {renderVendorList()}
+      </PFModal>
+
       <VendorSelectFilter
         closeModal={closeModal}
         onFilter={(event) => setFilters(event || {})}
         isOpen={isOpen}
+        pfModalClassName="sm:left-0 !w-full"
       />
       <SuccessfulPantryModal
         isOpen={isSuccessOpen}

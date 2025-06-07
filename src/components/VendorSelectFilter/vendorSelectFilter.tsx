@@ -21,12 +21,14 @@ interface VendorSelectFilterProps {
   closeModal: () => void;
   isOpen: boolean;
   onFilter?: (event: FiltersProps) => void;
+  pfModalClassName?: string;
 }
 
 const VendorSelectFilter: FC<VendorSelectFilterProps> = ({
   closeModal,
   isOpen,
   onFilter,
+  ...props
 }) => {
   const alignDialog: {
     vertical?: "top" | "bottom" | "center" | "screen";
@@ -40,14 +42,20 @@ const VendorSelectFilter: FC<VendorSelectFilterProps> = ({
     cuisineType: "",
     dietary: "",
   });
+  const [dialogPosition, setDialogPosition] = useState({
+    top: 445,
+    right: 0,
+    bottom: 0,
+    left: 50,
+  });
 
   return (
     <PFModal
-      className="w-[345px] rounded-lg top-[60%] left-[56%]"
+      className={`${props?.pfModalClassName} w-[345px] rounded-lg top-[60%] left-[56%]`}
       isOpen={isOpen}
       onClose={closeModal}
     >
-      <Box className="flex flex-col gap-y-4">
+      <Box className="flex flex-col gap-y-4 !overflow-y-auto hide-scrollbar">
         <Box className="flex flex-row items-center justify-between text-textSecondaryGrey py-2">
           <Typography className="font-medium">Filter</Typography>
           <button onClick={closeModal}>
@@ -94,24 +102,28 @@ const VendorSelectFilter: FC<VendorSelectFilterProps> = ({
               options={item.options}
               dialogTitleClasses="!px-4"
               titleClassName="!text-sm !p-0 !font-medium"
-              dialogBodyClassName="!h-[200px]"
+              dialogBodyClassName="!h-[200px] "
               listItemIconClassName="!justify-end"
               itemClassName="!bg-tableGrey text-sm"
               menuListClassName="bg-white"
               alignDialog={alignDialog}
+              dialogPosition={dialogPosition}
               onSelect={(eventValue) => {
                 setFilters({ ...filters, [item?.key]: eventValue });
               }}
             />
           ))}
         </Box>
-        <Box className="w-full">
-          <PFButton className="w-full" onClick={() => {
-            onFilter?.(filters)
-            setTimeout(() => {
-              closeModal()
-            }, 200);
-            }}>
+        <Box className="w-full mt-2">
+          <PFButton
+            className="w-full"
+            onClick={() => {
+              onFilter?.(filters);
+              setTimeout(() => {
+                closeModal();
+              }, 200);
+            }}
+          >
             Update
           </PFButton>
         </Box>
