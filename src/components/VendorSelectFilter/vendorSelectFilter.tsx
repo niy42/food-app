@@ -51,11 +51,11 @@ const VendorSelectFilter: FC<VendorSelectFilterProps> = ({
 
   return (
     <PFModal
-      className={`${props?.pfModalClassName} w-[345px] rounded-lg top-[60%] left-[56%]`}
+      className={`w-[345px] rounded-lg top-[60%] left-[56%] ${props?.pfModalClassName}`}
       isOpen={isOpen}
       onClose={closeModal}
     >
-      <Box className="flex flex-col gap-y-4 !overflow-y-auto hide-scrollbar">
+      <Box className="flex flex-col gap-y-4 ">
         <Box className="flex flex-row items-center justify-between text-textSecondaryGrey py-2">
           <Typography className="font-medium">Filter</Typography>
           <button onClick={closeModal}>

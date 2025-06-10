@@ -49,16 +49,13 @@ const DashboardPantry = ({
     setUserTabPantry,
   });
 
-  // State to control the vendor list modal
+  const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
   const [isVendorModalOpen, setIsVendorModalOpen] = useState(false);
 
-  const handleOpenVendorModal = () => {
-    setIsVendorModalOpen(true);
-  };
-
-  const handleCloseVendorModal = () => {
-    setIsVendorModalOpen(false);
-  };
+  const handleOpenPantryModal = () => setIsPantryModalOpen(true);
+  const handleClosePantryModal = () => setIsPantryModalOpen(false);
+  const handleOpenVendorModal = () => setIsVendorModalOpen(true);
+  const handleCloseVendorModal = () => setIsVendorModalOpen(false);
 
   // Shared vendor list rendering logic (Mobile and Desktop)
   const renderVendorList = () => (
@@ -227,7 +224,7 @@ const DashboardPantry = ({
             {/* My Pantry Button for Mobile */}
             <div className="hidden sm:fixed sm:bottom-16 sm:right-4 sm:p-2 !z-10 rounded-full bg-white sm:flex sm:justify-center">
               <button
-                onClick={onSaveChanges}
+                onClick={handleOpenPantryModal}
                 className="bg-orange text-white font-semibold py-3 px-6 rounded-full flex items-center gap-2"
               >
                 My Pantry ({selectedMeal.length})
@@ -300,6 +297,81 @@ const DashboardPantry = ({
             Save changes
           </PFButton>
         </div>
+
+        {/* My Pantry Modal */}
+        <PFModal
+          isOpen={isPantryModalOpen}
+          onClose={handleClosePantryModal}
+          height="80vh"
+          width="90%"
+          radius="16px"
+        >
+          <div className="p-4">
+            <Typography className="!font-cormorant font-bold mb-4">
+              My Pantry
+            </Typography>
+            <div className="flex flex-col gap-y-2 overflow-y-auto max-h-[calc(80vh-100px)] hide-scrollbar">
+              {!!selectedMeal.length ? (
+                selectedMeal.map((item: any, index: number) => (
+                  <PFMenuItem
+                    key={index}
+                    className="!p-0"
+                    menuItemClassName="flex flex-row gap-x-4 border border-solid border-textInitialGrey rounded-lg !px-2"
+                    startItem={
+                      <Image
+                        src={item?.imageUrl || DefaultImage}
+                        alt={item?.name || "Meal Image"}
+                        width={100}
+                        height={100}
+                        style={{ objectFit: "cover" }}
+                        className="h-[90px] w-[76px] rounded object-cover"
+                      />
+                    }
+                    centerItem={
+                      <Box className="flex flex-col gap-y-2">
+                        <Typography className="font-semibold text-sm">
+                          {item?.name || ""}
+                        </Typography>
+                        <Typography className="flex flex-row gap-x-1 items-center !text-[10px] !text-primary300">
+                          <ChefHeartIcon />
+                          {item?.business?.name || ""}
+                        </Typography>
+                        <CashViewer
+                          amount={item.price}
+                          valueClassName="!text-xs !text-textColorGray500"
+                          symbolClassName="!text-xs !text-textColorGray500"
+                        />
+                      </Box>
+                    }
+                    endItem={
+                      <button onClick={() => handleSelectedMeal(item)}>
+                        <DeleteIcon className="!text-trashRed" />
+                      </button>
+                    }
+                    endClassName="self-center"
+                    centerClassName="flex-1"
+                  />
+                ))
+              ) : (
+                <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center">
+                  <PantryEmptyState className="w-40 h-40" />
+                  <Typography className="text-sm font-medium">
+                    No Pantry Selected
+                  </Typography>
+                </div>
+              )}
+              <div className="hidden sm:flex w-full mt-2 mx-auto items-center justify-center">
+                <PFButton
+                  loading={isSaving}
+                  className="!h-11 w-full"
+                  onClick={onSaveChanges}
+                >
+                  Save changes
+                </PFButton>
+              </div>
+            </div>
+          </div>
+        </PFModal>
       </div>
 
       {/* Vendor List Modal */}
@@ -331,7 +403,7 @@ const DashboardPantry = ({
         closeModal={closeModal}
         onFilter={(event) => setFilters(event || {})}
         isOpen={isOpen}
-        pfModalClassName="sm:left-0 w-full"
+        pfModalClassName="sm:left-0 w-full overflow-y-auto hide-scrollbar"
       />
       <SuccessfulPantryModal
         isOpen={isSuccessOpen}

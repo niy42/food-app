@@ -43,4 +43,4 @@ export const orderStatusColors = (
   }
 };
 
-export const NAIRA = "₦"
+export const NAIRA = "₦";
