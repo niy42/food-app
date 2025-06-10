@@ -13,11 +13,16 @@ import {
 import { useFormValidator } from "@/utils/useFormValidator";
 import { updateBusinessProfile } from "@/service/business.service";
 import { useToast } from "@/utils/useToast";
-import { updateUserProfile, uploadPhoto } from "@/service/user.profile.service";
+import {
+  removePhoto,
+  updateUserProfile,
+  uploadPhoto,
+} from "@/service/user.profile.service";
 
 const useSettingsProfile = () => {
   const { successToast, errorToast } = useToast();
   const [isImageLoading, setIsImageLoading] = useState(false);
+  const [isImageDeletingLoading, setIsImageDeletingLoading] = useState(false);
   const fileInputRef = useRef<any | null>(null);
   const {
     business,
@@ -81,14 +86,15 @@ const useSettingsProfile = () => {
   };
 
   const handleRemoveImage = async () => {
-    setIsImageLoading(true);
+    setIsImageDeletingLoading(true);
     try {
       const formData = new FormData();
       formData.append("photo", "");
       formData.append("target", isAdmin ? "BUSINESS" : "USER");
-      await uploadPhoto(formData);
+      await removePhoto({ target: isAdmin ? "BUSINESS" : "USER" });
       setBizLogo("");
       setReduxUser({ avatarUrl: "" });
+      setReduxUserBusiness({ logoUrl: "" });
       successToast(
         `${isAdmin ? "Business logo" : "Profile picture"} removed successfully!`
       );
@@ -96,7 +102,7 @@ const useSettingsProfile = () => {
       console.log(error);
       errorToast(error.message);
     }
-    setIsImageLoading(false);
+    setIsImageDeletingLoading(false);
   };
 
   const { setValue } = formInstance;
@@ -189,6 +195,7 @@ const useSettingsProfile = () => {
     isImageLoading,
     fileInputRef,
     handleRemoveImage,
+    isImageDeletingLoading,
   };
 };
 

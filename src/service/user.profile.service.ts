@@ -10,10 +10,11 @@ const url = {
   storeCreditBalance: `${apiUrl}/meal-credit/balance`,
   userProfile: `${user}/profile`,
   uploadPhoto: `${apiUrl}/upload-photo`,
+  deletePhoto: `${apiUrl}/remove-photo`,
   changePassword: `${user}/change-password`,
   schedulePantry: `${pantry}/schedule`,
   ServerSentEventUrl: `${user}/subscribe-events`,
-  storeCreditHistory: `${apiUrl}/meal-credit/history`
+  storeCreditHistory: `${apiUrl}/meal-credit/history`,
 };
 
 export interface CreateBusinessProps {
@@ -74,6 +75,10 @@ export const uploadPhoto = (data: FormData) => {
   return request(url.uploadPhoto, data, apiMethod.PUT, { isFormData: true });
 };
 
+export const removePhoto = (data: { target: string }) => {
+  return request(url.deletePhoto, data, apiMethod.DELETE);
+};
+
 export const updateUserProfile = (data: UpdateUserProps) => {
   return request(url.userProfile, data, apiMethod.PATCH);
 };
@@ -104,9 +109,11 @@ export const getStoreCreditBalance = () => {
 // export const
 
 export const openAssetsEvent = (email: string) => {
-    const encodedEmail = btoa(email);
+  const encodedEmail = btoa(email);
 
-  const events = new EventSource(`${url.ServerSentEventUrl}?email=${encodedEmail}`);
+  const events = new EventSource(
+    `${url.ServerSentEventUrl}?email=${encodedEmail}`
+  );
   return events;
 };
 
