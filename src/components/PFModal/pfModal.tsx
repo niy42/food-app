@@ -1,6 +1,12 @@
 import classNames from "classnames";
 import React, { FC, ReactNode } from "react";
-import { Box, Modal as MUIModal } from "@mui/material";
+import {
+  Box,
+  Modal as MUIModal,
+  Slide,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 
 interface PFModalProps {
   children?: ReactNode;
@@ -10,7 +16,8 @@ interface PFModalProps {
   id?: string;
   height?: number | string;
   width?: number | string;
-  modalStyle?: React.CSSProperties;
+  radius?: string;
+  modalStyle?: object;
   disableEnforceFocus?: boolean;
   defaultTop?: boolean;
 }
@@ -25,14 +32,51 @@ export const PFModal: FC<PFModalProps> = ({
   defaultTop = true,
   height,
   width,
+  radius,
   ...props
 }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
   const defaultModalStyle = {
     display: "flex",
-    alignItems: { xs: "flex-end", sm: "center" },
+    alignItems: "center",
     justifyContent: "center",
-    backdropFilter: { xs: "blur(4px)", sm: "none" },
+    backdropFilter: isMobile ? "blur(4px)" : "none",
   };
+
+  const modalContent = (
+    <Box
+      sx={{
+        width: { xs: "100%", sm: width || "auto" },
+        maxWidth: { xs: "100%", sm: "900px" },
+        height: { xs: "80vh", sm: height || "auto" },
+        maxHeight: { xs: "90vh", sm: "auto" },
+        overflowY: { xs: "auto", sm: "visible" },
+        scrollbarWidth: { xs: "none", sm: "auto" },
+        "&::-webkit-scrollbar": { display: { xs: "none", sm: "block" } },
+        bgcolor: "white",
+        borderRadius: { xs: radius, sm: "16px" },
+        p: { xs: 0, sm: 4 },
+        position: "absolute",
+        top: isMobile ? "20%" : defaultTop ? "50%" : "auto",
+        left: isMobile ? "0%" : "50%",
+        transform: isMobile
+          ? "translate(0%, 70%)"
+          : defaultTop
+          ? "translate(-50%, -50%)"
+          : "translateX(-50%)",
+        transition: "transform 0.3s ease-in-out",
+        outline: "none",
+        border: "none",
+        boxShadow: { xs: 24, sm: "0px 4px 24px rgba(0, 0, 0, 0.1)" },
+      }}
+      className={classNames("p-4", className)}
+      onClick={(e) => e.stopPropagation()}
+    >
+      {children}
+    </Box>
+  );
 
   return (
     <MUIModal
@@ -43,35 +87,19 @@ export const PFModal: FC<PFModalProps> = ({
       sx={{ ...defaultModalStyle, ...modalStyle }}
       {...props}
     >
-      <Box
-        sx={{
-          width: { xs: "100%", sm: width || "auto" },
-          maxWidth: { xs: "100%", sm: "900px" },
-          height: { xs: "70vh", sm: height || "auto" },
-          maxHeight: { xs: "90vh", sm: "auto" },
-          overflowY: { xs: "auto", sm: "visible" },
-          scrollbarWidth: { xs: "none", sm: "auto" },
-          "&::-webkit-scrollbar": { display: { xs: "none", sm: "block" } },
-          bgcolor: "white",
-          borderRadius: { xs: "16px 16px 0 0", sm: "16px" },
-          p: { xs: 0, sm: 4 },
-          position: "absolute",
-          top: { xs: "auto", sm: defaultTop ? "50%" : "auto" },
-          left: { xs: "auto", sm: "50%" },
-          transform: {
-            xs: isOpen ? "translateY(0)" : "translateY(100%)",
-            sm: defaultTop ? "translate(-50%, -50%)" : "translateX(-50%)",
-          },
-          transition: "transform 0.3s ease-in-out",
-          outline: "none",
-          border: "none",
-          boxShadow: { xs: 24, sm: "0px 4px 24px rgba(0, 0, 0, 0.1)" },
-        }}
-        className={classNames("p-4", className)}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {children}
-      </Box>
+      {isMobile ? (
+        <Slide
+          direction="up"
+          in={isOpen}
+          timeout={500}
+          mountOnEnter
+          unmountOnExit
+        >
+          {modalContent}
+        </Slide>
+      ) : (
+        modalContent
+      )}
     </MUIModal>
   );
 };

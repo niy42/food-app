@@ -149,8 +149,9 @@ const useDashboardPantry = ({
     }
 
     setIsLoadingVendorPantries(true);
-    const pantryPromises = selectedVendor.map((vendorId) =>
-      getPantries({ vendorBusinessId: vendorId, ...filters })
+    const pantryPromises = selectedVendor.map(
+      async (vendorId) =>
+        await getPantries({ vendorBusinessId: vendorId, ...filters })
     );
     const results = await Promise.all(pantryPromises);
 
