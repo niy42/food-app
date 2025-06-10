@@ -310,7 +310,7 @@ const DashboardPantry = ({
             <Typography className="!font-cormorant font-bold mb-4">
               My Pantry
             </Typography>
-            <div className="flex flex-col gap-y-2 overflow-y-auto max-h-[calc(80vh-100px)] hide-scrollbar">
+            <div className="flex flex-col gap-y-2 overflow-y-auto max-h-[calc(80vh-100px)] w-full hide-scrollbar">
               {!!selectedMeal.length ? (
                 selectedMeal.map((item: any, index: number) => (
                   <PFMenuItem
