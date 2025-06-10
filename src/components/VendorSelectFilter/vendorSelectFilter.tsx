@@ -42,7 +42,7 @@ const VendorSelectFilter: FC<VendorSelectFilterProps> = ({
     cuisineType: "",
     dietary: "",
   });
-  const [dialogPosition, setDialogPosition] = useState({
+  const [dialogPosition] = useState({
     top: 445,
     right: 0,
     bottom: 0,
