@@ -65,7 +65,18 @@ const DashboardPantry = ({
         endIcon={<SearchIcon className="text-textColorGray500" />}
         className="mb-4"
       />
-      <DataRenderer isLoading={isLoadingVendors}>
+      <DataRenderer
+        isLoading={isLoadingVendors}
+        isEmpty={!vendors?.length}
+        renderEmpty={
+          <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center bg-white">
+            <EmptyState className="w-24 h-24" />
+            <Typography className="text-xs font-medium">
+              No Vendors fround
+            </Typography>
+          </div>
+        }
+      >
         {() => (
           <div className="flex flex-col gap-y-2 sm:gap-y-6 sm:h-auto sm:max-h-max max-h-[50vh] overflow-y-auto hide-scrollbar">
             {vendors.map((vendorItem: any, index: number) => (
@@ -128,7 +139,7 @@ const DashboardPantry = ({
 
   return (
     <>
-      <div className="sm:bg-white relative flex flex-row sm:flex-col gap-5 w-full h-[calc(100vh-200px)] sm:h-full">
+      <div className="sm:bg-white relative flex flex-row sm:flex-col gap-5 w-full h-[calc(100vh-150px)] sm:h-full">
         {/* Vendor Selection Section */}
         <div className="sm:flex sm:flex-col sm:gap-y-4 sm:bg-white sm:p-4 sm:pt-12 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
           <div className="absolute sm:left-4 sm:-top-8 hidden sm:block">
@@ -181,29 +192,33 @@ const DashboardPantry = ({
         </div>
 
         {/* Mobile Meal Selection Section */}
-        <div className="z-0 flex-1 py-6 px-7 sm:px-4 rounded-2xl flex flex-col gap-y-6">
-          <div className="sm:bg-purple-50 sm:rounded-b-lg sm:rounded-t-xl sm:p-3 sm:flex-1 sm:pb-20">
+        <div className="flex-1 p-0 sm:px-4 rounded-2xl flex flex-col gap-y-6 bg-white">
+          <div
+            className={`sm:bg-purple-50 sm:rounded-b-lg sm:rounded-t-xl sm:p-3 sm:flex-1 sm:pb-20 ${
+              isLoadingVendorPantries && "h-full rounded-lg"
+            }`}
+          >
             <DataRenderer
               isLoading={isLoadingVendorPantries}
               isEmpty={!vendorMeals.length}
               renderEmpty={
-                <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center">
+                <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center bg-white mt-11">
                   <EmptyState className="w-40 h-40" />
-                  <Typography className="text-sm font-medium">
-                    No Vendor Selected
+                  <Typography className="text-xs font-medium">
+                    No Meals Selected
                   </Typography>
                 </div>
               }
             >
               {() => (
-                <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] sm:w-full h-[calc(100vh-256px)] sm:h-[calc(100vh-260px)] overflow-y-auto hide-scrollbar">
+                <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] sm:w-full h-[calc(100vh-150px)] sm:h-[calc(100vh-260px)] overflow-y-auto hide-scrollbar">
                   {vendorMeals.map((meal: any, index: number) => (
                     <div
                       key={index}
                       className="relative sm:flex sm:flex-col sm:bg-white sm:rounded-lg sm:shadow-sm sm:p-4"
                     >
                       <CustomMealCard
-                        containerClassName="flex-1 h-[300px]"
+                        containerClassName="flex-1"
                         key={index}
                         data={meal}
                         isSelected={
@@ -211,7 +226,7 @@ const DashboardPantry = ({
                             .map((item: any) => item.id)
                             .includes(meal.id)
                         }
-                        onClick={() => {
+                        onClickButton={() => {
                           handleSelectedMeal(meal);
                         }}
                       />
