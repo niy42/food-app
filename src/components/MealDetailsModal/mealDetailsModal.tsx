@@ -119,17 +119,12 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
     }
 
     if (tags.length === 0) {
-      return (
-        <Box className="flex flex-row gap-x-2 flex-wrap">
-          <Typography className="text-xs text-textColor">
-            No dietary tags available
-          </Typography>
-        </Box>
-      );
+      return null;
     }
 
     return <Box className="flex flex-row gap-x-2 flex-wrap">{tags}</Box>;
   };
+  
   return (
     <PFModal isOpen={isOpen} onClose={onClose}>
       <Box className="flex flex-row gap-x-6">
@@ -165,9 +160,11 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
                   capitalizeFirstLetter(item)
                 )}
             </Typography>
-            <Typography className="text-xs text-textColorGray500">
-              Preparation time: {meal?.preparation_time || ""} mins
-            </Typography>
+            {meal?.preparation_time && (
+              <Typography className="text-xs text-textColorGray500">
+                Preparation time: {meal?.preparation_time || ""} mins
+              </Typography>
+            )}
           </Box>
           <PFButton onClick={addToPantry}>
             {isSelected ? "Remove from" : "Add to"} pantry
