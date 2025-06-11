@@ -41,6 +41,7 @@ const useCheckOutPageUtils = ({
   const [checkoutTotalAdminPayment, setCheckoutTotalAdminPayment] = useState(0);
   const [checkoutTotalPaidAmount, setCheckoutTotalPaidAmount] = useState(0);
   const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
+  const [checkoutUrl, setCheckoutUrl] = useState('')
   const [responseMessage, setResponseMessage] = useState<{
     status: "error" | "success";
     message: string;
@@ -49,7 +50,6 @@ const useCheckOutPageUtils = ({
   const [isLoadingPayment, setIsLoadingPayment] = useState(false)
   const { data: paymentReceived, error } = useServerEvent("paymentReceived");
 
-  console.log(allCheckoutData);
 
   const popup = new PaystackPop();
 
@@ -375,16 +375,20 @@ const useCheckOutPageUtils = ({
         });
         return openToastModal();
       }
-      const { access_code, reference } = data;
-      if(access_code){
-        await popup.resumeTransaction(access_code);
-        return;
+
+      const { access_code, payment_link  } = data;
+
+      if(payment_link){
+
+        setCheckoutUrl(payment_link)
+
+      //  popup.resumeTransaction(access_code);
+
       } else {
       successToast("Order placed successfully")
       }
 
     } catch (error: any) {
-      console.log(error);
       setResponseMessage({
         status: "error",
         message: error.message,
@@ -423,9 +427,16 @@ const useCheckOutPageUtils = ({
     }
   };
 
+  function onPaymentSuccessful(){
+    setCheckoutUrl('')
+    successToast("Order placed successfully")
+    fetchBusinessCheckout()
+  }
+
   return {
     headers,
     employeeHeaders,
+    checkoutUrl,
     initializeTransaction,
     checkoutData,
     setCheckoutData,
@@ -440,6 +451,8 @@ const useCheckOutPageUtils = ({
     isToastModalOpen,
     openToastModal,
     closeToastModal,
+    setCheckoutUrl,
+    onPaymentSuccessful,
     responseMessage,
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,

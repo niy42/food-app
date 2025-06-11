@@ -18,6 +18,7 @@ import { getUserPantry } from "@/service/user.profile.service";
 import { useToast } from "@/utils/useToast";
 import { getSettingTab, setSettingTab } from "@/utils/utils";
 import MobileSetting from "../MobileSetting/mobileSetting";
+import BrevoChatWidget from "../BrevoChatWidget";
 
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -74,8 +75,8 @@ const SettingLayout = () => {
         window.open(link, "_blank");
         return;
       } else if (newValue === 5) {
-        const link = "https://wa.me/c/2349074549181";
-        window.open(link, "_blank");
+        // const link = "https://wa.me/c/2349074549181";
+        // window.open(link, "_blank");
         return;
       }
     } else {
@@ -84,8 +85,8 @@ const SettingLayout = () => {
         window.open(link, "_blank");
         return;
       } else if (newValue === 6) {
-        const link = "https://wa.me/c/2349074549181";
-        window.open(link, "_blank");
+        // const link = "https://wa.me/c/2349074549181";
+        // window.open(link, "_blank");
         return;
       }
     }
@@ -257,6 +258,8 @@ const SettingLayout = () => {
       <Box className="hidden sm:block">
         <MobileSetting filteredFields={filteredFields} />
       </Box>
+
+      <BrevoChatWidget />
     </>
   );
 };
