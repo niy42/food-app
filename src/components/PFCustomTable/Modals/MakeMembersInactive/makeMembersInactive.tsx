@@ -29,7 +29,7 @@ const MakeMembersInactive = ({
       };
       await toggleMemberActive(reqData);
       console.log("Run Reload!!");
-      await handleFetchTeamGroup();
+      handleFetchTeamGroup();
       successToast("Member status deactivated");
       handleClose();
     } catch (error: any) {

@@ -27,10 +27,12 @@ const ActivateOrderModal = ({
       const reqData = {
         teamMemberId: member.id,
       };
-      await unPauseMemberOrders(reqData);
+      console.log("unPauseMemberOrders payload:", reqData);
+      const response = await unPauseMemberOrders(reqData);
+      console.log("unPauseMemberOrders response:", response);
       successToast("Member orders activated");
+      handleFetchTeamGroup();
       handleClose();
-      await handleFetchTeamGroup();
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);

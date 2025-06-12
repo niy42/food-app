@@ -31,6 +31,9 @@ import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
+import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
+import { generateTabOptions } from "@/utils/dashboardtabOptions";
+import useUser from "@/utils/useUser";
 //import ReviewModal from "@/components/RatingsCard/ratingsCard";
 
 const DashboardMenu = ({
@@ -43,9 +46,8 @@ const DashboardMenu = ({
   const {
     business,
     isAdmin,
-
-    pantry,
     navigateToPantrySettings,
+    pantry,
     navigateToTeam,
     openPantryModal,
     closePantryModal,
@@ -59,7 +61,39 @@ const DashboardMenu = ({
   } = useDashboardMenu({
     setUserTabPantry,
   });
-  console.log("Pantry from backend: ", pantry);
+
+  const { isAdmin: userIsAdmin } = useUser(); // Call useUser here
+  const layout = useDashboardLayout(); // Call useDashboardLayout here
+  const {
+    handleChange,
+    teamMember,
+    userOrder,
+    userCheckout,
+    userPantry: layoutUserPantry,
+    setUserTabPantry: layoutSetUserTabPantry,
+    setTeamTabGroup,
+    setUserTabOrder,
+    setUserTabCheckout: layoutSetUserTabCheckout,
+  } = layout;
+
+  const handleNavigateToPantryPage = () => {
+    // Move navigateToPantryPage logic here
+    const tabOptions = generateTabOptions({
+      isAdmin: userIsAdmin,
+      userPantry: layoutUserPantry,
+      teamMember,
+      userOrder,
+      userCheckout,
+      setUserTabPantry: layoutSetUserTabPantry,
+      setUserTabOrder,
+      setUserTabCheckout: layoutSetUserTabCheckout,
+      setTeamTabGroup,
+    });
+    const pantryIndex = tabOptions.findIndex((tab) => tab.name === "pantry");
+    if (pantryIndex !== -1) {
+      handleChange(null, pantryIndex);
+    }
+  };
 
   const USERS_LOGOUT_OPTIONS = [
     {
@@ -248,7 +282,7 @@ const DashboardMenu = ({
                   </Typography>
                   <button
                     className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"
-                    onClick={navigateToPantrySettings}
+                    onClick={handleNavigateToPantryPage}
                   >
                     <AddIcon className="text-xs" /> Add to menu
                   </button>

@@ -540,7 +540,7 @@ export default function PFCustomTable({
               sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
               className="text-textColorGray500 text-xs text-center"
             >
-              Order Status
+              Order status
             </TableCell>
             <TableCell
               sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}

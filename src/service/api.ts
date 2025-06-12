@@ -9,7 +9,7 @@ export async function request(
   options: any = {},
   customToken?: string
 ) {
-  const token = await getToken();
+  const token = getToken();
   const defaultHeader: { [key: string]: string } = {
     Authorization: `Bearer ${customToken || token}`,
     "X-API-KEY": customToken || token || "",
@@ -85,7 +85,16 @@ export async function request(
       .then((res) => {
         if (!res.ok) {
           return new Promise(async (resolve, reject) => {
-            reject(await res.json());
+            let errorBody;
+            try {
+              const text = await res.text();
+              errorBody = text
+                ? JSON.parse(text)
+                : { message: "Empty response" };
+            } catch (e) {
+              errorBody = { message: "Invalid JSON response" };
+            }
+            reject(errorBody);
           });
         } else {
           return res.json();

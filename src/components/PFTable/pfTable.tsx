@@ -105,13 +105,13 @@ export const PFTable: React.FC<TableProps> = ({
   hasMore,
   onLoadMore,
   className,
-  customCellClassName,
+  //customCellClassName,
   emptyState,
 }) => {
   const [currentPage, setPage] = React.useState(initPage);
   const [selectedRow, setSelectedRow] = useState<number>(-1);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [rowsPerPage, setRowsPerPage] = useState(
+  const [rowsPerPage /*setRowsPerPage*/] = useState(
     initRowsPagePage || rowsPerPageList?.[0]
   );
   const handlePageChange = useCallback(
