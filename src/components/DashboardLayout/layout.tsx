@@ -363,7 +363,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
               {tabOptions.map((item, index) => (
                 <BottomNavigationAction
                   icon={item.icon}
-                  label={item.value}
+                  label={item.name}
                   key={index}
                   sx={{
                     "& svg": {

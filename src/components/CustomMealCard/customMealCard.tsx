@@ -21,25 +21,28 @@ import ChefImage from "@/assets/svg/chef-hat.svg";
 import useCustomMealCard from "./hooks/useCustomMealCard";
 import { PFTextArea } from "../PFTextArea/pfTextArea";
 import DefaultImage from "@/assets/image/pf-default.jpg";
+import { MealDetailsModal } from "../MealDetailsModal";
 
 export interface CustomMealCardProps {
   containerClassName?: string;
   data?: any;
-  onClick?: () => void;
+  onClickCard?: () => void;
+  onClickButton?: () => void;
   sx?: any;
-  isSelected?: boolean;
+  isSelected: boolean;
 }
 
 export const CustomMealCard: FC<CustomMealCardProps> = ({
   containerClassName,
   data,
   sx,
-  onClick,
+  onClickCard,
   isSelected,
+  onClickButton,
 }) => {
   const meal = !!data?.pantryItem ? data?.pantryItem : data;
 
-  const { renderTags } = useCustomMealCard({ meal });
+  const { renderTags, onClose, onOpen, isOpen } = useCustomMealCard({ meal });
 
   return (
     <>
@@ -58,12 +61,12 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
         tabIndex={0}
         onClick={(e: React.MouseEvent) => {
           e.stopPropagation();
-          onClick?.();
+          onOpen();
         }}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            onClick?.();
+            onOpen();
           }
         }}
       >
@@ -137,12 +140,16 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
                     <CardActionArea
                       onClick={(e: React.MouseEvent) => {
                         e.stopPropagation();
-                        onClick?.();
+                        onClickButton?.();
                       }}
                       className="bg-orange rounded-full h-12 w-12 flex items-center justify-center"
                       aria-label="Open meal details"
                     >
-                      {isSelected ? <CheckOutlined className="text-white h-6 w-6" />:<AddIcon className="text-white h-6 w-6" />}
+                      {isSelected ? (
+                        <CheckOutlined className="text-white h-6 w-6" />
+                      ) : (
+                        <AddIcon className="text-white h-6 w-6" />
+                      )}
                     </CardActionArea>
                   )}
                 </Box>
@@ -151,6 +158,16 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
           </CardContent>
         </Box>
       </Card>
+      <MealDetailsModal
+        onClose={onClose}
+        meal={data}
+        isOpen={isOpen}
+        isSelected={isSelected}
+        addToPantry={() => {
+          onClickButton?.();
+          onClose();
+        }}
+      />
     </>
   );
 };

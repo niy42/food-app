@@ -7,13 +7,17 @@ import SugarFreeIcon from "@/assets/svg/sugar-free.svg";
 import SpicyIcon from "@/assets/svg/pepper.svg";
 import VeganIcon from "@/assets/svg/vegan.svg";
 
-const useCustomMealCard = ({
-  meal,
-}: {
-  meal: any;
-}) => {
+const useCustomMealCard = ({ meal }: { meal: any }) => {
   const [value, setValue] = useState(1);
+  const [isOpen, setIsOpen] = useState(false);
 
+  const onClose = () => {
+    setIsOpen(false);
+  };
+
+  const onOpen = () => {
+    setIsOpen(true);
+  };
 
   const renderTags: (isCustomLayout?: boolean) => any = (
     isCustomLayout: boolean = false
@@ -122,6 +126,9 @@ const useCustomMealCard = ({
     value,
     setValue,
     renderTags,
+    onClose,
+    onOpen,
+    isOpen,
   };
 };
 
