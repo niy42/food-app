@@ -46,12 +46,19 @@ TabPanel.propTypes = {
   value: PropTypes.number.isRequired,
 };
 
+
 function a11yProps(index: number) {
   return {
     id: `vertical-tab-${index}`,
     "aria-controls": `vertical-tabpanel-${index}`,
   };
 }
+
+const handleOpenChat = () => {
+  if ((window as any)?.BrevoConversations) {
+    (window as any).BrevoConversations('openChat', true);
+  }
+};
 
 const SettingLayout = () => {
   const [value, setValue] = useState(0);
@@ -77,6 +84,7 @@ const SettingLayout = () => {
       } else if (newValue === 5) {
         // const link = "https://wa.me/c/2349074549181";
         // window.open(link, "_blank");
+        handleOpenChat()
         return;
       }
     } else {
@@ -87,6 +95,7 @@ const SettingLayout = () => {
       } else if (newValue === 6) {
         // const link = "https://wa.me/c/2349074549181";
         // window.open(link, "_blank");
+        handleOpenChat()
         return;
       }
     }
