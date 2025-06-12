@@ -49,6 +49,8 @@ const DashboardPantry = ({
     setUserTabPantry,
   });
 
+  console.log(selectedMeal);
+
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
   const [isVendorModalOpen, setIsVendorModalOpen] = useState(false);
 
@@ -280,7 +282,7 @@ const DashboardPantry = ({
                         {item?.business?.name || ""}
                       </Typography>
                       <CashViewer
-                        amount={item.price}
+                        amount={item?.price || 0}
                         valueClassName="!text-xs !text-textColorGray500"
                         symbolClassName="!text-xs !text-textColorGray500"
                       />
@@ -352,7 +354,7 @@ const DashboardPantry = ({
                           {item?.business?.name || ""}
                         </Typography>
                         <CashViewer
-                          amount={item.price}
+                          amount={item?.price || 0}
                           valueClassName="!text-xs !text-textColorGray500"
                           symbolClassName="!text-xs !text-textColorGray500"
                         />
