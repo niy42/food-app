@@ -25,6 +25,7 @@ import CancelIcon from "@/assets/svg/cancel-light.svg";
 import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
 import MobileProfileCard from "./components/mobileProfileCard";
 import Filter from "@/assets/svg/filter-empty.svg";
+import PaystackCheckout from "@/components/PaystackCheckout/paystackCheckout";
 
 const CheckOutPage = ({
   setUserTabCheckout,
@@ -47,7 +48,10 @@ const CheckOutPage = ({
     isCheckoutLoading,
     isToastModalOpen,
     isLoadingPayment,
+    checkoutUrl,
     closeToastModal,
+    setCheckoutUrl,
+    onPaymentSuccessful,
     responseMessage,
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,
@@ -350,6 +354,9 @@ const CheckOutPage = ({
           </div>
         </div>
       </PFModal>
+      <PaystackCheckout url={checkoutUrl} onCancel={() => {
+        setCheckoutUrl('')
+      }} onSuccess={onPaymentSuccessful} />
       <PaymentMethodModal
         orderId={""}
         isVisible={isOpenPayment}
