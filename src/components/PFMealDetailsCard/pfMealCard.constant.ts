@@ -54,11 +54,7 @@ export const optionTextField = {
 };
 
 export const sidesTextField = {
-<<<<<<< Updated upstream
   label: "Select Side",
-=======
-  label: "Side",
->>>>>>> Stashed changes
   placeholder: "Choose side",
   labelOnTop: true,
   labelClassName: "text-xs text-textColorGray500 mb-2",
