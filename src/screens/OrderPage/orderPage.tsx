@@ -29,7 +29,7 @@ import { FilterOption } from "@/components/FilterOption";
 import useFetchData from "./hooks/useFetchData";
 import { PFButton } from "@/components/PFButton";
 
-const OrderPage = () => {
+const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => {
   const {
     headers,
     triggerFilterComponent,
@@ -55,7 +55,9 @@ const OrderPage = () => {
     formatTableData,
     employeeFormatTableData,
     setActiveFilters,
-  } = useOrdersPage();
+  } = useOrdersPage({
+    setUserTabOrder,
+  });
   const { top, left, right, bottom } = anchorPosition;
 
   const { teamMembers, isLoadingTeamMembers } = useFetchData();
