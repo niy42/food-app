@@ -69,7 +69,7 @@ const PauseOrderModal = ({
       };
       const response = await pauseMemberOrders(reqData);
       successToast("Member orders paused");
-      handleFetchTeamGroup();
+      await handleFetchTeamGroup();
       handleClose();
     } catch (error: any) {
       errorToast(error.message);

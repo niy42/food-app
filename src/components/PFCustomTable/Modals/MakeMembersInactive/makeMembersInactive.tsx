@@ -28,7 +28,7 @@ const MakeMembersInactive = ({
         teamMemberId: member.id,
       };
       await toggleMemberActive(reqData);
-      handleFetchTeamGroup();
+      await handleFetchTeamGroup();
       successToast("Member status deactivated");
       handleClose();
     } catch (error: any) {
