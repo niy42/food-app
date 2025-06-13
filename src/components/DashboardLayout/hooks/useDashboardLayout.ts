@@ -52,55 +52,6 @@ export const useDashboardLayout = () => {
   const { watch, setValue: setSearchValue } = formInstance;
   const search = watch("search");
 
-  // // In useDashboardLayout.ts
-  // useEffect(() => {
-  //   const currentSection = getDashboardTab();
-  //   console.log(
-  //     "useEffect triggered, section:",
-  //     currentSection,
-  //     "pathname:",
-  //     pathname
-  //   );
-  //   if (currentSection && pathname === DashboardRoutes.root) {
-  //     const tabOptions = generateTabOptions({
-  //       isAdmin,
-  //       userPantry: userTabPantry ?? 0,
-  //       teamMember: teamTabGroup,
-  //       userOrder: userTabOrder,
-  //       userCheckout: userTabCheckout,
-  //       setUserTabPantry,
-  //       setTeamTabGroup,
-  //       setUserTabOrder,
-  //       setUserTabCheckout,
-  //     });
-  //     const tabIndex = tabOptions.findIndex(
-  //       (tab) => tab.name === currentSection
-  //     );
-  //     console.log(
-  //       "tabOptions:",
-  //       tabOptions.map((t) => t.name),
-  //       "tabIndex:",
-  //       tabIndex
-  //     );
-  //     if (tabIndex !== -1) {
-  //       setValue(tabIndex);
-  //     } else {
-  //       setValue(0);
-  //     }
-  //   } else if (pathname.includes(DashboardRoutes.settings)) {
-  //     setValue(0);
-  //   } else {
-  //     setValue(0);
-  //   }
-  // }, [
-  //   pathname,
-  //   isAdmin,
-  //   userTabPantry,
-  //   teamTabGroup,
-  //   userTabOrder,
-  //   userTabCheckout,
-  // ]);
-
   const handleFetchUserPantry = useCallback(async () => {
     try {
       if (isEmployee) {
