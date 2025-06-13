@@ -34,14 +34,15 @@ import { PFDropdown } from "@/components/PFDropdown";
 import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
 import { generateTabOptions } from "@/utils/dashboardtabOptions";
 import useUser from "@/utils/useUser";
+//import { setDashboardTab } from "@/utils/utils";
 //import ReviewModal from "@/components/RatingsCard/ratingsCard";
 
 const DashboardMenu = ({
   setUserTabPantry,
   setUserTabCheckout,
 }: {
-  setUserTabPantry: Dispatch<any>;
-  setUserTabCheckout: Dispatch<any>;
+  setUserTabPantry: Dispatch<number | null>;
+  setUserTabCheckout: Dispatch<number | null>;
 }) => {
   const {
     business,
@@ -62,10 +63,9 @@ const DashboardMenu = ({
     setUserTabPantry,
   });
 
-  const { isAdmin: userIsAdmin } = useUser(); // Call useUser here
-  const layout = useDashboardLayout(); // Call useDashboardLayout here
+  const { isAdmin: userIsAdmin } = useUser();
+  const layout = useDashboardLayout();
   const {
-    handleChange,
     teamMember,
     userOrder,
     userCheckout,
@@ -73,14 +73,19 @@ const DashboardMenu = ({
     setUserTabPantry: layoutSetUserTabPantry,
     setTeamTabGroup,
     setUserTabOrder,
+    handleChange,
     setUserTabCheckout: layoutSetUserTabCheckout,
   } = layout;
 
   const handleNavigateToPantryPage = () => {
-    // Move navigateToPantryPage logic here
+    console.log("handleNavigateToPantryPage called, userIsAdmin:", userIsAdmin);
+    if (!userIsAdmin) {
+      console.warn("Non-admin users cannot access the pantry page.");
+      return;
+    }
     const tabOptions = generateTabOptions({
       isAdmin: userIsAdmin,
-      userPantry: layoutUserPantry,
+      userPantry: layoutUserPantry ?? 0,
       teamMember,
       userOrder,
       userCheckout,
@@ -90,8 +95,22 @@ const DashboardMenu = ({
       setTeamTabGroup,
     });
     const pantryIndex = tabOptions.findIndex((tab) => tab.name === "pantry");
+    console.log(
+      "tabOptions:",
+      tabOptions.map((t) => t.name),
+      "pantryIndex:",
+      pantryIndex
+    );
     if (pantryIndex !== -1) {
-      handleChange(null, pantryIndex);
+      console.log("Setting tab to pantry, value:", pantryIndex);
+      handleChange(
+        {
+          target: { textContent: "Pantry" },
+        } as unknown as React.SyntheticEvent,
+        pantryIndex
+      );
+    } else {
+      console.error("Pantry tab not found in tabOptions");
     }
   };
 

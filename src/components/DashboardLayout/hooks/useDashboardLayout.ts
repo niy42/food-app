@@ -18,6 +18,7 @@ import { getUserPantry } from "@/service/user.profile.service";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
 import { useFormValidator } from "@/utils/useFormValidator";
+import { generateTabOptions } from "@/utils/dashboardtabOptions";
 
 interface SearchProps {
   search: string;
@@ -51,6 +52,55 @@ export const useDashboardLayout = () => {
 
   const { watch, setValue: setSearchValue } = formInstance;
   const search = watch("search");
+
+  // // In useDashboardLayout.ts
+  // useEffect(() => {
+  //   const currentSection = getDashboardTab();
+  //   console.log(
+  //     "useEffect triggered, section:",
+  //     currentSection,
+  //     "pathname:",
+  //     pathname
+  //   );
+  //   if (currentSection && pathname === DashboardRoutes.root) {
+  //     const tabOptions = generateTabOptions({
+  //       isAdmin,
+  //       userPantry: userTabPantry ?? 0,
+  //       teamMember: teamTabGroup,
+  //       userOrder: userTabOrder,
+  //       userCheckout: userTabCheckout,
+  //       setUserTabPantry,
+  //       setTeamTabGroup,
+  //       setUserTabOrder,
+  //       setUserTabCheckout,
+  //     });
+  //     const tabIndex = tabOptions.findIndex(
+  //       (tab) => tab.name === currentSection
+  //     );
+  //     console.log(
+  //       "tabOptions:",
+  //       tabOptions.map((t) => t.name),
+  //       "tabIndex:",
+  //       tabIndex
+  //     );
+  //     if (tabIndex !== -1) {
+  //       setValue(tabIndex);
+  //     } else {
+  //       setValue(0);
+  //     }
+  //   } else if (pathname.includes(DashboardRoutes.settings)) {
+  //     setValue(0);
+  //   } else {
+  //     setValue(0);
+  //   }
+  // }, [
+  //   pathname,
+  //   isAdmin,
+  //   userTabPantry,
+  //   teamTabGroup,
+  //   userTabOrder,
+  //   userTabCheckout,
+  // ]);
 
   const handleFetchUserPantry = useCallback(async () => {
     try {
@@ -134,11 +184,18 @@ export const useDashboardLayout = () => {
     }
   };
 
-  const handleChange = (event: any, newValue: number) => {
-    const result = event.target.textContent.split(" ")[0].toLowerCase();
-    if (section || pathname !== DashboardRoutes.root) {
-      handleNavigation(DashboardRoutes.root);
-    }
+  const handleChange = (
+    event: React.SyntheticEvent | null,
+    newValue: number
+  ) => {
+    const sections = ["menu", "orders", "team", "pantry", "checkout"];
+    const result =
+      (event?.target &&
+        (event.target as Element).textContent?.split(" ")[0].toLowerCase()) ||
+      sections[newValue] ||
+      "menu";
+    console.log("handleChange called, result:", result, "newValue:", newValue);
+
     setDashboardTab(result);
     setValue(newValue);
   };
@@ -261,6 +318,7 @@ export const useDashboardLayout = () => {
     teamMember: teamTabGroup,
     userOrder: userTabOrder,
     userCheckout: userTabCheckout,
+    setValue,
     setUserTabPantry,
     setTeamTabGroup,
     setUserTabOrder,
