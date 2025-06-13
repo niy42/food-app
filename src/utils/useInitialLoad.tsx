@@ -55,7 +55,7 @@ const useInitialLoad = ({
 
   const handleFetchUserOrders = async () => {
     try {
-      const { data } = await getBusinessOrders();
+      const { data } = await getBusinessOrders({});
       setUserTabOrder?.(data);
       return data;
     } catch (error) {

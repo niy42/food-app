@@ -11,9 +11,11 @@ import { usePush } from "@/utils/usePush";
 import { getSingleOrder } from "@/service/order.service";
 import useUser from "@/utils/useUser";
 import { formatDateWithString } from "@/utils/helpers";
+import { useParams } from "next/navigation";
 
-const useOrderDetails = ({ id }: { id: number | string }) => {
+const useOrderDetails = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { orderId } = useParams()
   const [orderDetailsData, setOrderDetailsData] = useState<any | null>(null);
   const { handleNavigation } = usePush();
   const { isEmployee } = useUser();
@@ -61,7 +63,6 @@ const useOrderDetails = ({ id }: { id: number | string }) => {
     horizontal: 100,
   };
 
-  console.log(isEmployee);
 
   const tableData = [
     {
@@ -89,7 +90,7 @@ const useOrderDetails = ({ id }: { id: number | string }) => {
       ),
       1: (
         <div className="flex flex-col gap-y-[3px] ">
-          {orderDetailsData?.meals.map((meal: string, index: number) => (
+          {orderDetailsData?.meals?.map((meal: string, index: number) => (
             <Typography className="text-xs text-textColor" key={index}>
               {meal}
             </Typography>
@@ -144,24 +145,24 @@ const useOrderDetails = ({ id }: { id: number | string }) => {
 
   const handleFetchOrderById = useCallback(async () => {
     try {
-      const { data } = await getSingleOrder({ orderId: Number(id) });
+      const { data } = await getSingleOrder({ orderId: +orderId as number });
       const orderMeal = {
         ...data,
-        meals: data.checkoutItems.map(
+        meals: data.checkoutItems?.map(
           (itemMeal: any) =>
-            `${itemMeal.pantryItem.name} (${itemMeal.quantity})`
+            `${itemMeal?.pantryItem?.name} (${itemMeal?.quantity})`
         ),
       };
-      console.log(orderMeal);
+      console.log(orderMeal, '<=========--------');
       setOrderDetailsData(orderMeal);
     } catch (error) {
       console.log(error);
     }
-  }, [id]);
+  }, [orderId]);
 
   useEffect(() => {
     handleFetchOrderById();
-  }, [handleFetchOrderById]);
+  }, []);
 
   return {
     tableData,

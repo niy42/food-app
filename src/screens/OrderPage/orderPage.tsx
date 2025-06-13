@@ -32,16 +32,12 @@ import { PFButton } from "@/components/PFButton";
 const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
   const {
     headers,
-    tableData,
     triggerFilterComponent,
     filterDropdownOptions,
     isDateOpen,
     onDateClose,
     // openDateModal,
     anchorPosition,
-    setOngoing,
-    setCompleted,
-    setAll,
     onCloseCancelOrder,
     isCancelOrderOpen,
     navigateToSettings,
@@ -52,26 +48,25 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
     isGroupFilterOpen,
     setIsGroupFilterOpen,
     activeFilters,
+    activeTab,
+    allOrders,
+    isAdmin,
+    isLoading,
+    formatTableData,
+    employeeFormatTableData,
     setActiveFilters,
   } = useOrdersPage({
     setUserTabOrder,
   });
   const { top, left, right, bottom } = anchorPosition;
-  const [customTableData, setTableData] = useState(
-    tableData.slice(0, ITEMS_PER_PAGE)
-  );
+
   const { teamMembers, isLoadingTeamMembers } = useFetchData();
   const { business, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
-    const { page, rowsPerPage } = data;
 
-    const startIndex = (page - 1) * rowsPerPage;
+  }
 
-    const pageData = tableData.slice(startIndex, startIndex + rowsPerPage);
-    setTableData(pageData);
-  };
-  const REDIRECT_AFTER_LOGOUT = false;
 
   /*const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -92,9 +87,6 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
     }
   };
 
-  useEffect(() => {
-    setTableData(tableData.slice(0, ITEMS_PER_PAGE));
-  }, [tableData]);
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
@@ -182,20 +174,19 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
           {tabValue.map((item, index) => (
             <button
               className={`rounded-3xl flex-shrink-0 flex flex-row ${
-                item.isFilter
-                  ? "bg-pfOrange !text-textSecondaryGrey"
+                item.value === activeTab ? "bg-pfOrange !text-textSecondaryGrey"
                   : "bg-white !text-textColorGray500"
               } py-[5px] px-3 text-xs`}
               key={index}
-              onClick={() => onClickFilter(item.id)}
+              onClick={() => onClickFilter(item)}
             >
               <Typography className="w-full text-xs">{item.name}</Typography>
               <span
                 className={`${
-                  item.isFilter ? "bg-[#34405441]" : "bg-otpBorder"
+                  item.value === activeTab ? "bg-[#34405441]" : "bg-otpBorder"
                 } px-2 py-[2px] ml-1 rounded-lg`}
               >
-                {item.value}
+                0
               </span>
             </button>
           ))}
@@ -203,8 +194,9 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
 
         <div>
           <PFTable
+          isLoading={isLoading}
             className=" h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
-            tableData={customTableData}
+            tableData={isAdmin ? employeeFormatTableData(allOrders) : formatTableData(allOrders)}
             emptyState={tableEmptyState}
             headers={headers}
             isCondense
@@ -213,10 +205,10 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
             headerRowClassName="!h-6"
             headerCellClassName="py-[6px] text-start px-4 text-xs"
             bodyCellClassName="text-start border-b border-solid border-badgeBg !py-2 !px-4 text-xs"
-            hasMore={tableData?.length > ITEMS_PER_PAGE}
+            // hasMore={tableData?.length > ITEMS_PER_PAGE}
             initRowsPagePage={ITEMS_PER_PAGE}
             onPageChange={onPageChange}
-            totalItems={tableData?.length}
+            // totalItems={tableData?.length}
             customCellClassName="text-end"
           />
           <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-320px)]">

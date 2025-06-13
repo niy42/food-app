@@ -23,7 +23,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { getBusinessOrders } from "@/service/order.service";
-import { formatDateWithString } from "@/utils/helpers";
+import { capitalizeFirstLetter, formatDateWithString } from "@/utils/helpers";
 import { orderStatusColors } from "@/utils/constants";
 import useFetchData from "./useFetchData";
 import { teamGroups } from "../orderPage.constant";
@@ -43,8 +43,10 @@ const useOrdersPage = ({
   const [isGroupFilterOpen, setIsGroupFilterOpen] = useState(false);
   const [isCancelOrderOpen, setIsCancelOrderOpen] = useState(false);
   const { teamMembers } = useFetchData();
+  const [activeTab, setActiveTab] = useState("ALL");
+  const [isLoading, setIsLoading] = useState(false)
 
-  const [allOrders, setAllOrders] = useState(null);
+  const [allOrders, setAllOrders] = useState([]);
   const [anchorPosition, setAnchorPosition] = useState<{
     top?: number;
     left?: number;
@@ -52,28 +54,20 @@ const useOrdersPage = ({
     bottom?: number;
   }>({});
 
-  const filterBy = [
+  const tabValue = [
     {
       name: "Ongoing/Incoming",
-      value: 0,
-      isFilter: false,
-      id: 1,
+      value: "ONGOING",
     },
     {
       name: "Completed",
-      value: 0,
-      isFilter: false,
-      id: 2,
+      value: "COMPLETED",
     },
     {
       name: "All orders",
-      value: 0,
-      isFilter: true,
-      id: 3,
+      value: "ALL",
     },
   ];
-
-  const [tabValue, setTabValue] = useState(filterBy);
 
   const [activeFilters, setActiveFilters] = useState({
     date: { startDate: null, endDate: null },
@@ -314,24 +308,9 @@ const useOrdersPage = ({
       Filter by
     </button>
   );
-  const setAll = () => {
-    setStateTableData([]);
-  };
 
-  const onClickFilter = (id: number) => {
-    setTabValue(
-      tabValue.map((item) => ({
-        ...item,
-        isFilter: item.id === id,
-      }))
-    );
-    if (id === 2) {
-      setCompleted?.();
-    } else if (id === 1) {
-      setOngoing?.();
-    } else {
-      setAll?.();
-    }
+  const onClickFilter = (event: any) => {
+    setActiveTab(event?.value);
   };
 
   const headers = [
@@ -354,10 +333,9 @@ const useOrdersPage = ({
     "",
   ];
 
-  const formatTableData = (status?: "ongoing" | "completed") =>
-    [].map((item: any) => {
-      const dataStatus = status ? status : item.status;
-      const options = dropdownOptions(Number(item.id), dataStatus);
+  const formatTableData = (orders: any[]) =>
+    orders?.map((item: any) => {
+      const options = dropdownOptions(Number(item.id), item.status);
       return {
         0: (
           <Typography className="text-xs !text-textColorGray900 py-3">
@@ -391,15 +369,15 @@ const useOrdersPage = ({
           <div className="flex">
             <PFBadge
               className={`${
-                orderStatusColors(dataStatus)?.badge
+                orderStatusColors(item.status)?.badge
               } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
             >
               <span
                 className={`${
-                  orderStatusColors(dataStatus)?.dot
+                  orderStatusColors(item.status)?.dot
                 } h-[6px] w-[6px] rounded-full`}
               />
-              {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
+              {capitalizeFirstLetter(item.status)}
             </PFBadge>
           </div>
         ),
@@ -435,39 +413,36 @@ const useOrdersPage = ({
     });
 
   const employeeFormatTableData = useCallback(
-    (employeeOrderData: any, status?: "ongoing" | "completed") => {
-      let employeeOrderDataValue;
-      if (status) {
-        employeeOrderDataValue = employeeOrderData.filter(
-          (item: any) => item.status === status
-        );
-      } else {
-        employeeOrderDataValue = employeeOrderData;
-      }
-      return employeeOrderDataValue.map((item: any) => {
-        const dataStatus = status ? status : item.status;
-        const options = dropdownOptions(item.id, dataStatus);
+    (employeeOrderData: any[]) => {
+      return employeeOrderData?.map((item: any) => {
+        const options = dropdownOptions(item.id, item?.status);
         return {
           0: (
+            <Typography className="text-xs !text-textColor py-3">
+              {item.id}
+            </Typography>
+          ),
+          1: (
             <Typography className="text-xs !text-textColor py-3">
               {item.date}
             </Typography>
           ),
-          1: (
-            <div className="flex flex-col gap-y-1 py-3">
-              {item.meal.map((itemMeal: any, index: number) => (
-                <Typography className="text-xs !text-textColor" key={index}>
-                  {itemMeal}
-                </Typography>
-              ))}
-            </div>
-          ),
+
           2: (
             <Typography className="text-xs !text-textColor py-3">
               {item.time}
             </Typography>
           ),
           3: (
+            <div className="flex flex-col gap-y-1 py-3">
+              {item?.meal?.map((itemMeal: any, index: number) => (
+                <Typography className="text-xs !text-textColor" key={index}>
+                  {itemMeal}
+                </Typography>
+              ))}
+            </div>
+          ),
+          4: (
             <CashViewer
               className="text-xs"
               amount={item.amount}
@@ -475,23 +450,24 @@ const useOrdersPage = ({
               symbolClassName="!text-textColor"
             />
           ),
-          4: (
+          5: (
             <div className="flex">
               <PFBadge
                 className={`${
-                  orderStatusColors(dataStatus)?.badge
+                  orderStatusColors(item?.status)?.badge
                 } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
               >
                 <span
                   className={`${
-                    orderStatusColors(dataStatus)?.dot
+                    orderStatusColors(item?.status)?.dot
                   } h-[6px] w-[6px] rounded-full`}
                 />
-                {dataStatus === "ongoing" ? "Ongoing" : "Completed"}
+                {capitalizeFirstLetter(item?.status || "")}
               </PFBadge>
             </div>
           ),
-          5: (
+          6: <div className="!h-5 !w-5 py-3">--</div>,
+          7: (
             <div className="!h-5 !w-5 py-3">
               <PFDropdown
                 options={options as DropdownOptionProps<string>}
@@ -509,90 +485,55 @@ const useOrdersPage = ({
     [alignDialog, dropdownOptions, offset, triggerComponent]
   );
 
-  const [stateTableData, setStateTableData] = useState([]);
-
-  const setOngoing = () => {
-    setStateTableData(
-      isAdmin
-        ? formatTableData("ongoing")
-        : employeeFormatTableData(allOrders, "ongoing")
-    );
-  };
-
-  const setCompleted = () => {
-    setStateTableData(
-      isAdmin
-        ? formatTableData("completed")
-        : employeeFormatTableData(allOrders, "completed")
-    );
-  };
-
   const navigateToSettings = () => {
     handleNavigation(DashboardRoutes.settings);
   };
 
-  const setFilterData = (items: any) => {
-    const ongoingCount = items.filter((item: any) => !item.processed).length;
-    const completedCount = items.filter((item: any) => item.processed).length;
-    const allOrdersCount = items.length;
-    setTabValue((prev) =>
-      prev.map((item) => ({
-        ...item,
-        value:
-          item.id === 1
-            ? ongoingCount
-            : item.id === 2
-            ? completedCount
-            : allOrdersCount,
-      }))
-    );
-  };
-
   const handleFetchOrders = useCallback(async () => {
+    setIsLoading(true)
     try {
-      const { data } = await getBusinessOrders();
-      const ordersData = data.map((item: any) => ({
+      const { data } = await getBusinessOrders({
+        status: activeTab === 'ALL' ? '' : activeTab
+      });
+
+      const ordersData = data?.map((item: any) => ({
         id: item.id,
-        date: formatDateWithString(item.createdAt),
+        date: formatDateWithString(item?.createdAt),
         time: "12pm - 4pm",
-        amount: item.checkoutItems.reduce((total: any, item: any) => {
+        amount: item.checkoutItems?.reduce((total: any, item: any) => {
           const subTotal = item.pantryItem.price * item.quantity;
           return total + subTotal;
         }, 0),
-        status: item.processed ? "completed" : "ongoing",
-        meal: item.checkoutItems.map(
+        status: item?.status,
+        meal: item.checkoutItems?.map(
           (orderItem: any) =>
-            `${orderItem.pantryItem.name} (${orderItem.quantity})`
+            `${orderItem?.pantryItem?.name} (${orderItem.quantity})`
         ),
       }));
       setAllOrders(ordersData);
-      setStateTableData(employeeFormatTableData(ordersData));
-      setFilterData(data);
-      setUserTabOrder(data.length);
+      setUserTabOrder(ordersData?.length);
     } catch (error) {
       console.log(error);
     }
-  }, [employeeFormatTableData, setUserTabOrder]);
+    setIsLoading(false)
+  }, [activeTab]);
 
   useEffect(() => {
     handleFetchOrders();
-  }, [handleFetchOrders]);
+  }, [activeTab]);
 
   return {
     headers: isAdmin ? headers : employeeHeaders,
-    tableData: stateTableData,
     triggerComponent,
     triggerFilterComponent,
     filterDropdownOptions,
     isDateOpen,
     isTeamFilterOpen,
+    activeTab,
     setIsTeamFilterOpen,
     onDateClose,
     openDateModal,
     anchorPosition,
-    setOngoing,
-    setCompleted,
-    setAll,
     onCloseCancelOrder,
     onOpenCancelOrder,
     isCancelOrderOpen,
@@ -601,8 +542,13 @@ const useOrdersPage = ({
     tabValue,
     isGroupFilterOpen,
     activeFilters,
+    allOrders,
+    isAdmin,
+    isLoading,
     setActiveFilters,
     setIsGroupFilterOpen,
+    formatTableData,
+    employeeFormatTableData,
   };
 };
 

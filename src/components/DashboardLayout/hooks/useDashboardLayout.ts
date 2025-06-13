@@ -97,7 +97,7 @@ export const useDashboardLayout = () => {
 
   const handleFetchUserOrders = useCallback(async () => {
     try {
-      const { data } = await getBusinessOrders();
+      const { data } = await getBusinessOrders({});
       setUserTabOrder(data.length);
       return data;
     } catch (error) {
