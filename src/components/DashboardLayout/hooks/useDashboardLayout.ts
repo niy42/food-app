@@ -260,7 +260,7 @@ export const useDashboardLayout = () => {
       ];
       setSearchResults(filteredData);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }, [search]);
 
