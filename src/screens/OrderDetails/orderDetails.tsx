@@ -13,8 +13,9 @@ import useUser from "@/utils/useUser";
 import { setDashboardTab } from "@/utils/utils";
 import { CashViewer } from "@/components/CashViewer";
 import Image from "next/image";
+import { capitalizeFirstLetter } from "@/utils/helpers";
 
-const OrderDetails = ({ id }: { id: number | string }) => {
+const OrderDetails = () => {
   const {
     tableData,
     headers,
@@ -23,7 +24,7 @@ const OrderDetails = ({ id }: { id: number | string }) => {
     handleNavigation,
     orderDetailsData,
     employeeHeaders,
-  } = useOrderDetails({ id });
+  } = useOrderDetails();
 
   const { isAdmin } = useUser();
 
@@ -53,22 +54,22 @@ const OrderDetails = ({ id }: { id: number | string }) => {
         {/* Order Title & Status Row */}
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-y-3">
           <Typography className="font-bold !font-cormorant text-base sm:text-lg">
-            Order {isAdmin ? `#${orderDetailsData?.bd_invoice_id}` : "details"}
+            Order {isAdmin ? `#${orderDetailsData?.id}` : "details"}
           </Typography>
 
           <PFBadge
             className={`inline-flex flex-row w-fit items-center rounded-full border border-solid px-2 py-0.5 text-sm font-medium ${
-              orderDetailsData?.processed
+              orderDetailsData?.status === 'COMPLETED'
                 ? "text-success500 border-success700"
                 : "text-warning700 border-warning700"
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full mr-1 ${
-                orderDetailsData?.processed ? "bg-success500" : "bg-warning500"
+                orderDetailsData?.status === 'COMPLETED' ? "bg-success500" : "bg-warning500"
               }`}
             />
-            {orderDetailsData?.processed ? "Completed" : "Ongoing"}
+            {capitalizeFirstLetter(orderDetailsData?.status)}
           </PFBadge>
         </div>
 

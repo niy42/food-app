@@ -28,8 +28,8 @@ interface VerifyOrderProps {
   reference: string;
 }
 
-export const getBusinessOrders = () => {
-  return request(url.root, {}, apiMethod.GET);
+export const getBusinessOrders = (data: {status?: string}) => {
+  return request(url.root, data, apiMethod.GET);
 };
 
 export const addToCheckout = (data: AddCheckoutProps) => {
