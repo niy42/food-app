@@ -31,11 +31,12 @@ import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
-import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
-import useUser from "@/utils/useUser";
-import { useRouter } from "next/navigation";
+// import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
+// import useUser from "@/utils/useUser";
+// import { useRouter } from "next/navigation";
 import { appendQueryParams, setDashboardTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { useRouter } from "next/router";
 //import ReviewModal from "@/components/RatingsCard/ratingsCard";
 
 const DashboardMenu = ({
@@ -64,6 +65,7 @@ const DashboardMenu = ({
     setUserTabPantry,
   });
 
+  const router = useRouter();
   const handleNavigateToPantryPage = () => {
     router.push(
       appendQueryParams(DashboardRoutes.root, { section: btoa("pantry") })
