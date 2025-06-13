@@ -60,7 +60,7 @@ export const useDashboardLayout = () => {
         return data;
       }
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }, [isEmployee]);
 
@@ -72,7 +72,7 @@ export const useDashboardLayout = () => {
       }
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }, [isAdmin]);
 
@@ -82,7 +82,7 @@ export const useDashboardLayout = () => {
       setTeamTabGroup(data.teamMembers?.length);
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }, []);
 
@@ -91,7 +91,7 @@ export const useDashboardLayout = () => {
       const { data } = await getTeamGroups();
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }, []);
 
@@ -101,7 +101,7 @@ export const useDashboardLayout = () => {
       setUserTabOrder(data.length);
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }, []);
 
@@ -111,7 +111,7 @@ export const useDashboardLayout = () => {
       setUserTabCheckout(data.length);
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }, []);
   const [value, setValue] = useState<number | boolean>(0);
@@ -134,11 +134,16 @@ export const useDashboardLayout = () => {
     }
   };
 
-  const handleChange = (event: any, newValue: number) => {
-    const result = event.target.textContent.split(" ")[0].toLowerCase();
-    if (section || pathname !== DashboardRoutes.root) {
-      handleNavigation(DashboardRoutes.root);
-    }
+  const handleChange = (
+    event: React.SyntheticEvent | null,
+    newValue: number
+  ) => {
+    const sections = ["menu", "orders", "team", "pantry", "checkout"];
+    const result =
+      (event?.target &&
+        (event.target as Element).textContent?.split(" ")[0].toLowerCase()) ||
+      sections[newValue] ||
+      "menu";
     setDashboardTab(result);
     setValue(newValue);
   };
@@ -205,7 +210,7 @@ export const useDashboardLayout = () => {
       ];
       setSearchResults(filteredData);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }, [search]);
 
@@ -261,6 +266,7 @@ export const useDashboardLayout = () => {
     teamMember: teamTabGroup,
     userOrder: userTabOrder,
     userCheckout: userTabCheckout,
+    setValue,
     setUserTabPantry,
     setTeamTabGroup,
     setUserTabOrder,

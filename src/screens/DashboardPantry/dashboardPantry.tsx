@@ -323,7 +323,7 @@ const DashboardPantry = ({
           width="90%"
           radius="16px"
         >
-          <div className="p-4">
+          <div className="p-4 overflow-y-auto hide-scrollbar">
             <Typography className="!font-cormorant font-bold mb-4">
               My Pantry
             </Typography>
@@ -377,7 +377,7 @@ const DashboardPantry = ({
                   </Typography>
                 </div>
               )}
-              <div className="hidden sm:flex w-full mt-2 mx-auto items-center justify-center">
+              <div className="hidden sm:flex w-full mt-2 mx-auto items-center justify-center mb-4">
                 <PFButton
                   loading={isSaving}
                   className="!h-11 w-full"

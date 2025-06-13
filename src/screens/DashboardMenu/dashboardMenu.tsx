@@ -31,21 +31,25 @@ import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
+// import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
+// import useUser from "@/utils/useUser";
+import { useRouter } from "next/navigation";
+import { appendQueryParams, setDashboardTab } from "@/utils/utils";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
 //import ReviewModal from "@/components/RatingsCard/ratingsCard";
 
 const DashboardMenu = ({
   setUserTabPantry,
   setUserTabCheckout,
 }: {
-  setUserTabPantry: Dispatch<any>;
-  setUserTabCheckout: Dispatch<any>;
+  setUserTabPantry: Dispatch<number | null>;
+  setUserTabCheckout: Dispatch<number | null>;
 }) => {
   const {
     business,
     isAdmin,
-
-    pantry,
     navigateToPantrySettings,
+    pantry,
     navigateToTeam,
     openPantryModal,
     closePantryModal,
@@ -59,7 +63,14 @@ const DashboardMenu = ({
   } = useDashboardMenu({
     setUserTabPantry,
   });
-  console.log("Pantry from backend: ", pantry);
+
+  const router = useRouter();
+  const handleNavigateToPantryPage = () => {
+    router.push(
+      appendQueryParams(DashboardRoutes.root, { section: btoa("pantry") })
+    );
+    setDashboardTab("pantry");
+  };
 
   const USERS_LOGOUT_OPTIONS = [
     {
@@ -248,7 +259,7 @@ const DashboardMenu = ({
                   </Typography>
                   <button
                     className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"
-                    onClick={navigateToPantrySettings}
+                    onClick={handleNavigateToPantryPage}
                   >
                     <AddIcon className="text-xs" /> Add to menu
                   </button>
@@ -271,7 +282,6 @@ const DashboardMenu = ({
                             containerClassName="h-full"
                             data={item}
                             setUserTabCheckout={setUserTabCheckout}
-                            onClick={() => console.log("Test")}
                           />
                         </div>
                       ))}

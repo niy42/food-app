@@ -28,12 +28,10 @@ const MakeMembersInactive = ({
         teamMemberId: member.id,
       };
       await toggleMemberActive(reqData);
-      console.log("Run Reload!!");
       await handleFetchTeamGroup();
       successToast("Member status deactivated");
       handleClose();
     } catch (error: any) {
-      console.log(error);
       errorToast(error.message);
     }
     setIsLoading(false);

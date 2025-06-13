@@ -48,18 +48,21 @@ export interface PantryData {
 
 export const optionTextField = {
   label: "Select Option",
+  placeholder: "Choose an option",
   labelOnTop: true,
   labelClassName: "text-xs text-textColorGray500 mb-2",
 };
 
 export const sidesTextField = {
-  label: "Sides",
+  label: "Select Side",
+  placeholder: "Choose side",
   labelOnTop: true,
   labelClassName: "text-xs text-textColorGray500 mb-2",
 };
 
 export const ingredientTextField = {
   label: "Would you like to remove any ingredient?",
+  placeholder: "Choose ingredients",
   labelOnTop: true,
   labelClassName: "text-xs text-textColorGray500 mb-2",
 };

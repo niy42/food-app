@@ -71,6 +71,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   menuListClassName?: string;
 
   textFieldProps?: PFTextFieldProps;
+  placeholder?: string;
   searchPlaceholder?: string;
   maxHeight?: number;
   minWidth?: number;
@@ -385,7 +386,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
   placeholder,
   inputClassName,
   containerClassName,
-  autoFocus
+  autoFocus,
 }) => {
   return (
     <Box className={classNames("bg-mistGray w-full", containerClassName)}>

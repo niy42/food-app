@@ -62,17 +62,16 @@ const PauseOrderModal = ({
   const handlePauseOrder = async () => {
     setIsLoading(true);
     try {
-      const futureData = await getDateNDaysFromToday(daysValue || 0);
+      const futureData = getDateNDaysFromToday(daysValue || 0);
       const reqData = {
         teamMemberId: member.id,
         pauseOrderTill: futureData,
       };
-      await pauseMemberOrders(reqData);
+      const response = await pauseMemberOrders(reqData);
       successToast("Member orders paused");
-      handleClose();
       await handleFetchTeamGroup();
+      handleClose();
     } catch (error: any) {
-      console.log(error);
       errorToast(error.message);
     }
     setIsLoading(false);

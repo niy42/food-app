@@ -39,6 +39,11 @@ const useDashboardMenu = ({
     handleNavigation(DashboardRoutes.settings);
   };
 
+  const navigateToPantryPage = () => {
+    setDashboardTab("pantry");
+    handleNavigation(DashboardRoutes.dashboardPantry);
+  };
+
   const navigateToSettings = () => {
     handleNavigation(DashboardRoutes.settings);
   };
@@ -108,6 +113,7 @@ const useDashboardMenu = ({
     isEmployee,
     pantry: businessPantry,
     navigateToPantrySettings,
+    navigateToPantryPage,
     navigateToTeam,
     openPantryModal,
     closePantryModal,

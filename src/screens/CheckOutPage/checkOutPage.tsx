@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { Dispatch, useState } from "react";
+import React, { Dispatch, useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
 import { TIME_PERIODS } from "@/constants";
@@ -10,7 +10,7 @@ import useUser from "@/utils/useUser";
 import { CashViewer } from "@/components/CashViewer";
 import { PFButton } from "@/components/PFButton";
 import EmptyState from "@/assets/svg/orders-empty.svg";
-import { capitalizeFirstLetter } from "@/utils/helpers";
+//import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
 import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
@@ -60,6 +60,30 @@ const CheckOutPage = ({
   });
 
   const [isOpenPayment, setIsOpenPayment] = useState(false);
+  const [currentDate, setCurrentDate] = useState("");
+
+  useEffect(() => {
+    const today = new Date();
+    const day = today.getDate();
+    const month = today.toLocaleDateString("en-US", { month: "short" });
+    const year = today.getFullYear();
+    const weekday = today.toLocaleDateString("en-US", { weekday: "short" });
+    const suffix = (day: number) => {
+      if (day > 3 && day < 21) return "th";
+      switch (day % 10) {
+        case 1:
+          return "st";
+        case 2:
+          return "nd";
+        case 3:
+          return "rd";
+        default:
+          return "th";
+      }
+    };
+    const formattedDate = `${weekday}, ${day}${suffix(day)} ${month}, ${year}`;
+    setCurrentDate(formattedDate);
+  }, []);
 
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
@@ -250,7 +274,9 @@ const CheckOutPage = ({
                   <Typography className="text-xs text-textColorGray500">
                     Order date
                   </Typography>
-                  <Typography className="font-medium text-xs">--</Typography>
+                  <Typography className="font-medium text-xs">
+                    {currentDate || "--"}
+                  </Typography>
                 </div>
                 <div>
                   <Typography className="text-xs text-textColorGray500">
@@ -258,7 +284,10 @@ const CheckOutPage = ({
                   </Typography>
                   <Typography className="font-medium text-xs sm:mt-1">
                     {(business?.delivery_frequency || [])
-                      .map((item: string) => `${capitalizeFirstLetter(item)}`)
+                      .map(
+                        (item) =>
+                          `${item.charAt(0).toUpperCase() + item.slice(1)}`
+                      )
                       .join(", ")}
                   </Typography>
                 </div>
