@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import React, {
@@ -31,11 +32,8 @@ import { PFButton } from "@/components/PFButton";
 import CloseIcon from "@/assets/svg/x-cancel.svg";
 import dayjs from "dayjs";
 
-const useOrdersPage = ({
-  setUserTabOrder,
-}: {
-  setUserTabOrder: Dispatch<any>;
-}) => {
+const useOrdersPage = () => {
+  const setUserTabOrder: Dispatch<any> = () => {};
   const { handleNavigation } = usePush();
   const { isAdmin } = useUser();
   const [isDateOpen, setIsDateOpen] = useState(false);
@@ -309,10 +307,6 @@ const useOrdersPage = ({
     </button>
   );
 
-  const onClickFilter = (event: any) => {
-    setActiveTab(event?.value);
-  };
-
   const headers = [
     "Order No.",
     "Delivery date",
@@ -496,10 +490,10 @@ const useOrdersPage = ({
         status: activeTab === 'ALL' ? '' : activeTab
       });
 
-      const ordersData = data?.map((item: any) => ({
+      const ordersData = data?.result?.map((item: any) => ({
         id: item.id,
         date: formatDateWithString(item?.createdAt),
-        time: "12pm - 4pm",
+        time: "-- ",
         amount: item.checkoutItems?.reduce((total: any, item: any) => {
           const subTotal = item.pantryItem.price * item.quantity;
           return total + subTotal;
@@ -511,9 +505,8 @@ const useOrdersPage = ({
         ),
       }));
       setAllOrders(ordersData);
-      setUserTabOrder(ordersData?.length);
+      setUserTabOrder(data?.pagination?.total);
     } catch (error) {
-      console.log(error);
     }
     setIsLoading(false)
   }, [activeTab]);
@@ -521,6 +514,10 @@ const useOrdersPage = ({
   useEffect(() => {
     handleFetchOrders();
   }, [activeTab]);
+
+  const onClickFilter = (event: any) => {
+    setActiveTab(event?.value);
+  };
 
   return {
     headers: isAdmin ? headers : employeeHeaders,

@@ -8,7 +8,7 @@ import { CashViewer } from "@/components/CashViewer";
 import { capitalizeFirstLetter, dateFormatter } from "@/utils/helpers";
 import classNames from "classnames";
 import { getStoreCreditHistory } from "@/service/user.profile.service";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 interface SearchProps {
   search: string;
@@ -18,12 +18,23 @@ const useStoreCreditTransaction = () => {
     defaultValues: { search: "" },
     reValidateMode: "onChange",
   });
+  const [allMealCredits, setAllMealCredit] = useState([]);
+  const [isLoading, setIsLoading] = useState(false)
+
+  const totalCreditReceived = allMealCredits?.reduce(
+    (sum, item: any) => sum + (+item?.initialAmount || 0),
+    0
+  );
+  const totalCreditBalance = allMealCredits?.reduce(
+    (sum, item: any) => sum + (+item?.balance || 0),
+    0
+  );
 
   async function fetchStoreCreditHistory() {
+    setIsLoading(true)
     const { data } = await getStoreCreditHistory();
-    console.log(data, "<-=----=====-");
-    // setStoreCreditBalance(data)
-    // setIsLoading(false)
+    setAllMealCredit(data);
+    setIsLoading(false)
   }
 
   useEffect(() => {
@@ -33,16 +44,16 @@ const useStoreCreditTransaction = () => {
   const headers = ["Source", "Date", "Status", "Amount", "Balance After"];
 
   const formatTableData = () => {
-    return [].map((item: any) => {
+    return allMealCredits.map((item: any) => {
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center py-2.5">
-            {capitalizeFirstLetter(item?.source)}
+            {capitalizeFirstLetter(item?.paymentMethod)}
           </div>
         ),
         1: (
           <Typography className="text-xs !text-textColor py-2.5">
-            {dateFormatter(item?.date)}
+            {dateFormatter(item?.creditNoteDate)}
           </Typography>
         ),
         2: (
@@ -53,14 +64,14 @@ const useStoreCreditTransaction = () => {
                 storeCreditStatus(item?.status)
               )}
             >
-              {capitalizeFirstLetter(item?.status)}
+              {capitalizeFirstLetter(item?.status || "")}
             </Badge>
           </div>
         ),
         3: (
           <CashViewer
             className="text-xs"
-            amount={item?.amount}
+            amount={item?.initialAmount}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
@@ -77,7 +88,14 @@ const useStoreCreditTransaction = () => {
     });
   };
 
-  return { formInstance, headers, tableData: formatTableData() };
+  return {
+    formInstance,
+    headers,
+    totalCreditReceived,
+    totalCreditBalance,
+    isLoading,
+    tableData: formatTableData(),
+  };
 };
 
 export default useStoreCreditTransaction;
