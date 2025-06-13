@@ -32,8 +32,7 @@ import { PFButton } from "@/components/PFButton";
 import CloseIcon from "@/assets/svg/x-cancel.svg";
 import dayjs from "dayjs";
 
-const useOrdersPage = () => {
-  const setUserTabOrder: Dispatch<any> = () => {};
+const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => {
   const { handleNavigation } = usePush();
   const { isAdmin } = useUser();
   const [isDateOpen, setIsDateOpen] = useState(false);
@@ -505,7 +504,7 @@ const useOrdersPage = () => {
         ),
       }));
       setAllOrders(ordersData);
-      setUserTabOrder(data?.pagination?.total);
+      // setUserTabOrder?.(data?.pagination?.total);
     } catch (error) {
     }
     setIsLoading(false)
