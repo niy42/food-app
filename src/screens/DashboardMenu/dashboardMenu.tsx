@@ -32,12 +32,10 @@ import { CashViewer } from "@/components/CashViewer";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
 import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
-import { generateTabOptions } from "@/utils/dashboardtabOptions";
 import useUser from "@/utils/useUser";
 import { useRouter } from "next/navigation";
 import { appendQueryParams, setDashboardTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
-//import { setDashboardTab } from "@/utils/utils";
 //import ReviewModal from "@/components/RatingsCard/ratingsCard";
 
 const DashboardMenu = ({
@@ -65,21 +63,6 @@ const DashboardMenu = ({
   } = useDashboardMenu({
     setUserTabPantry,
   });
-
-  const { isAdmin: userIsAdmin } = useUser();
-  const layout = useDashboardLayout();
-  const router = useRouter();
-  const {
-    teamMember,
-    userOrder,
-    userCheckout,
-    userPantry: layoutUserPantry,
-    setUserTabPantry: layoutSetUserTabPantry,
-    setTeamTabGroup,
-    setUserTabOrder,
-    handleChange,
-    setUserTabCheckout: layoutSetUserTabCheckout,
-  } = layout;
 
   const handleNavigateToPantryPage = () => {
     router.push(

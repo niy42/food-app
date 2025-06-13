@@ -18,7 +18,6 @@ import { getUserPantry } from "@/service/user.profile.service";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
 import { useFormValidator } from "@/utils/useFormValidator";
-import { generateTabOptions } from "@/utils/dashboardtabOptions";
 
 interface SearchProps {
   search: string;

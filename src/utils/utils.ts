@@ -186,7 +186,7 @@ export const removeDashboardTab = (data: any) => {
   sessionStorage.removeItem("pfDashboardTab");
 };
 
-export function   () {
+export function getDashboardTab() {
   const pfTempPantry = sessionStorage.getItem("pfDashboardTab") || "";
 
   if (pfTempPantry) return atob(pfTempPantry);
