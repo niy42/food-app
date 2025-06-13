@@ -9,7 +9,7 @@ export async function request(
   options: any = {},
   customToken?: string
 ) {
-  const token = getToken();
+  const token = await getToken();
   const defaultHeader: { [key: string]: string } = {
     Authorization: `Bearer ${customToken || token}`,
     "X-API-KEY": customToken || token || "",

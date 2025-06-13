@@ -78,9 +78,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   children,
   sx,
 }) => {
-  console.log("Data from pantry", data);
   const meal = data?.pantryItem ?? data;
-  console.log("Type of meal: ", typeof meal);
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [value, setValue] = useState(1);
@@ -108,7 +106,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       setUserTabCheckout((prev: number) => prev + 1);
       successToast("Meal added to checkout!");
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
     setIsLoading(false);
   };

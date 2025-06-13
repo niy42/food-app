@@ -68,13 +68,10 @@ const PauseOrderModal = ({
         pauseOrderTill: futureData,
       };
       const response = await pauseMemberOrders(reqData);
-      console.log("Pause API response:", response);
       successToast("Member orders paused");
       handleFetchTeamGroup();
       handleClose();
     } catch (error: any) {
-      console.log(error);
-      console.error("Pause error:", error.message);
       errorToast(error.message);
     }
     setIsLoading(false);
