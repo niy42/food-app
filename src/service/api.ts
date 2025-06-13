@@ -91,8 +91,8 @@ export async function request(
               errorBody = text
                 ? JSON.parse(text)
                 : { message: "Empty response" };
-            } catch (e) {
-              errorBody = { message: "Invalid JSON response" };
+            } catch (e: any) {
+              errorBody = e?.message || { message: "Invalid JSON response" };
             }
             reject(errorBody);
           });

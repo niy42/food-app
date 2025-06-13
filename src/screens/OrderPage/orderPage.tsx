@@ -21,11 +21,11 @@ import Image from "next/image";
 import BizLogo from "@/assets/svg/companyLogo.svg";
 import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
 import useUser from "@/utils/useUser";
-import { appendQueryParams, removeUserSession } from "@/utils/utils";
-import { AuthRoutes } from "@/routes/auth.routes";
+// import { appendQueryParams, removeUserSession } from "@/utils/utils";
+// import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
 import useOrdersPage from "./hooks/userOrdersPage";
-import { FilterOption } from "@/components/FilterOption";
+// import { FilterOption } from "@/components/FilterOption";
 import useFetchData from "./hooks/useFetchData";
 import { PFButton } from "@/components/PFButton";
 
