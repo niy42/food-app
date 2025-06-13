@@ -19,7 +19,7 @@ import { storeCreditStatusMobile } from "./storeCreditTransactions.constants";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import { CashViewer } from "@/components/CashViewer";
 export const StoreCreditTransaction = () => {
-  const { headers, formInstance, tableData } = useStoreCreditTransaction();
+  const { headers, formInstance, tableData, totalCreditReceived, totalCreditBalance, isLoading } = useStoreCreditTransaction();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     // const { page, rowsPerPage } = data;
     // const startIndex = (page - 1) * rowsPerPage;
@@ -93,9 +93,9 @@ export const StoreCreditTransaction = () => {
 
       <div className="p-4">
     <div className="flex gap-4">
-      <HeaderDetailsCard className="bg-[#F6FEF9]" title="Meal Credit Available" value={0} valueClassName="text-[#12B76A]" />
-      <HeaderDetailsCard className="bg-[#FCE6D0]" title="Meal Credit Used" value={0} valueClassName="text-[#C96D10]" />
-      <HeaderDetailsCard className="bg-[#F5FBFF]" title="Meal Credit Received" value={0} valueClassName="text-[#0BA5EC]" />
+      <HeaderDetailsCard className="bg-[#F6FEF9]" title="Meal Credit Available" value={totalCreditBalance} valueClassName="text-[#12B76A]" />
+      <HeaderDetailsCard className="bg-[#FCE6D0]" title="Meal Credit Used" value={totalCreditReceived - totalCreditBalance} valueClassName="text-[#C96D10]" />
+      <HeaderDetailsCard className="bg-[#F5FBFF]" title="Meal Credit Received" value={totalCreditReceived} valueClassName="text-[#0BA5EC]" />
     </div>
         <div className="sm:grid sm:grid-cols-1 hidden gap-3 mb-4 !font-jost">
           <div className="bg-[#F6FEF9] p-3 rounded-lg">
@@ -180,6 +180,7 @@ export const StoreCreditTransaction = () => {
         {/* Transaction List (Table Format - Larger Screens Only) */}
         <div className="mt-4 block sm:hidden">
           <PFTable
+            isLoading={isLoading}
             className="h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto"
             tableData={tableData}
             emptyState={tableEmptyState}

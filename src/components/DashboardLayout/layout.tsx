@@ -73,7 +73,6 @@ const Layout = ({ children }: { children: ReactNode }) => {
     userCheckout,
     setUserTabPantry,
     setTeamTabGroup,
-    setUserTabOrder,
     setUserTabCheckout,
     formInstance,
     searchResults,
@@ -170,7 +169,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </Typography>
       ),
       icon: <Orders className="h-3 w-3" />,
-      component: <OrderPage setUserTabOrder={setUserTabOrder} />,
+      component: <OrderPage />,
       isAdminOnly: false,
     },
     {

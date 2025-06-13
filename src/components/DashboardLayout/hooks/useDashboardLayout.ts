@@ -98,7 +98,7 @@ export const useDashboardLayout = () => {
   const handleFetchUserOrders = useCallback(async () => {
     try {
       const { data } = await getBusinessOrders({});
-      setUserTabOrder(data.length);
+      setUserTabOrder(data?.pagination?.total || 0);
       return data;
     } catch (error) {
       console.log(error);
@@ -263,7 +263,6 @@ export const useDashboardLayout = () => {
     userCheckout: userTabCheckout,
     setUserTabPantry,
     setTeamTabGroup,
-    setUserTabOrder,
     setUserTabCheckout,
     handleFetchUserPantry,
     handleFetchBusinessPantry,

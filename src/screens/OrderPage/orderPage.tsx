@@ -3,7 +3,7 @@
 "use client";
 
 import { Typography } from "@mui/material";
-import React, { Dispatch, useEffect, useState } from "react";
+import React, { Dispatch } from "react";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
 import useOrderUtils from "./hooks/userOrdersPage";
@@ -29,7 +29,7 @@ import { FilterOption } from "@/components/FilterOption";
 import useFetchData from "./hooks/useFetchData";
 import { PFButton } from "@/components/PFButton";
 
-const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
+const OrderPage = () => {
   const {
     headers,
     triggerFilterComponent,
@@ -55,9 +55,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
     formatTableData,
     employeeFormatTableData,
     setActiveFilters,
-  } = useOrdersPage({
-    setUserTabOrder,
-  });
+  } = useOrdersPage();
   const { top, left, right, bottom } = anchorPosition;
 
   const { teamMembers, isLoadingTeamMembers } = useFetchData();
