@@ -22,6 +22,7 @@ import useCustomMealCard from "./hooks/useCustomMealCard";
 import { PFTextArea } from "../PFTextArea/pfTextArea";
 import DefaultImage from "@/assets/image/pf-default.jpg";
 import { MealDetailsModal } from "../MealDetailsModal";
+import { DietaryNeeds } from "../DietaryNeeds";
 
 export interface CustomMealCardProps {
   containerClassName?: string;
@@ -46,7 +47,7 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
 }) => {
   const meal = !!data?.pantryItem ? data?.pantryItem : data;
 
-  const { renderTags, onClose, onOpen, isOpen } = useCustomMealCard({ meal });
+  const { onClose, onOpen, isOpen } = useCustomMealCard();
 
   return (
     <>
@@ -111,7 +112,9 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
                 {meal?.description}
               </Typography>
 
-              <Box className="flex flex-wrap gap-2 my-1">{renderTags()}</Box>
+              <Box className="flex flex-wrap gap-2 my-1">
+                <DietaryNeeds meal={meal} />
+              </Box>
               {meal?.vendor ||
                 (meal?.business?.name && (
                   <Box className="flex gap-x-1 items-start justify-start text-textOrange500">

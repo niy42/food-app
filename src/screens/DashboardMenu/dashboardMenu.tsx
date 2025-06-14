@@ -36,6 +36,7 @@ import { PFDropdown } from "@/components/PFDropdown";
 import { useRouter } from "next/navigation";
 import { appendQueryParams, setDashboardTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { DietaryNeeds } from "@/components/DietaryNeeds";
 //import ReviewModal from "@/components/RatingsCard/ratingsCard";
 
 const DashboardMenu = ({
@@ -304,7 +305,7 @@ const DashboardMenu = ({
                               position: "relative",
                             }}
                           >
-                            {({ renderTags, openModal, mealData }) => (
+                            {({ openModal, mealData }) => (
                               <>
                                 <div className="relative w-full h-[140px]">
                                   <Image
@@ -344,9 +345,9 @@ const DashboardMenu = ({
                                       mealData.description ||
                                       ""}{" "}
                                   </Typography>
-                                  <Box className="flex flex-wrap gap-2 my-1">
-                                    {renderTags()}
-                                  </Box>
+                                  <DietaryNeeds
+                                    meal={item?.pantryItem || mealData}
+                                  />
                                   <div className="flex items-center gap-x-1 mt-2 w-full">
                                     <Image
                                       src={Chef}

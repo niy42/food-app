@@ -49,8 +49,6 @@ const DashboardPantry = ({
     setUserTabPantry,
   });
 
-  console.log(selectedMeal);
-
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
   const [isVendorModalOpen, setIsVendorModalOpen] = useState(false);
 

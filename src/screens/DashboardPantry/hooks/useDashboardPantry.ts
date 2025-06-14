@@ -166,8 +166,8 @@ const useDashboardPantry = ({
   }, [selectedVendor, filters, fetchPantries]);
 
   async function fetchUserPantries() {
-    const { data } = await getUserPantries();
-    const pantriesResponse = data?.map((item: any) => item?.pantryItem);
+    const { data: pantriesResponse } = await getUserPantries();
+    // const pantriesResponse = data?.map((item: any) => item?.pantryItem);
 
     setSelectedMeal(pantriesResponse || []);
     setSaveMeals(pantriesResponse);

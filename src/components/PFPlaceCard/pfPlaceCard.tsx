@@ -14,6 +14,7 @@ import Halal from "@/assets/svg/waiterlogo.svg";
 import VegetarianIcon from "@/assets/svg/vegetarian.svg";
 import VeganIcon from "@/assets/svg/vegan.svg";
 import { PFModal } from "../PFModal";
+import { DietaryNeeds } from "../DietaryNeeds";
 
 export interface PFPlaceCardProps {
   containerClassName?: string;
@@ -21,7 +22,6 @@ export interface PFPlaceCardProps {
   sx?: any;
   children?: (props: {
     openModal: () => void;
-    renderTags: (isCustomLayout?: boolean) => React.ReactNode;
     vendorData: {
       name: string;
       location: string;
@@ -63,70 +63,6 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
     setIsOpen(true);
   };
 
-  const renderTags = (isCustomLayout: boolean = false) => {
-    const tags = [];
-
-    if (vendorData.isHalal) {
-      tags.push(
-        <Typography
-          key="halal"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-green-600"
-              : "bg-green-100 text-green-700"
-          }`}
-        >
-          <Halal className="h-3.5 w-3.5" theme="primary" />
-          Halal
-        </Typography>
-      );
-    }
-
-    if (vendorData.isVegan) {
-      tags.push(
-        <Typography
-          key="vegan"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-green-600"
-              : "bg-green-100 text-green-700"
-          }`}
-        >
-          <VeganIcon className="h-3.5 w-3.5" theme="primary" />
-          Vegan
-        </Typography>
-      );
-    }
-
-    if (vendorData.isVegetarian) {
-      tags.push(
-        <Typography
-          key="vegetarian"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-green-600"
-              : "bg-green-100 text-green-700"
-          }`}
-        >
-          <VegetarianIcon className="h-3.5 w-3.5" theme="primary" />
-          Vegetarian
-        </Typography>
-      );
-    }
-
-    if (tags.length === 0) {
-      return (
-        <Box className="flex flex-row gap-x-2 flex-wrap">
-          <Typography className="text-xs text-gray-600">
-            No dietary tags available
-          </Typography>
-        </Box>
-      );
-    }
-
-    return <Box className="flex flex-row gap-x-2 flex-wrap">{tags}</Box>;
-  };
-
   // Modal Content for Desktop
   const DesktopModalContent = () => (
     <Box className="flex flex-row gap-x-6 p-4">
@@ -150,7 +86,7 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
         <Typography className="text-sm text-textColorGray500">
           {vendorData.location}
         </Typography>
-        {renderTags(true)}
+        <DietaryNeeds meal={vendorData} isCustomLayout />
       </Box>
 
       {/* Right Section - Additional Info */}
@@ -232,7 +168,7 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
         <Typography className="text-sm text-textColorGray500">
           {vendorData.location}
         </Typography>
-        {renderTags(true)}
+        <DietaryNeeds meal={vendorData} isCustomLayout />
         <Box>
           <Typography className="text-sm font-semibold mb-2">
             Vendor Information
@@ -294,7 +230,7 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
         }}
       >
         {children ? (
-          children({ openModal, renderTags, vendorData })
+          children({ openModal, vendorData })
         ) : (
           <CardContent className="p-4">
             <Box className="relative flex flex-col md:flex-row gap-12">
@@ -322,7 +258,7 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
                     {vendorData.description}
                   </Typography>
                   <Box className="mt-3 flex flex-wrap gap-2">
-                    {renderTags()}
+                    <DietaryNeeds meal={vendorData} />
                   </Box>
                 </Box>
                 <Box className="absolute right-0 text-right flex items-start justify-end gap-x-2">

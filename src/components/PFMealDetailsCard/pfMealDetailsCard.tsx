@@ -45,6 +45,7 @@ import {
   PantryData,
   tags,
 } from "./pfMealCard.constant";
+import { DietaryNeeds } from "../DietaryNeeds";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
@@ -52,7 +53,6 @@ export interface PFMealDetailsCardProps {
   setUserTabCheckout: Dispatch<any>;
   children?: (props: {
     openModal: () => void;
-    renderTags: (isCustomLayout?: boolean) => React.ReactNode;
     mealData: {
       name: string;
       description: string;
@@ -140,180 +140,6 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         ))}
         {halfStar && <StarIcon className="h-4 w-4" theme="half" />}
         <span className="ml-1">{rating.toFixed(1)}</span>
-      </Box>
-    );
-  };
-
-  const renderTags: (isCustomLayout?: boolean) => React.ReactNode = (
-    isCustomLayout: boolean = false
-  ) => {
-    const tags = [];
-
-    if (meal?.isHalal) {
-      tags.push(
-        <Typography
-          key="halal"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-red-500"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <Halal className="h-3.5 w-3.5" theme="primary" />
-          <span style={{ fontWeight: 300 }}>Halal</span>
-        </Typography>
-      );
-    }
-
-    if (meal?.isSugarFree) {
-      tags.push(
-        <Typography
-          key="sugar-free"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-red-500"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <SugarFreeIcon className="h-3.5 w-3.5" theme="primary" />
-          <span style={{ fontWeight: 300 }}>Sugar-Free</span>
-        </Typography>
-      );
-    }
-
-    if (meal?.isVegan) {
-      tags.push(
-        <Typography
-          key="vegan"
-          className={`flex flex-row gap-x-1 items-center text-xs font-light py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-green-600"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <VeganIcon className="h-3.5 w-3.5" theme="primary" />
-          Vegan
-        </Typography>
-      );
-    }
-
-    if (meal?.isVegetarian) {
-      tags.push(
-        <Typography
-          key="vegetarian"
-          className={`flex flex-row gap-x-1 items-center text-xs font-light py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-green-600"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <VegetarianIcon className="h-3.5 w-3.5" theme="primary" />
-          Vegetarian
-        </Typography>
-      );
-    }
-
-    if (meal?.isSpicy) {
-      tags.push(
-        <Typography
-          key="spicy"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-orange-600"
-              : "bg-textInitialGrey text-textColorGray500"
-          }`}
-        >
-          <SpicyIcon className="h-3.5 w-3.5" theme="primary" />
-          Spicy
-        </Typography>
-      );
-    }
-
-    if (meal?.isDiabetic) {
-      tags.push(
-        <Typography
-          key="diabetic"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-blue-600"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <DiabeticIcon className="h-3.5 w-3.5" theme="primary" />{" "}
-          <span style={{ fontWeight: 300 }}>Diabetic-Friendly</span>
-        </Typography>
-      );
-    }
-
-    if (meal?.isGlutenIntolerantOrSensitive) {
-      tags.push(
-        <Typography
-          key="gluten-free"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-blue-600"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <GlutenFreeIcon className="h-3.5 w-3.5" theme="primary" />{" "}
-          <span style={{ fontWeight: 300 }}>Gluten-Free</span>
-        </Typography>
-      );
-    }
-
-    if (meal?.isKosher) {
-      tags.push(
-        <Typography
-          key="kosher"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-red-500"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <KosherIcon className="h-3.5 w-3.5" theme="primary" />{" "}
-          <span style={{ fontWeight: 300 }}>Kosher</span>
-        </Typography>
-      );
-    }
-
-    if (meal?.isLactoseIntolerant) {
-      tags.push(
-        <Typography
-          key="lactose-free"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-blue-600"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <LactoseFreeIcon className="h-3.5 w-3.5" theme="primary" />{" "}
-          <span style={{ fontWeight: 300 }}>Lactose-Free</span>
-        </Typography>
-      );
-    }
-
-    if (meal?.isPescatarian) {
-      tags.push(
-        <Typography
-          key="pescatarian"
-          className={`flex flex-row gap-x-1 items-center text-xs py-0.5 px-2 rounded-full ${
-            isCustomLayout
-              ? "bg-gray-100 text-green-600"
-              : "bg-textInitialGrey text-textColor"
-          }`}
-        >
-          <PescatarianIcon className="h-3.5 w-3.5" theme="primary" />{" "}
-          <span style={{ fontWeight: 300 }}>Pescatarian</span>
-        </Typography>
-      );
-    }
-
-    return tags.length > 0 ? (
-      <Box className="flex flex-row gap-x-2 flex-wrap">{tags}</Box>
-    ) : (
-      <Box className="flex flex-row gap-x-2 flex-wrap">
-        <Typography className="text-xs text-textColor">{""}</Typography>
       </Box>
     );
   };
@@ -688,7 +514,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         }}
       >
         {children ? (
-          children({ openModal, renderTags, mealData })
+          children({ openModal, mealData })
         ) : (
           <Box className="">
             <CardContent className="flex flex-col p-3">
@@ -727,7 +553,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                   {meal?.description || ""}
                 </Typography>
 
-                <Box className="flex flex-wrap gap-2 my-1">{renderTags()}</Box>
+                <DietaryNeeds meal={meal} />
                 <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
                   {/*<ChefImage className="h-4 w-4" theme="primary" />*/}
                   <Typography className="text-[12px]">
