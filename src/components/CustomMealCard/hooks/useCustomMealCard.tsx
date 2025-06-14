@@ -110,13 +110,7 @@ const useCustomMealCard = ({ meal }: { meal: any }) => {
     }
 
     if (tags.length === 0) {
-      return (
-        <Box className="flex flex-row gap-x-2 flex-wrap">
-          <Typography className="text-xs text-textColor">
-            No dietary tags available
-          </Typography>
-        </Box>
-      );
+      return null
     }
 
     return <Box className="flex flex-row gap-x-2 flex-wrap">{tags}</Box>;

@@ -5,12 +5,11 @@ import FAQ from "@/assets/svg/help-circle.svg";
 import Help from "@/assets/svg/message-circle.svg";
 import Delivery from "@/assets/svg/package.svg";
 import Profile from "@/assets/svg/user.svg";
-// import Pantry from "@/assets/svg/menu.svg";
+import Pantry from "@/assets/svg/menu.svg";
 import Calendar from "@/assets/svg/calendar.svg";
 import Subscription from "@/assets/svg/checkout-grey.svg";
 import SettingsProfile from "./screens/SettingsProfile/settingsProfile";
 import ManageDelivery from "./screens/SettingsManageDelivery/manageDelivery";
-// import SettingPantry from "./screens/SettingPantry/settingPantry";
 import SettingsNotification from "./screens/SettingsNotifications/settingsNotification";
 import SettingSubscription from "./screens/SettingSubscription/settingSubscription";
 import MealSchedule from "./screens/MealSchedule/mealSchedule";
@@ -18,6 +17,7 @@ import StoreCreditCoin from "@/assets/svg/coins-light.svg";
 //import { StoreCreditTransactions } from "./screens/StoreCreditTransactions";
 import dynamic from "next/dynamic";
 import { ComponentType } from "react";
+import SettingPantry from "./screens/SettingPantry/settingPantry";
 interface DynamicImport<T = any> {
   (): Promise<{ default: ComponentType<T> }>;
 }
@@ -245,6 +245,11 @@ export const SETTINGS_FIELDS = [
     value: "Meal Credit",
     icon: <StoreCreditCoin />,
     component: <StoreCreditTransactions />,
+  },
+  {
+    value: "Pantry",
+    icon: <Pantry />,
+    component: <SettingPantry />,
   },
   {
     value: "Meal schedule",

@@ -46,7 +46,6 @@ TabPanel.propTypes = {
   value: PropTypes.number.isRequired,
 };
 
-
 function a11yProps(index: number) {
   return {
     id: `vertical-tab-${index}`,
@@ -56,7 +55,7 @@ function a11yProps(index: number) {
 
 const handleOpenChat = () => {
   if ((window as any)?.BrevoConversations) {
-    (window as any).BrevoConversations('openChat', true);
+    (window as any).BrevoConversations("openChat", true);
   }
 };
 
@@ -84,7 +83,7 @@ const SettingLayout = () => {
       } else if (newValue === 5) {
         // const link = "https://wa.me/c/2349074549181";
         // window.open(link, "_blank");
-        handleOpenChat()
+        handleOpenChat();
         return;
       }
     } else {
@@ -95,7 +94,7 @@ const SettingLayout = () => {
       } else if (newValue === 6) {
         // const link = "https://wa.me/c/2349074549181";
         // window.open(link, "_blank");
-        handleOpenChat()
+        handleOpenChat();
         return;
       }
     }
@@ -138,11 +137,11 @@ const SettingLayout = () => {
     return fields
       .filter((field: any) => {
         if (isAdmin) {
-          return field.value !== "Meal schedule";
+          return field.value !== "Meal schedule" && field.value !== "Pantry";
         } else {
           return (
             field.value !== "Manage subscriptions" &&
-            field.value !== "Manage delivery"
+            field.value !== "Meal Credit"
           );
         }
       })

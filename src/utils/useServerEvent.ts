@@ -30,9 +30,9 @@ const useServerEvent = (eventName: string) => {
           }
         },
         onmessage(event) {
-          console.log(event);
+          // console.log(event);
           const parsedData = JSON.parse(event.data);
-          console.log(parsedData);
+          // console.log(parsedData);
           setData(parsedData);
         },
         onclose() {

@@ -16,9 +16,10 @@ import { PFButton } from "../PFButton";
 interface MealDetailsModalProps {
   meal: any;
   isOpen: boolean;
-  isSelected: boolean;
+  isSelected?: boolean;
   onClose: () => void;
   addToPantry: () => void;
+  isActionable?: boolean;
 }
 
 export const MealDetailsModal: FC<MealDetailsModalProps> = ({
@@ -27,6 +28,7 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
   isSelected,
   onClose,
   addToPantry,
+  isActionable=true,
 }) => {
   const renderTags: (isCustomLayout?: boolean) => any = (
     isCustomLayout: boolean = false
@@ -124,7 +126,7 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
 
     return <Box className="flex flex-row gap-x-2 flex-wrap">{tags}</Box>;
   };
-  
+
   return (
     <PFModal isOpen={isOpen} onClose={onClose}>
       <Box className="flex flex-row gap-x-6">
@@ -166,9 +168,9 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
               </Typography>
             )}
           </Box>
-          <PFButton onClick={addToPantry}>
+          {isActionable && <PFButton onClick={addToPantry}>
             {isSelected ? "Remove from" : "Add to"} pantry
-          </PFButton>
+          </PFButton>}
         </Box>
       </Box>
     </PFModal>

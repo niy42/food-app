@@ -83,7 +83,7 @@ const useSettingPantry = () => {
         setSelectedBusinessPantry(data.map((item: any) => item.pantryItem));
         setSavedUserPantry(data.map((item: any) => item.pantryItem));
       } else {
-        setBusinessPantry(data.map((item: any) => item.pantryItem));
+        setBusinessPantry(data);
       }
     } catch (error) {
       console.log(error);
@@ -214,6 +214,7 @@ const useSettingPantry = () => {
     if (isEmployee) {
       fetchUserPantry();
     }
+    console.log("Fetch Pantry =>> ");
     fetchPantry();
   }, [
     selectedPlan,

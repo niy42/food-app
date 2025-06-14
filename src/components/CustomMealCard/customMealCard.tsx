@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { FC, useState, Dispatch } from "react";
+import { FC, ReactNode, useState, Dispatch } from "react";
 import {
   Box,
   CardActionArea,
@@ -25,11 +25,13 @@ import { MealDetailsModal } from "../MealDetailsModal";
 
 export interface CustomMealCardProps {
   containerClassName?: string;
-  data?: any;
+  data: any;
   onClickCard?: () => void;
   onClickButton?: () => void;
+  customActionIcon?: ReactNode;
   sx?: any;
-  isSelected: boolean;
+  isSelected?: boolean;
+  isActionable?: boolean;
 }
 
 export const CustomMealCard: FC<CustomMealCardProps> = ({
@@ -39,6 +41,8 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
   onClickCard,
   isSelected,
   onClickButton,
+  customActionIcon,
+  isActionable = true,
 }) => {
   const meal = !!data?.pantryItem ? data?.pantryItem : data;
 
@@ -103,22 +107,23 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
                 {meal?.name || "Spicy Jollof Bliss Mix"}
               </Typography>
 
-              <Typography className="text-textColor font-light text-[12px] leading-[16px]">
+              <Typography className="text-textColorGray500 font-light text-[12px] leading-[16px]">
                 {meal?.description}
               </Typography>
 
               <Box className="flex flex-wrap gap-2 my-1">{renderTags()}</Box>
-              {meal?.vendor && (
-                <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
-                  <ChefImage className="h-4 w-4" theme="primary" />
-                  <Typography className="text-[12px]">
-                    {meal?.vendor}
-                  </Typography>
-                </Box>
-              )}
+              {meal?.vendor ||
+                (meal?.business?.name && (
+                  <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
+                    <ChefImage className="h-4 w-4" theme="primary" />
+                    <Typography className="text-[12px]">
+                      {meal?.vendor || meal?.business?.name}
+                    </Typography>
+                  </Box>
+                ))}
 
               {/* Footer Actions */}
-              <Box className="relative flex items-center text-textColor justify-between mt-2">
+              <Box className="relative flex items-center text-textColorGray500 justify-between mt-2">
                 <Typography className="flex items-center gap-x-2 text-[12px] leading-[16px]">
                   {meal?.preparation_time && (
                     <>
@@ -145,7 +150,9 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
                       className="bg-orange rounded-full h-12 w-12 flex items-center justify-center"
                       aria-label="Open meal details"
                     >
-                      {isSelected ? (
+                      {customActionIcon ? (
+                        customActionIcon
+                      ) : isSelected ? (
                         <CheckOutlined className="text-white h-6 w-6" />
                       ) : (
                         <AddIcon className="text-white h-6 w-6" />
@@ -167,6 +174,7 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
           onClickButton?.();
           onClose();
         }}
+        isActionable={isActionable}
       />
     </>
   );
