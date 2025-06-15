@@ -124,7 +124,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
                 {item}
               </p>
             ))}*/}
-            <p className="text-sm text-nowrap  text-textColor font-medium">
+            <p className="text-sm text-nowrap text-textColor font-medium">
               {meal || "--"}
             </p>
           </div>
