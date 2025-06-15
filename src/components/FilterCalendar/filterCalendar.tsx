@@ -8,8 +8,12 @@ import { Box, Typography } from "@mui/material";
 import { PFButton } from "../PFButton";
 
 export interface FilterCalendarProps {
+  endDateRequired?: boolean;
+  calendarBodyClassName?: string;
+  calendarClassName?: string;
   startDate?: string;
   endDate?: string;
+  onClose?: () => void;
   onConfirm?: (event: { startDate: string; endDate: string }) => void;
 }
 
@@ -17,7 +21,9 @@ const FilterCalendar: FC<FilterCalendarProps> = ({
   startDate = null,
   endDate = null,
   onConfirm,
+  ...props
 }) => {
+  const { calendarClassName, endDateRequired, onClose } = props;
   const [date, setDate] = useState<{ startDate: string; endDate: string }>({
     startDate: startDate || "",
     endDate: endDate || "",
@@ -25,23 +31,26 @@ const FilterCalendar: FC<FilterCalendarProps> = ({
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <div className="flex gap-4">
-        <div className="border border-[#D0D5DD] rounded-md p-2">
+      <div className="flex gap-4 relative">
+        <div className="border border-[#D0D5DD] rounded-md p-2 ">
           <DateCalendar
             value={date?.startDate ? dayjs(date.startDate) : null}
             onChange={(event) =>
               setDate({ ...date, startDate: event?.toISOString() || "" })
             }
+            className={`${calendarClassName}`}
           />
         </div>
-        <div className="border border-[#D0D5DD] rounded-md p-2">
-          <DateCalendar
-            value={date?.endDate ? dayjs(date.endDate) : null}
-            onChange={(event) =>
-              setDate({ ...date, endDate: event?.toISOString() || "" })
-            }
-          />
-        </div>
+        {endDateRequired && (
+          <div className="border border-[#D0D5DD] rounded-md p-2">
+            <DateCalendar
+              value={date?.endDate ? dayjs(date.endDate) : null}
+              onChange={(event) =>
+                setDate({ ...date, endDate: event?.toISOString() || "" })
+              }
+            />
+          </div>
+        )}
       </div>
 
       {(date?.startDate || date?.endDate) && (
@@ -52,10 +61,19 @@ const FilterCalendar: FC<FilterCalendarProps> = ({
               <Typography>{dayjs(date?.startDate).format("MMM D")}</Typography>
             )}
             {date?.endDate && (
-              <Typography>{`- ${dayjs(date?.endDate).format("MMM D")}`}</Typography>
+              <Typography>{`- ${dayjs(date?.endDate).format(
+                "MMM D"
+              )}`}</Typography>
             )}
           </Box>
-          <PFButton onClick={() => onConfirm?.(date)}>Confirm</PFButton>
+          <PFButton
+            onClick={() => {
+              onConfirm?.(date);
+              onClose?.();
+            }}
+          >
+            Confirm
+          </PFButton>
         </Box>
       )}
     </LocalizationProvider>

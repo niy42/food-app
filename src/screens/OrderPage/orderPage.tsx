@@ -6,7 +6,7 @@ import { Typography } from "@mui/material";
 import React, { Dispatch, useEffect, useState } from "react";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
-import useOrderUtils from "./hooks/userOrdersPage";
+//import useOrderUtils from "./hooks/userOrdersPage";
 import { PFDropdown } from "@/components/PFDropdown";
 import FilterCalendar from "@/components/FilterCalendar/filterCalendar";
 import { PFModal } from "@/components/PFModal";
@@ -245,6 +245,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
             setActiveFilters({ ...activeFilters, date: e as any });
             onDateClose();
           }}
+          endDateRequired={true}
         />
       </PFModal>
 

@@ -170,10 +170,10 @@ const useOrdersPage = ({
             </Typography>
             <CloseIcon
               onClick={() =>
-                setActiveFilters({
-                  ...activeFilters,
+                setActiveFilters((prev) => ({
+                  ...prev,
                   date: { startDate: null, endDate: null },
-                })
+                }))
               }
             />
           </div>
