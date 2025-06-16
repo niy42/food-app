@@ -11,6 +11,8 @@ import { useRouter } from "next/navigation";
 import { setSettingTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { PFButton } from "@/components/PFButton";
+import DeliveryDateModal from "@/components/DeliveryDateModal/deliveryDateModal";
+import { useAppSelector } from "@/redux/hooks";
 
 export interface PaymentCardProps {
   handlePay: () => void;
@@ -40,7 +42,14 @@ const PaymentCard: FC<PaymentCardProps> = ({
     push(DashboardRoutes.settings);
   };
 
-  const [currentDate, setCurrentDate] = useState("");
+  const [currentDateLocal, setCurrentDateLocal] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const currentDate = useAppSelector((state) => state.delivery.currentDate);
+  const meal = useAppSelector((state) => state.user.business?.delivery_window);
+  // const periodData = ["9:00 AM - 12:00 PM", "12:00 PM - 3:00 PM"];
+
+  const handleOpenModal = () => setIsModalOpen(true);
+  const handleCloseModal = () => setIsModalOpen(false);
 
   useEffect(() => {
     const today = new Date();
@@ -62,7 +71,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
       }
     };
     const formattedDate = `${weekday}, ${day}${suffix(day)} ${month}, ${year}`;
-    setCurrentDate(formattedDate);
+    setCurrentDateLocal(formattedDate);
   }, []);
 
   return (
@@ -81,14 +90,14 @@ const PaymentCard: FC<PaymentCardProps> = ({
           <p>{business?.address}</p>
         </div>
       </div>
-      <div className="bg-white rounded-lg shadow-md p-4 flex gap-4">
-        <div className="flex-[45%] flex flex-col gap-y-4">
+      <div className="bg-white rounded-lg shadow-md p-4 flex gap-x-2">
+        <div className="flex-[45%] flex flex-col gap-y-6">
           <div>
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
               Order date
             </Typography>
             <p className="text-sm text-textColor font-normal">
-              {currentDate || "--"}
+              {currentDateLocal || "--"}
             </p>
           </div>
           <div>
@@ -110,18 +119,25 @@ const PaymentCard: FC<PaymentCardProps> = ({
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
               Delivery window
             </Typography>
-            {periodData.map((item, index) => (
+            {/*{periodData.map((item, index) => (
               <p key={index} className="text-sm text-textColor font-normal">
                 {item}
               </p>
-            ))}
+            ))}*/}
+            <p className="text-sm text-nowrap text-textColor font-medium">
+              {meal || "--"}
+            </p>
           </div>
         </div>
         <div className="relative flex-[55%] px-10 flex items-center justify-center">
-          <button className="absolute top-1/2 -translate-y-1/2 w-max h-fit p-2 bg-orange text-white rounded-lg text-xs">
+          <button
+            className="absolute top-1/2 -translate-y-1/2 w-max h-fit p-2 bg-orange text-white rounded-lg text-xs"
+            onClick={handleOpenModal}
+          >
             Schedule Future Delivery
           </button>
         </div>
+        <DeliveryDateModal isOpen={isModalOpen} onClose={handleCloseModal} />
       </div>
       <Box className="bg-white rounded-lg shadow-md p-4 ">
         <div className="grid grid-cols-2 gap-3">

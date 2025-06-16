@@ -161,10 +161,10 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
             </Typography>
             <CloseIcon
               onClick={() =>
-                setActiveFilters({
-                  ...activeFilters,
+                setActiveFilters((prev) => ({
+                  ...prev,
                   date: { startDate: null, endDate: null },
-                })
+                }))
               }
             />
           </div>

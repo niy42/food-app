@@ -54,6 +54,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   showSelectedOnActionDialog?: boolean;
   disabled?: boolean;
   hasClose?: boolean;
+  triggerIconRequired?: boolean;
 
   itemClassName?: string;
   itemTextClassName?: string;
@@ -152,6 +153,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     menuListClassName,
     dialogPosition,
     autoSearchFocus = true,
+    triggerIconRequired = true,
   } = props;
 
   const {
@@ -181,19 +183,28 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
 
   const dropdownButton = () => {
     return (
-      triggerIcon || (
-        <IconButton
-          size="small"
-          onClick={handleClickOpen}
-          className="!bg-skyblue-shade w-5 h-5 rounded-full p-0 flex items-center justify-center"
-        >
-          {open ? (
-            <ExpandLessIcon className="" style={{ transform: "scale(0.8)" }} />
-          ) : (
-            <ExpandMoreIcon className="" style={{ transform: "scale(0.8)" }} />
-          )}
-        </IconButton>
-      )
+      <>
+        {triggerIconRequired &&
+          (triggerIcon || (
+            <IconButton
+              size="small"
+              onClick={handleClickOpen}
+              className="!bg-skyblue-shade w-5 h-5 rounded-full p-0 flex items-center justify-center"
+            >
+              {open ? (
+                <ExpandLessIcon
+                  className=""
+                  style={{ transform: "scale(0.8)" }}
+                />
+              ) : (
+                <ExpandMoreIcon
+                  className=""
+                  style={{ transform: "scale(0.8)" }}
+                />
+              )}
+            </IconButton>
+          ))}
+      </>
     );
   };
 
