@@ -148,7 +148,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
       );
     }
 
-    if (!meal?.isGlutenIntolerantOrSensitive) {
+    if (meal?.isGlutenIntolerantOrSensitive) {
       tags.push(
         <Tooltip
           title="Food made without wheat, barley, or rye"
@@ -169,7 +169,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
       );
     }
 
-    if (!meal?.isKosher) {
+    if (meal?.isKosher) {
       tags.push(
         <Tooltip
           title="Follows Jewish dietary laws in ingredients and prep"
@@ -190,7 +190,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
       );
     }
 
-    if (!meal?.isLactoseIntolerant) {
+    if (meal?.isLactoseIntolerant) {
       tags.push(
         <Tooltip
           title="Dairy-free meals with lactose-free alternatives"
