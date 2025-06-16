@@ -40,6 +40,7 @@ export interface PFTextFieldProps extends BaseTextFieldProps {
   min?: number;
   max?: number;
   startAdornmentComponent?: ReactNode;
+  handleClick?: () => void;
 }
 
 export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
@@ -70,6 +71,7 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
     },
     ref
   ) => {
+    const { handleClick } = props;
     const [showPassword, setShowPassword] = useState(false);
 
     const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -112,6 +114,7 @@ export const PFTextField = forwardRef<HTMLDivElement, PFTextFieldProps>(
           </label>
         )}
         <MUITextField
+          onClick={handleClick}
           ref={ref}
           placeholder={placeholder}
           className={classNames(

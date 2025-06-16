@@ -68,7 +68,7 @@ const PauseOrderModal = ({
         teamMemberId: member.id,
         pauseOrderTill: futureData,
       };
-      const response = await pauseMemberOrders(reqData);
+      await pauseMemberOrders(reqData);
       successToast("Member orders paused");
       await handleFetchTeamGroup();
       handleClose();

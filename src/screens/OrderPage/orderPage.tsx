@@ -6,7 +6,7 @@ import { Typography } from "@mui/material";
 import React, { Dispatch } from "react";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
-import useOrderUtils from "./hooks/userOrdersPage";
+//import useOrderUtils from "./hooks/userOrdersPage";
 import { PFDropdown } from "@/components/PFDropdown";
 import FilterCalendar from "@/components/FilterCalendar/filterCalendar";
 import { PFModal } from "@/components/PFModal";
@@ -21,11 +21,11 @@ import Image from "next/image";
 import BizLogo from "@/assets/svg/companyLogo.svg";
 import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
 import useUser from "@/utils/useUser";
-import { appendQueryParams, removeUserSession } from "@/utils/utils";
-import { AuthRoutes } from "@/routes/auth.routes";
+// import { appendQueryParams, removeUserSession } from "@/utils/utils";
+// import { AuthRoutes } from "@/routes/auth.routes";
 import { usePush } from "@/utils/usePush";
 import useOrdersPage from "./hooks/userOrdersPage";
-import { FilterOption } from "@/components/FilterOption";
+// import { FilterOption } from "@/components/FilterOption";
 import useFetchData from "./hooks/useFetchData";
 import { PFButton } from "@/components/PFButton";
 
@@ -237,6 +237,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
             setActiveFilters({ ...activeFilters, date: e as any });
             onDateClose();
           }}
+          endDateRequired={true}
         />
       </PFModal>
 

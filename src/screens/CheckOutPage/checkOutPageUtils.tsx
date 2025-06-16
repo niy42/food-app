@@ -39,17 +39,17 @@ const useCheckOutPageUtils = ({
   const [checkedData, setCheckedData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const [checkoutTotalAdminPayment, setCheckoutTotalAdminPayment] = useState(0);
-  const [checkoutTotalPaidAmount, setCheckoutTotalPaidAmount] = useState(0);
-  const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
-  const [checkoutUrl, setCheckoutUrl] = useState('')
+  const [checkoutTotalPaidAmount, setCheckoutTotalPaidAmount] =
+    useState<number>(0);
+  const [isCheckoutLoading, setIsCheckoutLoading] = useState<boolean>(false);
+  const [checkoutUrl, setCheckoutUrl] = useState<string>("");
   const [responseMessage, setResponseMessage] = useState<{
     status: "error" | "success";
     message: string;
   }>({ status: "error", message: "" });
   const [isToastModalOpen, setIsToastModalOpen] = useState(false);
-  const [isLoadingPayment, setIsLoadingPayment] = useState(false)
+  const [isLoadingPayment, setIsLoadingPayment] = useState(false);
   const { data: paymentReceived, error } = useServerEvent("paymentReceived");
-
 
   const popup = new PaystackPop();
 
@@ -365,9 +365,11 @@ const useCheckOutPageUtils = ({
   }, [paymentReceived]);
 
   const initializeTransaction = async (paymentType: paymentMethodsEnum) => {
-    setIsLoadingPayment(true)
+    setIsLoadingPayment(true);
     try {
-      const { data, message } = await initializeOrderPayment({applyMealCredit: paymentType === paymentMethodsEnum.storeCredit});
+      const { data, message } = await initializeOrderPayment({
+        applyMealCredit: paymentType === paymentMethodsEnum.storeCredit,
+      });
       if (message === "Checkout completed") {
         setResponseMessage({
           status: "success",
@@ -376,18 +378,15 @@ const useCheckOutPageUtils = ({
         return openToastModal();
       }
 
-      const { access_code, payment_link  } = data;
+      const { access_code, payment_link } = data;
 
-      if(payment_link){
+      if (payment_link) {
+        setCheckoutUrl(payment_link);
 
-        setCheckoutUrl(payment_link)
-
-      //  popup.resumeTransaction(access_code);
-
+        //  popup.resumeTransaction(access_code);
       } else {
-      successToast("Order placed successfully")
+        successToast("Order placed successfully");
       }
-
     } catch (error: any) {
       setResponseMessage({
         status: "error",
@@ -395,7 +394,7 @@ const useCheckOutPageUtils = ({
       });
       openToastModal();
     }
-    setIsLoadingPayment(false)
+    setIsLoadingPayment(false);
   };
 
   const navigateToSettings = () => {
@@ -427,10 +426,10 @@ const useCheckOutPageUtils = ({
     }
   };
 
-  function onPaymentSuccessful(){
-    setCheckoutUrl('')
-    successToast("Order placed successfully")
-    fetchBusinessCheckout()
+  function onPaymentSuccessful() {
+    setCheckoutUrl("");
+    successToast("Order placed successfully");
+    fetchBusinessCheckout();
   }
 
   return {
