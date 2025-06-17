@@ -31,6 +31,7 @@ import { teamGroups } from "../orderPage.constant";
 import { PFButton } from "@/components/PFButton";
 import CloseIcon from "@/assets/svg/x-cancel.svg";
 import dayjs from "dayjs";
+import { ITEMS_PER_PAGE } from "@/constants";
 
 const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => {
   const { handleNavigation } = usePush();
@@ -42,6 +43,8 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
   const { teamMembers } = useFetchData();
   const [activeTab, setActiveTab] = useState("ALL");
   const [isLoading, setIsLoading] = useState(false)
+  const [pos, setPos] = useState<number>(0);
+  const [count, setCount] = useState<number>(0);
 
   const [allOrders, setAllOrders] = useState([]);
   const [anchorPosition, setAnchorPosition] = useState<{
@@ -482,11 +485,13 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
     handleNavigation(DashboardRoutes.settings);
   };
 
-  const handleFetchOrders = useCallback(async () => {
+  const handleFetchOrders = useCallback(async (page?: number) => {
     setIsLoading(true)
     try {
       const { data } = await getBusinessOrders({
-        status: activeTab === 'ALL' ? '' : activeTab
+        status: activeTab === 'ALL' ? '' : activeTab,
+        page: page || 1,
+        limit: ITEMS_PER_PAGE
       });
 
       const ordersData = data?.result?.map((item: any) => ({
@@ -503,12 +508,13 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
             `${orderItem?.pantryItem?.name} (${orderItem.quantity})`
         ),
       }));
+      setCount(data?.pagination?.total);
       setAllOrders(ordersData);
       // setUserTabOrder?.(data?.pagination?.total);
     } catch (error) {
     }
     setIsLoading(false)
-  }, [activeTab]);
+  }, [activeTab, pos]);
 
   useEffect(() => {
     handleFetchOrders();
@@ -541,10 +547,12 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
     allOrders,
     isAdmin,
     isLoading,
+    count,
     setActiveFilters,
     setIsGroupFilterOpen,
     formatTableData,
     employeeFormatTableData,
+    handleFetchOrders,
   };
 };
 

@@ -52,9 +52,11 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
     allOrders,
     isAdmin,
     isLoading,
+    count,
     formatTableData,
     employeeFormatTableData,
     setActiveFilters,
+    handleFetchOrders
   } = useOrdersPage({
     setUserTabOrder,
   });
@@ -64,7 +66,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
   const { business, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
-
+    handleFetchOrders(data?.page)
   }
 
 
@@ -208,7 +210,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
             // hasMore={tableData?.length > ITEMS_PER_PAGE}
             initRowsPagePage={ITEMS_PER_PAGE}
             onPageChange={onPageChange}
-            // totalItems={tableData?.length}
+            totalItems={count}
             customCellClassName="text-end"
           />
           <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-320px)]">

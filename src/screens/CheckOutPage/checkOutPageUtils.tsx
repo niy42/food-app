@@ -5,11 +5,10 @@
 import React, { useEffect, useState, Dispatch } from "react";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Checkbox, Typography } from "@mui/material";
-import { ITEMS_PER_PAGE, MEMBERS_CHECKOUT_TABLE_FIELDS } from "@/constants";
+import { ITEMS_PER_PAGE } from "@/constants";
 import { PFDropdown } from "@/components/PFDropdown";
 import { DropdownOptionProps } from "@/utils/interfaces";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
-import { EMPLOYEE_CHECKOUT_FIELDS } from "./checkout.constant";
 import {
   fetchCheckout,
   initializeOrderPayment,
@@ -23,7 +22,6 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
-import useServerEvent from "@/utils/useServerEvent";
 import { paymentMethodsEnum } from "@/components/PaymentMethodModal";
 
 const useCheckOutPageUtils = ({
@@ -36,7 +34,6 @@ const useCheckOutPageUtils = ({
   const { handleNavigation } = usePush();
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
-  const [checkedData, setCheckedData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const [checkoutTotalAdminPayment, setCheckoutTotalAdminPayment] = useState(0);
   const [checkoutTotalPaidAmount, setCheckoutTotalPaidAmount] =
@@ -49,7 +46,6 @@ const useCheckOutPageUtils = ({
   }>({ status: "error", message: "" });
   const [isToastModalOpen, setIsToastModalOpen] = useState(false);
   const [isLoadingPayment, setIsLoadingPayment] = useState(false);
-  const { data: paymentReceived, error } = useServerEvent("paymentReceived");
 
   const popup = new PaystackPop();
 
@@ -362,7 +358,7 @@ const useCheckOutPageUtils = ({
 
   useEffect(() => {
     fetchBusinessCheckout();
-  }, [paymentReceived]);
+  }, []);
 
   const initializeTransaction = async (paymentType: paymentMethodsEnum) => {
     setIsLoadingPayment(true);

@@ -5,41 +5,33 @@ import { PFModal } from "@/components/PFModal";
 import { Box, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
-import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import { PFTextField } from "../PFTextField/pfTextField";
 import FilterCalendar from "../FilterCalendar/filterCalendar";
-import { useAppDispatch } from "@/redux/hooks";
-import { setCurrentDate } from "@/redux/slice/delivery.slice";
-import { usePaymentCard } from "@/screens/CheckOutPage/components/hook/usePaymentCard";
 import dayjs from "dayjs";
 import { PFDropdown } from "../PFDropdown";
+import { TIME_PERIODS } from "@/constants";
+import { PFButton } from "../PFButton";
 
 const DeliveryDateModal = ({
   isOpen,
   onClose,
+  onScheduleDelivery,
 }: {
   isOpen: boolean;
   onClose: () => void;
+  onScheduleDelivery?: (event: {
+    date: string;
+    deliveryWindow: string;
+  }) => void;
 }) => {
   const [isDateOpen, setIsDateOpen] = useState(false);
-  const [isMealOpen, setIsMealOpen] = useState(false);
-  // const [activeFilters, setActiveFilters] = useState<{ date: string | null }>({
-  //     date: null,
-  //   });
-  const dispatch = useAppDispatch();
-  const { mealDropdownOptions } = usePaymentCard();
   const onDateClose = () => setIsDateOpen(false);
   const handleDateClick = () => setIsDateOpen(true);
-  const handleMealClick = () => setIsMealOpen(true);
+  const [selectedWindow, setSelectedWindow] = useState("");
+  const [selectedDate, setSelectedDate] = useState("");
 
   return (
-    <PFModal
-      isOpen={isOpen}
-      onClose={onClose}
-      width="500px"
-      height="170px"
-      radius="8px"
-    >
+    <PFModal isOpen={isOpen} onClose={onClose} width="500px" radius="8px">
       <Box
         sx={{
           display: "flex",
@@ -61,78 +53,60 @@ const DeliveryDateModal = ({
         >
           Select Delivery Date
         </Box>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            position: "relative",
-            width: "100%",
-          }}
-        >
-          <PFTextField
-            label="Select Date"
-            placeholder="Choose a Date"
-            labelClassName="mb-4 font-semibold text-sm"
-            labelOnTop={true}
-            readOnly={true}
-            isRounded={true}
-            endIcon={<CalendarTodayIcon className="h-4 w-4" />}
-            sx={{
-              "& .MuiInputBase-root": {
-                borderRadius: "4px",
-                width: "90%",
-                cursor: "pointer",
-              },
-              "& .MuiInputBase-input": {
-                cursor: "pointer",
-              },
-            }}
-            handleClick={handleDateClick}
-          />
-          <PFTextField
-            label="Select Delivery Window"
-            labelClassName="mb-4 font-semibold text-sm"
-            placeholder="Choose Delivery Window"
-            labelOnTop={true}
-            readOnly={true}
-            isRounded={true}
-            endIcon={<ArrowDropDownIcon />}
-            sx={{
-              "& .MuiInputBase-root": {
-                borderRadius: "4px",
-                width: "85%",
-                cursor: "pointer",
-              },
-              "& .MuiInputBase-input": {
-                cursor: "pointer",
-              },
-            }}
-            handleClick={handleMealClick}
-          />
-          <IconButton
-            onClick={onClose}
-            size="small"
-            sx={{
-              position: "absolute",
-              paddingRight: "20px",
-              paddingLeft: "20px",
-              right: "-25px",
-              top: "40px",
-              zIndex: 1,
-            }}
-          >
+        <Box className="flex items-center gap-2">
+          <Box className="flex-1">
+            <PFTextField
+              label="Select Date"
+              placeholder="Choose a Date"
+              labelOnTop={true}
+              readOnly={true}
+              value={selectedDate}
+              endIcon={
+                <CalendarTodayIcon
+                  onClick={handleDateClick}
+                  className="h-4 w-4 cursor-pointer"
+                />
+              }
+            />
+          </Box>
+          <Box className="flex-1">
+            <PFDropdown
+              isForm
+              options={TIME_PERIODS}
+              textFieldProps={{
+                label: "Select Delivery Window",
+                labelOnTop: true,
+                value: selectedWindow,
+              }}
+              dialogWidth={250}
+              itemClassName="!py-1"
+              value={selectedWindow}
+              onSelect={(event) => {
+                setSelectedWindow(event);
+              }}
+              itemTextClassName="text-sm"
+            />
+          </Box>
+          <IconButton onClick={() => {
+            setSelectedWindow("")
+            setSelectedDate("")
+
+          }} size="small">
             <CloseIcon className="h-5 w-5" />
           </IconButton>
         </Box>
-        <PFDropdown
-          isOpen={isMealOpen}
-          options={mealDropdownOptions}
-          alignDialog={{ horizontal: "right" }}
-          offset={{ horizontal: 118 }}
-          maxHeight={250}
-          dialogWidth={300}
-          triggerIconRequired={false}
-        />
+        <PFButton
+          className="bg-orange text-center w-full py-2 rounded-full text-white"
+          onClick={() => {
+            onScheduleDelivery?.({
+              date: selectedDate,
+              deliveryWindow: selectedWindow,
+            });
+            onClose?.()
+          }}
+        >
+          Submit
+        </PFButton>
         <PFModal
           isOpen={isDateOpen}
           onClose={onDateClose}
@@ -144,12 +118,11 @@ const DeliveryDateModal = ({
           <FilterCalendar
             onConfirm={({ startDate }) => {
               const formatted = dayjs(startDate).format("MMMM D, YYYY");
-              dispatch(setCurrentDate(formatted));
+              setSelectedDate(formatted);
               onDateClose();
             }}
             calendarClassName="h-fit w-max"
             endDateRequired={false}
-            onClose={onClose}
           />
         </PFModal>
       </Box>
