@@ -44,8 +44,8 @@ const PaymentCard: FC<PaymentCardProps> = ({
 
   const [currentDateLocal, setCurrentDateLocal] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const currentDate = useAppSelector((state) => state.delivery.currentDate);
-  const meal = useAppSelector((state) => state.user.business?.delivery_window);
+  const currentDate = useAppSelector((state) => state.delivery?.currentDate);
+  const meal = useAppSelector((state) => state?.user?.business?.delivery_window);
   // const periodData = ["9:00 AM - 12:00 PM", "12:00 PM - 3:00 PM"];
 
   const handleOpenModal = () => setIsModalOpen(true);
