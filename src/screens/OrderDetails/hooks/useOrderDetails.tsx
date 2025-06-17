@@ -64,75 +64,73 @@ const useOrderDetails = () => {
   };
 
 
-  const tableData = [
-    {
-      0: (
-        <>
-          {isEmployee ? (
-            <Typography className="text-xs text-textColor">
-              {formatDateWithString(orderDetailsData?.createdAt || Date.now())}
-            </Typography>
-          ) : (
-            <div className="flex flex-row gap-x-2 items-center">
-              <PFAvatarVisual
-                imageData={TableAvatar}
-                className="w-8 h-8 rounded-full"
-              />
-              <Typography className="text-xs text-textColor font-medium">
-
-                {`${orderDetailsData?.first_name ?? ""} ${
-                  orderDetailsData?.last_name ?? ""
-                }`}
-              </Typography>
-            </div>
-          )}
-        </>
-      ),
-      1: (
-        <div className="flex flex-col gap-y-[3px] ">
-          {orderDetailsData?.meals?.map((meal: string, index: number) => (
-            <Typography className="text-xs text-textColor" key={index}>
-              {meal}
-            </Typography>
-          ))}
-        </div>
-      ),
-      2: (
-        <CashViewer
-          amount={orderDetailsData?.total_cost}
-          valueClassName="text-textColor text-xs"
-          symbolClassName="text-textColor text-xs"
-        />
-      ),
-      3: (
-        <>
-          {isEmployee ? (
-            <Typography className="text-xs text-textColor font-medium">
-              12pm - 4pm
-            </Typography>
-          ) : (
-            <CashViewer
-              amount={orderDetailsData?.total_cost}
-              valueClassName="text-textColor text-xs"
-              symbolClassName="text-textColor text-xs"
+  const tableData = orderDetailsData?.checkouts?.map((item: any) => ({
+    0: (
+      <>
+        {isEmployee ? (
+          <Typography className="text-xs text-textColor">
+            {formatDateWithString(item?.createdAt || Date.now())}
+          </Typography>
+        ) : (
+          <div className="flex flex-row gap-x-2 items-center">
+            <PFAvatarVisual
+              imageData={item?.user?.avatarUrl || TableAvatar}
+              className="w-8 min-w-8 h-8 rounded-full"
             />
-          )}
-        </>
-      ),
-      4: (
-        <div className="!h-5 !w-5">
-          <PFDropdown
-            options={dropdownOptions}
-            triggerComponent={triggerComponent}
-            itemClassName="!px-0 !py-0"
-            itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
-            alignDialog={alignDialog}
-            offset={offset}
+            <Typography className="text-xs text-textColor font-medium">
+
+              {`${item?.user?.first_name ?? ""} ${
+                item?.user?.last_name ?? ""
+              }`}
+            </Typography>
+          </div>
+        )}
+      </>
+    ),
+    1: (
+      <div className="flex flex-col gap-y-[3px] ">
+        {item?.checkoutItems?.map((meal: any, index: number) => (
+          <Typography className="text-xs text-textColor" key={index}>
+            {meal?.pantryItem?.name}
+          </Typography>
+        ))}
+      </div>
+    ),
+    2: (
+      <CashViewer
+        amount={item?.total_amount_paid}
+        valueClassName="text-textColor text-xs"
+        symbolClassName="text-textColor text-xs"
+      />
+    ),
+    3: (
+      <>
+        {isEmployee ? (
+          <Typography className="text-xs text-textColor font-medium">
+            12pm - 4pm
+          </Typography>
+        ) : (
+          <CashViewer
+            amount={item?.total_cost}
+            valueClassName="text-textColor text-xs"
+            symbolClassName="text-textColor text-xs"
           />
-        </div>
-      ),
-    },
-  ];
+        )}
+      </>
+    ),
+    4: (
+      <div className="!h-5 !w-5">
+        <PFDropdown
+          options={dropdownOptions}
+          triggerComponent={triggerComponent}
+          itemClassName="!px-0 !py-0"
+          itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+          alignDialog={alignDialog}
+          offset={offset}
+        />
+      </div>
+    ),
+  }));
 
   const headers = ["Name.", "Meal selected", "Amount paid", "Amount", ""];
   const employeeHeaders = [
@@ -146,15 +144,8 @@ const useOrderDetails = () => {
   const handleFetchOrderById = useCallback(async () => {
     try {
       const { data } = await getSingleOrder({ orderId: +orderId as number });
-      const orderMeal = {
-        ...data,
-        meals: data.checkoutItems?.map(
-          (itemMeal: any) =>
-            `${itemMeal?.pantryItem?.name} (${itemMeal?.quantity})`
-        ),
-      };
-      console.log(orderMeal, '<=========--------');
-      setOrderDetailsData(orderMeal);
+
+      setOrderDetailsData(data);
     } catch (error) {
       console.log(error);
     }

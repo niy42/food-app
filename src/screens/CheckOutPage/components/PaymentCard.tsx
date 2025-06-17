@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React, { FC, useEffect, useState } from "react";
@@ -12,14 +13,21 @@ import { setSettingTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { PFButton } from "@/components/PFButton";
 import DeliveryDateModal from "@/components/DeliveryDateModal/deliveryDateModal";
-import { useAppSelector } from "@/redux/hooks";
 
 export interface PaymentCardProps {
   handlePay: () => void;
+  onScheduleDelivery?: (event: {
+    date: string;
+    deliveryWindow: string;
+  }) => void;
   totalAmount: number;
   checkoutTotalPaidAmount: number;
   isLoadingPayment?: boolean;
   isDisablePayment?: boolean;
+  scheduledWindow: {
+    date: string;
+    deliveryWindow: string;
+  };
 }
 
 const PaymentCard: FC<PaymentCardProps> = ({
@@ -28,14 +36,14 @@ const PaymentCard: FC<PaymentCardProps> = ({
   isLoadingPayment,
   checkoutTotalPaidAmount,
   isDisablePayment,
+  scheduledWindow,
+  onScheduleDelivery,
 }) => {
   const { business } = useUser();
   const { push } = useRouter();
   const periodData = TIME_PERIODS.filter((item) =>
     business?.delivery_window?.includes(item.value)
   ).map((item) => item.name);
-  console.log("periodData", periodData);
-  console.log("business", business);
 
   const handleGoToDeliverSettings = () => {
     setSettingTab("delivery");
@@ -44,8 +52,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
 
   const [currentDateLocal, setCurrentDateLocal] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const currentDate = useAppSelector((state) => state.delivery?.currentDate);
-  const meal = useAppSelector((state) => state?.user?.business?.delivery_window);
+
   // const periodData = ["9:00 AM - 12:00 PM", "12:00 PM - 3:00 PM"];
 
   const handleOpenModal = () => setIsModalOpen(true);
@@ -104,29 +111,39 @@ const PaymentCard: FC<PaymentCardProps> = ({
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
               Delivery day
             </Typography>
-            {/*<p className="text-sm text-textColor font-normal">
-              {(business?.delivery_frequency || [])
-                .map(
-                  (item) => `${item.charAt(0).toUpperCase() + item.slice(1)}`
-                )
-                .join(", ")}
-            </p>*/}
-            <p className="text-sm text-textColor font-normal">
-              {currentDate || "--"}
-            </p>
+            {scheduledWindow?.date ? (
+              <p className="text-sm text-textColor font-normal">
+                {scheduledWindow?.date || "--"}
+              </p>
+            ) : (
+              <p className="text-sm text-textColor font-normal">
+                {(business?.delivery_frequency || [])
+                  .map(
+                    (item) => `${item.charAt(0).toUpperCase() + item.slice(1)}`
+                  )
+                  .join(", ")}
+              </p>
+            )}
           </div>
           <div>
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
               Delivery window
             </Typography>
-            {/*{periodData.map((item, index) => (
-              <p key={index} className="text-sm text-textColor font-normal">
-                {item}
+            {scheduledWindow?.deliveryWindow ? (
+              <p className="text-sm text-nowrap text-textColor font-medium">
+                {TIME_PERIODS.find(
+                  (item: any) => item?.value === scheduledWindow?.deliveryWindow
+                )?.name || "--"}
               </p>
-            ))}*/}
-            <p className="text-sm text-nowrap text-textColor font-medium">
-              {meal || "--"}
-            </p>
+            ) : (
+              <>
+                {periodData.map((item, index) => (
+                  <p key={index} className="text-sm text-textColor font-normal">
+                    {item}
+                  </p>
+                ))}
+              </>
+            )}
           </div>
         </div>
         <div className="relative flex-[55%] px-10 flex items-center justify-center">
@@ -137,7 +154,11 @@ const PaymentCard: FC<PaymentCardProps> = ({
             Schedule Future Delivery
           </button>
         </div>
-        <DeliveryDateModal isOpen={isModalOpen} onClose={handleCloseModal} />
+        <DeliveryDateModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          onScheduleDelivery={onScheduleDelivery}
+        />
       </div>
       <Box className="bg-white rounded-lg shadow-md p-4 ">
         <div className="grid grid-cols-2 gap-3">

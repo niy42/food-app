@@ -345,12 +345,12 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
         ),
         2: (
           <Typography className="text-xs !text-textColor py-3">
-            {item.time}
+            {item?.checkouts?.[0]?.delivery_window?.[0] || '--'}
           </Typography>
         ),
         3: (
           <Typography className="text-xs !text-textColor py-3">
-            {item.number}
+            {item.total_meals}
           </Typography>
         ),
         4: (
@@ -379,19 +379,21 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
         ),
         6: (
           <div className="flex flex-row gap-x-2 items-center justify-center py-3">
-            <div className="flex flex-row">
-              {[...Array(3)].map((_, i) => (
-                <PFAvatarVisual
-                  key={i}
-                  imageLink={TableAvatar}
-                  className="w-5 h-5 rounded-full -ml-1 border border-solid border-textColor"
-                />
-              ))}
-            </div>
-            <Typography className="text-xs">
-              +{item.people - 1} others
-            </Typography>
+          <div className="flex flex-row">
+            {item?.checkouts?.slice(0,3).map((checkout: any, i: number) => (
+              <PFAvatarVisual
+                key={i}
+                imageLink={checkout?.user?.avatarUrl || TableAvatar}
+                className="w-5 min-w-5 h-5 rounded-full -ml-1 border border-solid border-textColor"
+              />
+            ))}
           </div>
+         {
+         (item?.checkouts?.length - 3) > 3 && <Typography className="text-xs">
+            +{item?.checkouts?.length - 3} others
+          </Typography>
+          }
+        </div>
         ),
         7: (
           <div className="!h-5 !w-5py-3">
@@ -425,17 +427,13 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
           ),
 
           2: (
-            <Typography className="text-xs !text-textColor py-3">
-              {item.time}
+            <Typography className="text-xs !text-textColor py-3 flex ">
+              {item?.checkouts?.[0]?.delivery_window?.[0] || '--'}
             </Typography>
           ),
           3: (
             <div className="flex flex-col gap-y-1 py-3">
-              {item?.meal?.map((itemMeal: any, index: number) => (
-                <Typography className="text-xs !text-textColor" key={index}>
-                  {itemMeal}
-                </Typography>
-              ))}
+              {item?.total_meals}
             </div>
           ),
           4: (
@@ -462,7 +460,24 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
               </PFBadge>
             </div>
           ),
-          6: <div className="!h-5 !w-5 py-3">--</div>,
+          6: <div className="!h-5 !w-5 py-3">
+              <div className="flex flex-row gap-x-2 items-center justify-center py-3">
+            <div className="flex flex-row">
+              {item?.checkouts?.slice(0,3).map((checkout: any, i: number) => (
+                <PFAvatarVisual
+                  key={i}
+                  imageLink={checkout?.user?.avatarUrl || TableAvatar}
+                  className="w-5 min-w-5 h-5 rounded-full -ml-1 border border-solid border-textColor"
+                />
+              ))}
+            </div>
+           {
+           (item?.checkouts?.length - 3) > 3 && <Typography className="text-xs">
+              +{item?.checkouts?.length - 3} others
+            </Typography>
+            }
+          </div>
+          </div>,
           7: (
             <div className="!h-5 !w-5 py-3">
               <PFDropdown
@@ -495,18 +510,17 @@ const useOrdersPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> })
       });
 
       const ordersData = data?.result?.map((item: any) => ({
-        id: item.id,
+        id: item.order_no,
         date: formatDateWithString(item?.createdAt),
-        time: "-- ",
-        amount: item.checkoutItems?.reduce((total: any, item: any) => {
-          const subTotal = item.pantryItem.price * item.quantity;
-          return total + subTotal;
-        }, 0),
+        time: '--',
+        amount: item?.checkouts?.reduce((sum: number, eachItem: any) =>  sum + +eachItem?.total_cost,  0.00)
+        ,
         status: item?.status,
         meal: item.checkoutItems?.map(
           (orderItem: any) =>
             `${orderItem?.pantryItem?.name} (${orderItem.quantity})`
         ),
+        ...item
       }));
       setCount(data?.pagination?.total);
       setAllOrders(ordersData);
