@@ -28,7 +28,7 @@ interface VerifyOrderProps {
   reference: string;
 }
 
-export const getBusinessOrders = (data: {status?: string; page: number; limit: number}) => {
+export const getBusinessOrders = (data: {status?: string; page?: number; limit?: number}) => {
   return request(url.root, data, apiMethod.GET);
 };
 
