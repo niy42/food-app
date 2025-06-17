@@ -47,8 +47,10 @@ const useCheckOutPageUtils = ({
   const [isToastModalOpen, setIsToastModalOpen] = useState(false);
   const [isLoadingPayment, setIsLoadingPayment] = useState(false);
 
-  const popup = new PaystackPop();
-
+  const [scheduledWindow, setScheduledWindow] = useState({
+    date: "",
+    deliveryWindow: "",
+  });
   const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;
 
   const openToastModal = () => {
@@ -428,6 +430,10 @@ const useCheckOutPageUtils = ({
     fetchBusinessCheckout();
   }
 
+  function onScheduleDelivery(event: { date: string; deliveryWindow: string }) {
+    setScheduledWindow(event);
+  }
+
   return {
     headers,
     employeeHeaders,
@@ -451,6 +457,8 @@ const useCheckOutPageUtils = ({
     responseMessage,
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,
+    scheduledWindow,
+    onScheduleDelivery,
   };
 };
 

@@ -52,9 +52,11 @@ const CheckOutPage = ({
     closeToastModal,
     setCheckoutUrl,
     onPaymentSuccessful,
+    onScheduleDelivery,
     responseMessage,
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,
+    scheduledWindow,
   } = useCheckOutPageUtils({
     setUserTabCheckout,
   });
@@ -190,6 +192,8 @@ const CheckOutPage = ({
                   handlePay={() => {
                     setIsOpenPayment(true);
                   }}
+                  onScheduleDelivery={onScheduleDelivery}
+                  scheduledWindow={scheduledWindow}
                   isLoadingPayment={isLoadingPayment}
                   totalAmount={checkoutTotalAmount}
                   checkoutTotalPaidAmount={checkoutTotalPaidAmount}
