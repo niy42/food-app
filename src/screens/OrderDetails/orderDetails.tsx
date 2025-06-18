@@ -12,8 +12,9 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import useUser from "@/utils/useUser";
 import { setDashboardTab } from "@/utils/utils";
 import { CashViewer } from "@/components/CashViewer";
-import Image from "next/image";
 import { capitalizeFirstLetter } from "@/utils/helpers";
+import { PFAvatarVisual } from "@/components/PFAvatarVisual";
+import { orderStatusColors } from "@/utils/constants";
 
 const OrderDetails = () => {
   const {
@@ -37,19 +38,24 @@ const OrderDetails = () => {
     });
   };
 
+  const totalAmount = orderDetailsData?.checkouts?.reduce(
+    (sum: number, eachItem: any) => sum + +eachItem?.total_cost,
+    0.0
+  );
+
   return (
     <>
       <div className="flex flex-col gap-y-4 px-4 sm:px-0 lg:px-8 w-full max-w-full overflow-x-hidden">
         {/* Arrow Row with top spacing */}
         <div className="mt-6 sm:mt-10">
           <IconButton
-           onClick={() => {
-            setDashboardTab("orders");
-            handleNavigation(DashboardRoutes.root);
-          }}
-          className="cursor-pointer !h-8 !w-8 !min-w-8 rounded-full !bg-white"
+            onClick={() => {
+              setDashboardTab("orders");
+              handleNavigation(DashboardRoutes.root);
+            }}
+            className="cursor-pointer !h-8 !w-8 !min-w-8 rounded-full !bg-white"
           >
-          <ArrowLeft />
+            <ArrowLeft />
           </IconButton>
         </div>
 
@@ -60,18 +66,16 @@ const OrderDetails = () => {
           </Typography>
 
           <PFBadge
-            className={`inline-flex flex-row w-fit items-center rounded-full border border-solid px-2 py-0.5 text-sm font-medium ${
-              orderDetailsData?.status === 'COMPLETED'
-                ? "text-success500 border-success700"
-                : "text-warning700 border-warning700"
-            }`}
+            className={`${
+              orderStatusColors(orderDetailsData?.status)?.badge
+            } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
           >
             <span
-              className={`h-2 w-2 rounded-full mr-1 ${
-                orderDetailsData?.status === 'COMPLETED' ? "bg-success500" : "bg-warning500"
-              }`}
+              className={`${
+                orderStatusColors(orderDetailsData?.status)?.dot
+              } h-[6px] w-[6px] rounded-full`}
             />
-            {capitalizeFirstLetter(orderDetailsData?.status)}
+            {capitalizeFirstLetter(orderDetailsData?.status || "")}
           </PFBadge>
         </div>
 
@@ -80,7 +84,7 @@ const OrderDetails = () => {
           {/* Amount */}
           <div className="flex justify-between items-center">
             <CashViewer
-              amount={orderDetailsData?.amount || 0}
+              amount={totalAmount}
               decimal={2}
               className="font-bold text-lg"
             />
@@ -94,7 +98,7 @@ const OrderDetails = () => {
                 Meals ordered
               </Typography>
               <Typography className="font-medium">
-                {orderDetailsData?.meals || "0"}
+                {orderDetailsData?.total_meals || "0"}
               </Typography>
             </div>
             <div>
@@ -113,8 +117,8 @@ const OrderDetails = () => {
               Date
             </Typography>
             <Typography className="font-medium">
-              {orderDetailsData?.date
-                ? formatDate(orderDetailsData.date)
+              {orderDetailsData?.createdAt
+                ? formatDate(orderDetailsData.createdAt)
                 : "N/A"}
             </Typography>
           </div>
@@ -124,57 +128,25 @@ const OrderDetails = () => {
             <Typography className="text-gray-500 text-sm">
               Ordered by
             </Typography>
-            <div className="flex items-center mt-1">
-              {/* Placeholder for avatars */}
-              <div className="flex -space-x-2">
-                {orderDetailsData?.orderedBy?.length > 0 ? (
-                  orderDetailsData.orderedBy
-                    .slice(0, 3)
-                    .map((user: any, index: number) => {
-                      // Check if user is valid
-                      if (!user || typeof user !== "object") {
-                        return (
-                          <div
-                            key={`fallback-${index}`}
-                            className="w-8 h-8 rounded-full bg-gray-700 border-2 border-white"
-                            aria-label="User avatar"
-                          />
-                        );
-                      }
 
-                      return user.avatarUrl &&
-                        typeof user.avatarUrl === "string" ? (
-                        <Image
-                          key={user.id || index}
-                          src={user.avatarUrl}
-                          alt={
-                            user.name ? `${user.name}'s avatar` : "User avatar"
-                          }
-                          className="w-8 h-8 rounded-full border-2 border-white object-cover"
-                          onError={(e) => {
-                            e.currentTarget.src =
-                              "/assets/image/user-default.png";
-                          }}
-                        />
-                      ) : (
-                        <div
-                          key={user.id || index}
-                          className="w-8 h-8 rounded-full bg-gray-700 border-2 border-white"
-                          aria-label={
-                            user.name ? `${user.name}'s avatar` : "User avatar"
-                          }
-                        />
-                      );
-                    })
-                ) : (
-                  <div className="text-sm text-gray-500">
-                    No users available
-                  </div>
-                )}
+            <div className="flex flex-row gap-x-2 items-center py-3">
+              <div className="flex flex-row">
+                {orderDetailsData?.checkouts
+                  ?.slice(0, 3)
+                  .map((checkout: any, i: number) => (
+                    <PFAvatarVisual
+                      key={i}
+                      identityString={checkout?.user?.id}
+                      imageLink={checkout?.user?.avatarUrl}
+                      className="w-5 min-w-5 h-5 rounded-full -ml-1 border border-solid border-textColor"
+                    />
+                  ))}
               </div>
-              <Typography className="ml-2 text-sm">
-                +{orderDetailsData?.orderedBy?.length - 3 || 0} others
-              </Typography>
+              {orderDetailsData?.checkouts?.length - 3 > 3 && (
+                <Typography className="text-xs">
+                  +{orderDetailsData?.checkouts?.length - 3} others
+                </Typography>
+              )}
             </div>
           </div>
 

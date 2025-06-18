@@ -475,6 +475,7 @@ const useOrdersPage = ({
           ),
           6: (
             <div className="">
+
               <div className="flex flex-row gap-x-2 items-center justify-center py-3">
                 <div className="flex flex-row">
                   {item?.checkouts
@@ -494,6 +495,7 @@ const useOrdersPage = ({
                   </Typography>
                 )}
               </div>
+
             </div>
           ),
           7: (

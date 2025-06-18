@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import React, { Dispatch } from "react";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
@@ -28,8 +28,14 @@ import useOrdersPage from "./hooks/userOrdersPage";
 // import { FilterOption } from "@/components/FilterOption";
 import useFetchData from "./hooks/useFetchData";
 import { PFButton } from "@/components/PFButton";
+import { OrderCardMobile } from "@/components/OrderCardMobile";
+import { DataRenderer } from "@/components/DataRenderer";
 
-const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => {
+const OrderPage = ({
+  setUserTabOrder,
+}: {
+  setUserTabOrder?: Dispatch<any>;
+}) => {
   const {
     headers,
     triggerFilterComponent,
@@ -57,7 +63,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
     employeeFormatTableData,
     setActiveFilters,
     setPreselectedFilters,
-    handleFetchOrders
+    handleFetchOrders,
   } = useOrdersPage({
     setUserTabOrder,
   });
@@ -67,9 +73,8 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
   const { business, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
-    handleFetchOrders(data?.page)
-  }
-
+    handleFetchOrders(data?.page);
+  };
 
   /*const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -89,7 +94,6 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
       //logoutUser();
     }
   };
-
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
@@ -169,7 +173,12 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
             listItemIconClassName="!min-w-4"
             dialogActionClick={() => {}}
             dialogActionContent={
-              <PFButton className="w-full rounded-md" onClick={() => setActiveFilters(preselectedFilters)}>Update</PFButton>
+              <PFButton
+                className="w-full rounded-md"
+                onClick={() => setActiveFilters(preselectedFilters)}
+              >
+                Update
+              </PFButton>
             }
           />
         </div>
@@ -178,7 +187,8 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
           {tabValue.map((item, index) => (
             <button
               className={`rounded-3xl flex-shrink-0 flex flex-row ${
-                item.value === activeTab ? "bg-pfOrange !text-textSecondaryGrey"
+                item.value === activeTab
+                  ? "bg-pfOrange !text-textSecondaryGrey"
                   : "bg-white !text-textColorGray500"
               } py-[5px] px-3 text-xs`}
               key={index}
@@ -198,9 +208,13 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
 
         <div>
           <PFTable
-          isLoading={isLoading}
+            isLoading={isLoading}
             className=" h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
-            tableData={isAdmin ? employeeFormatTableData(allOrders) : formatTableData(allOrders)}
+            tableData={
+              isAdmin
+                ? employeeFormatTableData(allOrders)
+                : formatTableData(allOrders)
+            }
             emptyState={tableEmptyState}
             headers={headers}
             isCondense
@@ -215,16 +229,37 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
             totalItems={count}
             customCellClassName="text-end"
           />
-          <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-320px)]">
-            <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-              <EmptyState className="h-[100px] w-[100px]" />
-              <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                No orders
-              </Typography>
-              <Typography className=" text-center text-xs text-textColor">
-                You don’t have any orders yet.
-              </Typography>
-            </div>
+          <div className="hidden sm:block sm:h-[calc(100vh-320px)] mt-5">
+            <DataRenderer
+              isLoading={isLoading}
+              isEmpty={!allOrders?.length}
+              renderEmpty={
+                <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white">
+                  <EmptyState className="h-[100px] w-[100px]" />
+                  <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                    No orders
+                  </Typography>
+                  <Typography className=" text-center text-xs text-textColor">
+                    You don’t have any orders yet.
+                  </Typography>
+                </div>
+              }
+            >
+              {() => (
+                <Box className="flex flex-col gap-3">
+                  {allOrders.map((item: any, index) => (
+                    <OrderCardMobile
+                      orderId={item?.order_no}
+                      id={item?.id}
+                      status={item?.status}
+                      amount={item?.amount}
+                      date={item?.createdAt}
+                      key={index}
+                    />
+                  ))}
+                </Box>
+              )}
+            </DataRenderer>
           </div>
         </div>
       </div>

@@ -5,7 +5,6 @@ import { CashViewer } from "@/components/CashViewer";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { PFDropdown } from "@/components/PFDropdown";
 import { Typography } from "@mui/material";
-import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { useCallback, useEffect, useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { getSingleOrder } from "@/service/order.service";
