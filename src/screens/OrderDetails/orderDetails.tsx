@@ -3,7 +3,7 @@
 
 import React from "react";
 import ArrowLeft from "@/assets/svg/arrow-left.svg";
-import { Typography } from "@mui/material";
+import { IconButton, Typography } from "@mui/material";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFTable } from "@/components/PFTable";
 import useOrderDetails from "./hooks/useOrderDetails";
@@ -39,22 +39,24 @@ const OrderDetails = () => {
 
   return (
     <>
-      <div className="flex flex-col gap-y-5 px-4 sm:px-0 lg:px-8 w-full max-w-full overflow-x-hidden">
+      <div className="flex flex-col gap-y-4 px-4 sm:px-0 lg:px-8 w-full max-w-full overflow-x-hidden">
         {/* Arrow Row with top spacing */}
-        <div className="mt-6 sm:mt-10 mb-3">
-          <ArrowLeft
-            onClick={() => {
-              setDashboardTab("orders");
-              handleNavigation(DashboardRoutes.root);
-            }}
-            className="cursor-pointer"
-          />
+        <div className="mt-6 sm:mt-10">
+          <IconButton
+           onClick={() => {
+            setDashboardTab("orders");
+            handleNavigation(DashboardRoutes.root);
+          }}
+          className="cursor-pointer !h-8 !w-8 !min-w-8 rounded-full !bg-white"
+          >
+          <ArrowLeft />
+          </IconButton>
         </div>
 
         {/* Order Title & Status Row */}
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-y-3">
           <Typography className="font-bold !font-cormorant text-base sm:text-lg">
-            Order {isAdmin ? `#${orderDetailsData?.id}` : "details"}
+            Order {isAdmin ? `#${orderDetailsData?.order_no}` : "details"}
           </Typography>
 
           <PFBadge

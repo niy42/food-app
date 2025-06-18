@@ -47,7 +47,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
     onClickFilter,
     isGroupFilterOpen,
     setIsGroupFilterOpen,
-    activeFilters,
+    preselectedFilters,
     activeTab,
     allOrders,
     isAdmin,
@@ -56,6 +56,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
     formatTableData,
     employeeFormatTableData,
     setActiveFilters,
+    setPreselectedFilters,
     handleFetchOrders
   } = useOrdersPage({
     setUserTabOrder,
@@ -166,8 +167,9 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
             itemClassName="!px-1 !py-1.5 bg-[#F2F4F7]"
             itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
             listItemIconClassName="!min-w-4"
+            dialogActionClick={() => {}}
             dialogActionContent={
-              <PFButton className="w-full rounded-md">Update</PFButton>
+              <PFButton className="w-full rounded-md" onClick={() => setActiveFilters(preselectedFilters)}>Update</PFButton>
             }
           />
         </div>
@@ -188,7 +190,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
                   item.value === activeTab ? "bg-[#34405441]" : "bg-otpBorder"
                 } px-2 py-[2px] ml-1 rounded-lg`}
               >
-                0
+                {item?.count}
               </span>
             </button>
           ))}
@@ -236,7 +238,7 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder?: Dispatch<any> }) => 
       >
         <FilterCalendar
           onConfirm={(e) => {
-            setActiveFilters({ ...activeFilters, date: e as any });
+            setPreselectedFilters({ ...preselectedFilters, date: e as any });
             onDateClose();
           }}
           endDateRequired={true}

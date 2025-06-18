@@ -74,7 +74,8 @@ const useOrderDetails = () => {
         ) : (
           <div className="flex flex-row gap-x-2 items-center">
             <PFAvatarVisual
-              imageData={item?.user?.avatarUrl || TableAvatar}
+              imageData={item?.user?.avatarUrl}
+              identityString={item?.user?.id}
               className="w-8 min-w-8 h-8 rounded-full"
             />
             <Typography className="text-xs text-textColor font-medium">
