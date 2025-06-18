@@ -128,7 +128,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
       );
     }
 
-    if (!meal?.isDiabetic) {
+    if (meal?.isDiabetic) {
       tags.push(
         <Tooltip
           title="Low or no added sugar, diabetic-friendly options"
