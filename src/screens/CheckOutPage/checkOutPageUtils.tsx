@@ -126,12 +126,12 @@ const useCheckOutPageUtils = ({
 
   const headers = [
     <Box className="flex gap-1 items-center" key={0}>
-      <input
+      {/* <input
         checked={allChecked}
         onChange={(e) => handleToggleAll()}
         type="checkbox"
         className={`${isEmployee && "sm:hidden"}`}
-      />
+      /> */}
       <Typography className="text-xs font-medium">Name</Typography>
     </Box>,
     "Meals Selected(Qty)",
@@ -162,8 +162,7 @@ const useCheckOutPageUtils = ({
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center">
-            {allChecked && (
-              <input
+              {/* <input
                 className={`sm:hidden ${
                   isEmployee && allChecked && "sm:block"
                 }`}
@@ -171,8 +170,7 @@ const useCheckOutPageUtils = ({
                 checked={allChecked}
                 onChange={() => {}}
                 type="checkbox"
-              />
-            )}
+              /> */}
             <div className="flex gap-2 items-center">
               {isEmployee ? (
                 <div>

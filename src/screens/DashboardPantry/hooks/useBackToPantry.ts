@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 
 export const useBackToPantry = ({ id }: { id: string }) => {
   const [vendorDetails, setVendorDetails] = useState<any>(null);
-  console.log(id);
   const fetchVendorDetails = async () => {
     try {
       const { data } = await getVendorDetails(id);

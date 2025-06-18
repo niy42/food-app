@@ -28,7 +28,14 @@ interface VerifyOrderProps {
   reference: string;
 }
 
-export const getBusinessOrders = (data: {status?: string; page?: number; limit?: number}) => {
+export const getBusinessOrders = (data: {
+  status?: string;
+  page?: number;
+  limit?: number;
+  startDate?: string;
+  endDate?: string;
+  employeeId?: string;
+}) => {
   return request(url.root, data, apiMethod.GET);
 };
 
@@ -44,8 +51,12 @@ export const fetchCheckout = () => {
   return request(cart, {}, apiMethod.GET);
 };
 
-export const initializeOrderPayment = ({applyMealCredit}: {applyMealCredit: boolean}) => {
-  return request(url.initializePayment, {applyMealCredit}, apiMethod.POST);
+export const initializeOrderPayment = ({
+  applyMealCredit,
+}: {
+  applyMealCredit: boolean;
+}) => {
+  return request(url.initializePayment, { applyMealCredit }, apiMethod.POST);
 };
 
 export const verifyOrderPayment = (data: VerifyOrderProps) => {
