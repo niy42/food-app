@@ -11,6 +11,7 @@ import PescatarianIcon from "@/assets/svg/vegetarian.svg";
 import LactoseFreeIcon from "@/assets/svg/sugar-free.svg";
 import DiabeticIcon from "@/assets/svg/sugar-free.svg";
 import GlutenFreeIcon from "@/assets/svg/waiterlogo.svg";
+import { PFBadge } from "../PFBadge/pfBadge";
 
 interface DietaryNeedsProps {
   meal: any;
@@ -127,7 +128,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
       );
     }
 
-    if (!meal?.isDiabetic) {
+    if (meal?.isDiabetic) {
       tags.push(
         <Tooltip
           title="Low or no added sugar, diabetic-friendly options"
@@ -236,8 +237,18 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
       return null;
     }
 
-    return <Box className="flex flex-row gap-2 flex-wrap">{tags}</Box>;
-  };
+    return (
+      <>
+        <Box className="flex flex-row gap-2 flex-wrap">
+          {tags.slice(0, 2)}{" "}
+          {tags.length > 2 && (
+            <PFBadge className="!text-xs text-textColorGray500 bg-textInitialGrey rounded-full px-1 flex items-center justify-center">
+              +{tags.length - 2}
+            </PFBadge>
+          )}
+        </Box>
+      </>
+    );  };
 
   return <Box>{renderTags()}</Box>;
 };

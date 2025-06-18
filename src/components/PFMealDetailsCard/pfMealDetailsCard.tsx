@@ -173,7 +173,8 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         <Typography className="text-sm text-textColorGray600">
           {meal?.description || ""}
         </Typography>
-        <Box className="flex flex-wrap gap-2">
+        <DietaryNeeds meal={meal}/>
+        {/* <Box className="flex flex-wrap gap-2">
           {(meal?.tags ?? []).length === 0 ? (
             <Typography className="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1 w-fit">
               {""}
@@ -195,7 +196,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               )}
             </>
           )}
-        </Box>
+        </Box> */}
       </Box>
 
       {/* Right Section - Options and Checkout */}
