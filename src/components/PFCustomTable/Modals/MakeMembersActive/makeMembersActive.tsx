@@ -25,14 +25,14 @@ const MakeMembersActive = ({
     setIsLoading(true);
     try {
       const reqData = {
-        teamMemberId: member.id,
+        teamMemberId: member?.groupMemberId,
       };
       await toggleMemberActive(reqData);
       await handleFetchTeamGroup();
       successToast("Member status activated");
       handleClose();
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
     setIsLoading(false);

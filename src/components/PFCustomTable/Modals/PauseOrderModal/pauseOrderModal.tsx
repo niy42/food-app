@@ -65,7 +65,7 @@ const PauseOrderModal = ({
     try {
       const futureData = getDateNDaysFromToday(daysValue || 0);
       const reqData = {
-        teamMemberId: member.id,
+        teamMemberId: member?.groupMemberId,
         pauseOrderTill: futureData,
       };
       await pauseMemberOrders(reqData);

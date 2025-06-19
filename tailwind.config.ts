@@ -1,3 +1,4 @@
+import { text } from "stream/consumers";
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -16,14 +17,22 @@ const config: Config = {
       colors: {
         textColor: "#2e0352",
         bgColor: "#f2ebff",
+        buttonColorGray100: "#F2F4F7",
+        textColorGray100: "#F5F5F5",
+        textColorGray200: "#E4E4E7",
+        textColorGray300: "#D1D5DB",
         textColorGray400: "#9ca3af",
         textColorGray500: "#667085",
         textColorGray600: "#4b5563",
         textColorGray900: "#101828",
+        textColorGreen: "#12B76A",
         trashRed: "#D92D20",
         background: "var(--background)",
         foreground: "var(--foreground)",
         otpBorder: "#d0d5dd",
+        lightOrange: "#C96D10",
+        lightPink: "#FCE6D0",
+        blue: "#0BA5EC",
         orange: "#F18313",
         badgeBg: "#EAECF0",
         pfOrange: "#f8c189",
