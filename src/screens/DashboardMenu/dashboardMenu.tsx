@@ -116,6 +116,9 @@ const DashboardMenu = ({
     }
   };
 
+  const formatText = (text = "") =>
+    text.length > 8 ? `${text.slice(0, 8)}...` : text;
+
   return (
     <div className="flex flex-row sm:flex-col gap-x-6 h-full">
       {isAdmin ? (
@@ -204,51 +207,54 @@ const DashboardMenu = ({
                       View all
                     </button>
                   </div>
-                  <div className="flex flex-row gap-x-6 hide-scrollbar">
-                    {isPantryLoading ? (
-                      [...Array(5)].map((_, j) => (
-                        <Box key={j}>
-                          <Skeleton
-                            variant="rounded"
-                            height={40}
-                            width="100%"
-                          />
-                        </Box>
-                      ))
-                    ) : teamMembers?.length ? (
-                      [teamMembers[0]].map((member, index) => (
-                        <div key={index} className="flex flex-col gap-y-[14px]">
-                          <span className="relative">
-                            <Image
-                              src={member?.invitee?.avatarUrl || DP}
-                              alt="dp"
-                              className="w-12 h-12 rounded-full"
-                              width={100}
-                              height={100}
+                  <div className="overflow-x-auto hide-scrollbar">
+                    <div className="flex flex-row gap-x-6 w-max">
+                      {isPantryLoading ? (
+                        [...Array(5)].map((_, j) => (
+                          <Box key={j}>
+                            <Skeleton
+                              variant="rounded"
+                              height={40}
+                              width="100%"
                             />
-                            <PFBadge className="absolute -bottom-1 left-[18%] text-xs bg-pfOrange px-3 rounded-2xl">
-                              0
-                            </PFBadge>
-                          </span>
-                          {member?.invitee ? (
+                          </Box>
+                        ))
+                      ) : Array.isArray(teamMembers) && teamMembers?.length ? (
+                        teamMembers.map((member, index) => (
+                          <div
+                            key={index}
+                            className="flex flex-col gap-y-[14px]"
+                          >
+                            <span className="relative">
+                              <Image
+                                src={member?.invitee?.avatarUrl || DP}
+                                alt="dp"
+                                className="w-12 h-12 rounded-full"
+                                width={100}
+                                height={100}
+                              />
+                              <PFBadge className="absolute -bottom-1 left-[18%] text-xs bg-pfOrange px-3 rounded-2xl">
+                                0
+                              </PFBadge>
+                            </span>
+
                             <Typography className="text-center text-xs">
-                              {member?.invitee.first_name}{" "}
-                              {member?.invitee.last_name}{" "}
+                              {member?.invitee
+                                ? formatText(
+                                    `${member?.invitee.first_name} ${member?.invitee.last_name}`
+                                  )
+                                : formatText(member?.email)}
                             </Typography>
-                          ) : (
-                            <Typography className="text-center text-xs text-textColorGray500">
-                              {member?.email}
-                            </Typography>
-                          )}
+                          </div>
+                        ))
+                      ) : (
+                        <div className="w-full py-11 rounded-lg flex items-center justify-center">
+                          <Typography className="text-sm text-center font-medium w-[70%]">
+                            No Team members to display.
+                          </Typography>
                         </div>
-                      ))
-                    ) : (
-                      <div className="w-full py-11 rounded-lg flex items-center justify-center">
-                        <Typography className="text-sm text-center font-medium w-[70%]">
-                          No Team members to display.
-                        </Typography>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -309,7 +315,11 @@ const DashboardMenu = ({
                               <>
                                 <div className="relative w-full h-[140px]">
                                   <Image
-                                    src={item?.pantryItem?.imageUrl || DP}
+                                    src={
+                                      item?.pantryItem?.imageUrl ||
+                                      mealData?.imageUrl ||
+                                      DP
+                                    }
                                     alt="meal-image"
                                     className="rounded-lg object-cover w-full h-full"
                                     width={100}

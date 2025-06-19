@@ -97,8 +97,9 @@ const PaymentCard: FC<PaymentCardProps> = ({
           <p>{business?.address}</p>
         </div>
       </div>
-      <div className="bg-white rounded-lg shadow-md p-4 flex sm:flex-col sm:gap-y-6 gap-x-2 h-auto sm:h-fit sm:justify-start">
-        <div className="flex-[45%] flex flex-col gap-y-6 sm:gap-y-3">
+      <div className="bg-white rounded-lg shadow-md w-full p-4 flex sm:flex-col flex-row gap-4 sm:items-start sm:justify-start sm:h-auto">
+        {/* Left section */}
+        <div className="lg:flex-1 lg:w-28 flex flex-col gap-y-4">
           <div>
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
               Order date
@@ -146,22 +147,25 @@ const PaymentCard: FC<PaymentCardProps> = ({
             )}
           </div>
         </div>
-        {/* Desktop screen schedule future delivery button*/}
-        <div className="sm:hidden block flex-[55%] items-start justify-start relative">
+
+        {/* Button section */}
+        <div className="sm:-ml-2 lg:px-1 flex lg:items-center lg:justify-center">
           <button
-            className="absolute top-1/2 -translate-y-1/2 w-max h-fit p-2 bg-orange text-white rounded-lg text-xs"
+            className="w-max h-fit p-2 bg-orange text-white rounded-lg text-xs"
             onClick={handleOpenModal}
           >
             Schedule Future Delivery
           </button>
         </div>
+
         <DeliveryDateModal
           isOpen={isModalOpen}
           onClose={handleCloseModal}
           onScheduleDelivery={onScheduleDelivery}
         />
       </div>
-      <Box className="bg-white rounded-lg shadow-md p-4 ">
+
+      <Box className="bg-white rounded-lg shadow-md p-4">
         <div className="grid grid-cols-2 gap-3">
           <div>
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">

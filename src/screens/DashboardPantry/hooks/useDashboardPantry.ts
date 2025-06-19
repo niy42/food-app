@@ -11,10 +11,17 @@ import {
   removeFromBusinessPantries,
 } from "@/service/pantry.service";
 import { useToast } from "@/utils/useToast";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { appendQueryParams, removeUserSession } from "@/utils/utils";
+import { usePush } from "@/utils/usePush";
+import useUser from "@/utils/useUser";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 type DashboardPantryHook = {
   openModal: () => void;
   closeModal: () => void;
+  logoutUser: () => void;
+  navigateToSettings: () => void;
   isOpen: boolean;
   handleClickRadio: (vendor: any) => void;
   selectedVendor: any[];
@@ -60,6 +67,8 @@ const useDashboardPantry = ({
   const [savedMeals, setSaveMeals] = useState<any[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const { successToast, errorToast } = useToast();
+  const { handleNavigation } = usePush();
+  const { resetUserReduxData } = useUser();
 
   const openModal = () => {
     setIsOpen(true);
@@ -192,6 +201,20 @@ const useDashboardPantry = ({
     fetchUserPantries();
   }, []);
 
+  const logoutUser = async (data?: string) => {
+    await removeUserSession();
+    await resetUserReduxData();
+    let link: string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
+    }
+    handleNavigation(link);
+  };
+
+  const navigateToSettings = () => {
+    handleNavigation(DashboardRoutes.settings);
+  };
+
   async function onSaveChanges() {
     // Ensure each item has a unique identifier (e.g., `id`)
     const savedIds = new Set(savedMeals.map((item) => item.id));
@@ -253,6 +276,8 @@ const useDashboardPantry = ({
     isLoadingVendors,
     setFilters,
     onSaveChanges,
+    logoutUser,
+    navigateToSettings,
   };
 };
 

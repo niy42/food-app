@@ -40,7 +40,7 @@ export const PFModal: FC<PFModalProps> = ({
 
   const defaultModalStyle = {
     display: "flex",
-    alignItems: "center",
+    alignItems: isMobile ? "flex-end" : "center",
     justifyContent: "center",
     backdropFilter: isMobile ? "blur(4px)" : "none",
   };
@@ -50,19 +50,20 @@ export const PFModal: FC<PFModalProps> = ({
       sx={{
         width: { xs: "100%", sm: width || "auto" },
         maxWidth: { xs: "100%", sm: "900px" },
-        height: { xs: "80vh", sm: height || "auto" },
-        maxHeight: { xs: "90vh", sm: "auto" },
+        height: { xs: "auto", sm: height || "auto" },
+        maxHeight: { xs: "80vh", sm: "auto" },
         overflowY: { xs: "auto", sm: "visible" },
         scrollbarWidth: { xs: "none", sm: "auto" },
         "&::-webkit-scrollbar": { display: { xs: "none", sm: "block" } },
         bgcolor: "white",
-        borderRadius: { xs: radius, sm: "16px" },
+        borderRadius: { xs: radius || "16px 16px 0 0", sm: "16px" },
         p: { xs: 0, sm: 4 },
         position: "absolute",
-        top: isMobile ? "20%" : defaultTop ? "50%" : "auto",
-        left: isMobile ? "0%" : "50%",
+        top: isMobile ? "auto" : defaultTop ? "50%" : "auto",
+        bottom: isMobile ? "0" : "auto",
+        left: isMobile ? "0" : "50%",
         transform: isMobile
-          ? "translate(0%, 70%)"
+          ? "translate(0, 100%)"
           : defaultTop
           ? "translate(-50%, -50%)"
           : "translateX(-50%)",

@@ -27,6 +27,9 @@ import OptionsIcon from "@/assets/svg/optionsIcon.svg";
 import Image from "next/image";
 import DP from "@/assets/image/user-default.png";
 import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActions";
+import BizLogo from "@/assets/svg/companyLogo.svg";
+import Settings from "@/assets/svg/settings.svg";
+import useUser from "@/utils/useUser";
 
 interface TeamMemberOption {
   id: string;
@@ -62,12 +65,15 @@ const DashboardTeams = ({
     toggleOpenValue,
     isGroupLoading,
     handleFetchTeamGroup,
+    navigateToSettings,
+    logoutUser,
   } = useDashboardTeam({
     setTeamTabGroup,
   });
 
   const { handleClickGroup, alignDialog, offset, groupOptionsArray } =
     useCustomTableActions();
+  const { business } = useUser();
 
   const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
   const [group, setGroup] = React.useState<any>(null);
@@ -98,11 +104,11 @@ const DashboardTeams = ({
     ];
 
     return (
-      <Box className="flex flex-col rounded-t-lg w-full px-0 py-2 m-0">
+      <Box className="flex flex-col justify-end items-start rounded-t-lg w-full px-0 py-2 m-0">
         {options.map((option, index) => (
           <Typography
             key={index}
-            className="py-2 px-4 text-sm text-textColor hover:bg-gray-100 cursor-pointer"
+            className="py-2 px-4 hover:bg-gray-100 cursor-pointer text-sm font-medium text-textSecondaryGrey"
             sx={{ textAlign: "left" }}
             onClick={() => {
               onClose();
@@ -266,13 +272,36 @@ const DashboardTeams = ({
     <>
       <Box>
         <Box className="flex flex-row sm:flex-col sm:gap-y-3 gap-x-6 justify-between mb-8">
-          <div className="flex flex-col sm:w-full">
+          <div className="flex flex-col sm:w-full sm:mb-4">
             <Typography className="sm:hidden text-lg !font-cormorant font-bold">
               Team members
             </Typography>
-            <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
-              Team
-            </Typography>
+            <div className="flex items-center justify-between mb-2">
+              <div>
+                <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
+                  Team
+                </Typography>
+              </div>
+              <div className="sm:flex sm:flex-row sm:gap-x-2 hidden">
+                <Settings
+                  className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                  onClick={navigateToSettings}
+                />
+                <button onClick={() => logoutUser()}>
+                  {business?.logoUrl ? (
+                    <Image
+                      src={business?.logoUrl || ""}
+                      className="h-10 w-10 rounded-full"
+                      height={44}
+                      width={44}
+                      alt="business-logo"
+                    />
+                  ) : (
+                    <BizLogo className="h-10 w-10" />
+                  )}
+                </button>
+              </div>
+            </div>
             <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
               Manage team members
             </Typography>
@@ -540,18 +569,10 @@ const DashboardTeams = ({
           onClose={closeOptionsModal}
           className="p-0 rounded-t-xl w-full max-w-none m-0"
           modalStyle={{
-            position: "fixed",
             display: "flex",
             flexDirection: "column",
-            alignItems: "flex-end",
-            justifyContent: "stretch",
-            margin: 0,
-            paddingBottom: 15,
-            top: "auto",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: "auto",
+            justifyContent: "flex-end",
+            alignItems: "flex-start",
           }}
           defaultTop={false}
         >
