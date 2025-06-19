@@ -5,7 +5,6 @@ import { CashViewer } from "@/components/CashViewer";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { PFDropdown } from "@/components/PFDropdown";
 import { Typography } from "@mui/material";
-import TableAvatar from "@/assets/image/tableAvatar.jpg";
 import { useCallback, useEffect, useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { getSingleOrder } from "@/service/order.service";
@@ -74,7 +73,8 @@ const useOrderDetails = () => {
         ) : (
           <div className="flex flex-row gap-x-2 items-center">
             <PFAvatarVisual
-              imageData={item?.user?.avatarUrl || TableAvatar}
+              imageData={item?.user?.avatarUrl}
+              identityString={item?.user?.id}
               className="w-8 min-w-8 h-8 rounded-full"
             />
             <Typography className="text-xs text-textColor font-medium">
