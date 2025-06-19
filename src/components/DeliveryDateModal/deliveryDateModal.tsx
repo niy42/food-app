@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { PFModal } from "@/components/PFModal";
-import { Box, IconButton } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
+import { Box } from "@mui/material";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import { PFTextField } from "../PFTextField/pfTextField";
 import FilterCalendar from "../FilterCalendar/filterCalendar";
