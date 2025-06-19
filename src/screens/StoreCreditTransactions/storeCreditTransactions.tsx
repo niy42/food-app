@@ -33,13 +33,22 @@ export const StoreCreditTransaction = () => {
     // const pageData = [].slice(startIndex, startIndex + rowsPerPage);
     // setTableData(pageData);
   };
-  const getRowValues = (row: any) => ({
+  const getRowValues = (
+    row: any
+  ): {
+    source: any;
+    date: any;
+    status: any;
+    amount: any;
+    balance: any;
+  } => ({
     source: row[0].props.children,
     date: row[1].props.children,
     status: row[2].props.children.props.children,
     amount: row[3].props.amount,
     balance: row[4].props.amount,
   });
+
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
       <EmptyState className="h-[100px] w-[100px]" />
