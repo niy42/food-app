@@ -53,7 +53,7 @@ const DeliveryDateModal = ({
         >
           Select Delivery Date
         </Box>
-        <Box className="flex items-center gap-2 sm:flex-col sm:gap-y-9 sm:justify-start sm:items-start">
+        <Box className="flex items-center gap-2 sm:flex-col sm:gap-y-9 sm:justify-start sm:items-start sm:mb-12">
           <Box className="flex-1 w-full">
             <PFTextField
               label="Select Date"
