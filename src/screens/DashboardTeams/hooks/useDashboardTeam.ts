@@ -4,6 +4,9 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
+import { appendQueryParams, removeUserSession } from "@/utils/utils";
+import { AuthRoutes } from "@/routes/auth.routes";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 interface Invitee {
   id: number;
@@ -137,6 +140,20 @@ const useDashboardTeam = ({
     setIsGroupLoading(false);
   }, [setTeamTabGroup]);
 
+  const logoutUser = async (data?: string) => {
+    await removeUserSession();
+    await resetUserReduxData();
+    let link: string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
+    }
+    handleNavigation(link);
+  };
+
+  const navigateToSettings = () => {
+    handleNavigation(DashboardRoutes.settings);
+  };
+
   const openTeamModal = () => {
     setIsCreateTeamModalOpen(true);
   };
@@ -172,6 +189,8 @@ const useDashboardTeam = ({
     toggleOpenValue,
     isGroupLoading,
     handleFetchTeamGroup,
+    navigateToSettings,
+    logoutUser,
   };
 };
 
