@@ -15,6 +15,7 @@ import { CashViewer } from "@/components/CashViewer";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { orderStatusColors } from "@/utils/constants";
+import EmptyState from "@/assets/svg/orders-empty.svg";
 
 const OrderDetails = () => {
   const {
@@ -43,6 +44,19 @@ const OrderDetails = () => {
     0.0
   );
 
+
+    const tableEmptyState = (
+      <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+        <EmptyState className="h-[100px] w-[100px]" />
+        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+          No orders item
+        </Typography>
+        <Typography className=" text-center text-xs font-medium text-textColor">
+          You don’t have item on your order.
+        </Typography>
+      </div>
+    );
+
   return (
     <>
       <div className="flex flex-col gap-y-4 px-4 sm:px-0 lg:px-8 w-full max-w-full overflow-x-hidden">
@@ -65,10 +79,11 @@ const OrderDetails = () => {
             Order {isAdmin ? `#${orderDetailsData?.order_no}` : "details"}
           </Typography>
 
-          <PFBadge
+         <div className="flex items-center justify-end">
+         <PFBadge
             className={`${
               orderStatusColors(orderDetailsData?.status)?.badge
-            } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+            } px-[10px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
           >
             <span
               className={`${
@@ -77,6 +92,7 @@ const OrderDetails = () => {
             />
             {capitalizeFirstLetter(orderDetailsData?.status || "")}
           </PFBadge>
+         </div>
         </div>
 
         {/* Mobile Layout for Small Screens (≤768px) */}
@@ -160,6 +176,7 @@ const OrderDetails = () => {
         <div className="block sm:hidden w-full overflow-x-auto">
           <PFTable
             isCollapse
+            emptyState={tableEmptyState}
             isCondense
             tableData={tableData}
             headers={isAdmin ? headers : employeeHeaders}
