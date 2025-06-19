@@ -27,7 +27,9 @@ import OptionsIcon from "@/assets/svg/optionsIcon.svg";
 import Image from "next/image";
 import DP from "@/assets/image/user-default.png";
 import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActions";
-import { DisplaySettings } from "@mui/icons-material";
+import BizLogo from "@/assets/svg/companyLogo.svg";
+import Settings from "@/assets/svg/settings.svg";
+import useUser from "@/utils/useUser";
 
 interface TeamMemberOption {
   id: string;
@@ -63,12 +65,15 @@ const DashboardTeams = ({
     toggleOpenValue,
     isGroupLoading,
     handleFetchTeamGroup,
+    navigateToSettings,
+    logoutUser,
   } = useDashboardTeam({
     setTeamTabGroup,
   });
 
   const { handleClickGroup, alignDialog, offset, groupOptionsArray } =
     useCustomTableActions();
+  const { business } = useUser();
 
   const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
   const [group, setGroup] = React.useState<any>(null);
@@ -268,13 +273,36 @@ const DashboardTeams = ({
     <>
       <Box>
         <Box className="flex flex-row sm:flex-col sm:gap-y-3 gap-x-6 justify-between mb-8">
-          <div className="flex flex-col sm:w-full">
+          <div className="flex flex-col sm:w-full sm:mb-4">
             <Typography className="sm:hidden text-lg !font-cormorant font-bold">
               Team members
             </Typography>
-            <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
-              Team
-            </Typography>
+            <div className="flex items-center justify-between mb-2">
+              <div>
+                <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
+                  Team
+                </Typography>
+              </div>
+              <div className="sm:flex sm:flex-row sm:gap-x-2 hidden">
+                <Settings
+                  className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                  onClick={navigateToSettings}
+                />
+                <button onClick={() => logoutUser()}>
+                  {business?.logoUrl ? (
+                    <Image
+                      src={business?.logoUrl || ""}
+                      className="h-10 w-10 rounded-full"
+                      height={44}
+                      width={44}
+                      alt="business-logo"
+                    />
+                  ) : (
+                    <BizLogo className="h-10 w-10" />
+                  )}
+                </button>
+              </div>
+            </div>
             <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
               Manage team members
             </Typography>

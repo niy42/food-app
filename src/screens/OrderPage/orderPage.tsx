@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Box, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import React, { Dispatch } from "react";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
@@ -15,21 +15,19 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 import Filter from "@/assets/svg/filter-empty.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
-import PFLogo from "@/assets/svg/pf-logo.svg";
+//import PFLogo from "@/assets/svg/pf-logo.svg";
 import Settings from "@/assets/svg/settings.svg";
 import Image from "next/image";
 import BizLogo from "@/assets/svg/companyLogo.svg";
-import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
+//import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
 import useUser from "@/utils/useUser";
 // import { appendQueryParams, removeUserSession } from "@/utils/utils";
 // import { AuthRoutes } from "@/routes/auth.routes";
-import { usePush } from "@/utils/usePush";
+//import { usePush } from "@/utils/usePush";
 import useOrdersPage from "./hooks/userOrdersPage";
 // import { FilterOption } from "@/components/FilterOption";
-import useFetchData from "./hooks/useFetchData";
+// import useFetchData from "./hooks/useFetchData";
 import { PFButton } from "@/components/PFButton";
-import { OrderCardMobile } from "@/components/OrderCardMobile";
-import { DataRenderer } from "@/components/DataRenderer";
 
 const OrderPage = ({
   setUserTabOrder,
@@ -53,7 +51,7 @@ const OrderPage = ({
     onClickFilter,
     isGroupFilterOpen,
     setIsGroupFilterOpen,
-    preselectedFilters,
+    activeFilters,
     activeTab,
     allOrders,
     isAdmin,
@@ -62,25 +60,38 @@ const OrderPage = ({
     formatTableData,
     employeeFormatTableData,
     setActiveFilters,
-    setPreselectedFilters,
     handleFetchOrders,
+    logoutUser,
   } = useOrdersPage({
     setUserTabOrder,
   });
   const { top, left, right, bottom } = anchorPosition;
 
-  const { teamMembers, isLoadingTeamMembers } = useFetchData();
-  const { business, resetUserReduxData } = useUser();
-  const { handleNavigation } = usePush();
+  //const { teamMembers, isLoadingTeamMembers } = useFetchData();
+  const { business } = useUser();
+  //const { handleNavigation } = usePush();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     handleFetchOrders(data?.page);
   };
 
-  const onSelect = (value: any) => {
-    if (value === "logout") {
-      //logoutUser();
+  /*const logoutUser = async (data?: string) => {
+    await removeUserSession();
+    await resetUserReduxData();
+    let link: string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
     }
-  };
+
+    if (REDIRECT_AFTER_LOGOUT) {
+      handleNavigation(link);
+    }
+  };*/
+
+  // const onSelect = (value: any) => {
+  //   if (value === "logout") {
+  //     logoutUser();
+  //   }
+  // };
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
@@ -102,20 +113,22 @@ const OrderPage = ({
             <Typography className="font-bold !font-cormorant">
               Orders
             </Typography>
-            <Typography className="hidden sm:block text-xs text-textColorGray500">
+            <Typography className="hidden text-xs text-textColorGray500">
               Manage all your orders
             </Typography>
           </div>
-          <div className="hidden sm:flex flex-row w-full items-center justify-between">
-            <PFLogo className="h-11 w-[30vw]" />
-            <div className="flex flex-row gap-x-2">
-              <Settings
-                className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                onClick={navigateToSettings}
-              />
-              <PFDropdown
-                triggerComponent={
-                  business?.logoUrl ? (
+          <div className="sm:flex sm:flex-col sm:w-full sm:gap-y-2 hidden mb-4">
+            <div className="sm:flex sm:items-center align-middle sm:justify-between">
+              <Typography className=" sm:flex text-lg !font-cormorant font-bold">
+                Orders
+              </Typography>
+              <div className="flex flex-row gap-x-2">
+                <Settings
+                  className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                  onClick={navigateToSettings}
+                />
+                <button onClick={() => logoutUser()}>
+                  {business?.logoUrl ? (
                     <Image
                       src={business?.logoUrl || ""}
                       className="h-10 w-10 rounded-full"
@@ -125,13 +138,13 @@ const OrderPage = ({
                     />
                   ) : (
                     <BizLogo className="h-10 w-10" />
-                  )
-                }
-                options={USERS_LOGOUT_OPTIONS}
-                itemClassName="!p-1 !py-2"
-                onSelect={onSelect}
-              />
+                  )}
+                </button>
+              </div>
             </div>
+            <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
+              Manage all your orders
+            </Typography>
           </div>
           <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
             <PFTextField
@@ -143,7 +156,7 @@ const OrderPage = ({
                 },
               }}
             />{" "}
-            <PFIconButton shape={ButtonShapes.rounded}>
+            <PFIconButton shape={ButtonShapes.rounded} className="bg-pfOrange">
               <Filter className="text-textColor text-sm" />
             </PFIconButton>
           </div>
@@ -158,14 +171,8 @@ const OrderPage = ({
             itemClassName="!px-1 !py-1.5 bg-[#F2F4F7]"
             itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
             listItemIconClassName="!min-w-4"
-            dialogActionClick={() => {}}
             dialogActionContent={
-              <PFButton
-                className="w-full rounded-md"
-                onClick={() => setActiveFilters(preselectedFilters)}
-              >
-                Update
-              </PFButton>
+              <PFButton className="w-full rounded-md">Update</PFButton>
             }
           />
         </div>
@@ -187,7 +194,7 @@ const OrderPage = ({
                   item.value === activeTab ? "bg-[#34405441]" : "bg-otpBorder"
                 } px-2 py-[2px] ml-1 rounded-lg`}
               >
-                {item?.count}
+                0
               </span>
             </button>
           ))}
@@ -216,37 +223,16 @@ const OrderPage = ({
             totalItems={count}
             customCellClassName="text-end"
           />
-          <div className="hidden sm:block sm:h-[calc(100vh-320px)] mt-5">
-            <DataRenderer
-              isLoading={isLoading}
-              isEmpty={!allOrders?.length}
-              renderEmpty={
-                <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white">
-                  <EmptyState className="h-[100px] w-[100px]" />
-                  <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                    No orders
-                  </Typography>
-                  <Typography className=" text-center text-xs text-textColor">
-                    You don’t have any orders yet.
-                  </Typography>
-                </div>
-              }
-            >
-              {() => (
-                <Box className="flex flex-col gap-3">
-                  {allOrders.map((item: any, index) => (
-                    <OrderCardMobile
-                      orderId={item?.order_no}
-                      id={item?.id}
-                      status={item?.status}
-                      amount={item?.amount}
-                      date={item?.createdAt}
-                      key={index}
-                    />
-                  ))}
-                </Box>
-              )}
-            </DataRenderer>
+          <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-320px)]">
+            <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+              <EmptyState className="h-[100px] w-[100px]" />
+              <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                No orders
+              </Typography>
+              <Typography className=" text-center text-xs text-textColor">
+                You don’t have any orders yet.
+              </Typography>
+            </div>
           </div>
         </div>
       </div>
@@ -260,7 +246,7 @@ const OrderPage = ({
       >
         <FilterCalendar
           onConfirm={(e) => {
-            setPreselectedFilters({ ...preselectedFilters, date: e as any });
+            setActiveFilters({ ...activeFilters, date: e as any });
             onDateClose();
           }}
           endDateRequired={true}
