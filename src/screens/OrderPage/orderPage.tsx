@@ -76,19 +76,6 @@ const OrderPage = ({
     handleFetchOrders(data?.page);
   };
 
-  /*const logoutUser = async (data?: string) => {
-    await removeUserSession();
-    await resetUserReduxData();
-    let link: string = AuthRoutes.login;
-    if (data) {
-      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
-    }
-
-    if (REDIRECT_AFTER_LOGOUT) {
-      handleNavigation(link);
-    }
-  };*/
-
   const onSelect = (value: any) => {
     if (value === "logout") {
       //logoutUser();

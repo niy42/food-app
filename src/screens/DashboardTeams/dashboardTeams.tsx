@@ -27,6 +27,7 @@ import OptionsIcon from "@/assets/svg/optionsIcon.svg";
 import Image from "next/image";
 import DP from "@/assets/image/user-default.png";
 import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActions";
+import { DisplaySettings } from "@mui/icons-material";
 
 interface TeamMemberOption {
   id: string;
@@ -98,11 +99,11 @@ const DashboardTeams = ({
     ];
 
     return (
-      <Box className="flex flex-col rounded-t-lg w-full px-0 py-2 m-0">
+      <Box className="flex flex-col justify-end items-start rounded-t-lg w-full px-0 py-2 m-0">
         {options.map((option, index) => (
           <Typography
             key={index}
-            className="py-2 px-4 text-sm text-textColor hover:bg-gray-100 cursor-pointer"
+            className="py-2 px-4 hover:bg-gray-100 cursor-pointer text-sm font-medium text-textSecondaryGrey"
             sx={{ textAlign: "left" }}
             onClick={() => {
               console.log(`${option} clicked`);
@@ -541,18 +542,10 @@ const DashboardTeams = ({
           onClose={closeOptionsModal}
           className="p-0 rounded-t-xl w-full max-w-none m-0"
           modalStyle={{
-            position: "fixed",
             display: "flex",
             flexDirection: "column",
-            alignItems: "flex-end",
-            justifyContent: "stretch",
-            margin: 0,
-            paddingBottom: 15,
-            top: "auto",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: "auto",
+            justifyContent: "flex-end",
+            alignItems: "flex-start",
           }}
           defaultTop={false}
         >

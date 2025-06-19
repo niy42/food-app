@@ -97,8 +97,8 @@ const PaymentCard: FC<PaymentCardProps> = ({
           <p>{business?.address}</p>
         </div>
       </div>
-      <div className="bg-white rounded-lg shadow-md p-4 flex gap-x-2">
-        <div className="flex-[45%] flex flex-col gap-y-6">
+      <div className="bg-white rounded-lg shadow-md p-4 flex sm:flex-col flex-row gap-4 sm:items-start sm:justify-start sm:h-auto">
+        <div className="flex-[45%] flex flex-col gap-y-4">
           <div>
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
               Order date
@@ -146,11 +146,9 @@ const PaymentCard: FC<PaymentCardProps> = ({
             )}
           </div>
         </div>
-        <div className="relative flex-[55%] px-10 flex items-center justify-center">
-          <button
-            className="absolute top-1/2 -translate-y-1/2 w-max h-fit p-2 bg-orange text-white rounded-lg text-xs"
-            onClick={handleOpenModal}
-          >
+
+        <div className=" sm:-ml-2 flex-[55%] lg:px-10 flex lg:items-center lg:justify-center">
+          <button className="lg:absolute lg:top-1/2 lg:-translate-y-1/2 w-max h-fit p-2 bg-orange text-white rounded-lg text-xs">
             Schedule Future Delivery
           </button>
         </div>
@@ -160,7 +158,8 @@ const PaymentCard: FC<PaymentCardProps> = ({
           onScheduleDelivery={onScheduleDelivery}
         />
       </div>
-      <Box className="bg-white rounded-lg shadow-md p-4 ">
+
+      <Box className="bg-white rounded-lg shadow-md p-4">
         <div className="grid grid-cols-2 gap-3">
           <div>
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">

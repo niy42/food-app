@@ -309,7 +309,11 @@ const DashboardMenu = ({
                               <>
                                 <div className="relative w-full h-[140px]">
                                   <Image
-                                    src={item?.pantryItem?.imageUrl || DP}
+                                    src={
+                                      item?.pantryItem?.imageUrl ||
+                                      mealData?.imageUrl ||
+                                      DP
+                                    }
                                     alt="meal-image"
                                     className="rounded-lg object-cover w-full h-full"
                                     width={100}
