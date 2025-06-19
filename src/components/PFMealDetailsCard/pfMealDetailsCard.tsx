@@ -149,7 +149,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     <Box className="flex flex-row px-4 py-3 gap-x-6 w-[937px] h-[598px]">
       {/* Left Section - Image and Description */}
       <Box className="flex flex-col gap-y-4 basis-[45%] w-[366px] h-[534px]">
-        <Box className="w-[366px] h-[250px] overflow-hidden rounded-lg">
+        <Box className="w-full h-[250px] overflow-hidden rounded-lg">
           <Image
             src={meal?.imageUrl || Product}
             alt={meal?.name || "Meal Image"}
@@ -162,41 +162,20 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           <Typography className="text-xs rounded-full py-1">
             {meal?.category || ""}
           </Typography>
-          {/*<Typography className="text-xs text-textColorGray500">
-            {meal?.preparation_time || ""} mins
-          </Typography>*/}
+          {
+            <Typography className="text-xs text-textColorGray500">
+              {meal?.preparation_time ? `${meal?.preparation_time} mins` : ""}
+            </Typography>
+          }
         </Box>
 
-        <Typography className="text-2xl font-bold text-textColor !font-cormorant">
+        <Typography className="text-2xl font-bold text-textColor !font-cormorant h-16">
           {meal?.name || ""}
         </Typography>
-        <Typography className="text-sm text-textColorGray600">
+        <Typography className="text-sm text-textColorGray600 h-10">
           {meal?.description || ""}
         </Typography>
-        <DietaryNeeds meal={meal}/>
-        {/* <Box className="flex flex-wrap gap-2">
-          {(meal?.tags ?? []).length === 0 ? (
-            <Typography className="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1 w-fit">
-              {""}
-            </Typography>
-          ) : (
-            <>
-              {(meal?.tags ?? []).slice(0, 2).map((tag: any, index: number) => (
-                <Typography
-                  key={index}
-                  className={`text-xs ${tag.bgColor} ${tag.textColor} rounded-full px-3 py-1 w-fit`}
-                >
-                  {tag.name || ""}
-                </Typography>
-              ))}
-              {(meal?.tags?.length ?? 0) > 2 && (
-                <Typography className="text-xs bg-gray-50 text-textColorGray600 rounded-full px-3 py-1 w-fit">
-                  +{(meal?.tags ?? []).length - 2} more
-                </Typography>
-              )}
-            </>
-          )}
-        </Box> */}
+        <DietaryNeeds meal={meal} truncateTags />
       </Box>
 
       {/* Right Section - Options and Checkout */}
@@ -546,30 +525,36 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
               {/* Content Section */}
               <Box className="flex flex-col gap-y-2 mt-4">
-                <Typography className="font-bold text-textColor text-[16px] leading-[22px]">
+                <Typography className="font-bold text-textColor text-[16px] leading-[22px] h-11">
                   {meal?.name || ""}
                 </Typography>
 
-                <Typography className="text-textColor font-light text-[12px] leading-[16px]">
+                <Typography className="text-textColor font-light text-[12px] leading-[16px] h-8">
                   {meal?.description || ""}
                 </Typography>
 
                 <DietaryNeeds meal={meal} />
-                <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
-                  {/*<ChefImage className="h-4 w-4" theme="primary" />*/}
+                <Box className="flex gap-x-1 items-start justify-start text-textOrange500 h-5">
+                  <ChefImage className="h-4 w-4" theme="primary" />
                   <Typography className="text-[12px]">
                     {meal?.business?.name || ""}
                   </Typography>
                 </Box>
 
                 {/* Footer Actions */}
-                <Box className="relative flex items-center text-textColor justify-between mt-2">
+                <Box className="relative flex items-center text-textColor justify-between pt-2 h-6">
                   <Typography className="flex items-center gap-x-2 text-[12px] leading-[16px]">
-                    {/*<ClockIcon
-                      className="h-4 w-4 flex-shrink-0"
-                      theme="primary"
-                    />
-                    <span>Prep time: {meal?.preparation_time || ""} mins</span>*/}
+                    {meal?.preparation_time && (
+                      <>
+                        <ClockIcon
+                          className="h-4 w-4 flex-shrink-0"
+                          theme="primary"
+                        />
+                        <span className="!text-textColorGray500">
+                          Prep time: {meal?.preparation_time || ""} mins
+                        </span>
+                      </>
+                    )}
                     <Typography className="flex items-center gap-x-2 text-[12px]">
                       {renderStars(meal?.rating ?? null)}
                     </Typography>

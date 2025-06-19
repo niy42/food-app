@@ -47,7 +47,7 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
           <Typography className="text-sm text-textColorGray600">
             {meal?.description || ""}
           </Typography>
-          <DietaryNeeds meal={meal} />
+          <DietaryNeeds meal={meal} truncateTags />
           <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
             <ChefImage className="h-4 w-4" theme="primary" />
             <Typography className="text-[12px]">

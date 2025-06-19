@@ -276,7 +276,7 @@ const DashboardMenu = ({
                 ) : !!pantry?.length ? (
                   <>
                     {/* Desktop view */}
-                    <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-full auto-rows-fr min-w-[900px] mx-auto ">
+                    <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-full auto-rows-fr xl:min-w-[900px] mx-auto ">
                       {pantry.map((item: any, index: number) => (
                         <div className="h-full" key={index}>
                           <PFMealDetailsCard

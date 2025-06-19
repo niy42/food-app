@@ -15,12 +15,16 @@ import { PFBadge } from "../PFBadge/pfBadge";
 
 interface DietaryNeedsProps {
   meal: any;
+  maxNumberShown?: number;
   isCustomLayout?: boolean;
+  truncateTags?: boolean;
 }
 
 export const DietaryNeeds: FC<DietaryNeedsProps> = ({
   meal,
   isCustomLayout = false,
+  maxNumberShown = 2,
+  truncateTags = false,
 }) => {
   const renderTags: () => any = () => {
     const tags = [];
@@ -234,21 +238,26 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (tags.length === 0) {
-      return null;
+      return <Box className="h-5" />;
     }
 
     return (
       <>
-        <Box className="flex flex-row gap-2 flex-wrap">
-          {tags.slice(0, 2)}{" "}
-          {tags.length > 2 && (
+        <Box
+          className={`flex flex-row gap-2 flex-wrap h-5 ${
+            truncateTags && "max-h-10"
+          }`}
+        >
+          {truncateTags ? tags : tags.slice(0, maxNumberShown)}{" "}
+          {!truncateTags && tags.length > maxNumberShown && (
             <PFBadge className="!text-xs text-textColorGray500 bg-textInitialGrey rounded-full px-1 flex items-center justify-center">
-              +{tags.length - 2}
+              +{tags.length - maxNumberShown}
             </PFBadge>
           )}
         </Box>
       </>
-    );  };
+    );
+  };
 
   return <Box>{renderTags()}</Box>;
 };
