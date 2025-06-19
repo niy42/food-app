@@ -15,7 +15,7 @@ interface Invitee {
 }
 
 interface TeamMember {
-  id: number; // teamMembers.id
+  id: number; 
   email: string;
   token: string;
   accepted: boolean;
@@ -24,7 +24,7 @@ interface TeamMember {
 }
 
 interface GroupMember {
-  id: number; // invitee.id
+  id: number; 
   first_name: string;
   last_name: string;
   email: string;
@@ -49,8 +49,8 @@ interface Group {
     role: string;
     email: string;
     image?: string;
-    teamMemberId: number; // For team tasks
-    groupMemberId: number; // For group tasks
+    teamMemberId: number; 
+    groupMemberId: number; 
     unverified: boolean;
   }[];
 }
@@ -78,14 +78,7 @@ const useDashboardTeam = ({
         getTeamGroups(),
         FetchTeamMembers({}),
       ]);
-      console.log(
-        "useDashboardTeam getTeamGroups response:",
-        groupResponse.data
-      ); // Debug
-      console.log(
-        "useDashboardTeam FetchTeamMembers response:",
-        membersResponse.data
-      ); // Debug
+      
       const { groups, unverified } = groupResponse.data;
       const teamMembers = membersResponse.data.teamMembers || [];
 
@@ -128,15 +121,13 @@ const useDashboardTeam = ({
                 role: item.role.name,
                 email: item.email,
                 image: item.avatarUrl,
-                teamMemberId: teamMemberId || item.id, // For team tasks
-                groupMemberId: item.id, // For group tasks
+                teamMemberId: teamMemberId || item.id,
+                groupMemberId: item.id, 
                 unverified: !!item.unverified,
               };
             }),
           }))
         : [];
-
-      console.log("useDashboardTeam updatedGroup:", updatedGroup); // Debug
       setTeamGroups(updatedGroup);
       setTeamMembers(teamMembers);
       setTeamTabGroup(groups?.length);
