@@ -15,6 +15,7 @@ import VegetarianIcon from "@/assets/svg/vegetarian.svg";
 import VeganIcon from "@/assets/svg/vegan.svg";
 import { PFModal } from "../PFModal";
 import { DietaryNeeds } from "../DietaryNeeds";
+import { capitalizeFirstLetter } from "@/utils/helpers";
 
 export interface PFPlaceCardProps {
   containerClassName?: string;
@@ -42,21 +43,19 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
   sx,
   children,
 }) => {
-  const vendor = data?.vendor;
+  const vendor = data;
   const [isOpen, setIsOpen] = useState(false);
 
   const vendorData = {
-    name: vendor?.name || "Festive Flavors Catering",
-    location: vendor?.location || "Maitama, Abuja · Catering Service",
-    description:
-      vendor?.description ||
-      "Specializing in authentic Nigerian Cuisine with a modern twist. Enjoy flavors of home.",
+    name: capitalizeFirstLetter(vendor?.name),
+    location: vendor?.address,
+    description: vendor?.description,
     imageUrl: vendor?.imageUrl || pantry.src,
-    rating: vendor?.rating || 5.5,
-    reviews: vendor?.reviews || 215,
-    isVegetarian: vendor?.isVegetarian || true,
-    isVegan: vendor?.isVegan || true,
-    isHalal: vendor?.isHalal || true,
+    rating: vendor?.rating,
+    reviews: vendor?.reviews,
+    isVegetarian: vendor?.isVegetarian,
+    isVegan: vendor?.isVegan,
+    isHalal: vendor?.isHalal,
   };
 
   const openModal = () => {
@@ -244,14 +243,14 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
                 />
               </Box>
               <Box className="w-full md:w-2/3 flex justify-between">
-                <Box>
-                  <Typography className="text-lg font-semibold text-textColor">
+                <Box className="flex flex-col gap-y-3">
+                  <Typography className="!font-cormorant !text-lg !font-semibold text-textColor">
                     {vendorData.name}
                   </Typography>
                   <div className="flex gap-x-1 items-center justify-start">
                     <Place className="h-4 w-4 cursor-pointer" />
                     <Typography className="text-sm text-textColorGray600">
-                      {vendorData.location}
+                      {vendorData?.location}
                     </Typography>
                   </div>
                   <Typography className="mt-2 text-sm text-textColorGray600">

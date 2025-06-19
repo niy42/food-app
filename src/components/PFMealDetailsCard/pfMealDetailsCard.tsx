@@ -275,7 +275,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             isMultipleSelect
             isForm
             options={
-              meal?.optionalIngredients.map((ingredient: any) => ({
+              meal?.optionalIngredients?.map((ingredient: any) => ({
                 value: ingredient.id,
                 name: ingredient.name,
               })) ?? []
