@@ -25,7 +25,6 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   setUserTabPantry,
   id,
 }) => {
-
   const { vendorDetails, vendorPantry } = useBackToPantry({ id });
 
   // Pagination state
@@ -75,8 +74,6 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   //       ? `Showing ${start} to ${end} of ${totalItems} entries`
   //       : "No items to display";
   //   };
-
-
 
   return (
     <div className="relative min-h-screen bg-bgColor p-2">

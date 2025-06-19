@@ -3,6 +3,11 @@
 
 import { useEffect, useState, Dispatch, useCallback } from "react";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
+import { usePush } from "@/utils/usePush";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { appendQueryParams, removeUserSession } from "@/utils/utils";
+import { AuthRoutes } from "@/routes/auth.routes";
+import useUser from "@/utils/useUser";
 
 const useDashboardTeam = ({
   setTeamTabGroup,
@@ -15,6 +20,8 @@ const useDashboardTeam = ({
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
   const [isGroupLoading, setIsGroupLoading] = useState(false);
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
+  const { handleNavigation } = usePush();
+  const { resetUserReduxData } = useUser();
 
   const toggleOpenValue = (num: number) => {
     setMobileOpenValue(num === mobileOpenValue ? null : num);
@@ -86,6 +93,20 @@ const useDashboardTeam = ({
     setIsGroupLoading(false);
   }, []);
 
+  const logoutUser = async (data?: string) => {
+    await removeUserSession();
+    await resetUserReduxData();
+    let link: string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
+    }
+    handleNavigation(link);
+  };
+
+  const navigateToSettings = () => {
+    handleNavigation(DashboardRoutes.settings);
+  };
+
   const openTeamModal = () => {
     setIsCreateTeamModalOpen(true);
   };
@@ -125,6 +146,8 @@ const useDashboardTeam = ({
     toggleOpenValue,
     isGroupLoading,
     handleFetchTeamGroup,
+    navigateToSettings,
+    logoutUser,
   };
 };
 
