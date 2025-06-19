@@ -140,7 +140,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
 
   const defaultTabOptions: TabValueProps[] = [
     {
-      name: "menu",
+      name: "Menu",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Menu{" "}
@@ -159,7 +159,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       isAdminOnly: false,
     },
     {
-      name: "orders",
+      name: "Orders",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Orders{" "}
@@ -173,7 +173,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       isAdminOnly: false,
     },
     {
-      name: "team",
+      name: "Team",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Teams{" "}
@@ -187,7 +187,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       isAdminOnly: true,
     },
     {
-      name: "pantry",
+      name: "Pantry",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Pantry{" "}
@@ -201,7 +201,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       isAdminOnly: true,
     },
     {
-      name: "checkout",
+      name: "Checkout",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Checkout{" "}
