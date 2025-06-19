@@ -94,9 +94,6 @@ const DeliveryDateModal = ({
               itemTextClassName="text-sm"
             />
           </Box>
-          <IconButton size="small">
-            <CloseIcon className="h-5 w-5" onClick={onClose} />
-          </IconButton>
         </Box>
         <PFButton
           className="bg-orange text-center w-full py-2 rounded-full text-white"
