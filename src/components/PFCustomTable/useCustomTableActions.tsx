@@ -1,7 +1,6 @@
 /* hooks/useCustomTableActions.tsx */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -155,7 +154,7 @@ const useCustomTableActions = () => {
     ];
   };
 
-  const actionsFunc = (member: TeamMember, group?: Group) => {
+  const actionsFunc = (member: TeamMember) => {
     const memberStatus =
       member.status === "Active"
         ? { "Make inactive": handleMakeInactive }
@@ -175,7 +174,6 @@ const useCustomTableActions = () => {
   };
 
   async function onReInviteMember(member: TeamMember) {
-    const invitees = [{ email: member.email, role: member.role }];
     setLoadingMemberId(member.groupMemberId);
     try {
       successToast("Team Members Invited!");
@@ -191,7 +189,7 @@ const useCustomTableActions = () => {
     data: TeamMember,
     group?: Group
   ): { name: string; value: string; component: React.JSX.Element }[] => {
-    const actions = actionsFunc(data, group);
+    const actions = actionsFunc(data);
     if (data.unverified) {
       return [
         {
