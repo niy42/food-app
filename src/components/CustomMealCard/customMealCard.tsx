@@ -112,7 +112,7 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
               </Typography>
 
               <Typography className="text-textColorGray500 font-light text-[12px] leading-[16px] h-8 text-wrap">
-                {meal?.description ? truncateText(meal?.description, 40) : ""}
+                {meal?.description ? truncateText(meal?.description, 100) : ""}
               </Typography>
 
               <Box className="flex flex-wrap gap-2 my-1">

@@ -223,8 +223,8 @@ const DashboardPantry = ({
                         data={meal}
                         isSelected={
                           !!(selectedMeal || [])
-                            .map((item: any) => item.id)
-                            .includes(meal.id)
+                            ?.map((item: any) => item.id)
+                            ?.includes(meal.id)
                         }
                         onClickButton={() => {
                           handleSelectedMeal(meal);

@@ -134,7 +134,7 @@ const useDashboardPantry = ({
     const id = mealDetails.id;
     const ifMealExist = selectedMeal.map((item: any) => item.id).includes(id);
     if (!ifMealExist) {
-      setSelectedMeal((prev) => [...selectedMeal, mealDetails]);
+      setSelectedMeal((prev) => [mealDetails, ...selectedMeal]);
     } else {
       setSelectedMeal((prev) =>
         selectedMeal.filter((item: any) => item.id !== mealDetails.id)

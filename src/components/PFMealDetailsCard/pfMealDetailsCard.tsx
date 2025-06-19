@@ -46,6 +46,7 @@ import {
   tags,
 } from "./pfMealCard.constant";
 import { DietaryNeeds } from "../DietaryNeeds";
+import { PFTextArea } from "../PFTextArea/pfTextArea";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
@@ -146,9 +147,9 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
   // Modal Content for Desktop
   const DesktopModalContent = () => (
-    <Box className="flex flex-row px-4 py-3 gap-x-6 w-[937px] h-[598px]">
+    <Box className="flex flex-row px-4 py-3 gap-x-6 h-[598px]">
       {/* Left Section - Image and Description */}
-      <Box className="flex flex-col gap-y-4 basis-[45%] w-[366px] h-[534px]">
+      <Box className="flex flex-col gap-y-4 basis-[45%] h-full">
         <Box className="w-full h-[250px] overflow-hidden rounded-lg">
           <Image
             src={meal?.imageUrl || Product}
@@ -179,7 +180,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       </Box>
 
       {/* Right Section - Options and Checkout */}
-      <Box className="flex flex-col gap-y-6 basis-[45%] w-[459px] h-[534px]">
+      <Box className="flex flex-col gap-y-6 basis-[55%] h-full">
         <Box className="w-full flex justify-end">
           <CloseIcon
             onClick={() => setIsOpen(false)}
@@ -237,78 +238,78 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
         {/* Select Side */}
         <Box>
-          {meal?.sides.length > 0 && (
-            <>
-              <Typography className="text-xs text-textColorGray500 mb-1">
-                {sidesTextField?.label || "Choose side"}
-              </Typography>
-              <PFDropdown
-                textFieldProps={{
-                  label: sidesTextField?.label || "Choose side",
-                  placeholder: sidesTextField?.placeholder || "Choose side",
-                  labelOnTop: false,
-                  className: "border border-gray-300 rounded-md text-sm",
-                }}
-                isForm
-                options={meal?.sides ?? []}
-                itemTextClassName="text-sm text-textColorGray600"
-                itemClassName="bg-white !py-2"
-              />
-            </>
-          )}
+          <Typography className="text-xs text-textColorGray500 mb-1">
+            {sidesTextField?.label || "Choose side"}
+          </Typography>
+          <PFDropdown
+            textFieldProps={{
+              label: sidesTextField?.label || "Choose side",
+              placeholder: sidesTextField?.placeholder || "Choose side",
+              labelOnTop: false,
+              className: "border border-gray-300 rounded-md text-sm",
+              disabled: !meal?.sides?.length,
+            }}
+            disabled={!meal?.sides?.length}
+            isForm
+            options={meal?.sides ?? []}
+            itemTextClassName="text-sm text-textColorGray600"
+            itemClassName="bg-white !py-2"
+          />
         </Box>
 
         {/* Remove Ingredients */}
         <Box>
-          {meal?.optionalIngredients.length > 0 && (
-            <>
-              <Typography className="text-xs text-textColorGray500 mb-1">
-                {ingredientTextField?.label || "Choose ingredients"}
-              </Typography>
-              <PFDropdown
-                textFieldProps={{
-                  label: ingredientTextField?.label || "Choose ingredients",
-                  placeholder:
-                    ingredientTextField?.placeholder || "Choose ingredients",
-                  labelOnTop: false,
-                  className: "border border-gray-300 rounded-md text-sm",
-                }}
-                isMultipleSelect
-                isForm
-                options={
-                  meal?.optionalIngredients.map((ingredient: any) => ({
-                    value: ingredient.id,
-                    name: ingredient.name,
-                  })) ?? []
-                }
-                itemTextClassName="text-sm text-textColorGray600"
-                itemClassName="bg-white !py-2"
-              />
-            </>
-          )}
+          <Typography className="text-xs text-textColorGray500 mb-1">
+            {ingredientTextField?.label || "Choose ingredients"}
+          </Typography>
+          <PFDropdown
+            textFieldProps={{
+              label: ingredientTextField?.label || "Choose ingredients",
+              placeholder:
+                ingredientTextField?.placeholder || "Choose ingredients",
+              labelOnTop: false,
+              className: "border border-gray-300 rounded-md text-sm",
+              disabled: !meal?.optionalIngredients?.length,
+            }}
+            disabled={!meal?.optionalIngredients?.length}
+            isMultipleSelect
+            isForm
+            options={
+              meal?.optionalIngredients.map((ingredient: any) => ({
+                value: ingredient.id,
+                name: ingredient.name,
+              })) ?? []
+            }
+            itemTextClassName="text-sm text-textColorGray600"
+            itemClassName="bg-white !py-2"
+          />
         </Box>
 
         {/* Note Allergy */}
-        <Box className="w-full mt-44 text-textColorGray500">
-          {/*<Typography className="text-xs mb-1">Note Allergy</Typography>*/}
-          <Typography className="text-xs">
-            {meal?.allergy_note || ""}
-          </Typography>
-        </Box>
-
-        {/* Add to Checkout Button */}
-        <Box>
-          <button
-            className="w-full font-medium text-sm text-white bg-orange rounded-full py-2 px-4"
-            onClick={handleAddToCheckout}
-            aria-label="Add to checkout"
-          >
-            {isLoading ? (
-              <CircularProgress className="text-white" size={24} />
-            ) : (
-              `Add to Checkout - ₦${formatAmount(meal?.price * value || 0)}`
-            )}
-          </button>
+        <Box className="h-full flex flex-col justify-end gap-y-4">
+          <PFTextArea className="w-full text-xs" placeholder="Enter allergy note" />
+          <Box className="w-full text-textColorGray500">
+            <Typography className="text-sm mb-1 !font-medium">
+              Note Allergy
+            </Typography>
+            <Typography className="text-xs">
+              {meal?.allergy_note || "No notes from vendor"}
+            </Typography>
+          </Box>
+          {/* Add to Checkout Button */}
+          <Box>
+            <button
+              className="w-full font-medium text-sm text-white bg-orange rounded-full py-2 px-4"
+              onClick={handleAddToCheckout}
+              aria-label="Add to checkout"
+            >
+              {isLoading ? (
+                <CircularProgress className="text-white" size={24} />
+              ) : (
+                `Add to Checkout - ₦${formatAmount(meal?.price * value || 0)}`
+              )}
+            </button>
+          </Box>
         </Box>
       </Box>
     </Box>
@@ -585,7 +586,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       <PFModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
-        className="w-full max-w-[900px] bg-white shadow-lg sm:rounded-2xl sm:p-6 rounded-t-2xl p-0"
+        className="w-full max-w-[800px] bg-white shadow-lg sm:rounded-2xl sm:p-6 rounded-t-2xl p-0"
       >
         {/* Desktop Layout (visible on screens >768px) */}
         <Box className="block sm:hidden">
