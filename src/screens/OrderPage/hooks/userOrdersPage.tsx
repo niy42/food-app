@@ -49,6 +49,8 @@ const useOrdersPage = ({
   const [isLoading, setIsLoading] = useState(false);
   const [pos, setPos] = useState<number>(0);
   const [count, setCount] = useState<number>(0);
+  const [meta, setMeta] = useState({completedOrdersCount: 0,
+    ongoingOrdersCount: 0 })
 
   const [allOrders, setAllOrders] = useState([]);
   const [anchorPosition, setAnchorPosition] = useState<{
@@ -62,12 +64,12 @@ const useOrdersPage = ({
     {
       name: "Ongoing/Incoming",
       value: "ONGOING",
-      count: 0,
+      count: meta?.ongoingOrdersCount || 0,
     },
     {
       name: "Completed",
       value: "COMPLETED",
-      count: 0,
+      count: meta?.completedOrdersCount || 0,
     },
     {
       name: "All orders",
@@ -556,6 +558,7 @@ const useOrdersPage = ({
         }));
         setCount(data?.pagination?.total);
         setAllOrders(ordersData);
+        setMeta(data?.meta)
         // setUserTabOrder?.(data?.pagination?.total);
       } catch (error) {}
       setIsLoading(false);
@@ -595,6 +598,7 @@ const useOrdersPage = ({
     isAdmin,
     isLoading,
     count,
+    meta,
     setActiveFilters,
     setPreselectedFilters,
     setIsGroupFilterOpen,
