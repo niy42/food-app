@@ -84,7 +84,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
       <Link href={DashboardRoutes.root}>
         <div className="flex gap-x-2 align-middle items-center justify-start mb-2 ">
           <BackArrow className="h-4 w-4" />
-          <button className="text-textColor hover:underline">
+          <button className="text-textColor !font-cormorant !font-bold !text-2xl hover:underline">
             Back to pantry
           </button>
         </div>
