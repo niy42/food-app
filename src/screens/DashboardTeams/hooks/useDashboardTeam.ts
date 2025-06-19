@@ -7,6 +7,8 @@ import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { usePush } from "@/utils/usePush";
+import useUser from "@/utils/useUser";
 
 interface Invitee {
   id: number;
@@ -69,6 +71,8 @@ const useDashboardTeam = ({
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
   const [isGroupLoading, setIsGroupLoading] = useState(false);
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
+  const { handleNavigation } = usePush();
+  const { resetUserReduxData } = useUser();
 
   const toggleOpenValue = (num: number) => {
     setMobileOpenValue(num === mobileOpenValue ? null : num);
