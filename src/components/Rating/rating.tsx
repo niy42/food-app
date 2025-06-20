@@ -1,6 +1,6 @@
 import { Box, ButtonBase } from "@mui/material";
 import { FC } from "react";
-import StarFilled from "@/assets/svg/Star.svg";
+import StarFilled from "@/assets/svg/star.svg";
 import StarOutlined from "@/assets/svg/starFilled.svg";
 
 interface RatingProps {
