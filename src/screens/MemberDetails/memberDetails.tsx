@@ -8,7 +8,7 @@ import Link from "next/link";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
 import useMemberDetailsUtils from "./memberDetailsUtils";
-import { appendQueryParams } from "@/utils/utils";
+//import { appendQueryParams } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
 
@@ -16,6 +16,7 @@ function MemberDetails({ id }: { id: string }) {
   const { headers, tableData, teamMember } = useMemberDetailsUtils({
     id: parseInt(id || ""),
   });
+
   // const [customTableData, setTableData] = useState(
   //   tableData.slice(0, ITEMS_PER_PAGE)
   // );
@@ -56,7 +57,7 @@ function MemberDetails({ id }: { id: string }) {
             <span className="text-lg !font-cormorant font-bold">Back</span>
           </Link>
         </Typography>
-        <div className=" h-[70vh]">
+        <div className=" h-full">
           <ProfileCard teamMember={teamMember} />
         </div>
       </Box>
@@ -64,9 +65,11 @@ function MemberDetails({ id }: { id: string }) {
         <Typography className=" mb-4 text-lg !font-cormorant font-bold">
           Order History
         </Typography>
-        <div className=" h-[70vh]">
+        <div className="h-full">
           <PFTable
-            className="!font-jost h-[calc(100vh-250px)] overflow-y-auto"
+            className="!font-jost overflow-y-auto"
+            tableClassName="h-dvh rounded-lg"
+            tableContainerClassName="rounded-lg"
             // tableData={tableData}
             headers={headers}
             isCondense

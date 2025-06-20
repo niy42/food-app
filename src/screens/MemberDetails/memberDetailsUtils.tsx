@@ -128,7 +128,9 @@ const useMemberDetailsUtils = ({ id }: { id: number }) => {
     try {
       const { data } = await FetchTeamMembersById({ teamMemberId: id });
       setTeamMember(data);
-    } catch (error) {}
+    } catch (error: any) {
+      setTeamMember(null);
+    }
   }, [id]);
 
   useEffect(() => {

@@ -106,8 +106,6 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     );
   };
 
-  console.log(selectedTeamMembers);
-
   return (
     <Box className="">
       <Box className="flex justify-between items-center">

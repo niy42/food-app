@@ -177,7 +177,7 @@ const OrderPage = ({
           />
         </div>
         {/* sm:w-[calc(100vw-32px)] */}
-        <div className="flex flex-row items-start gap-x-3 text-xs sm:w-[calc(100vw-32px)] sm:overflow-x-auto whitespace-nowrap">
+        <div className="sm:hidden flex flex-row items-start gap-x-3 text-xs sm:w-[calc(100vw-32px)] sm:overflow-x-auto whitespace-nowrap">
           {tabValue.map((item, index) => (
             <button
               className={`rounded-3xl flex-shrink-0 flex flex-row ${

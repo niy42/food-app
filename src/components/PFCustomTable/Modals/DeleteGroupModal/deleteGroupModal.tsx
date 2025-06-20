@@ -21,7 +21,7 @@ const DeleteGroupModal = ({
   const { successToast, errorToast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
-  const handlePauseOrder = async () => {
+  const handleDeleteGroup = async () => {
     setIsLoading(true);
     try {
       await deleteGroup({ groupId: group.id });
@@ -29,7 +29,7 @@ const DeleteGroupModal = ({
       handleClose();
       await handleFetchTeamGroup();
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
     setIsLoading(false);
@@ -56,7 +56,7 @@ const DeleteGroupModal = ({
           <PFButton
             variant="outlined"
             className="flex-1 bg-transparent border border-solid border-otpBorder text-textSecondaryGrey"
-            onClick={handlePauseOrder}
+            onClick={handleDeleteGroup}
             loading={isLoading}
           >
             Yes, delete

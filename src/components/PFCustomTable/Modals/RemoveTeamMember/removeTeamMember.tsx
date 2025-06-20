@@ -28,15 +28,14 @@ const RemoveTeamMember = ({
     try {
       const reqData = {
         groupId: group.id,
-        teamMemberIds: [member.id],
+        teamMemberIds: member?.groupMemberId ? [member.groupMemberId] : [],
       };
-      console.log(reqData);
       await removeMemberFromGroup(reqData);
       successToast(`Team Member removed from ${group.groupName || ""}`);
       await handleFetchTeamGroup();
       handleClose();
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
     setIsLoading(false);

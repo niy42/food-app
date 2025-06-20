@@ -1,21 +1,72 @@
+/* hooks/useDashboardTeam.tsx */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect, useState, Dispatch, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
-import { usePush } from "@/utils/usePush";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
+
+interface Invitee {
+  id: number;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone_no: string;
+  avatarUrl: string;
+}
+
+interface TeamMember {
+  id: number;
+  email: string;
+  token: string;
+  accepted: boolean;
+  invitee?: Invitee;
+  role?: any;
+}
+
+interface GroupMember {
+  id: number;
+  first_name: string;
+  last_name: string;
+  email: string;
+  isActive: boolean;
+  orderPausedTill: string | null;
+  role: { name: string };
+  avatarUrl?: string;
+  unverified?: boolean;
+}
+
+interface Group {
+  groupName: string;
+  isChecked: boolean;
+  id: number;
+  management_percentage: number;
+  member_percentage: number;
+  members: {
+    isChecked: boolean;
+    name: string;
+    status: string;
+    orderStatus: string;
+    role: string;
+    email: string;
+    image?: string;
+    teamMemberId: number;
+    groupMemberId: number;
+    unverified: boolean;
+  }[];
+}
 
 const useDashboardTeam = ({
   setTeamTabGroup,
 }: {
-  setTeamTabGroup: Dispatch<any>;
+  setTeamTabGroup: React.Dispatch<any>;
 }) => {
-  const [teamGroups, setTeamGroups] = useState<any>(null);
-  const [teamMembers, setTeamMembers] = useState<any[] | null>(null);
+  const [teamGroups, setTeamGroups] = useState<Group[] | null>(null);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[] | null>(null);
   const [isCreateTeamModalOpen, setIsCreateTeamModalOpen] = useState(false);
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
   const [isGroupLoading, setIsGroupLoading] = useState(false);
@@ -30,15 +81,26 @@ const useDashboardTeam = ({
   const handleFetchTeamGroup = useCallback(async () => {
     setIsGroupLoading(true);
     try {
-      const { data } = await getTeamGroups();
-      const { groups, unverified } = data;
-      const filteredUnverified = unverified.map((item: any) => ({
+      const [groupResponse, membersResponse] = await Promise.all([
+        getTeamGroups(),
+        FetchTeamMembers({}),
+      ]);
+      const { groups, unverified } = groupResponse.data;
+      const teamMembers = membersResponse.data.teamMembers || [];
+
+      const getTeamMemberId = (email: string): number | undefined => {
+        const member = teamMembers.find((m: TeamMember) => m.email === email);
+        return member?.id;
+      };
+
+      const filteredUnverified = unverified.map((item: GroupMember) => ({
         ...item,
         first_name: item.email,
         last_name: "",
-        unverifed: true,
+        unverified: true,
         orderPausedTill: true,
       }));
+
       const newGroup = groups.map((item: any) => ({
         ...item,
         members:
@@ -46,52 +108,41 @@ const useDashboardTeam = ({
             ? [...item.members, ...filteredUnverified]
             : item.members,
       }));
-      const updatedGroup: any = !!newGroup?.length
-        ? newGroup?.map((group: any) => ({
+
+      const updatedGroup: Group[] = newGroup?.length
+        ? newGroup.map((group: any) => ({
             groupName: group.name,
             isChecked: false,
             id: group.id,
             management_percentage: group.management_percentage,
             member_percentage: group.member_percentage,
-            members: group.members.map((item: any) => ({
-              isChecked: false,
-              name: `${item.first_name} ${item.last_name}`,
-              status: item.isActive ? "Active" : "Inactive",
-              orderStatus: item.orderPausedTill ? "Off" : "On",
-              role: item.role.name,
-              email: item.email,
-              image: item.avatarUrl,
-              id: item.id,
-              unverified: !!item.unverifed,
-            })),
+            members: group.members.map((item: GroupMember) => {
+              const teamMemberId = getTeamMemberId(item.email);
+              return {
+                isChecked: false,
+                name:
+                  `${item.first_name} ${item.last_name}`.trim() || item.email,
+                status: item.isActive ? "Active" : "Inactive",
+                orderStatus: item.orderPausedTill ? "Off" : "On",
+                role: item.role.name,
+                email: item.email,
+                image: item.avatarUrl,
+                teamMemberId: teamMemberId || item.id,
+                groupMemberId: item.id,
+                unverified: !!item.unverified,
+              };
+            }),
           }))
         : [];
-      await setTeamGroups(updatedGroup);
+
+      setTeamGroups(updatedGroup);
+      setTeamMembers(teamMembers);
       setTeamTabGroup(groups?.length);
     } catch (error) {
-      console.log(error);
+      console.error("Error fetching team groups:", error);
     }
     setIsGroupLoading(false);
   }, [setTeamTabGroup]);
-
-  const getTeamMembers = useCallback(async () => {
-    setIsGroupLoading(true);
-    try {
-      const { data } = await FetchTeamMembers({});
-      const { teamMembers: returnedTeamMembers } = data;
-      setTeamMembers(
-        returnedTeamMembers
-          .filter((item: any) => !!item?.invitee)
-          .map((item: any) => ({
-            ...item,
-            id: item.invitee.id,
-          }))
-      );
-    } catch (error) {
-      console.log(error);
-    }
-    setIsGroupLoading(false);
-  }, []);
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -127,11 +178,7 @@ const useDashboardTeam = ({
     if (!teamGroups) {
       handleFetchTeamGroup();
     }
-
-    if (!teamMembers) {
-      getTeamMembers();
-    }
-  }, [handleFetchTeamGroup, teamGroups, teamMembers, getTeamMembers]);
+  }, [handleFetchTeamGroup, teamGroups]);
 
   return {
     teamGroups,

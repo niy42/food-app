@@ -111,7 +111,6 @@ const DashboardTeams = ({
             className="py-2 px-4 hover:bg-gray-100 cursor-pointer text-sm font-medium text-textSecondaryGrey"
             sx={{ textAlign: "left" }}
             onClick={() => {
-              console.log(`${option} clicked`);
               onClose();
             }}
           >

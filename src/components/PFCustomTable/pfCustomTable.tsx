@@ -40,7 +40,19 @@ import ActivateOrderModal from "./Modals/ActivateOrderModal/activateOrderModal";
 import DP from "@/assets/image/user-default.png";
 import DeleteGroupModal from "./Modals/DeleteGroupModal/deleteGroupModal";
 
+interface Invitee {
+  id: number;
+  first_name: string;
+  last_name: string;
+  address: string;
+  email: string;
+  phone_no: string;
+  avatarUrl: string;
+}
+
 interface TeamMember {
+  teamMemberId: number;
+  groupMemberId: number;
   name: string;
   email?: string;
   status: string;
@@ -49,9 +61,13 @@ interface TeamMember {
   role: string;
   image?: string;
   unverified?: boolean;
+  accepted?: boolean;
+  token?: string;
+  invitee?: Invitee;
 }
 
 interface Group {
+  groupId: number;
   groupName: string;
   isChecked?: boolean;
   members: TeamMember[];
@@ -310,7 +326,7 @@ function GroupRow({
                     <PFDropdown
                       options={memberDropdownOptions}
                       triggerComponent={
-                        loadingMemberId === (member as any)?.id ? (
+                        loadingMemberId === member?.groupMemberId ? (
                           <CircularProgress
                             className="text-[#F18313]"
                             size={24}

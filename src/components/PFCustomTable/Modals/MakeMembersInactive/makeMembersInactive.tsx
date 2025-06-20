@@ -25,7 +25,7 @@ const MakeMembersInactive = ({
     setIsLoading(true);
     try {
       const reqData = {
-        teamMemberId: member.id,
+        teamMemberId: member?.groupMemberId,
       };
       await toggleMemberActive(reqData);
       await handleFetchTeamGroup();
