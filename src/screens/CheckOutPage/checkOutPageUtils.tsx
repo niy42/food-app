@@ -30,7 +30,7 @@ const useCheckOutPageUtils = ({
   setUserTabCheckout: Dispatch<any>;
 }) => {
   const { successToast, errorToast } = useToast();
-  const { isEmployee, resetUserReduxData } = useUser();
+  const { isEmployee, user, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);

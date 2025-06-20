@@ -16,14 +16,17 @@ import { capitalizeFirstLetter } from "@/utils/helpers";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { orderStatusColors } from "@/utils/constants";
 import EmptyState from "@/assets/svg/orders-empty.svg";
+import { ReviewModal } from "@/components/ReviewModal";
 
 const OrderDetails = () => {
   const {
     tableData,
     headers,
+    selectedItem,
     onCloseModal,
     isModalOpen,
     handleNavigation,
+    setSelectedItem,
     orderDetailsData,
     employeeHeaders,
   } = useOrderDetails();
@@ -44,18 +47,19 @@ const OrderDetails = () => {
     0.0
   );
 
+  const tableEmptyState = (
+    <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+      <EmptyState className="h-[100px] w-[100px]" />
+      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+        No orders item
+      </Typography>
+      <Typography className=" text-center text-xs font-medium text-textColor">
+        You don’t have item on your order.
+      </Typography>
+    </div>
+  );
 
-    const tableEmptyState = (
-      <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-        <EmptyState className="h-[100px] w-[100px]" />
-        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-          No orders item
-        </Typography>
-        <Typography className=" text-center text-xs font-medium text-textColor">
-          You don’t have item on your order.
-        </Typography>
-      </div>
-    );
+  console.log(selectedItem)
 
   return (
     <>
@@ -79,20 +83,20 @@ const OrderDetails = () => {
             Order {isAdmin ? `#${orderDetailsData?.order_no}` : "details"}
           </Typography>
 
-         <div className="flex items-center justify-end">
-         <PFBadge
-            className={`${
-              orderStatusColors(orderDetailsData?.status)?.badge
-            } px-[10px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
-          >
-            <span
+          <div className="flex items-center justify-end">
+            <PFBadge
               className={`${
-                orderStatusColors(orderDetailsData?.status)?.dot
-              } h-[6px] w-[6px] rounded-full`}
-            />
-            {capitalizeFirstLetter(orderDetailsData?.status || "")}
-          </PFBadge>
-         </div>
+                orderStatusColors(orderDetailsData?.status)?.badge
+              } px-[10px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+            >
+              <span
+                className={`${
+                  orderStatusColors(orderDetailsData?.status)?.dot
+                } h-[6px] w-[6px] rounded-full`}
+              />
+              {capitalizeFirstLetter(orderDetailsData?.status || "")}
+            </PFBadge>
+          </div>
         </div>
 
         {/* Mobile Layout for Small Screens (≤768px) */}
@@ -191,6 +195,15 @@ const OrderDetails = () => {
         onClose={onCloseModal}
         onRemoveOrder={onCloseModal}
         onKeepOrder={onCloseModal}
+      />
+      <ReviewModal
+        mealName={(selectedItem?.checkoutItems || [])?.reduce((sum: string, item: any) => `${sum} ${item?.pantryItem?.name}` , '')}
+        imageUrl={selectedItem?.checkoutItems?.[0]?.pantryItem?.imageUrl || ''}
+        pantryItemId={selectedItem?.checkoutItems?.[0]?.pantryItem?.id}
+        isOpen={!!selectedItem}
+        onClose={() => {
+          setSelectedItem(null)
+        }}
       />
     </>
   );
