@@ -12,6 +12,7 @@ const url = {
   removeCheckout: `${cart}/remove`,
   initializePayment: `${checkout}`,
   verifyPayment: `${checkout}/verify`,
+  rateMeal: `${apiUrl}/ratings`,
 };
 
 interface AddCheckoutProps {
@@ -65,4 +66,7 @@ export const verifyOrderPayment = (data: VerifyOrderProps) => {
 
 export const getSingleOrder = (data: { orderId: number }) => {
   return request(url.order, data, apiMethod.GET);
+};
+export const rateMeal = (data: { value: number; comment: string; pantryItemId: number }) => {
+  return request(url.rateMeal, data, apiMethod.GET);
 };

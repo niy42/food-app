@@ -14,8 +14,9 @@ import { useParams } from "next/navigation";
 
 const useOrderDetails = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { orderId } = useParams()
+  const { orderId } = useParams();
   const [orderDetailsData, setOrderDetailsData] = useState<any | null>(null);
+  const [selectedItem, setSelectedItem] = useState<any>(null);
   const { handleNavigation } = usePush();
   const { isEmployee } = useUser();
 
@@ -45,6 +46,16 @@ const useOrderDetails = () => {
       ),
       endIcon: <span />,
     },
+    {
+      name: "Rate meal",
+      value: "Rate meal",
+      component: (
+        <button className="w-full flex flex-row items-center justify-start text-xs font-medium text-textSecondaryGrey gap-x-2">
+          Rate meal
+        </button>
+      ),
+      endIcon: <span />,
+    },
   ];
 
   const alignDialog: {
@@ -62,6 +73,16 @@ const useOrderDetails = () => {
     horizontal: 100,
   };
 
+  function onSelectOption(value: string, item: any) {
+    switch (value) {
+      case "Rate meal":
+        setSelectedItem(item);
+        break;
+
+      default:
+        break;
+    }
+  }
 
   const tableData = orderDetailsData?.checkouts?.map((item: any) => ({
     0: (
@@ -78,10 +99,7 @@ const useOrderDetails = () => {
               className="w-8 min-w-8 h-8 rounded-full"
             />
             <Typography className="text-xs text-textColor font-medium">
-
-              {`${item?.user?.first_name ?? ""} ${
-                item?.user?.last_name ?? ""
-              }`}
+              {`${item?.user?.first_name ?? ""} ${item?.user?.last_name ?? ""}`}
             </Typography>
           </div>
         )}
@@ -123,6 +141,9 @@ const useOrderDetails = () => {
         <PFDropdown
           options={dropdownOptions}
           triggerComponent={triggerComponent}
+          onSelect={(event) => {
+            onSelectOption(event, item);
+          }}
           itemClassName="!px-0 !py-0"
           itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
           alignDialog={alignDialog}
@@ -158,10 +179,12 @@ const useOrderDetails = () => {
   return {
     tableData,
     headers,
+    selectedItem,
     onOpenModal,
     onCloseModal,
     isModalOpen,
     handleNavigation,
+    setSelectedItem,
     orderDetailsData,
     employeeHeaders,
   };

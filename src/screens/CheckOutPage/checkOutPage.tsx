@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { Dispatch, useEffect, useState } from "react";
+import React, { Dispatch, useEffect, useMemo, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
 import { TIME_PERIODS } from "@/constants";
@@ -98,6 +98,41 @@ const CheckOutPage = ({
   };
 
   const { business } = useUser();
+
+  const dayOrder = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+const getClosestAvailableDay = (today: any, schedule: any) => {
+  const todayIndex = dayOrder?.indexOf(today);
+  const activeDays = Object.keys(schedule || {}).filter(
+    day => Array.isArray(schedule?.[day]) && schedule?.[day]?.length > 0
+  );
+
+  if (activeDays.includes(today)) return today;
+
+  // Sort available days by how far in the future they are
+  const sorted = activeDays.sort((a, b) => {
+    const diffA = (dayOrder.indexOf(a) - todayIndex + 7) % 7;
+    const diffB = (dayOrder.indexOf(b) - todayIndex + 7) % 7;
+    return diffA - diffB;
+  });
+
+  return sorted[0] || null;
+};
+
+  const today = useMemo(
+    () => new Date().toLocaleString('en-US', { weekday: 'short' }).toUpperCase(),
+    []
+  );
+  useEffect(() => {
+    const schedule = business?.delivery_schedule || {} as any;
+    const validDay = getClosestAvailableDay(today, schedule);
+    const deliveryWindow = schedule?.[validDay]?.[0] || '';
+
+    if (validDay) {
+      onScheduleDelivery({ date: validDay, deliveryWindow });
+    }
+  }, [today, business]);
+
 
   const periodData = TIME_PERIODS.filter((item) =>
     business?.delivery_window?.includes(item.value)
