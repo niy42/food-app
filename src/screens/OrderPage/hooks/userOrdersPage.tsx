@@ -32,6 +32,8 @@ import { PFButton } from "@/components/PFButton";
 import CloseIcon from "@/assets/svg/x-cancel.svg";
 import dayjs from "dayjs";
 import { ITEMS_PER_PAGE } from "@/constants";
+import { appendQueryParams, removeUserSession } from "@/utils/utils";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 const useOrdersPage = ({
   setUserTabOrder,
@@ -39,6 +41,7 @@ const useOrdersPage = ({
   setUserTabOrder?: Dispatch<any>;
 }) => {
   const { handleNavigation } = usePush();
+  const { isEmployee, resetUserReduxData } = useUser();
   const { isAdmin } = useUser();
   const [isDateOpen, setIsDateOpen] = useState(false);
   const [isTeamFilterOpen, setIsTeamFilterOpen] = useState(false);
@@ -49,8 +52,6 @@ const useOrdersPage = ({
   const [isLoading, setIsLoading] = useState(false);
   const [pos, setPos] = useState<number>(0);
   const [count, setCount] = useState<number>(0);
-  const [meta, setMeta] = useState({completedOrdersCount: 0,
-    ongoingOrdersCount: 0 })
 
   const [allOrders, setAllOrders] = useState([]);
   const [anchorPosition, setAnchorPosition] = useState<{
@@ -64,25 +65,16 @@ const useOrdersPage = ({
     {
       name: "Ongoing/Incoming",
       value: "ONGOING",
-      count: meta?.ongoingOrdersCount || 0,
     },
     {
       name: "Completed",
       value: "COMPLETED",
-      count: meta?.completedOrdersCount || 0,
     },
     {
       name: "All orders",
       value: "ALL",
-      count,
     },
   ];
-
-  const [preselectedFilters, setPreselectedFilters] = useState({
-    date: { startDate: null, endDate: null },
-    teamMember: null,
-    group: null,
-  });
 
   const [activeFilters, setActiveFilters] = useState({
     date: { startDate: null, endDate: null },
@@ -163,24 +155,23 @@ const useOrdersPage = ({
         </button>
       ),
       endIcon:
-        preselectedFilters?.date?.startDate ||
-        preselectedFilters?.date?.endDate ? (
+        activeFilters?.date?.startDate || activeFilters?.date?.endDate ? (
           <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
             <Typography className="flex gap-3 text-xs">
-              {preselectedFilters?.date?.startDate && (
+              {activeFilters?.date?.startDate && (
                 <span>
-                  {dayjs(preselectedFilters?.date?.startDate).format("MMM D")}
+                  {dayjs(activeFilters?.date?.startDate).format("MMM D")}
                 </span>
               )}
-              {preselectedFilters?.date?.endDate && (
+              {activeFilters?.date?.endDate && (
                 <span>
-                  - {dayjs(preselectedFilters?.date?.endDate).format("MMM D")}
+                  - {dayjs(activeFilters?.date?.endDate).format("MMM D")}
                 </span>
               )}
             </Typography>
             <CloseIcon
               onClick={() =>
-                setPreselectedFilters((prev) => ({
+                setActiveFilters((prev) => ({
                   ...prev,
                   date: { startDate: null, endDate: null },
                 }))
@@ -197,7 +188,7 @@ const useOrdersPage = ({
       component: (
         <PFDropdown
           alignDialog={{ vertical: "top", horizontal: "center" }}
-          value={preselectedFilters?.teamMember}
+          value={activeFilters?.teamMember}
           offset={{ vertical: -195, horizontal: 118 }}
           title="Select team member"
           itemTextClassName="!text-xs !font-medium"
@@ -221,21 +212,21 @@ const useOrdersPage = ({
             name: item?.email,
           }))}
           dialogActionClick={(e) => {
-            setPreselectedFilters({ ...preselectedFilters, teamMember: e });
+            setActiveFilters({ ...activeFilters, teamMember: e });
           }}
           dialogActionContent={
             <PFButton className="w-full rounded-md">Confirm</PFButton>
           }
         />
       ),
-      endIcon: preselectedFilters?.teamMember ? (
+      endIcon: activeFilters?.teamMember ? (
         <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
           <Typography className="text-xs">
-            {(preselectedFilters?.teamMember as any)?.[0]?.name || ""}
+            {(activeFilters?.teamMember as any)?.[0]?.name || ""}
           </Typography>
           <CloseIcon
             onClick={() =>
-              setPreselectedFilters({ ...preselectedFilters, teamMember: null })
+              setActiveFilters({ ...activeFilters, teamMember: null })
             }
           />
         </div>
@@ -249,7 +240,7 @@ const useOrdersPage = ({
       component: (
         <PFDropdown
           alignDialog={{ vertical: "top", horizontal: "center" }}
-          value={preselectedFilters?.group}
+          value={activeFilters?.group}
           title="Select group"
           offset={{ vertical: -195, horizontal: 118 }}
           itemTextClassName="!text-xs !font-medium"
@@ -268,22 +259,20 @@ const useOrdersPage = ({
           keepOpen
           options={teamGroups?.map((item) => ({ ...item, value: item }))}
           dialogActionClick={(e) => {
-            setPreselectedFilters({ ...preselectedFilters, group: e });
+            setActiveFilters({ ...activeFilters, group: e });
           }}
           dialogActionContent={
             <PFButton className="w-full rounded-md">Confirm</PFButton>
           }
         />
       ),
-      endIcon: preselectedFilters?.group ? (
+      endIcon: activeFilters?.group ? (
         <div className="flex gap-1 bg-white items-center py-1 px-3 !rounded-[20px]">
           <Typography className="text-xs">
-            {(preselectedFilters?.group as any)?.[0]?.name || ""}
+            {(activeFilters?.group as any)?.[0]?.name || ""}
           </Typography>
           <CloseIcon
-            onClick={() =>
-              setPreselectedFilters({ ...preselectedFilters, group: null })
-            }
+            onClick={() => setActiveFilters({ ...activeFilters, group: null })}
           />
         </div>
       ) : (
@@ -353,12 +342,12 @@ const useOrdersPage = ({
       return {
         0: (
           <Typography className="text-xs !text-textColorGray900 py-3">
-            #{item?.order_no}
+            #{item.id}
           </Typography>
         ),
         1: (
           <Typography className="text-xs !text-textColorGray900 py-3">
-            {item?.date}
+            {item.date}
           </Typography>
         ),
         2: (
@@ -401,8 +390,7 @@ const useOrdersPage = ({
               {item?.checkouts?.slice(0, 3).map((checkout: any, i: number) => (
                 <PFAvatarVisual
                   key={i}
-                  identityString={checkout?.user?.id}
-                  imageLink={checkout?.user?.avatarUrl}
+                  imageLink={checkout?.user?.avatarUrl || TableAvatar}
                   className="w-5 min-w-5 h-5 rounded-full -ml-1 border border-solid border-textColor"
                 />
               ))}
@@ -436,12 +424,12 @@ const useOrdersPage = ({
         return {
           0: (
             <Typography className="text-xs !text-textColor py-3">
-              {item?.order_no}
+              {item.id}
             </Typography>
           ),
           1: (
             <Typography className="text-xs !text-textColor py-3">
-              {item?.date}
+              {item.date}
             </Typography>
           ),
 
@@ -450,7 +438,11 @@ const useOrdersPage = ({
               {item?.checkouts?.[0]?.delivery_window?.[0] || "--"}
             </Typography>
           ),
-          3: <div className="">{item?.total_meals}</div>,
+          3: (
+            <div className="flex flex-col gap-y-1 py-3">
+              {item?.total_meals}
+            </div>
+          ),
           4: (
             <CashViewer
               className="text-xs"
@@ -476,8 +468,7 @@ const useOrdersPage = ({
             </div>
           ),
           6: (
-            <div className="">
-
+            <div className="!h-5 !w-5 py-3">
               <div className="flex flex-row gap-x-2 items-center justify-center py-3">
                 <div className="flex flex-row">
                   {item?.checkouts
@@ -485,8 +476,7 @@ const useOrdersPage = ({
                     .map((checkout: any, i: number) => (
                       <PFAvatarVisual
                         key={i}
-                        identityString={checkout?.user?.id}
-                        imageLink={checkout?.user?.avatarUrl}
+                        imageLink={checkout?.user?.avatarUrl || TableAvatar}
                         className="w-5 min-w-5 h-5 rounded-full -ml-1 border border-solid border-textColor"
                       />
                     ))}
@@ -497,7 +487,6 @@ const useOrdersPage = ({
                   </Typography>
                 )}
               </div>
-
             </div>
           ),
           7: (
@@ -530,15 +519,6 @@ const useOrdersPage = ({
           status: activeTab === "ALL" ? "" : activeTab,
           page: page || 1,
           limit: ITEMS_PER_PAGE,
-          ...(activeFilters?.date?.startDate
-            ? { startDate: activeFilters?.date?.startDate }
-            : {}),
-          ...(activeFilters?.date?.endDate
-            ? { endDate: activeFilters?.date?.endDate }
-            : {}),
-          ...(activeFilters?.teamMember?.[0]
-            ? { employeeId: (activeFilters as any)?.teamMember?.[0]?.item?.id }
-            : {}),
         });
 
         const ordersData = data?.result?.map((item: any) => ({
@@ -558,20 +538,29 @@ const useOrdersPage = ({
         }));
         setCount(data?.pagination?.total);
         setAllOrders(ordersData);
-        setMeta(data?.meta)
         // setUserTabOrder?.(data?.pagination?.total);
       } catch (error) {}
       setIsLoading(false);
     },
-    [activeTab, activeFilters, pos]
+    [activeTab, pos]
   );
 
   useEffect(() => {
     handleFetchOrders();
-  }, [activeTab, activeFilters]);
+  }, [activeTab]);
 
   const onClickFilter = (event: any) => {
     setActiveTab(event?.value);
+  };
+
+  const logoutUser = async (data?: string) => {
+    await removeUserSession();
+    await resetUserReduxData();
+    let link: string = AuthRoutes.login;
+    if (data) {
+      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
+    }
+    handleNavigation(link);
   };
 
   return {
@@ -593,18 +582,17 @@ const useOrdersPage = ({
     onClickFilter,
     tabValue,
     isGroupFilterOpen,
-    preselectedFilters,
+    activeFilters,
     allOrders,
     isAdmin,
     isLoading,
     count,
-    meta,
     setActiveFilters,
-    setPreselectedFilters,
     setIsGroupFilterOpen,
     formatTableData,
     employeeFormatTableData,
     handleFetchOrders,
+    logoutUser,
   };
 };
 

@@ -14,7 +14,7 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 import Image from "next/image";
 import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import PFLogo from "@/assets/svg/pf-logo.svg";
+//import PFLogo from "@/assets/svg/pf-logo.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import AddIcon from "@mui/icons-material/Add";
@@ -164,6 +164,7 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
             Order checkout
           </Typography>
           <div className="flex flex-row gap-x-6 sm:flex-col sm:gap-y-6">
+            {/* Desktop section*/}
             <Box className="basis-[75%] sm:hidden">
               <div className=" h-[70vh]">
                 <PFTable
@@ -186,13 +187,38 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
                 />
               </div>
             </Box>
-            <Box className="hidden sm:block ">
+            {/* Mobile section*/}
+            <Box className="hidden sm:block mb-4">
               <Box className="flex flex-col gap-y-3">
                 <Box>
-                  <Typography className="text-xl !font-cormorant font-bold">
-                    Order checkout
-                  </Typography>
-                  <Typography className="text-xs text-textColorGray500">
+                  <div className="flex items-center align-middle justify-between mb-2">
+                    <div>
+                      <Typography className=" sm:flex text-lg !font-cormorant font-bold">
+                        Order checkout
+                      </Typography>
+                    </div>
+
+                    <div className="flex flex-row gap-x-2">
+                      <Settings
+                        className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                        onClick={navigateToSettings}
+                      />
+                      <button onClick={() => logoutUser()}>
+                        {business?.logoUrl ? (
+                          <Image
+                            src={business?.logoUrl || ""}
+                            className="h-10 w-10 rounded-full"
+                            height={44}
+                            width={44}
+                            alt="business-logo"
+                          />
+                        ) : (
+                          <BizLogo className="h-10 w-10" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                  <Typography className=" sm:block font-bold text-xs text-textColorGray500">
                     Manage meal order checkouts
                   </Typography>
                 </Box>
@@ -215,7 +241,7 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
                   </PFIconButton>
                 </Box>
               </Box>
-              <Box className="mt-6">
+              <Box className="mt-2">
                 {allCheckoutData.map((item: any, index: number) => (
                   <MobileProfileCard key={index} checkout={item} />
                 ))}
@@ -242,7 +268,7 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
         <div>
           <div className="flex flex-col gap-y-5">
             <div className="hidden sm:flex flex-row items-center justify-between">
-              <PFLogo className="h-11 w-[30vw]" />
+              {/*<PFLogo className="h-11 w-[30vw]" />*/}
               <div className="flex flex-row gap-x-2">
                 <Settings
                   className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
@@ -422,9 +448,13 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
           </div>
         </div>
       </PFModal>
-      <PaystackCheckout url={checkoutUrl} onCancel={() => {
-        setCheckoutUrl('')
-      }} onSuccess={onPaymentSuccessful} />
+      <PaystackCheckout
+        url={checkoutUrl}
+        onCancel={() => {
+          setCheckoutUrl("");
+        }}
+        onSuccess={onPaymentSuccessful}
+      />
       <PaymentMethodModal
         orderId={""}
         isVisible={isOpenPayment}

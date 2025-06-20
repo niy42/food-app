@@ -23,6 +23,7 @@ import { PFTextArea } from "../PFTextArea/pfTextArea";
 import DefaultImage from "@/assets/image/pf-default.jpg";
 import { MealDetailsModal } from "../MealDetailsModal";
 import { DietaryNeeds } from "../DietaryNeeds";
+import { capitalizeFirstLetter, truncateText } from "@/utils/helpers";
 
 export interface CustomMealCardProps {
   containerClassName?: string;
@@ -104,29 +105,28 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
 
             {/* Content Section */}
             <Box className="flex flex-col gap-y-2 mt-4">
-              <Typography className="font-bold text-textColor text-[16px] leading-[22px]">
-                {meal?.name || "Spicy Jollof Bliss Mix"}
+              <Typography className="font-bold text-textColor text-[16px] leading-[22px] h-11 text-wrap">
+                {meal?.name
+                  ? truncateText(capitalizeFirstLetter(meal?.name), 40)
+                  : ""}
               </Typography>
 
-              <Typography className="text-textColorGray500 font-light text-[12px] leading-[16px]">
-                {meal?.description}
+              <Typography className="text-textColorGray500 font-light text-[12px] leading-[16px] h-8 text-wrap">
+                {meal?.description ? truncateText(meal?.description, 100) : ""}
               </Typography>
 
               <Box className="flex flex-wrap gap-2 my-1">
                 <DietaryNeeds meal={meal} />
               </Box>
-              {meal?.vendor ||
-                (meal?.business?.name && (
-                  <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
-                    <ChefImage className="h-4 w-4" theme="primary" />
-                    <Typography className="text-[12px]">
-                      {meal?.vendor || meal?.business?.name}
-                    </Typography>
-                  </Box>
-                ))}
+              <Box className="h-5 flex gap-x-1 items-start justify-start text-textOrange500">
+                <ChefImage className="h-4 w-4" theme="primary" />
+                <Typography className="text-[12px]">
+                  {meal?.vendor || meal?.business?.name}
+                </Typography>
+              </Box>
 
               {/* Footer Actions */}
-              <Box className="relative flex items-center text-textColorGray500 justify-between mt-2">
+              <Box className="relative flex items-center text-textColorGray500 justify-between h-6 pt-2">
                 <Typography className="flex items-center gap-x-2 text-[12px] leading-[16px]">
                   {meal?.preparation_time && (
                     <>

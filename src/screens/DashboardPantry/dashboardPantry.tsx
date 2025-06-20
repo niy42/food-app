@@ -18,10 +18,13 @@ import Link from "next/link";
 import CustomMealCard from "@/components/CustomMealCard/customMealCard";
 import DefaultImage from "@/assets/image/pf-default.jpg";
 import Image from "next/image";
-import CompanyLogo from "@/assets/svg/pf-logo.svg";
+//import CompanyLogo from "@/assets/svg/pf-logo.svg";
 import { CashViewer } from "@/components/CashViewer";
 import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
 import { PFModal } from "@/components/PFModal";
+import BizLogo from "@/assets/svg/companyLogo.svg";
+import Settings from "@/assets/svg/settings.svg";
+import useUser from "@/utils/useUser";
 
 const DashboardPantry = ({
   setUserTabPantry,
@@ -45,10 +48,12 @@ const DashboardPantry = ({
     isLoadingVendors,
     setFilters,
     onSaveChanges,
+    logoutUser,
+    navigateToSettings,
   } = useDashboardPantry({
     setUserTabPantry,
   });
-
+  const { business } = useUser();
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
   const [isVendorModalOpen, setIsVendorModalOpen] = useState(false);
 
@@ -139,117 +144,151 @@ const DashboardPantry = ({
 
   return (
     <>
-      <div className="sm:bg-white relative flex flex-row sm:flex-col gap-5 w-full h-[calc(100vh-150px)] sm:h-full">
-        {/* Vendor Selection Section */}
-        <div className="sm:flex sm:flex-col sm:gap-y-4 sm:bg-white sm:p-4 sm:pt-12 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
-          <div className="absolute sm:left-4 sm:-top-8 hidden sm:block">
-            <CompanyLogo className="h-36 w-36" />
-          </div>
-          <div className="flex flex-col gap-y-2 sm:mt-10">
-            <Typography className="!font-cormorant font-bold sm:text-xl">
-              Select Dishes For Your Pantry
+      <div className="relative flex flex-row sm:flex-col gap-5 w-full h-[calc(100vh-150px)] sm:h-full">
+        {/* Header Section */}
+        <div className="flex flex-col sm:w-full sm:gap-y-2">
+          <div className="sm:flex sm:items-center align-middle sm:justify-between hidden">
+            <Typography className=" sm:flex text-lg !font-cormorant font-bold">
+              Pantry
             </Typography>
-            <div className="sm:mt-5 flex flex-col space-y-2">
-              <Typography className="!font-cormorant font-bold text-xl hidden sm:block">
-                Vendors
-              </Typography>
-              <Typography className="text-xs text-textColorGray500">
-                Select a max from 3 vendors to your pantry
-              </Typography>
-            </div>
-          </div>
-          <div className="sm:-mt-2 sm:flex sm:items-center sm:gap-x-2 hidden">
-            <div
-              className="relative flex-1 border border-solid border-otpBorder rounded-lg p-2 text-sm text-textColorGray500 cursor-pointer"
-              onClick={handleOpenVendorModal}
-            >
-              <span>Select Vendors</span>
-              <div className="absolute inset-y-0 right-2 flex items-center pointer-events-none">
-                <svg
-                  className="w-4 h-4 text-textColorGray500"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M19 9l-7 7-7-7"
+            <div className="flex flex-row gap-x-2">
+              <Settings
+                className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                onClick={navigateToSettings}
+              />
+              <button onClick={() => logoutUser()}>
+                {business?.logoUrl ? (
+                  <Image
+                    src={business?.logoUrl || ""}
+                    className="h-10 w-10 rounded-full"
+                    height={44}
+                    width={44}
+                    alt="business-logo"
                   />
-                </svg>
-              </div>
+                ) : (
+                  <BizLogo className="h-10 w-10" />
+                )}
+              </button>
             </div>
-            <button
-              className="border border-solid border-otpBorder p-2 rounded-lg"
-              onClick={openModal}
-            >
-              <FilterIcon className="text-textColorGray500" />
-            </button>
           </div>
-          {/* Desktop Vendor List */}
-          <div className="sm:hidden block">{renderVendorList()}</div>
+          <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
+            Manage Pantry
+          </Typography>
         </div>
 
-        {/* Mobile Meal Selection Section */}
-        <div className="flex-1 p-0 sm:px-4 rounded-2xl flex flex-col gap-y-6 bg-white">
-          <div
-            className={`sm:bg-purple-50 sm:rounded-b-lg sm:rounded-t-xl sm:p-3 sm:flex-1 sm:pb-20 ${
-              isLoadingVendorPantries && "h-full rounded-lg"
-            }`}
-          >
-            <DataRenderer
-              isLoading={isLoadingVendorPantries}
-              isEmpty={!vendorMeals.length}
-              renderEmpty={
-                <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center bg-white mt-11">
-                  <EmptyState className="w-40 h-40" />
-                  <Typography className="text-xs font-medium">
-                    No Meals Selected
-                  </Typography>
-                </div>
-              }
-            >
-              {() => (
-                <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] lg:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full h-[calc(100vh-150px)] sm:h-[calc(100vh-260px)] overflow-y-auto hide-scrollbar">
-                  {vendorMeals.map((meal: any, index: number) => (
-                    <div
-                      key={index}
-                      className="relative sm:flex sm:flex-col sm:bg-white sm:rounded-lg sm:shadow-sm sm:p-4"
-                    >
-                      <CustomMealCard
-                        containerClassName="flex-1"
-                        key={index}
-                        data={meal}
-                        isSelected={
-                          !!(selectedMeal || [])
-                            .map((item: any) => item.id)
-                            .includes(meal.id)
-                        }
-                        onClickButton={() => {
-                          handleSelectedMeal(meal);
-                        }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </DataRenderer>
+        {/* Main Section */}
+        <div className="sm:bg-white sm:mt-2 sm:rounded-t-2xl flex sm:flex-col flex-row gap-x-5 sm:w-full w-11/12">
+          <div className="sm:flex-col sm:gap-y-4 sm:bg-white sm:p-4 sm:pt-12 md:-ml-5 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
+            {/*<div className="absolute sm:left-4 sm:-top-8 hidden sm:block">
+            <CompanyLogo className="h-36 w-36" />
+            </div>*/}
 
-            {/* My Pantry Button for Mobile */}
-            <div className="hidden sm:fixed sm:bottom-16 sm:right-4 sm:p-2 !z-10 rounded-full bg-white sm:flex sm:justify-center">
-              <button
-                onClick={handleOpenPantryModal}
-                className="bg-orange text-white font-semibold py-3 px-6 rounded-full flex items-center gap-2"
+            <div className="flex flex-col gap-y-2 ">
+              <Typography className="!font-cormorant font-bold sm:text-xl">
+                Select Dishes For Your Pantry
+              </Typography>
+              <div className="sm:mt-5 flex flex-col space-y-2">
+                <Typography className="!font-cormorant font-bold text-xl hidden sm:block">
+                  Vendors
+                </Typography>
+                <Typography className="text-xs text-textColorGray500">
+                  Select a max from 3 vendors to your pantry
+                </Typography>
+              </div>
+            </div>
+            <div className="sm:-mt-2 sm:flex sm:items-center sm:gap-x-2 hidden">
+              <div
+                className="relative flex-1 border border-solid border-otpBorder rounded-lg p-2 text-sm text-textColorGray500 cursor-pointer"
+                onClick={handleOpenVendorModal}
               >
-                My Pantry ({selectedMeal.length})
+                <span>Select Vendors</span>
+                <div className="absolute inset-y-0 right-2 flex items-center pointer-events-none">
+                  <svg
+                    className="w-4 h-4 text-textColorGray500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <button
+                className="border border-solid border-otpBorder p-2 rounded-lg"
+                onClick={openModal}
+              >
+                <FilterIcon className="text-textColorGray500" />
               </button>
+            </div>
+            {/* Desktop Vendor List */}
+            <div className="sm:hidden block">{renderVendorList()}</div>
+          </div>
+
+          {/* Desktop and Mobile Meal Selection Section */}
+          <div className="flex-1 sm:px-4 rounded-2xl flex flex-col gap-y-6 bg-white">
+            <div
+              className={`sm:bg-purple-50 sm:rounded-b-lg sm:rounded-t-xl sm:p-3 sm:flex-1 sm:pb-20 ${
+                isLoadingVendorPantries && "h-full rounded-lg"
+              }`}
+            >
+              <DataRenderer
+                isLoading={isLoadingVendorPantries}
+                isEmpty={!vendorMeals.length}
+                renderEmpty={
+                  <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center bg-white mt-11">
+                    <EmptyState className="w-40 h-40" />
+                    <Typography className="text-xs font-medium">
+                      No Meals Selected
+                    </Typography>
+                  </div>
+                }
+              >
+                {() => (
+                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] lg:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full h-[calc(100vh-150px)] sm:h-[calc(100vh-260px)] overflow-y-auto hide-scrollbar">
+                    {vendorMeals.map((meal: any, index: number) => (
+                      <div
+                        key={index}
+                        className="relative sm:flex sm:flex-col sm:bg-white sm:rounded-lg sm:shadow-sm sm:p-4"
+                      >
+                        <CustomMealCard
+                          containerClassName="flex-1"
+                          key={index}
+                          data={meal}
+                          isSelected={
+                            !!(selectedMeal || [])
+                              .map((item: any) => item.id)
+                              .includes(meal.id)
+                          }
+                          onClickButton={() => {
+                            handleSelectedMeal(meal);
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </DataRenderer>
+
+              {/* My Pantry Button for Mobile */}
+              <div className="hidden sm:fixed sm:bottom-16 sm:right-4 sm:p-2 !z-10 rounded-full bg-white sm:flex sm:justify-center">
+                <button
+                  onClick={handleOpenPantryModal}
+                  className="bg-orange text-white font-semibold py-3 px-6 rounded-full flex items-center gap-2"
+                >
+                  My Pantry ({selectedMeal.length})
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         {/* My Pantry Section (Desktop Only) */}
-        <div className="w-[285px] sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
+        <div className="w-max sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
           <Typography className="!font-cormorant font-bold">
             My Pantry
           </Typography>

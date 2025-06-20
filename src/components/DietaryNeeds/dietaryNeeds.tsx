@@ -15,17 +15,23 @@ import { PFBadge } from "../PFBadge/pfBadge";
 
 interface DietaryNeedsProps {
   meal: any;
+  maxNumberShown?: number;
   isCustomLayout?: boolean;
+  truncateTags?: boolean;
 }
 
 export const DietaryNeeds: FC<DietaryNeedsProps> = ({
   meal,
   isCustomLayout = false,
+  maxNumberShown = 2,
+  truncateTags = false,
 }) => {
   const renderTags: () => any = () => {
     const tags = [];
+    const tagNames = [];
 
     if (meal?.isHalal) {
+      tagNames.push("Halal");
       tags.push(
         <Tooltip
           title="Prepared with halal meats and no forbidden ingredients"
@@ -47,6 +53,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (meal?.isDiabetesSugarFree) {
+      tagNames.push("Diabetes/Sugar-free");
       tags.push(
         <Tooltip
           title="Low or no added sugar, diabetic-friendly options"
@@ -68,6 +75,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (meal?.isVegan) {
+      tagNames.push("Vegan");
       tags.push(
         <Tooltip
           title="No animal products, dairy, or eggs"
@@ -89,6 +97,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (meal?.isVegetarian) {
+      tagNames.push("Vegetarian");
       tags.push(
         <Tooltip
           title="No meat or fish, may include dairy or eggs"
@@ -110,6 +119,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (meal?.isSpicy) {
+      tagNames.push("Spicy");
       tags.push(
         <Tooltip
           title="Highly rich in spicy ingredients nd nutrients"
@@ -129,6 +139,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (meal?.isDiabetic) {
+      tagNames.push("Diabetic-Friendly");
       tags.push(
         <Tooltip
           title="Low or no added sugar, diabetic-friendly options"
@@ -150,6 +161,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (meal?.isGlutenIntolerantOrSensitive) {
+      tagNames.push("Gluten-Free");
       tags.push(
         <Tooltip
           title="Food made without wheat, barley, or rye"
@@ -171,6 +183,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (meal?.isKosher) {
+      tagNames.push("Kosher");
       tags.push(
         <Tooltip
           title="Follows Jewish dietary laws in ingredients and prep"
@@ -192,6 +205,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (meal?.isLactoseIntolerant) {
+      tagNames.push("Lactose-Free");
       tags.push(
         <Tooltip
           title="Dairy-free meals with lactose-free alternatives"
@@ -213,6 +227,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (meal?.isPescatarian) {
+      tagNames.push("Pescatarian");
       tags.push(
         <Tooltip
           title="Includes fish but no meat or poultry"
@@ -234,21 +249,33 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     }
 
     if (tags.length === 0) {
-      return null;
+      return <Box className="h-5" />;
     }
 
     return (
       <>
-        <Box className="flex flex-row gap-2 flex-wrap">
-          {tags.slice(0, 2)}{" "}
-          {tags.length > 2 && (
-            <PFBadge className="!text-xs text-textColorGray500 bg-textInitialGrey rounded-full px-1 flex items-center justify-center">
-              +{tags.length - 2}
-            </PFBadge>
+        <Box
+          className={`flex flex-row gap-2 flex-wrap h-5 ${
+            truncateTags && "max-h-10"
+          }`}
+        >
+          {truncateTags ? tags : tags.slice(0, maxNumberShown)}{" "}
+          {!truncateTags && tags.length > maxNumberShown && (
+            <Tooltip
+              title={tagNames?.slice(maxNumberShown).join(", ")}
+              placement="top-start"
+            >
+              <Typography>
+                <PFBadge className="!text-xs text-textColorGray500 bg-textInitialGrey rounded-full px-1 flex items-center justify-center">
+                  +{tags.length - maxNumberShown}
+                </PFBadge>
+              </Typography>
+            </Tooltip>
           )}
         </Box>
       </>
-    );  };
+    );
+  };
 
   return <Box>{renderTags()}</Box>;
 };

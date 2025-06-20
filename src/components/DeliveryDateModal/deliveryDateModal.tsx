@@ -53,14 +53,21 @@ const DeliveryDateModal = ({
         >
           Select Delivery Date
         </Box>
-        <Box className="flex items-center gap-2">
-          <Box className="flex-1">
+        <Box className="flex items-center gap-2 sm:flex-col sm:gap-y-9 sm:justify-start sm:items-start">
+          <Box className="flex-1 w-full">
             <PFTextField
               label="Select Date"
               placeholder="Choose a Date"
               labelOnTop={true}
               readOnly={true}
               value={selectedDate}
+              fullWidth
+              sx={{
+                "& .MuiInputBase-root": { width: "100%" },
+                "@media (max-width: 600px)": {
+                  "& .MuiInputBase-root": { width: "100%" },
+                },
+              }}
               endIcon={
                 <CalendarTodayIcon
                   onClick={handleDateClick}
@@ -69,7 +76,7 @@ const DeliveryDateModal = ({
               }
             />
           </Box>
-          <Box className="flex-1">
+          <Box className="flex-1 w-full">
             <PFDropdown
               isForm
               options={TIME_PERIODS}
@@ -87,12 +94,8 @@ const DeliveryDateModal = ({
               itemTextClassName="text-sm"
             />
           </Box>
-          <IconButton onClick={() => {
-            setSelectedWindow("")
-            setSelectedDate("")
-
-          }} size="small">
-            <CloseIcon className="h-5 w-5" />
+          <IconButton size="small">
+            <CloseIcon className="h-5 w-5" onClick={onClose} />
           </IconButton>
         </Box>
         <PFButton
@@ -102,7 +105,7 @@ const DeliveryDateModal = ({
               date: selectedDate,
               deliveryWindow: selectedWindow,
             });
-            onClose?.()
+            onClose?.();
           }}
         >
           Submit
