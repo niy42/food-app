@@ -68,5 +68,5 @@ export const getSingleOrder = (data: { orderId: number }) => {
   return request(url.order, data, apiMethod.GET);
 };
 export const rateMeal = (data: { value: number; comment: string; pantryItemId: number }) => {
-  return request(url.rateMeal, data, apiMethod.GET);
+  return request(url.rateMeal, data, apiMethod.POST);
 };
