@@ -220,33 +220,52 @@ const DashboardMenu = ({
                           </Box>
                         ))
                       ) : Array.isArray(teamMembers) && teamMembers?.length ? (
-                        teamMembers.map((member, index) => (
-                          <div
-                            key={index}
-                            className="flex flex-col gap-y-[14px]"
-                          >
-                            <span className="relative">
-                              <Image
-                                src={member?.invitee?.avatarUrl || DP}
-                                alt="dp"
-                                className="w-12 h-12 rounded-full"
-                                width={100}
-                                height={100}
-                              />
-                              <PFBadge className="absolute -bottom-1 left-[18%] text-xs bg-pfOrange px-3 rounded-2xl">
-                                0
-                              </PFBadge>
-                            </span>
+                        teamMembers
+                          .slice()
+                          .sort((a, b) => {
+                            const isAInActive =
+                              !a?.invitee ||
+                              (a.invitee && !a.invitee?.isActive);
+                            const isBInActive =
+                              !b?.invitee ||
+                              (b.invitee && !b?.invitee.isActive);
+                            return Number(isAInActive) - Number(isBInActive);
+                          })
+                          .map((member, index) => (
+                            <div
+                              key={index}
+                              className="flex flex-col gap-y-[14px]"
+                            >
+                              <span className="relative">
+                                <Image
+                                  src={member?.invitee?.avatarUrl || DP}
+                                  alt="dp"
+                                  className="w-12 h-12 rounded-full"
+                                  width={100}
+                                  height={100}
+                                />
+                                <PFBadge className="absolute -bottom-1 left-[18%] text-xs bg-pfOrange px-3 rounded-2xl">
+                                  0
+                                </PFBadge>
+                              </span>
 
-                            <Typography className="text-center text-xs">
-                              {member?.invitee
-                                ? formatText(
-                                    `${member?.invitee.first_name} ${member?.invitee.last_name}`
-                                  )
-                                : formatText(member?.email)}
-                            </Typography>
-                          </div>
-                        ))
+                              <Typography
+                                className={`text-center text-xs ${
+                                  member?.email &&
+                                  (member?.invitee?.first_name ||
+                                    member?.invitee?.last_name)
+                                    ? "text-textColor"
+                                    : "text-textColorGray500"
+                                }`}
+                              >
+                                {member?.invitee
+                                  ? formatText(
+                                      `${member?.invitee.first_name} ${member?.invitee.last_name}`
+                                    )
+                                  : formatText(member?.email)}
+                              </Typography>
+                            </div>
+                          ))
                       ) : (
                         <div className="w-full py-11 rounded-lg flex items-center justify-center">
                           <Typography className="text-sm text-center font-medium w-[70%]">
@@ -422,39 +441,48 @@ const DashboardMenu = ({
             </div>
             <div className="flex flex-col gap-y-4 h-[calc(100vh-196px)] overflow-y-auto bg-white rounded-2xl p-4 hide-scrollbar">
               {teamMembers?.length ? (
-                teamMembers.map((member, index) => (
-                  <PFMenuItem
-                    className="p-0"
-                    menuItemClassName="flex-1 flex flex-row gap-x-3 p-0"
-                    key={index}
-                    startItem={
-                      <Image
-                        src={member?.invitee?.avatarUrl || DP}
-                        alt="dp"
-                        className="w-9 h-9 rounded-full"
-                        width={100}
-                        height={100}
-                      />
-                    }
-                    centerItem={
-                      <div className="flex flex-col gap-y-1">
-                        {member?.invitee ? (
-                          <Typography className="text-center text-xs">
-                            {member?.invitee.first_name}{" "}
-                            {member?.invitee.last_name}{" "}
+                teamMembers
+                  .slice()
+                  .sort((a, b) => {
+                    const isAInActive =
+                      !a.accepted || (a.invitee && !a.invitee?.isActive);
+                    const isBInActive =
+                      !b.accepted || (b.invitee && !b.invitee?.isActive);
+                    return Number(isAInActive) - Number(isBInActive);
+                  })
+                  .map((member, index) => (
+                    <PFMenuItem
+                      className="p-0"
+                      menuItemClassName="flex-1 flex flex-row gap-x-3 p-0"
+                      key={index}
+                      startItem={
+                        <Image
+                          src={member?.invitee?.avatarUrl || DP}
+                          alt="dp"
+                          className="w-9 h-9 rounded-full"
+                          width={100}
+                          height={100}
+                        />
+                      }
+                      centerItem={
+                        <div className="flex flex-col gap-y-1">
+                          {member?.invitee ? (
+                            <Typography className="text-center text-xs">
+                              {member?.invitee.first_name}{" "}
+                              {member?.invitee.last_name}{" "}
+                            </Typography>
+                          ) : (
+                            <Typography className="text-center text-xs text-textColorGray500 text-wrap">
+                              {member?.email}
+                            </Typography>
+                          )}
+                          <Typography className="text-textColorGray500 text-xs">
+                            0 dishes
                           </Typography>
-                        ) : (
-                          <Typography className="text-center text-xs text-textColorGray500 text-wrap">
-                            {member?.email}
-                          </Typography>
-                        )}
-                        <Typography className="text-textColorGray500 text-xs">
-                          0 dishes
-                        </Typography>
-                      </div>
-                    }
-                  />
-                ))
+                        </div>
+                      }
+                    />
+                  ))
               ) : (
                 <div className="sm:block sm:bg-white w-ful; h-full rounded-lg flex items-center justify-center">
                   <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
