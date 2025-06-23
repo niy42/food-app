@@ -228,7 +228,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
 
   return (
     <>
-      <div className="py-10 sm:py-4 px-[15px] sm:px-4 flex flex-col gap-y-8 h-screen sm:w-[100vw-32px]">
+      <div className="py-10 sm:py-4 px-[15px] sm:px-4 flex flex-col gap-y-8 min-h-screen sm:w-[100vw-32px]">
         <div className="flex flex-row justify-between sm:hidden">
           <div className="w-[125px] h-10">
             <Link href={DashboardRoutes.root}>
