@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { PFModal } from "@/components/PFModal";
-import { Box, IconButton } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
+import { Box } from "@mui/material";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import { PFTextField } from "../PFTextField/pfTextField";
 import FilterCalendar from "../FilterCalendar/filterCalendar";
@@ -53,7 +52,7 @@ const DeliveryDateModal = ({
         >
           Select Delivery Date
         </Box>
-        <Box className="flex items-center gap-2 sm:flex-col sm:gap-y-9 sm:justify-start sm:items-start">
+        <Box className="flex items-center gap-2 sm:flex-col sm:gap-y-9 sm:justify-start sm:items-start sm:mb-12">
           <Box className="flex-1 w-full">
             <PFTextField
               label="Select Date"
@@ -94,9 +93,6 @@ const DeliveryDateModal = ({
               itemTextClassName="text-sm"
             />
           </Box>
-          <IconButton size="small">
-            <CloseIcon className="h-5 w-5" onClick={onClose} />
-          </IconButton>
         </Box>
         <PFButton
           className="bg-orange text-center w-full py-2 rounded-full text-white"

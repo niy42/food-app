@@ -163,7 +163,13 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
           <Typography className="sm:hidden mb-4 text-lg !font-cormorant font-bold">
             Order checkout
           </Typography>
-          <div className="flex flex-row gap-x-6 sm:flex-col sm:gap-y-6">
+          <div
+            className={`flex flex-row gap-x-6 sm:flex-col sm:gap-y-6 sm:overflow-y-auto hide-scrollbar ${
+              checkoutTotalAmount || checkoutTotalPaidAmount
+                ? "sm:min-h-[900px]"
+                : "sm:h-full"
+            } w-full`}
+          >
             {/* Desktop section*/}
             <Box className="basis-[75%] sm:hidden">
               <div className=" h-[70vh]">
@@ -188,7 +194,7 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
               </div>
             </Box>
             {/* Mobile section*/}
-            <Box className="hidden sm:block mb-4">
+            <Box className="hidden sm:block mb-4 overflow-y-auto hide-scrollbar">
               <Box className="flex flex-col gap-y-3">
                 <Box>
                   <div className="flex items-center align-middle justify-between mb-2">
@@ -247,8 +253,8 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
                 ))}
               </Box>
             </Box>
-            <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
-              <div className=" h-[70vh] sm:h-full">
+            <Box className="basis-[25%] h-[70vh] sm:h-full sm:basis-full sm:!mt-3">
+              <div className="h-full">
                 <PaymentCard
                   handlePay={() => {
                     setIsOpenPayment(true);
