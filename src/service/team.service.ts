@@ -26,6 +26,7 @@ export interface InviteeProps {
   email: string;
   phone_no: string;
   avatarUrl: string;
+  isActive?: boolean;
 }
 
 export interface TeamMemberProps {

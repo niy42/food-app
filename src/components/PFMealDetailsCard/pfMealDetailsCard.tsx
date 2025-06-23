@@ -16,34 +16,19 @@ import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
 import { CashViewer } from "../CashViewer";
 import { PFModal } from "../PFModal";
-import Halal from "@/assets/svg/waiterlogo.svg";
-import VegetarianIcon from "@/assets/svg/vegetarian.svg";
-import SugarFreeIcon from "@/assets/svg/sugar-free.svg";
-import SpicyIcon from "@/assets/svg/pepper.svg";
-import VeganIcon from "@/assets/svg/vegan.svg";
 import ClockIcon from "@/assets/svg/clock.svg";
-import KosherIcon from "@/assets/svg/vegan.svg";
-import PescatarianIcon from "@/assets/svg/vegetarian.svg";
-import LactoseFreeIcon from "@/assets/svg/sugar-free.svg";
 import StarIcon from "@/assets/svg/star.svg";
 import Product from "@/assets/image/qtyImage.jpg";
 import ChefImage from "@/assets/svg/chef-hat.svg";
-import DiabeticIcon from "@/assets/svg/sugar-free.svg";
-import GlutenFreeIcon from "@/assets/svg/waiterlogo.svg";
 import Image, { StaticImageData } from "next/image";
 import { addToCheckout } from "@/service/order.service";
 import { useToast } from "@/utils/useToast";
 import { PFDropdown } from "../PFDropdown";
 import { formatAmount } from "@/utils/formatAmount";
 import {
-  ingredientList,
   ingredientTextField,
-  optionList,
   optionTextField,
-  sideList,
   sidesTextField,
-  PantryData,
-  tags,
 } from "./pfMealCard.constant";
 import { DietaryNeeds } from "../DietaryNeeds";
 import { PFTextArea } from "../PFTextArea/pfTextArea";
@@ -202,6 +187,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 className: "border border-gray-300 rounded-md text-sm",
               }}
               isForm
+              disabled={![]?.length}
               options={[]}
               itemTextClassName="text-sm text-textColorGray600"
               itemClassName="bg-white !py-2"
@@ -226,7 +212,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 -
               </button>
               <button
-                onClick={() => setValue(Math.min(3, value + 1))}
+                onClick={() => setValue(value + 1)}
                 className="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md text-textColorGray600 text-lg"
                 aria-label="Increase quantity"
               >
@@ -287,7 +273,10 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
         {/* Note Allergy */}
         <Box className="h-full flex flex-col justify-end gap-y-4">
-          <PFTextArea className="w-full text-xs" placeholder="Enter allergy note" />
+          <PFTextArea
+            className="w-full text-xs"
+            placeholder="Enter allergy note"
+          />
           <Box className="w-full text-textColorGray500">
             <Typography className="text-sm mb-1 !font-medium">
               Note Allergy
@@ -336,9 +325,9 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           <Typography className="text-xs font-semibold text-[#6B46C1]">
             {meal?.category || ""}
           </Typography>
-          {/*<Typography className="text-xs text-textColorGray500">
+          <Typography className="text-xs text-textColorGray500">
             {meal?.preparation_time || ""} mins
-          </Typography>*/}
+          </Typography>
         </Box>
 
         {/* Title and Description */}
@@ -360,6 +349,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               labelOnTop: false,
               className: "border border-gray-300 rounded-md text-sm w-full",
             }}
+            disabled={![].length}
             isForm
             options={[]}
             itemTextClassName="text-sm text-textColorGray600"
@@ -385,7 +375,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               -
             </button>
             <button
-              onClick={() => setValue(Math.min(3, value + 1))}
+              onClick={() => setValue(value + 1)}
               className="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md text-textColorGray600 text-lg"
               aria-label="Increase quantity"
             >
@@ -406,7 +396,8 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               className: "border border-gray-300 rounded-md text-sm",
             }}
             isForm
-            options={[]}
+            disabled={!meal?.sides}
+            options={meal?.sides ?? []}
             itemTextClassName="text-sm text-textColorGray600"
             itemClassName="bg-white !py-2"
           />
@@ -425,23 +416,37 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             }}
             isMultipleSelect
             isForm
-            options={[]}
+            options={
+              meal?.optionalIngredients?.map((ingredient: any) => ({
+                name: ingredient.name,
+                value: ingredient.id,
+              })) ?? []
+            }
+            disabled={!meal?.optionalIngredients.length}
             itemTextClassName="text-sm text-textColorGray600"
             itemClassName="bg-white !py-2"
           />
         </Box>
 
         {/* Note Allergy */}
-        <Box className="w-full mt-16 text-textColorGray500">
-          {/*<Typography className="text-xs mb-1">Note Allergy</Typography>*/}
-          <Typography className="text-xs">
-            {meal?.allergy_note || ""}
-          </Typography>
+        <Box className="w-full mt-8 text-textColorGray500">
+          <PFTextArea
+            className="w-full text-xs"
+            placeholder="Enter allergy note"
+          />
+          <Box className="w-full text-textColorGray500 !mt-4">
+            <Typography className="text-xs !font-medium !mb-2">
+              Note Allergy
+            </Typography>
+            <Typography className="text-xs">
+              {meal?.allergy_note || "No notes from vendor"}
+            </Typography>
+          </Box>
         </Box>
 
         <Box className="mt-4">
           <button
-            className="w-full font-medium shadow-md text-sm text-black border border-gray-200 bg-white rounded-full py-2 px-4"
+            className="w-full font-medium shadow-md text-sm text-textColorGray600 border border-gray-200 bg-white rounded-full py-2 px-4"
             onClick={() => setIsOpen(false)}
             aria-label="Cancel"
           >
@@ -449,7 +454,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           </button>
         </Box>
         {/* Add to Checkout Button */}
-        <Box className="-mt-2">
+        <Box className="!-mt-1">
           <button
             className="w-full font-medium text-sm text-white bg-orange rounded-full py-2 px-4"
             onClick={handleAddToCheckout}
