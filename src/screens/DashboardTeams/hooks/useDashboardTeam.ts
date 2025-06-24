@@ -1,7 +1,4 @@
 /* hooks/useDashboardTeam.tsx */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-"use client";
-
 import { useEffect, useState, useCallback } from "react";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { appendQueryParams, removeUserSession } from "@/utils/utils";
@@ -9,6 +6,7 @@ import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
+//import { useToast } from "@/utils/useToast";
 
 interface Invitee {
   id: number;

@@ -6,7 +6,7 @@ import ChevronRightIcon from "@/assets/svg/chevron-right.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
 import { Box, CardActionArea, Checkbox, Typography } from "@mui/material";
-import React, { ReactNode, Dispatch } from "react";
+import React, { ReactNode, Dispatch, useState } from "react";
 import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
 import { PFDropdown } from "@/components/PFDropdown";
@@ -30,6 +30,16 @@ import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActi
 import BizLogo from "@/assets/svg/companyLogo.svg";
 import Settings from "@/assets/svg/settings.svg";
 import useUser from "@/utils/useUser";
+import { PauseOrderModal } from "./TeamModals/PauseOrderModal";
+import { ActivateOrderModal } from "./TeamModals/ActivateOrderModal";
+import { ToggleActiveModal } from "./TeamModals/ToggleActiveModal";
+import { RemoveFromGroupModal } from "./TeamModals/RemoveFromGroupModal";
+import { RemoveMemberModal } from "./TeamModals/RemoveMemberModal";
+import { MoveToGroupModal } from "./TeamModals/MoveToGroupModal";
+import { useRouter } from "next/navigation";
+import { ReInviteMemberModal } from "./TeamModals/ReInviteMemberModal";
+import { inviteMembers } from "@/service/team.service";
+import { useToast } from "@/utils/useToast";
 
 interface TeamMemberOption {
   id: string;
@@ -45,6 +55,15 @@ interface TeamMemberOption {
     component?: ReactNode;
     endIcon?: ReactNode;
   }>;
+}
+
+interface MemberInviteProps {
+  email: string;
+  role?: string;
+}
+
+interface InviteMemberRequestBody {
+  invitees: MemberInviteProps[];
 }
 
 const DashboardTeams = ({
@@ -74,9 +93,23 @@ const DashboardTeams = ({
   const { handleClickGroup, alignDialog, offset, groupOptionsArray } =
     useCustomTableActions();
   const { business } = useUser();
+  const router = useRouter();
+  const { successToast, errorToast } = useToast();
 
   const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
+  const [loadingMemberId, setLoadingMemberId] = useState<number | null>(null);
   const [group, setGroup] = React.useState<any>(null);
+  const [isPauseModalOpen, setIsPauseModalOpen] = React.useState(false);
+  const [isActivateModalOpen, setIsActivateModalOpen] = React.useState(false);
+  const [isToggleActiveModalOpen, setIsToggleActiveModalOpen] =
+    React.useState(false);
+  const [isRemoveGroupModalOpen, setIsRemoveGroupModalOpen] =
+    React.useState(false);
+  const [isRemoveMemberModalOpen, setIsRemoveMemberModalOpen] =
+    React.useState(false);
+  const [isMoveGroupModalOpen, setIsMoveGroupModalOpen] = React.useState(false);
+  const [isActive, setIsActive] = React.useState(false);
+  const [isReInviteModalOpen, setIsReInviteModalOpen] = React.useState(false);
 
   const openOptionsModal = () => {
     setIsOptionsModalOpen(true);
@@ -93,24 +126,79 @@ const DashboardTeams = ({
     setIsActionButtonsVisible((prev) => !prev);
   };
 
+  const onReInviteMember = async (member: any) => {
+    setLoadingMemberId(member.teamMemberId);
+    try {
+      const reqData: InviteMemberRequestBody = {
+        invitees: [
+          {
+            email: member.email,
+            role: member.role || undefined,
+          },
+        ],
+      };
+      await inviteMembers(reqData);
+      successToast(`Re-invitation sent to ${member.name || "member"}`);
+      await handleFetchTeamGroup();
+    } catch (error: any) {
+      console.error("onReInviteMember error:", error.message);
+      errorToast(error.message || "Failed to send re-invitation");
+    } finally {
+      setLoadingMemberId(null);
+    }
+  };
+
   const OptionsModalContent = ({ onClose }: { onClose: () => void }) => {
-    const options = [
-      "View details",
-      "Pause order",
-      "Move to another group",
-      "Remove from group",
-      "Make inactive",
-      "Remove team member",
-    ];
+    const options = group?.unverified
+      ? ["View details", "Re-invite member"]
+      : [
+          "View details",
+          group?.orderStatus === "On" ? "Pause order" : "Activate Orders",
+          "Move to another group",
+          "Remove from group",
+          group?.status === "Active" ? "Make inactive" : "Make active",
+          "Remove team member",
+        ];
 
     return (
-      <Box className="flex flex-col justify-end items-start rounded-t-lg w-full px-0 py-2 m-0">
+      <Box className="flex flex-col justify-end items-start rounded-t-lg w-full px-4 py-2 m-0">
         {options.map((option, index) => (
           <Typography
             key={index}
             className="py-2 px-4 hover:bg-gray-100 cursor-pointer text-sm font-medium text-textSecondaryGrey"
             sx={{ textAlign: "left" }}
             onClick={() => {
+              if (option === "View details" && group?.teamMemberId) {
+                router.push(`/dashboard/teams/${group.teamMemberId}`);
+              } else if (option === "Re-invite member" && group?.teamMemberId) {
+                setIsReInviteModalOpen(true);
+              } else if (option === "Pause order" && group?.groupMemberId) {
+                setIsPauseModalOpen(true);
+              } else if (option === "Activate Orders" && group?.groupMemberId) {
+                setIsActivateModalOpen(true);
+              } else if (
+                option === "Move to another group" &&
+                group?.teamMemberId
+              ) {
+                setIsMoveGroupModalOpen(true);
+              } else if (
+                option === "Remove from group" &&
+                group?.teamMemberId &&
+                group?.groupId
+              ) {
+                setIsRemoveGroupModalOpen(true);
+              } else if (option === "Make inactive" && group?.groupMemberId) {
+                setIsActive(false);
+                setIsToggleActiveModalOpen(true);
+              } else if (option === "Make active" && group?.groupMemberId) {
+                setIsActive(true);
+                setIsToggleActiveModalOpen(true);
+              } else if (
+                option === "Remove team member" &&
+                group?.teamMemberId
+              ) {
+                setIsRemoveMemberModalOpen(true);
+              }
               onClose();
             }}
           >
@@ -120,7 +208,6 @@ const DashboardTeams = ({
       </Box>
     );
   };
-
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
       <EmptyState className="h-[100px] w-[100px]" />
@@ -358,7 +445,7 @@ const DashboardTeams = ({
             </button>
           </Box>
         </Box>
-        {/* MOBILE VIEW BLOCK */}
+        {/* Mobile segement */}
         <Box>
           <div className="hidden sm:block border-0 border-none sm:bg-transparent sm:h-[calc(100vh-260px)] sm:overflow-y-auto">
             {teamGroups && !!teamGroups?.length ? (
@@ -388,7 +475,7 @@ const DashboardTeams = ({
                           <PFDropdown
                             options={groupOptionsArray}
                             triggerComponent={
-                              <button onClick={() => handleClickGroup(group)}>
+                              <button onClick={() => handleClickGroup(item)}>
                                 <OptionsIcon className="cursor-pointer" />
                               </button>
                             }
@@ -402,7 +489,7 @@ const DashboardTeams = ({
                     </div>
                     {mobileOpenValue === index &&
                       item?.members &&
-                      !!item?.members?.length &&
+                      item?.members?.length &&
                       item?.members.map(
                         (itemMembers: any, itemIndex: number) => (
                           <div
@@ -414,9 +501,11 @@ const DashboardTeams = ({
                                 <Image
                                   src={itemMembers?.image || DP}
                                   alt="member-pic"
-                                  className="w-10 h-10 rounded-full"
-                                  width={100}
-                                  height={100}
+                                  className={`w-10 h-10 rounded-full ${
+                                    itemMembers?.unverified && "blur-[6px]"
+                                  }`}
+                                  width={30}
+                                  height={30}
                                 />
                                 <div className="flex flex-col w-full">
                                   <Typography className="font-medium sm:text-nowrap sm:w-[100px]">
@@ -427,20 +516,23 @@ const DashboardTeams = ({
                                   </Typography>
                                 </div>
                               </div>
-                              {isOptionsModalOpen ? (
-                                <OptionsIcon
-                                  onClick={closeOptionsModal}
-                                  className="cursor-pointer"
-                                />
-                              ) : (
-                                <OptionsIcon
-                                  onClick={openOptionsModal}
-                                  className="cursor-pointer"
-                                />
-                              )}
+                              <OptionsIcon
+                                onClick={() => {
+                                  setGroup({
+                                    ...itemMembers,
+                                    groupId: item.id,
+                                  });
+                                  openOptionsModal();
+                                }}
+                                className="cursor-pointer"
+                              />
                             </div>
                             <div className="flex flex-row items-center justify-between">
-                              <Typography className="rounded-2xl px-3 py-1 bg-tabBadge font-medium text-sm">
+                              <Typography
+                                className={`rounded-2xl px-3 py-1 bg-tabBadge font-medium text-sm ${
+                                  itemMembers?.unverified && "blur-[6px]"
+                                }`}
+                              >
                                 {itemMembers?.role || ""}
                               </Typography>
                               <Typography
@@ -448,16 +540,17 @@ const DashboardTeams = ({
                                   itemMembers.status === "Active"
                                     ? "bg-success50"
                                     : "bg-error50"
-                                } text-sm flex flex-row gap-x-2 items-center justify-start`}
+                                } text-sm flex flex-row gap-x-2 items-center justify-start ${
+                                  itemMembers?.unverified && "blur-[6px]"
+                                }`}
                               >
-                                {" "}
                                 <div
                                   className={`${
                                     itemMembers.status === "Active"
                                       ? "bg-success500"
                                       : "bg-error500"
                                   } rounded-full w-2 h-2`}
-                                />{" "}
+                                />
                                 <span
                                   className={`${
                                     itemMembers.status === "Active"
@@ -600,6 +693,95 @@ const DashboardTeams = ({
             teamMembers={teamMembers}
             handleClose={closeInviteTeamModal}
             handleFetchTeamGroup={handleFetchTeamGroup}
+          />
+        </PFModal>
+        <PFModal
+          isOpen={isPauseModalOpen}
+          onClose={() => setIsPauseModalOpen(false)}
+          className="p-4 rounded-lg w-[440px]"
+        >
+          <PauseOrderModal
+            isOpen={isPauseModalOpen}
+            handleClose={() => setIsPauseModalOpen(false)}
+            member={group}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+          />
+        </PFModal>
+        <PFModal
+          isOpen={isActivateModalOpen}
+          onClose={() => setIsActivateModalOpen(false)}
+          className="p-4 rounded-lg w-[440px]"
+        >
+          <ActivateOrderModal
+            isOpen={isActivateModalOpen}
+            handleClose={() => setIsActivateModalOpen(false)}
+            member={group}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+          />
+        </PFModal>
+        <PFModal
+          isOpen={isToggleActiveModalOpen}
+          onClose={() => setIsToggleActiveModalOpen(false)}
+          className="p-4 rounded-lg w-[440px]"
+        >
+          <ToggleActiveModal
+            isOpen={isToggleActiveModalOpen}
+            handleClose={() => setIsToggleActiveModalOpen(false)}
+            member={group}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+            isActive={isActive}
+          />
+        </PFModal>
+        <PFModal
+          isOpen={isRemoveGroupModalOpen}
+          onClose={() => setIsRemoveGroupModalOpen(false)}
+          className="p-4 rounded-lg w-[440px]"
+        >
+          <RemoveFromGroupModal
+            isOpen={isRemoveGroupModalOpen}
+            handleClose={() => setIsRemoveGroupModalOpen(false)}
+            member={group}
+            groupId={group?.groupId || 0}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+          />
+        </PFModal>
+        <PFModal
+          isOpen={isRemoveMemberModalOpen}
+          onClose={() => setIsRemoveMemberModalOpen(false)}
+          className="p-4 rounded-lg w-[440px]"
+        >
+          <RemoveMemberModal
+            isOpen={isRemoveMemberModalOpen}
+            handleClose={() => setIsRemoveMemberModalOpen(false)}
+            member={group}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+          />
+        </PFModal>
+        <PFModal
+          isOpen={isMoveGroupModalOpen}
+          onClose={() => setIsMoveGroupModalOpen(false)}
+          className="p-4 rounded-lg w-[440px]"
+        >
+          <MoveToGroupModal
+            isOpen={isMoveGroupModalOpen}
+            handleClose={() => setIsMoveGroupModalOpen(false)}
+            member={group}
+            currentGroupId={group?.groupId || 0}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+          />
+        </PFModal>
+        <PFModal
+          isOpen={isReInviteModalOpen}
+          onClose={() => setIsReInviteModalOpen(false)}
+          className="p-4 rounded-lg w-full max-w-[440px]"
+        >
+          <ReInviteMemberModal
+            isOpen={isReInviteModalOpen}
+            handleClose={() => setIsReInviteModalOpen(false)}
+            member={group}
+            handleReInvite={() => onReInviteMember(group)}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+            loading={loadingMemberId === group?.teamMemberId}
           />
         </PFModal>
       </Box>
