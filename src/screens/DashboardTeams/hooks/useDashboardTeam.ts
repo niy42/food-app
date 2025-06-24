@@ -6,7 +6,6 @@ import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
-//import { useToast } from "@/utils/useToast";
 
 interface Invitee {
   id: number;
@@ -61,7 +60,7 @@ interface Group {
 const useDashboardTeam = ({
   setTeamTabGroup,
 }: {
-  setTeamTabGroup: React.Dispatch<any>;
+  setTeamTabGroup: React.Dispatch<number>;
 }) => {
   const [teamGroups, setTeamGroups] = useState<Group[] | null>(null);
   const [teamMembers, setTeamMembers] = useState<TeamMember[] | null>(null);
