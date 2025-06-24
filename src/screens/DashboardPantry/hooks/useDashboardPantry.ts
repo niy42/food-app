@@ -180,9 +180,9 @@ const useDashboardPantry = ({
     setSelectedMeal(pantriesResponse || []);
     setSaveMeals(pantriesResponse);
 
-    const uniqueBusinesses = pantriesResponse?.map(
-      (meal1: any) => meal1?.business?.id
-    );
+    const uniqueBusinesses = pantriesResponse
+      ?.filter((item: any) => !!item?.business)
+      ?.map((meal1: any) => meal1?.business?.id);
     const vendorBusiness = uniqueBusinesses.filter(
       (value: number, index: number, self: any) => self.indexOf(value) === index
     );
@@ -233,7 +233,6 @@ const useDashboardPantry = ({
       const idsToAdd = toAdd.map((item) => item.id);
       if (idsToAdd.length > 0) {
         await addToBusinessPantries({ pantryItemIds: idsToAdd });
-        console.log(selectedMeal?.length);
         setUserTabPantry(selectedMeal?.length);
       }
 

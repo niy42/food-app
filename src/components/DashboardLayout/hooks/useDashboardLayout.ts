@@ -138,6 +138,8 @@ export const useDashboardLayout = () => {
     event: React.SyntheticEvent | null,
     newValue: number
   ) => {
+    if (pathname !== DashboardRoutes.root)
+      handleNavigation(DashboardRoutes.root);
     const sections = ["menu", "orders", "team", "pantry", "checkout"];
     const result =
       (event?.target &&
