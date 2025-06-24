@@ -523,9 +523,9 @@ const useOrdersPage = ({
   };
 
   const handleFetchOrders = useCallback(
-    async (page?: number) => {
+    async (page: number = 1) => {
       setIsLoading(true);
-      setCurrentPage(page)
+      setCurrentPage(page  as number)
       try {
         const { data } = await getBusinessOrders({
           status: activeTab === "ALL" ? "" : activeTab,
