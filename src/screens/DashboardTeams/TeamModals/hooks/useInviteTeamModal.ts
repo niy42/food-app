@@ -1,19 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useFormValidator } from "@/utils/useFormValidator";
-import {
-  // initialValue,
-  // validationSchema,
-  InviteTeamFieldProps,
-} from "../team.constant";
+import { InviteTeamFieldProps } from "../team.constant";
 import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
 
 const useInviteTeamModal = ({ handleClose }: { handleClose: () => void }) => {
   const formInstance = useFormValidator<InviteTeamFieldProps>({
-    // validationSchema,
-    // defaultValues: [initialValue],
     reValidateMode: "onChange",
   });
   const { successToast, errorToast } = useToast();

@@ -23,7 +23,6 @@ const useMoveTeamMember = ({
   }));
 
   const handleGroupSelect = (option: any, value: any) => {
-    console.log(option, value);
     setSelectedGroup(option);
   };
 
@@ -35,11 +34,10 @@ const useMoveTeamMember = ({
         teamMemberIds: [member.id],
       };
       const { data } = await addMemberToGroup(reqData);
-      console.log(data);
       successToast("Member moved successfully");
       await handleFetchTeamGroup();
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
     handleClose();

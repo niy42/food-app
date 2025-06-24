@@ -41,22 +41,6 @@ import { ReInviteMemberModal } from "./TeamModals/ReInviteMemberModal";
 import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
 
-interface TeamMemberOption {
-  id: string;
-  actionText: string;
-  badgeClass: string;
-  modalClass?: string;
-  badgeSvg: React.ReactNode;
-  modalValue: React.ReactNode;
-  dropDown?: boolean;
-  filterOptions?: Array<{
-    value: number;
-    name: string;
-    component?: ReactNode;
-    endIcon?: ReactNode;
-  }>;
-}
-
 interface MemberInviteProps {
   email: string;
   role?: string;
