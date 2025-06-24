@@ -32,7 +32,7 @@ const useOrderDetails = () => {
     <button className="h-5 w-5 flex items-center justify-center">...</button>
   );
 
-  const dropdownOptions = [
+  const dropdownOptions = (item: any) => [
     {
       name: "Remove order",
       value: "Remove order",
@@ -46,7 +46,7 @@ const useOrderDetails = () => {
       ),
       endIcon: <span />,
     },
-    {
+    ...(item?.checkoutItems?.hasRated ? [] : [{
       name: "Rate meal",
       value: "Rate meal",
       component: (
@@ -55,7 +55,7 @@ const useOrderDetails = () => {
         </button>
       ),
       endIcon: <span />,
-    },
+    }]),
   ];
 
   const alignDialog: {
@@ -139,7 +139,7 @@ const useOrderDetails = () => {
     4: (
       <div className="!h-5 !w-5">
         <PFDropdown
-          options={dropdownOptions}
+          options={dropdownOptions(item)}
           triggerComponent={triggerComponent}
           onSelect={(event) => {
             onSelectOption(event, item);

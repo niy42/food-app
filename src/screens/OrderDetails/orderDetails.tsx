@@ -59,8 +59,6 @@ const OrderDetails = () => {
     </div>
   );
 
-  console.log(selectedItem)
-
   return (
     <>
       <div className="flex flex-col gap-y-4 px-4 sm:px-0 lg:px-8 w-full max-w-full overflow-x-hidden">

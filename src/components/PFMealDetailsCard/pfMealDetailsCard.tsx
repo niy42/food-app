@@ -68,7 +68,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [value, setValue] = useState(1);
-  const { successToast } = useToast();
+  const { successToast, errorToast } = useToast();
 
   const openModal = () => {
     if (!meal?.isActive) {
@@ -91,7 +91,8 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       setIsOpen(false);
       setUserTabCheckout((prev: number) => prev + 1);
       successToast("Meal added to checkout!");
-    } catch (error) {
+    } catch (error: any) {
+      errorToast(error?.message)
       console.error(error);
     }
     setIsLoading(false);
@@ -422,7 +423,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 value: ingredient.id,
               })) ?? []
             }
-            disabled={!meal?.optionalIngredients.length}
+            disabled={!meal?.optionalIngredients?.length}
             itemTextClassName="text-sm text-textColorGray600"
             itemClassName="bg-white !py-2"
           />
