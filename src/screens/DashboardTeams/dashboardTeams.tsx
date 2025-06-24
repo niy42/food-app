@@ -4,7 +4,13 @@
 import ChevronRightIcon from "@/assets/svg/chevron-right.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
-import { Box, CardActionArea, Checkbox, Typography } from "@mui/material";
+import {
+  Box,
+  CardActionArea,
+  Checkbox,
+  styled,
+  Typography,
+} from "@mui/material";
 import React, { Dispatch, useState } from "react";
 import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
@@ -35,7 +41,6 @@ import { ToggleActiveModal } from "./TeamModals/ToggleActiveModal";
 import { RemoveFromGroupModal } from "./TeamModals/RemoveFromGroupModal";
 import { RemoveMemberModal } from "./TeamModals/RemoveMemberModal";
 import { MoveToGroupModal } from "./TeamModals/MoveToGroupModal";
-
 import { useRouter } from "next/navigation";
 import { ReInviteMemberModal } from "./TeamModals/ReInviteMemberModal";
 import { inviteMembers } from "@/service/team.service";
@@ -88,9 +93,6 @@ const DashboardTeams = ({
   });
 
   const {
-    handleClickGroup,
-    alignDialog,
-    offset,
     selectedGroup,
     isDeleteTeamModal,
     setIsDeleteTeamModal,
@@ -173,6 +175,35 @@ const DashboardTeams = ({
       setLoadingMemberId(null);
     }
   };
+
+  const AnimatedIconWrapper = styled("div")(({ theme }) => ({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    transformOrigin: "center",
+    "& svg": {
+      transformBox: "fill-box",
+      transformOrigin: "center",
+    },
+    "&.rotate-enter": {
+      animation: `${styles.rotateIn} 0.3s ease forwards`,
+    },
+    "&.rotate-exit": {
+      animation: `${styles.rotateOut} 0.3s ease forwards`,
+    },
+  }));
+
+  const AnimatedActionButton = styled("button")(({ theme }) => ({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    "&.slide-enter": {
+      animation: `${styles.slideIn} 0.3s ease forwards`,
+    },
+    "&.slide-exit": {
+      animation: `${styles.slideOut} 0.3s ease forwards`,
+    },
+  }));
 
   const OptionsModalContent = ({ onClose }: { onClose: () => void }) => {
     const options = group?.unverified
@@ -498,7 +529,7 @@ const DashboardTeams = ({
             </button>
           </Box>
         </Box>
-        {/* Mobile segement */}
+        {/* Mobile view */}
         <Box>
           <div className="hidden sm:block border-0 border-none sm:bg-transparent sm:h-[calc(100vh-260px)] sm:overflow-y-auto">
             {teamGroups && !!teamGroups?.length ? (
@@ -612,10 +643,17 @@ const DashboardTeams = ({
                 ))}
                 <Box className="absolute right-5 bottom-20 flex items-center gap-x-2">
                   {isActionButtonsVisible && (
-                    <Box className="absolute bottom-16 right-10 w-full flex justify-center">
+                    <Box
+                      className="absolute bottom-16 right-10 w-full flex justify-center"
+                      sx={{
+                        "& > div": {
+                          transition: "opacity 0.3s ease",
+                        },
+                      }}
+                    >
                       <div className="relative flex flex-col w-auto max-w-[600px] gap-y-2">
-                        <button
-                          className="absolute -right-6 bottom-8 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium"
+                        <AnimatedActionButton
+                          className="absolute -right-6 bottom-8 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium slide-enter"
                           onClick={() => {
                             openInviteTeamModal();
                             toggleActionButtons();
@@ -623,34 +661,59 @@ const DashboardTeams = ({
                         >
                           <InviteIcon className="h-4 w-4" />
                           Invite team member
-                        </button>
-                        <button
-                          className="absolute -right-10 bottom-0 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium"
+                        </AnimatedActionButton>
+                        <AnimatedActionButton
+                          className="absolute -right-10 bottom-0 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium slide-enter"
                           onClick={() => {
                             openTeamModal();
                             toggleActionButtons();
                           }}
+                          sx={{ animationDelay: "0.1s" }}
                         >
                           <AddIcon className="h-4 w-4" />
                           Create team group
-                        </button>
+                        </AnimatedActionButton>
                       </div>
                     </Box>
                   )}
                   <CardActionArea
                     onClick={toggleActionButtons}
                     className="bg-orange rounded-full h-14 w-14 flex items-center justify-center"
+                    sx={{
+                      transition: "transform 0.2s ease",
+                      "&:hover": {
+                        transform: "scale(1.1)",
+                      },
+                      "&:active": {
+                        transform: "scale(0.95)",
+                      },
+                    }}
                     aria-label={
                       isActionButtonsVisible
                         ? "Hide action buttons"
                         : "Show action buttons"
                     }
                   >
-                    {isActionButtonsVisible ? (
-                      <XIcon className="text-white h-6 w-6" />
-                    ) : (
-                      <AddIcon className="text-white h-6 w-6" />
-                    )}
+                    <AnimatedIconWrapper
+                      className={
+                        isActionButtonsVisible ? "rotate-enter" : "rotate-exit"
+                      }
+                    >
+                      <Box
+                        sx={{
+                          display: isActionButtonsVisible ? "block" : "none",
+                        }}
+                      >
+                        <XIcon className="text-white h-6 w-6" />
+                      </Box>
+                      <Box
+                        sx={{
+                          display: isActionButtonsVisible ? "none" : "block",
+                        }}
+                      >
+                        <AddIcon className="text-white h-6 w-6" />
+                      </Box>
+                    </AnimatedIconWrapper>
                   </CardActionArea>
                 </Box>
               </div>
@@ -686,6 +749,7 @@ const DashboardTeams = ({
             )}
           </div>
         </Box>
+        {/* Desktop view */}
         <Box className="block sm:hidden">
           <PFCustomTable
             openTeamModal={openTeamModal}
@@ -700,6 +764,7 @@ const DashboardTeams = ({
             teamMembers={teamMembers}
           />
         </Box>
+        {/* Mobile Modals */}
         <PFModal
           isOpen={isOptionsModalOpen}
           onClose={closeOptionsModal}
