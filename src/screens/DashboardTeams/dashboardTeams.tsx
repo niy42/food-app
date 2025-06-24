@@ -35,10 +35,12 @@ import { ToggleActiveModal } from "./TeamModals/ToggleActiveModal";
 import { RemoveFromGroupModal } from "./TeamModals/RemoveFromGroupModal";
 import { RemoveMemberModal } from "./TeamModals/RemoveMemberModal";
 import { MoveToGroupModal } from "./TeamModals/MoveToGroupModal";
+
 import { useRouter } from "next/navigation";
 import { ReInviteMemberModal } from "./TeamModals/ReInviteMemberModal";
 import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
+import DeleteGroupModal from "./TeamModals/DeleteGroupModal/deleteGroupModal";
 
 type GroupType = {
   orderStatus?: string;
@@ -85,12 +87,23 @@ const DashboardTeams = ({
     setTeamTabGroup,
   });
 
-  const { handleClickGroup, alignDialog, offset, groupOptionsArray } =
-    useCustomTableActions();
+  const {
+    handleClickGroup,
+    alignDialog,
+    offset,
+    selectedGroup,
+    isDeleteTeamModal,
+    setIsDeleteTeamModal,
+    groupOptionsArray,
+    isEditTeamModal,
+    setIsEditTeamModal,
+  } = useCustomTableActions();
   const { business } = useUser();
   const router = useRouter();
   const { successToast, errorToast } = useToast();
   const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
+  const [isGroupOptionsModalOpen, setIsGroupOptionsModalOpen] =
+    React.useState(false);
   const [loadingMemberId, setLoadingMemberId] = useState<number | null>(null);
   const [group, setGroup] = React.useState<GroupType | null>(null);
   const [isPauseModalOpen, setIsPauseModalOpen] = React.useState(false);
@@ -104,6 +117,19 @@ const DashboardTeams = ({
   const [isMoveGroupModalOpen, setIsMoveGroupModalOpen] = React.useState(false);
   const [isActive, setIsActive] = React.useState(false);
   const [isReInviteModalOpen, setIsReInviteModalOpen] = React.useState(false);
+
+  const openGroupOptionsModal = (item: any) => {
+    setGroup({ ...item, groupId: item?.id });
+    setIsGroupOptionsModalOpen(true);
+  };
+
+  const openEditTeamModal = () => setIsEditTeamModal(true);
+  const openDeleteTeamModal = () => setIsDeleteTeamModal(true);
+
+  const closeGroupOptionsModal = () => {
+    setGroup(null);
+    setIsGroupOptionsModalOpen(false);
+  };
 
   const openOptionsModal = () => {
     setIsOptionsModalOpen(true);
@@ -208,6 +234,33 @@ const DashboardTeams = ({
       </Box>
     );
   };
+
+  const GroupOptionsModalContent = ({ onClose }: { onClose: () => void }) => {
+    const options = groupOptionsArray || ["Edit group", "Delete group"];
+
+    return (
+      <Box className="flex flex-col justify-end items-start rounded-t-lg w-full px-4 py-2 m-0">
+        {options.map((option, index) => (
+          <Typography
+            key={index}
+            className="py-2 px-4 hover:bg-gray-100 cursor-pointer text-sm font-medium text-textSecondaryGrey"
+            sx={{ textAlign: "left" }}
+            onClick={() => {
+              if (option.name === "Edit group" && group?.groupId) {
+                openEditTeamModal();
+              } else if (option.name === "Delete group" && group?.groupId) {
+                openDeleteTeamModal();
+              }
+              onClose();
+            }}
+          >
+            {option?.name}
+          </Typography>
+        ))}
+      </Box>
+    );
+  };
+
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
       <EmptyState className="h-[100px] w-[100px]" />
@@ -472,24 +525,9 @@ const DashboardTeams = ({
                           </button>
                         </div>
                         <div>
-                          <PFDropdown
-                            options={groupOptionsArray}
-                            triggerComponent={
-                              <button
-                                onClick={() =>
-                                  handleClickGroup({
-                                    ...item,
-                                    groupId: item.id,
-                                  })
-                                }
-                              >
-                                <OptionsIcon className="cursor-pointer" />
-                              </button>
-                            }
-                            itemClassName="!px-0 !py-0"
-                            itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
-                            alignDialog={alignDialog}
-                            offset={offset}
+                          <OptionsIcon
+                            className="cursor-pointer"
+                            onClick={() => openGroupOptionsModal(item)}
                           />
                         </div>
                       </div>
@@ -677,6 +715,20 @@ const DashboardTeams = ({
           <OptionsModalContent onClose={closeOptionsModal} />
         </PFModal>
         <PFModal
+          isOpen={isGroupOptionsModalOpen}
+          onClose={closeGroupOptionsModal}
+          className="p-0 rounded-t-xl w-full max-w-none m-0"
+          modalStyle={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "flex-end",
+            alignItems: "flex-start",
+          }}
+          defaultTop={false}
+        >
+          <GroupOptionsModalContent onClose={closeGroupOptionsModal} />
+        </PFModal>
+        <PFModal
           isOpen={isCreateTeamModalOpen}
           onClose={closeTeamModal}
           className="p-4 rounded-lg w-[440px]"
@@ -687,6 +739,20 @@ const DashboardTeams = ({
             teamMembers={teamMembers}
             handleClose={closeTeamModal}
             handleFetchTeamGroup={handleFetchTeamGroup}
+          />
+        </PFModal>
+        <PFModal
+          isOpen={isEditTeamModal}
+          onClose={() => setIsEditTeamModal(false)}
+          className="p-4 rounded-lg w-[440px] "
+        >
+          <CreateTeamModal
+            headerText="Edit group"
+            buttonActionText="Save changes"
+            handleClose={() => setIsEditTeamModal(false)}
+            handleFetchTeamGroup={handleFetchTeamGroup}
+            selectedGroup={selectedGroup}
+            teamMembers={teamMembers}
           />
         </PFModal>
         <PFModal
@@ -724,6 +790,12 @@ const DashboardTeams = ({
             handleFetchTeamGroup={handleFetchTeamGroup}
           />
         </PFModal>
+        <DeleteGroupModal
+          isOpen={isDeleteTeamModal}
+          handleClose={() => setIsDeleteTeamModal(false)}
+          group={selectedGroup}
+          handleFetchTeamGroup={handleFetchTeamGroup}
+        />
         <PFModal
           isOpen={isToggleActiveModalOpen}
           onClose={() => setIsToggleActiveModalOpen(false)}
