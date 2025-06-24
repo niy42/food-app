@@ -45,7 +45,7 @@ interface GroupItem {
   members: GroupMember[];
 }
 
-interface Group {
+export interface Group {
   groupName: string;
   isChecked: boolean;
   id: number;

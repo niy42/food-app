@@ -45,6 +45,7 @@ import { useRouter } from "next/navigation";
 import { ReInviteMemberModal } from "./TeamModals/ReInviteMemberModal";
 import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
+import { Group } from "./hooks/useDashboardTeam";
 import DeleteGroupModal from "./TeamModals/DeleteGroupModal/deleteGroupModal";
 
 type GroupType = {
@@ -58,10 +59,6 @@ type GroupType = {
   name?: string;
   role?: string;
 };
-
-interface Group {
-  id?: number;
-}
 
 interface MemberInviteProps {
   email: string;
