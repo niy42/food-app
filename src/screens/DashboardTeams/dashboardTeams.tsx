@@ -59,6 +59,10 @@ type GroupType = {
   role?: string;
 };
 
+interface Group {
+  id?: number;
+}
+
 interface MemberInviteProps {
   email: string;
   role?: string;
@@ -120,7 +124,7 @@ const DashboardTeams = ({
   const [isActive, setIsActive] = React.useState(false);
   const [isReInviteModalOpen, setIsReInviteModalOpen] = React.useState(false);
 
-  const openGroupOptionsModal = (item: any) => {
+  const openGroupOptionsModal = (item: Group) => {
     setGroup({ ...item, groupId: item?.id });
     setIsGroupOptionsModalOpen(true);
   };
