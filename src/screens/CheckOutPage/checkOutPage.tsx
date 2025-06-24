@@ -329,6 +329,7 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
                 isCollapse
                 isCellCustomized
                 headerRowClassName="!h-6"
+                emptyState={tableEmptyState}
                 headerCellClassName="py-[6px] text-start px-4 text-xs"
                 bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
                 hasMore={checkoutData?.length > itemsPage}

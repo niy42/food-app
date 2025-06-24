@@ -30,6 +30,7 @@ import useFetchData from "./hooks/useFetchData";
 import { PFButton } from "@/components/PFButton";
 import { OrderCardMobile } from "@/components/OrderCardMobile";
 import { DataRenderer } from "@/components/DataRenderer";
+import { Pagination } from "@/components/Pagination";
 
 const OrderPage = ({
   setUserTabOrder,
@@ -59,6 +60,7 @@ const OrderPage = ({
     isAdmin,
     isLoading,
     count,
+    currentPage,
     formatTableData,
     employeeFormatTableData,
     setActiveFilters,
@@ -96,7 +98,7 @@ const OrderPage = ({
 
   return (
     <>
-      <div className="flex flex-col gap-y-3">
+      <div className="flex flex-col gap-y-3 h-full">
         <div className="flex flex-row sm:flex-col sm:gap-y-3 sm:items-start items-center justify-between">
           <div className="flex flex-col sm:hidden">
             <Typography className="font-bold !font-cormorant">
@@ -170,7 +172,7 @@ const OrderPage = ({
           />
         </div>
         {/* sm:w-[calc(100vw-32px)] */}
-        <div className="sm:hidden flex flex-row items-start gap-x-3 text-xs sm:w-[calc(100vw-32px)] sm:overflow-x-auto whitespace-nowrap">
+        <div className="flex flex-row items-start gap-x-3 text-xs sm:w-[calc(100vw-32px)] sm:overflow-x-auto whitespace-nowrap">
           {tabValue.map((item, index) => (
             <button
               className={`rounded-3xl flex-shrink-0 flex flex-row ${
@@ -193,7 +195,6 @@ const OrderPage = ({
           ))}
         </div>
 
-        <div>
           <PFTable
             isLoading={isLoading}
             className=" h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
@@ -216,7 +217,7 @@ const OrderPage = ({
             totalItems={count}
             customCellClassName="text-end"
           />
-          <div className="hidden sm:block sm:h-[calc(100vh-320px)] mt-5 overflow-y-auto flex-1">
+          <div className="hidden sm:flex h-[calc(100vh-200px)] sm:h-[calc(100vh-240px)] flex-col">
             <DataRenderer
               isLoading={isLoading}
               isEmpty={!allOrders?.length}
@@ -233,7 +234,7 @@ const OrderPage = ({
               }
             >
               {() => (
-                <Box className="flex flex-col gap-3">
+                <Box className="flex flex-col overflow-y-auto gap-2 flex-1">
                   {allOrders.map((item: any, index) => (
                     <OrderCardMobile
                       orderId={item?.order_no}
@@ -245,10 +246,13 @@ const OrderPage = ({
                     />
                   ))}
                 </Box>
+
               )}
             </DataRenderer>
+            <Pagination activePage={+currentPage } totalCount={count} onChange={(event) => {
+              onPageChange({page: event?.page, rowsPerPage:  event?.limit})
+            }} />
           </div>
-        </div>
       </div>
       <PFModal
         isOpen={isDateOpen}

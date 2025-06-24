@@ -47,7 +47,7 @@ const useOrdersPage = ({
   const { teamMembers } = useFetchData();
   const [activeTab, setActiveTab] = useState("ALL");
   const [isLoading, setIsLoading] = useState(false);
-  const [pos, setPos] = useState<number>(0);
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const [count, setCount] = useState<number>(0);
   const [meta, setMeta] = useState({completedOrdersCount: 0,
     ongoingOrdersCount: 0 })
@@ -525,10 +525,11 @@ const useOrdersPage = ({
   const handleFetchOrders = useCallback(
     async (page?: number) => {
       setIsLoading(true);
+      setCurrentPage(page)
       try {
         const { data } = await getBusinessOrders({
           status: activeTab === "ALL" ? "" : activeTab,
-          page: page || 1,
+          page: page || currentPage || 1,
           limit: ITEMS_PER_PAGE,
           ...(activeFilters?.date?.startDate
             ? { startDate: activeFilters?.date?.startDate }
@@ -563,7 +564,7 @@ const useOrdersPage = ({
       } catch (error) {}
       setIsLoading(false);
     },
-    [activeTab, activeFilters, pos]
+    [activeTab, activeFilters]
   );
 
   useEffect(() => {
@@ -599,6 +600,7 @@ const useOrdersPage = ({
     isLoading,
     count,
     meta,
+    currentPage,
     setActiveFilters,
     setPreselectedFilters,
     setIsGroupFilterOpen,

@@ -12,7 +12,9 @@ import * as Yup from "yup";
 import { rateMeal } from "@/service/order.service";
 import { useToast } from "@/utils/useToast";
 
-export const validationSchema = Yup.object().shape({});
+export const validationSchema = Yup.object().shape({
+  comment: Yup.string().required("Comment is required"),
+});
 
 interface ReviewModalProps {
   isOpen: boolean;
