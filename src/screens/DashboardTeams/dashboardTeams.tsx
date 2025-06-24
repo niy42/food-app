@@ -5,7 +5,7 @@ import ChevronRightIcon from "@/assets/svg/chevron-right.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFModal } from "@/components/PFModal";
 import { Box, CardActionArea, Checkbox, Typography } from "@mui/material";
-import React, { ReactNode, Dispatch, useState } from "react";
+import React, { Dispatch, useState } from "react";
 import { CreateTeamModal } from "./TeamModals/createTeamModal";
 import { InviteTeamModal } from "./TeamModals/inviteTeamModal";
 import { PFDropdown } from "@/components/PFDropdown";
@@ -40,6 +40,18 @@ import { ReInviteMemberModal } from "./TeamModals/ReInviteMemberModal";
 import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
 
+type GroupType = {
+  orderStatus?: string;
+  status?: string;
+  teamMemberId?: number;
+  groupMemberId?: number;
+  groupId?: number;
+  unverified?: boolean;
+  email?: string;
+  name?: string;
+  role?: string;
+};
+
 interface MemberInviteProps {
   email: string;
   role?: string;
@@ -52,7 +64,7 @@ interface InviteMemberRequestBody {
 const DashboardTeams = ({
   setTeamTabGroup,
 }: {
-  setTeamTabGroup: Dispatch<any>;
+  setTeamTabGroup: Dispatch<number>;
 }) => {
   const {
     teamGroups,
@@ -78,10 +90,9 @@ const DashboardTeams = ({
   const { business } = useUser();
   const router = useRouter();
   const { successToast, errorToast } = useToast();
-
   const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
   const [loadingMemberId, setLoadingMemberId] = useState<number | null>(null);
-  const [group, setGroup] = React.useState<any>(null);
+  const [group, setGroup] = React.useState<GroupType | null>(null);
   const [isPauseModalOpen, setIsPauseModalOpen] = React.useState(false);
   const [isActivateModalOpen, setIsActivateModalOpen] = React.useState(false);
   const [isToggleActiveModalOpen, setIsToggleActiveModalOpen] =
@@ -109,13 +120,13 @@ const DashboardTeams = ({
     setIsActionButtonsVisible((prev) => !prev);
   };
 
-  const onReInviteMember = async (member: any) => {
-    setLoadingMemberId(member.teamMemberId);
+  const onReInviteMember = async (member: GroupType) => {
+    setLoadingMemberId(member.teamMemberId ?? null);
     try {
       const reqData: InviteMemberRequestBody = {
         invitees: [
           {
-            email: member.email,
+            email: member.email ?? "",
             role: member.role || undefined,
           },
         ],
@@ -123,9 +134,15 @@ const DashboardTeams = ({
       await inviteMembers(reqData);
       successToast(`Re-invitation sent to ${member.name || "member"}`);
       await handleFetchTeamGroup();
-    } catch (error: any) {
-      console.error("onReInviteMember error:", error.message);
-      errorToast(error.message || "Failed to send re-invitation");
+    } catch (error: unknown) {
+      const errorMsg =
+        error instanceof Error
+          ? error.message
+          : typeof error === "string"
+          ? error
+          : "Failed to send re-invitation";
+      console.error("onReInviteMember error:", errorMsg);
+      errorToast(errorMsg);
     } finally {
       setLoadingMemberId(null);
     }
@@ -433,7 +450,7 @@ const DashboardTeams = ({
           <div className="hidden sm:block border-0 border-none sm:bg-transparent sm:h-[calc(100vh-260px)] sm:overflow-y-auto">
             {teamGroups && !!teamGroups?.length ? (
               <div className="flex flex-col gap-y-3">
-                {teamGroups.map((item: any, index: number) => (
+                {teamGroups.map((item, index: number) => (
                   <div key={index}>
                     <div className="flex flex-col">
                       <div className="rounded-lg flex flex-row items-center justify-between px-4 py-3 bg-white">
@@ -458,7 +475,14 @@ const DashboardTeams = ({
                           <PFDropdown
                             options={groupOptionsArray}
                             triggerComponent={
-                              <button onClick={() => handleClickGroup(item)}>
+                              <button
+                                onClick={() =>
+                                  handleClickGroup({
+                                    ...item,
+                                    groupId: item.id,
+                                  })
+                                }
+                              >
                                 <OptionsIcon className="cursor-pointer" />
                               </button>
                             }
@@ -473,81 +497,79 @@ const DashboardTeams = ({
                     {mobileOpenValue === index &&
                       item?.members &&
                       item?.members?.length &&
-                      item?.members.map(
-                        (itemMembers: any, itemIndex: number) => (
-                          <div
-                            key={itemIndex}
-                            className="p-4 flex flex-col gap-y-7 bg-white border-t border- border-solid"
-                          >
-                            <div className="flex flex-row items-center justify-between">
-                              <div className="flex flex-row gap-x-2">
-                                <Image
-                                  src={itemMembers?.image || DP}
-                                  alt="member-pic"
-                                  className={`w-10 h-10 rounded-full ${
-                                    itemMembers?.unverified && "blur-[6px]"
-                                  }`}
-                                  width={30}
-                                  height={30}
-                                />
-                                <div className="flex flex-col w-full">
-                                  <Typography className="font-medium sm:text-nowrap sm:w-[100px]">
-                                    {itemMembers?.name || ""}
-                                  </Typography>
-                                  <Typography className="text-xs text-textColorGray500 sm:text-nowrap sm:w-[150px]">
-                                    {itemMembers?.email || ""}
-                                  </Typography>
-                                </div>
-                              </div>
-                              <OptionsIcon
-                                onClick={() => {
-                                  setGroup({
-                                    ...itemMembers,
-                                    groupId: item.id,
-                                  });
-                                  openOptionsModal();
-                                }}
-                                className="cursor-pointer"
+                      item?.members.map((itemMembers, itemIndex: number) => (
+                        <div
+                          key={itemIndex}
+                          className="p-4 flex flex-col gap-y-7 bg-white border-t border- border-solid"
+                        >
+                          <div className="flex flex-row items-center justify-between">
+                            <div className="flex flex-row gap-x-2">
+                              <Image
+                                src={itemMembers?.image || DP}
+                                alt="member-pic"
+                                className={`w-10 h-10 rounded-full ${
+                                  itemMembers?.unverified && "blur-[6px]"
+                                }`}
+                                width={30}
+                                height={30}
                               />
+                              <div className="flex flex-col w-full">
+                                <Typography className="font-medium sm:text-nowrap sm:w-[100px]">
+                                  {itemMembers?.name || ""}
+                                </Typography>
+                                <Typography className="text-xs text-textColorGray500 sm:text-nowrap sm:w-[150px]">
+                                  {itemMembers?.email || ""}
+                                </Typography>
+                              </div>
                             </div>
-                            <div className="flex flex-row items-center justify-between">
-                              <Typography
-                                className={`rounded-2xl px-3 py-1 bg-tabBadge font-medium text-sm ${
-                                  itemMembers?.unverified && "blur-[6px]"
-                                }`}
-                              >
-                                {itemMembers?.role || ""}
-                              </Typography>
-                              <Typography
-                                className={`rounded-2xl px-3 py-1 ${
-                                  itemMembers.status === "Active"
-                                    ? "bg-success50"
-                                    : "bg-error50"
-                                } text-sm flex flex-row gap-x-2 items-center justify-start ${
-                                  itemMembers?.unverified && "blur-[6px]"
-                                }`}
-                              >
-                                <div
-                                  className={`${
-                                    itemMembers.status === "Active"
-                                      ? "bg-success500"
-                                      : "bg-error500"
-                                  } rounded-full w-2 h-2`}
-                                />
-                                <span
-                                  className={`${
-                                    itemMembers.status === "Active"
-                                      ? "!text-success700"
-                                      : "!text-error700"
-                                  }`}
-                                >
-                                  {itemMembers.status}
-                                </span>
-                              </Typography>
-                            </div>
+                            <OptionsIcon
+                              onClick={() => {
+                                setGroup({
+                                  ...itemMembers,
+                                  groupId: item.id,
+                                });
+                                openOptionsModal();
+                              }}
+                              className="cursor-pointer"
+                            />
                           </div>
-                        )
-                      )}
+                          <div className="flex flex-row items-center justify-between">
+                            <Typography
+                              className={`rounded-2xl px-3 py-1 bg-tabBadge font-medium text-sm ${
+                                itemMembers?.unverified && "blur-[6px]"
+                              }`}
+                            >
+                              {itemMembers?.role || ""}
+                            </Typography>
+                            <Typography
+                              className={`rounded-2xl px-3 py-1 ${
+                                itemMembers.status === "Active"
+                                  ? "bg-success50"
+                                  : "bg-error50"
+                              } text-sm flex flex-row gap-x-2 items-center justify-start ${
+                                itemMembers?.unverified && "blur-[6px]"
+                              }`}
+                            >
+                              <div
+                                className={`${
+                                  itemMembers.status === "Active"
+                                    ? "bg-success500"
+                                    : "bg-error500"
+                                } rounded-full w-2 h-2`}
+                              />
+                              <span
+                                className={`${
+                                  itemMembers.status === "Active"
+                                    ? "!text-success700"
+                                    : "!text-error700"
+                                }`}
+                              >
+                                {itemMembers.status}
+                              </span>
+                            </Typography>
+                          </div>
+                        </div>
+                      ))}
                   </div>
                 ))}
                 <Box className="absolute right-5 bottom-20 flex items-center gap-x-2">
@@ -762,7 +784,11 @@ const DashboardTeams = ({
             isOpen={isReInviteModalOpen}
             handleClose={() => setIsReInviteModalOpen(false)}
             member={group}
-            handleReInvite={() => onReInviteMember(group)}
+            handleReInvite={async () => {
+              if (group) {
+                await onReInviteMember(group);
+              }
+            }}
             handleFetchTeamGroup={handleFetchTeamGroup}
             loading={loadingMemberId === group?.teamMemberId}
           />
