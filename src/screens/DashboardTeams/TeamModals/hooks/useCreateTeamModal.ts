@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { menuItemSubData } from "@/screens/PaymentType";
-import usePaymentType from "@/screens/PaymentType/hooks/usePaymentType";
 import {
   createTeamGroup,
-  FetchTeamMembers,
   TeamGroup,
   UpdateTeamGroup,
   updateTeamGroup,

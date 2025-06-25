@@ -1,7 +1,4 @@
 /* hooks/useDashboardTeam.tsx */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-"use client";
-
 import { useEffect, useState, useCallback } from "react";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { appendQueryParams, removeUserSession } from "@/utils/utils";
@@ -25,7 +22,7 @@ interface TeamMember {
   token: string;
   accepted: boolean;
   invitee?: Invitee;
-  role?: any;
+  role?: string;
 }
 
 interface GroupMember {
@@ -40,7 +37,15 @@ interface GroupMember {
   unverified?: boolean;
 }
 
-interface Group {
+interface GroupItem {
+  id: number;
+  name: string;
+  management_percentage: number;
+  member_percentage: number;
+  members: GroupMember[];
+}
+
+export interface Group {
   groupName: string;
   isChecked: boolean;
   id: number;
@@ -63,7 +68,7 @@ interface Group {
 const useDashboardTeam = ({
   setTeamTabGroup,
 }: {
-  setTeamTabGroup: React.Dispatch<any>;
+  setTeamTabGroup: React.Dispatch<number>;
 }) => {
   const [teamGroups, setTeamGroups] = useState<Group[] | null>(null);
   const [teamMembers, setTeamMembers] = useState<TeamMember[] | null>(null);
@@ -101,7 +106,7 @@ const useDashboardTeam = ({
         orderPausedTill: true,
       }));
 
-      const newGroup = groups.map((item: any) => ({
+      const newGroup: GroupItem[] = groups.map((item: GroupItem) => ({
         ...item,
         members:
           item.name === "Others"
@@ -110,28 +115,30 @@ const useDashboardTeam = ({
       }));
 
       const updatedGroup: Group[] = newGroup?.length
-        ? newGroup.map((group: any) => ({
+        ? newGroup.map((group) => ({
             groupName: group.name,
             isChecked: false,
             id: group.id,
             management_percentage: group.management_percentage,
             member_percentage: group.member_percentage,
-            members: group.members.map((item: GroupMember) => {
-              const teamMemberId = getTeamMemberId(item.email);
-              return {
-                isChecked: false,
-                name:
-                  `${item.first_name} ${item.last_name}`.trim() || item.email,
-                status: item.isActive ? "Active" : "Inactive",
-                orderStatus: item.orderPausedTill ? "Off" : "On",
-                role: item.role.name,
-                email: item.email,
-                image: item.avatarUrl,
-                teamMemberId: teamMemberId || item.id,
-                groupMemberId: item.id,
-                unverified: !!item.unverified,
-              };
-            }),
+            members: (group.members as GroupMember[]).map(
+              (item: GroupMember) => {
+                const teamMemberId = getTeamMemberId(item.email);
+                return {
+                  isChecked: false,
+                  name:
+                    `${item.first_name} ${item.last_name}`.trim() || item.email,
+                  status: item.isActive ? "Active" : "Inactive",
+                  orderStatus: item.orderPausedTill ? "Off" : "On",
+                  role: item.role.name,
+                  email: item.email,
+                  image: item.avatarUrl,
+                  teamMemberId: teamMemberId || item.id,
+                  groupMemberId: item.id,
+                  unverified: !!item.unverified,
+                };
+              }
+            ),
           }))
         : [];
 

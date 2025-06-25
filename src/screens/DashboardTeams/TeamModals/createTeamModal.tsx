@@ -238,7 +238,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                               size={20}
                               imageLink={item?.invitee?.avatarUrl || DP}
                             />{" "}
-                            {`${item.invitee.first_name} ${item.invitee.last_name}`}
+                            {`${item.invitee?.first_name} ${item.invitee?.last_name}`}
                           </div>
                           <input
                             checked={
@@ -421,15 +421,15 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           </Typography> */}
         </div>
 
-        <Box className="w-full flex justify-between ">
+        <Box className="w-full sm:flex-col gap-1 sm:w-full sm:max-w-none flex justify-between ">
           <button
             onClick={handleClose}
-            className="bg-transparent py-2 px-3 text-base font-semibold w-48 text-black rounded-full  border-solid border border-textColorGray500"
+            className="bg-transparent py-2 px-3 text-base font-semibold w-48 sm:w-full text-textColorGray500 rounded-full  border-solid border border-textColorGray500"
           >
             Cancel
           </button>{" "}
           <PFButton
-            className=" py-2 px-3 text-base text-white w-48 font-semibold rounded-full bg-orange"
+            className=" py-2 px-3 text-base text-white w-48 sm:w-full font-semibold rounded-full bg-orange"
             onClick={createGroup}
             loading={isGroupLoading}
           >
