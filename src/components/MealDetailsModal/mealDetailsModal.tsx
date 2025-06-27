@@ -30,8 +30,8 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
     <PFModal isOpen={isOpen} onClose={onClose}>
       <Box className="flex flex-row gap-x-6">
         {/* Left Section - Image and Description */}
-        <Box className="flex flex-col gap-y-2 basis-[45%] w-full">
-          <Box className="w-[400px] h-[250px] overflow-hidden rounded-lg">
+        <Box className="flex flex-col gap-y-2 w-full">
+          <Box className="w-full h-[250px] overflow-hidden rounded-lg">
             <Image
               src={meal?.imageUrl || Product}
               alt={meal?.name || "Meal Image"}
@@ -44,16 +44,16 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
           <Typography className="text-2xl font-bold text-textColor !font-cormorant">
             {meal?.name || ""}
           </Typography>
-          <Typography className="text-sm text-textColorGray600">
-            {meal?.description || ""}
-          </Typography>
-          <DietaryNeeds meal={meal} truncateTags />
           <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
             <ChefImage className="h-4 w-4" theme="primary" />
             <Typography className="text-[12px]">
               {meal?.business?.name || ""}
             </Typography>
           </Box>
+          <Typography className="text-sm text-textColorGray600">
+            {meal?.description || ""}
+          </Typography>
+          <DietaryNeeds meal={meal} truncateTags />
           <Box className="flex justify-between items-center flex-row text-textColorGray500 w-[80%]">
             <Typography className="text-xs rounded-full py-1">
               {meal?.category ||

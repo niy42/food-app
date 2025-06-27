@@ -255,7 +255,7 @@ export const DietaryNeeds: FC<DietaryNeedsProps> = ({
     return (
       <>
         <Box
-          className={`flex flex-row gap-2 flex-wrap h-5 ${
+          className={`flex flex-row gap-2 flex-wrap ${
             truncateTags && "max-h-10"
           }`}
         >
