@@ -104,29 +104,27 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
             </Box>
 
             {/* Content Section */}
-            <Box className="flex flex-col gap-y-2 mt-4">
-              <Typography className="font-bold text-textColor text-[16px] leading-[22px] h-11 text-wrap">
-                {meal?.name
-                  ? truncateText(capitalizeFirstLetter(meal?.name), 40)
-                  : ""}
+            <Box className="flex flex-col gap-y-2 mt-4 h-[140px] relative">
+              <Typography className="font-bold text-textColor text-[16px] leading-[22px] truncate">
+                {meal?.name || ""}
               </Typography>
-
-              <Typography className="text-textColorGray500 font-light text-[12px] leading-[16px] h-8 text-wrap">
-                {meal?.description ? truncateText(meal?.description, 100) : ""}
-              </Typography>
-
-              <Box className="flex flex-wrap gap-2 my-1">
-                <DietaryNeeds meal={meal} />
-              </Box>
-              <Box className="h-5 flex gap-x-1 items-start justify-start text-textOrange500">
+              <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
                 <ChefImage className="h-4 w-4" theme="primary" />
                 <Typography className="text-[12px]">
                   {meal?.vendor || meal?.business?.name}
                 </Typography>
               </Box>
 
+              <Typography className="text-textColorGray500 font-light text-[12px] leading-[16px] truncate">
+                {meal?.description || ""}
+              </Typography>
+
+              <Box className="flex flex-wrap gap-2 my-1">
+                <DietaryNeeds meal={meal} maxNumberShown={2} />
+              </Box>
+
               {/* Footer Actions */}
-              <Box className="relative flex items-center text-textColorGray500 justify-between h-6 pt-2">
+              <Box className="flex items-center text-textColorGray500 justify-between h-6 pt-2">
                 <Typography className="flex items-center gap-x-2 text-[12px] leading-[16px]">
                   {meal?.preparation_time && (
                     <>

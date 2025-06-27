@@ -286,7 +286,7 @@ const DashboardMenu = ({
                 {isPantryLoading ? (
                   <div className="flex flex-row flex-wrap gap-4">
                     {[...Array(3)].map((_, j) => (
-                      <Box key={j} className="w-[30%]">
+                      <Box key={j} className="w-[30%] sm:w-[45%]">
                         <Skeleton variant="rounded" height={250} />
                       </Box>
                     ))}
@@ -349,28 +349,14 @@ const DashboardMenu = ({
                                 </div>
                                 <div className="flex flex-col gap-y-2 mt-2">
                                   <Typography
-                                    className="font-semibold text-sm text-textColor leading-tight"
+                                    className="font-semibold text-sm text-textColor leading-tight truncate"
                                     style={{
                                       letterSpacing: "-0.1px",
                                     }}
                                   >
                                     {item?.pantryItem?.name || mealData.name}
                                   </Typography>
-                                  <Typography
-                                    className="text-xs text-textColorGray500 line-clamp-1"
-                                    style={{
-                                      fontFamily: "Inter, sans-serif",
-                                      letterSpacing: "-0.1px",
-                                    }}
-                                  >
-                                    {item?.pantryItem?.vendor ||
-                                      mealData.description ||
-                                      ""}{" "}
-                                  </Typography>
-                                  <DietaryNeeds
-                                    meal={item?.pantryItem || mealData}
-                                  />
-                                  <div className="flex items-center gap-x-1 mt-2 w-full">
+                                  <div className="flex items-center gap-x-1 w-full">
                                     <Image
                                       src={Chef}
                                       alt="chef-cap"
@@ -382,19 +368,32 @@ const DashboardMenu = ({
                                         ""}
                                     </Typography>
                                   </div>
-                                  <div className="mt-1 ">
+                                  <Typography
+                                    className="text-xs text-textColorGray500 line-clamp-1 truncate"
+                                    style={{
+                                      fontFamily: "Inter, sans-serif",
+                                      letterSpacing: "-0.1px",
+                                    }}
+                                  >
+                                    {mealData.description || ""}{" "}
+                                  </Typography>
+                                  <div className="">
                                     <CashViewer
                                       amount={
                                         item?.pantryItem?.price ||
                                         mealData.price ||
                                         0
                                       }
-                                      className="bg-white rounded-full px-2 py-0.5 inline-flex items-center"
+                                      className="bg-white rounded-full py-0.5 inline-flex items-center"
                                       valueClassName="font-semibold text-xs text-textColorGray500"
                                       symbolClassName="font-semibold text-xs text-textColorGray500"
                                       decimal={0}
                                     />
                                   </div>
+                                  <DietaryNeeds
+                                    meal={item?.pantryItem || mealData}
+                                    maxNumberShown={1}
+                                  />
                                 </div>
                               </>
                             )}

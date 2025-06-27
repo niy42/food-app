@@ -249,7 +249,7 @@ const DashboardPantry = ({
                 }
               >
                 {() => (
-                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] lg:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full h-[calc(100vh-150px)] sm:h-[calc(100vh-260px)] overflow-y-auto hide-scrollbar">
+                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] 2xl:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full h-[calc(100vh-150px)] sm:h-[calc(100vh-260px)] overflow-y-auto hide-scrollbar">
                     {vendorMeals.map((meal: any, index: number) => (
                       <div
                         key={index}

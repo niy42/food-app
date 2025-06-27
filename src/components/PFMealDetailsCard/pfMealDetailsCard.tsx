@@ -32,6 +32,7 @@ import {
 } from "./pfMealCard.constant";
 import { DietaryNeeds } from "../DietaryNeeds";
 import { PFTextArea } from "../PFTextArea/pfTextArea";
+import { capitalizeFirstLetter } from "@/utils/helpers";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
@@ -92,7 +93,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       setUserTabCheckout((prev: number) => prev + 1);
       successToast("Meal added to checkout!");
     } catch (error: any) {
-      errorToast(error?.message)
+      errorToast(error?.message);
       console.error(error);
     }
     setIsLoading(false);
@@ -133,9 +134,9 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
   // Modal Content for Desktop
   const DesktopModalContent = () => (
-    <Box className="flex flex-row px-4 py-3 gap-x-6 h-[598px]">
+    <Box className="flex flex-row px-4 py-3 gap-x-6 h-[530px]">
       {/* Left Section - Image and Description */}
-      <Box className="flex flex-col gap-y-4 basis-[45%] h-full">
+      <Box className="flex flex-col gap-y-2 basis-[45%]">
         <Box className="w-full h-[250px] overflow-hidden rounded-lg">
           <Image
             src={meal?.imageUrl || Product}
@@ -145,7 +146,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             height={289}
           />
         </Box>
-        <Box className="flex justify-between items-center w-full flex-row text-textColorGray500">
+        <Box className="mt-2 flex justify-between items-center w-full flex-row text-textColorGray500">
           <Typography className="text-xs rounded-full py-1">
             {meal?.category || ""}
           </Typography>
@@ -156,128 +157,137 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           }
         </Box>
 
-        <Typography className="text-2xl font-bold text-textColor !font-cormorant h-16">
+        <Typography className="text-2xl font-bold text-textColor !font-cormorant">
           {meal?.name || ""}
         </Typography>
-        <Typography className="text-sm text-textColorGray600 h-10">
+        <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
+          <ChefImage className="h-4 w-4" theme="primary" />
+          <Typography className="text-[12px]">
+            {capitalizeFirstLetter(meal?.business?.name) || ""}
+          </Typography>
+        </Box>
+        <Typography className="text-sm text-textColorGray600">
           {meal?.description || ""}
         </Typography>
         <DietaryNeeds meal={meal} truncateTags />
       </Box>
 
       {/* Right Section - Options and Checkout */}
-      <Box className="flex flex-col gap-y-6 basis-[55%] h-full">
-        <Box className="w-full flex justify-end">
-          <CloseIcon
-            onClick={() => setIsOpen(false)}
-            className="text-textColorGray500 cursor-pointer"
-          />
-        </Box>
-
-        <Box className="flex flex-row gap-x-4 items-center">
-          {/* Select Option */}
-          <Box className="flex-1">
-            <Typography className="text-xs text-textColorGray500 mb-1">
-              Select Option
-            </Typography>
-            <PFDropdown
-              textFieldProps={{
-                label: optionTextField?.label || "Choose an option",
-                placeholder: optionTextField?.placeholder || "Choose an option",
-                labelOnTop: false,
-                className: "border border-gray-300 rounded-md text-sm",
-              }}
-              isForm
-              disabled={![]?.length}
-              options={[]}
-              itemTextClassName="text-sm text-textColorGray600"
-              itemClassName="bg-white !py-2"
-              dialogWidth={300}
+      <Box className="flex flex-col justify-between basis-[55%]">
+        <Box className="flex flex-col gap-y-6">
+          <Box className="w-full flex justify-end">
+            <CloseIcon
+              onClick={() => setIsOpen(false)}
+              className="text-textColorGray500 cursor-pointer"
             />
           </Box>
 
-          {/* Quantity */}
-          <Box>
-            <Typography className="text-xs text-textColorGray500 mb-1">
-              Quantity
-            </Typography>
-            <Box className="flex items-center gap-x-2">
-              <Typography className="w-16 h-8 flex items-center justify-center border border-gray-300 rounded-md text-sm text-textColorGray600">
-                {value}
+          <Box className="flex flex-row gap-x-4 items-center">
+            {/* Select Option */}
+            <Box className="flex-1">
+              <Typography className="text-xs text-textColorGray500 mb-1">
+                Select Option
               </Typography>
-              <button
-                onClick={() => setValue(Math.max(1, value - 1))}
-                className="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md text-textColorGray600 text-lg"
-                aria-label="Decrease quantity"
-              >
-                -
-              </button>
-              <button
-                onClick={() => setValue(value + 1)}
-                className="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md text-textColorGray600 text-lg"
-                aria-label="Increase quantity"
-              >
-                +
-              </button>
+              <PFDropdown
+                textFieldProps={{
+                  label: optionTextField?.label || "Choose an option",
+                  placeholder:
+                    optionTextField?.placeholder || "Choose an option",
+                  labelOnTop: false,
+                  className: "border border-gray-300 rounded-md text-sm",
+                }}
+                isForm
+                disabled={![]?.length}
+                options={[]}
+                itemTextClassName="text-sm text-textColorGray600"
+                itemClassName="bg-white !py-2"
+                dialogWidth={300}
+              />
+            </Box>
+
+            {/* Quantity */}
+            <Box>
+              <Typography className="text-xs text-textColorGray500 mb-1">
+                Quantity
+              </Typography>
+              <Box className="flex items-center gap-x-2">
+                <Typography className="w-16 h-8 flex items-center justify-center border border-gray-300 rounded-md text-sm text-textColorGray600">
+                  {value}
+                </Typography>
+                <button
+                  onClick={() => setValue(Math.max(1, value - 1))}
+                  className="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md text-textColorGray600 text-lg"
+                  aria-label="Decrease quantity"
+                >
+                  -
+                </button>
+                <button
+                  onClick={() => setValue(value + 1)}
+                  className="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md text-textColorGray600 text-lg"
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </Box>
             </Box>
           </Box>
-        </Box>
 
-        {/* Select Side */}
-        <Box>
-          <Typography className="text-xs text-textColorGray500 mb-1">
-            {sidesTextField?.label || "Choose side"}
-          </Typography>
-          <PFDropdown
-            textFieldProps={{
-              label: sidesTextField?.label || "Choose side",
-              placeholder: sidesTextField?.placeholder || "Choose side",
-              labelOnTop: false,
-              className: "border border-gray-300 rounded-md text-sm",
-              disabled: !meal?.sides?.length,
-            }}
-            disabled={!meal?.sides?.length}
-            isForm
-            options={meal?.sides ?? []}
-            itemTextClassName="text-sm text-textColorGray600"
-            itemClassName="bg-white !py-2"
-          />
-        </Box>
+          {/* Select Side */}
+          <Box>
+            <Typography className="text-xs text-textColorGray500 mb-1">
+              {sidesTextField?.label || "Choose side"}
+            </Typography>
+            <PFDropdown
+              textFieldProps={{
+                label: sidesTextField?.label || "Choose side",
+                placeholder: sidesTextField?.placeholder || "Choose side",
+                labelOnTop: false,
+                className: "border border-gray-300 rounded-md text-sm",
+                disabled: !meal?.sides?.length,
+              }}
+              disabled={!meal?.sides?.length}
+              isForm
+              options={meal?.sides ?? []}
+              itemTextClassName="text-sm text-textColorGray600"
+              itemClassName="bg-white !py-2"
+            />
+          </Box>
 
-        {/* Remove Ingredients */}
-        <Box>
-          <Typography className="text-xs text-textColorGray500 mb-1">
-            {ingredientTextField?.label || "Choose ingredients"}
-          </Typography>
-          <PFDropdown
-            textFieldProps={{
-              label: ingredientTextField?.label || "Choose ingredients",
-              placeholder:
-                ingredientTextField?.placeholder || "Choose ingredients",
-              labelOnTop: false,
-              className: "border border-gray-300 rounded-md text-sm",
-              disabled: !meal?.optionalIngredients?.length,
-            }}
-            disabled={!meal?.optionalIngredients?.length}
-            isMultipleSelect
-            isForm
-            options={
-              meal?.optionalIngredients?.map((ingredient: any) => ({
-                value: ingredient.id,
-                name: ingredient.name,
-              })) ?? []
-            }
-            itemTextClassName="text-sm text-textColorGray600"
-            itemClassName="bg-white !py-2"
-          />
-        </Box>
-
-        {/* Note Allergy */}
-        <Box className="h-full flex flex-col justify-end gap-y-4">
+          {/* Remove Ingredients */}
+          <Box>
+            <Typography className="text-xs text-textColorGray500 mb-1">
+              {ingredientTextField?.label || "Choose ingredients"}
+            </Typography>
+            <PFDropdown
+              textFieldProps={{
+                label: ingredientTextField?.label || "Choose ingredients",
+                placeholder:
+                  ingredientTextField?.placeholder || "Choose ingredients",
+                labelOnTop: false,
+                className: "border border-gray-300 rounded-md text-sm",
+                disabled: !meal?.optionalIngredients?.length,
+              }}
+              disabled={!meal?.optionalIngredients?.length}
+              isMultipleSelect
+              isForm
+              options={
+                meal?.optionalIngredients?.map((ingredient: any) => ({
+                  value: ingredient.id,
+                  name: ingredient.name,
+                })) ?? []
+              }
+              itemTextClassName="text-sm text-textColorGray600"
+              itemClassName="bg-white !py-2"
+            />
+          </Box>
           <PFTextArea
             className="w-full text-xs"
             placeholder="Enter allergy note"
           />
+        </Box>
+
+        {/* Note Allergy */}
+        <Box className="flex flex-col gap-y-4">
           <Box className="w-full text-textColorGray500">
             <Typography className="text-sm mb-1 !font-medium">
               Note Allergy
@@ -503,7 +513,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         {children ? (
           children({ openModal, mealData })
         ) : (
-          <Box className="">
+          <Box className="min-w-[300px]">
             <CardContent className="flex flex-col p-3">
               <Box className="relative w-full h-[170px] rounded-lg overflow-hidden">
                 <Image
@@ -531,25 +541,24 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               </Box>
 
               {/* Content Section */}
-              <Box className="flex flex-col gap-y-2 mt-4">
-                <Typography className="font-bold text-textColor text-[16px] leading-[22px] h-11">
+              <Box className="relative flex flex-col gap-y-2 mt-4 h-[132px]">
+                <Typography className="font-bold text-textColor text-[16px] leading-[22px] truncate">
                   {meal?.name || ""}
                 </Typography>
-
-                <Typography className="text-textColor font-light text-[12px] leading-[16px] h-8">
+                <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
+                  <ChefImage className="h-4 w-4" theme="primary" />
+                  <Typography className="text-[12px]">
+                    {capitalizeFirstLetter(meal?.business?.name) || ""}
+                  </Typography>
+                </Box>
+                <Typography className="text-textColor font-light text-[12px] leading-[16px] truncate">
                   {meal?.description || ""}
                 </Typography>
 
                 <DietaryNeeds meal={meal} />
-                <Box className="flex gap-x-1 items-start justify-start text-textOrange500 h-5">
-                  <ChefImage className="h-4 w-4" theme="primary" />
-                  <Typography className="text-[12px]">
-                    {meal?.business?.name || ""}
-                  </Typography>
-                </Box>
 
                 {/* Footer Actions */}
-                <Box className="relative flex items-center text-textColor justify-between pt-2 h-6">
+                <Box className="flex items-center text-textColor justify-between pt-2">
                   <Typography className="flex items-center gap-x-2 text-[12px] leading-[16px]">
                     {meal?.preparation_time && (
                       <>
@@ -566,21 +575,20 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                       {renderStars(meal?.rating ?? null)}
                     </Typography>
                   </Typography>
-
-                  <Box className="absolute right-0 bottom-3 flex items-center gap-x-2">
-                    {meal?.isActive && (
-                      <CardActionArea
-                        onClick={(e: React.MouseEvent) => {
-                          e.stopPropagation();
-                          openModal();
-                        }}
-                        className="bg-orange rounded-full h-12 w-12 flex items-center justify-center"
-                        aria-label="Open meal details"
-                      >
-                        <AddIcon className="text-white h-6 w-6" />
-                      </CardActionArea>
-                    )}
-                  </Box>
+                </Box>
+                <Box className="absolute right-2 bottom-2 flex items-center gap-x-2">
+                  {meal?.isActive && (
+                    <CardActionArea
+                      onClick={(e: React.MouseEvent) => {
+                        e.stopPropagation();
+                        openModal();
+                      }}
+                      className="bg-orange rounded-full h-12 w-12 flex items-center justify-center"
+                      aria-label="Open meal details"
+                    >
+                      <AddIcon className="text-white h-6 w-6" />
+                    </CardActionArea>
+                  )}
                 </Box>
               </Box>
             </CardContent>
