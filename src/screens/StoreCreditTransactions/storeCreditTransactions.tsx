@@ -60,12 +60,7 @@ export const StoreCreditTransaction = () => {
       </Typography>
     </div>
   );
-  // Mock summary data
-  const summaryData = {
-    available: "₦50,000",
-    used: "₦100,000",
-    received: "₦100,000",
-  };
+
   return (
     <div
       className={classNames(
@@ -134,7 +129,11 @@ export const StoreCreditTransaction = () => {
               Meal Credit Available
             </Typography>
             <Typography className="text-[16px] font-semibold text-textColorGreen">
-              {summaryData.available}
+              <CashViewer
+                amount={totalCreditBalance}
+                valueClassName={classNames("text-sm")}
+                symbolClassName={classNames("text-sm")}
+              />
             </Typography>
           </div>
           <div className="bg-textInitialGrey p-3 rounded-lg">
@@ -142,7 +141,11 @@ export const StoreCreditTransaction = () => {
               Meal Credit Used
             </Typography>
             <Typography className="text-[16px] font-semibold text-lightOrange">
-              {summaryData.used}
+              <CashViewer
+                amount={totalCreditReceived - totalCreditBalance}
+                valueClassName={classNames("text-sm")}
+                symbolClassName={classNames("text-sm")}
+              />
             </Typography>
           </div>
           <div className="bg-textInitialGrey p-3 rounded-lg">
@@ -150,7 +153,11 @@ export const StoreCreditTransaction = () => {
               Meal Credit Received
             </Typography>
             <Typography className="text-[16px] font-semibold text-blue">
-              {summaryData.received}
+              <CashViewer
+                amount={totalCreditReceived}
+                valueClassName={classNames("text-sm")}
+                symbolClassName={classNames("text-sm")}
+              />
             </Typography>
           </div>
         </div>
