@@ -30,7 +30,7 @@ import PaystackCheckout from "@/components/PaystackCheckout/paystackCheckout";
 const CheckOutPage = ({
   setUserTabCheckout,
 }: {
-  setUserTabCheckout: Dispatch<any>;
+  setUserTabCheckout: Dispatch<number>;
 }) => {
   const { isAdmin } = useUser();
   const {
@@ -99,40 +99,40 @@ const CheckOutPage = ({
 
   const { business } = useUser();
 
-  const dayOrder = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const dayOrder = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
-const getClosestAvailableDay = (today: any, schedule: any) => {
-  const todayIndex = dayOrder?.indexOf(today);
-  const activeDays = Object.keys(schedule || {}).filter(
-    day => Array.isArray(schedule?.[day]) && schedule?.[day]?.length > 0
-  );
+  const getClosestAvailableDay = (today: any, schedule: any) => {
+    const todayIndex = dayOrder?.indexOf(today);
+    const activeDays = Object.keys(schedule || {}).filter(
+      (day) => Array.isArray(schedule?.[day]) && schedule?.[day]?.length > 0
+    );
 
-  if (activeDays.includes(today)) return today;
+    if (activeDays.includes(today)) return today;
 
-  // Sort available days by how far in the future they are
-  const sorted = activeDays.sort((a, b) => {
-    const diffA = (dayOrder.indexOf(a) - todayIndex + 7) % 7;
-    const diffB = (dayOrder.indexOf(b) - todayIndex + 7) % 7;
-    return diffA - diffB;
-  });
+    // Sort available days by how far in the future they are
+    const sorted = activeDays.sort((a, b) => {
+      const diffA = (dayOrder.indexOf(a) - todayIndex + 7) % 7;
+      const diffB = (dayOrder.indexOf(b) - todayIndex + 7) % 7;
+      return diffA - diffB;
+    });
 
-  return sorted[0] || null;
-};
+    return sorted[0] || null;
+  };
 
   const today = useMemo(
-    () => new Date().toLocaleString('en-US', { weekday: 'short' }).toUpperCase(),
+    () =>
+      new Date().toLocaleString("en-US", { weekday: "short" }).toUpperCase(),
     []
   );
   useEffect(() => {
-    const schedule = business?.delivery_schedule || {} as any;
+    const schedule = business?.delivery_schedule || ({} as any);
     const validDay = getClosestAvailableDay(today, schedule);
-    const deliveryWindow = schedule?.[validDay]?.[0] || '';
+    const deliveryWindow = schedule?.[validDay]?.[0] || "";
 
     if (validDay) {
       onScheduleDelivery({ date: validDay, deliveryWindow });
     }
   }, [today, business]);
-
 
   const periodData = TIME_PERIODS.filter((item) =>
     business?.delivery_window?.includes(item.value)

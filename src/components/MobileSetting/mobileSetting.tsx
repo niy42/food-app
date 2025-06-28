@@ -114,7 +114,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
             Back
           </Typography>
         </button>
-        <Box className="flex flex-col">
+        <Box className="flex flex-col space-y-5 mb-6">
           <Typography className="text-xl !font-cormorant font-bold">
             {title}
           </Typography>

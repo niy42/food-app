@@ -177,7 +177,7 @@ const DashboardPantry = ({
         </div>
 
         {/* Main Section */}
-        <div className="sm:bg-white sm:mt-2 sm:rounded-t-2xl flex sm:flex-col flex-row gap-x-5 sm:w-full w-11/12">
+        <div className="sm:bg-white sm:mt-2 sm:rounded-t-2xl flex sm:flex-col flex-row gap-x-5 sm:w-full w-11/12 sm:min-h-screen">
           <div className="sm:flex-col sm:gap-y-4 sm:bg-white sm:p-4 sm:pt-12 md:-ml-5 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
             {/*<div className="absolute sm:left-4 sm:-top-8 hidden sm:block">
             <CompanyLogo className="h-36 w-36" />
@@ -240,7 +240,7 @@ const DashboardPantry = ({
                 isLoading={isLoadingVendorPantries}
                 isEmpty={!vendorMeals.length}
                 renderEmpty={
-                  <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center bg-white mt-11">
+                  <div className="sm:h-auto sm:mt-28 w-full h-full flex flex-col sm:justify-center sm:items-center rounded-2xl gap-y-5 items-center justify-center bg-white">
                     <EmptyState className="w-40 h-40" />
                     <Typography className="text-xs font-medium">
                       No Meals Selected
