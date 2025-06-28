@@ -194,7 +194,7 @@ const CheckOutPage = ({
               </div>
             </Box>
             {/* Mobile section*/}
-            <Box className="hidden sm:block mb-4 overflow-y-auto hide-scrollbar">
+            <Box className="hidden sm:block overflow-y-auto hide-scrollbar">
               <Box className="flex flex-col gap-y-3">
                 <Box>
                   <div className="flex items-center align-middle justify-between mb-2">
@@ -253,7 +253,7 @@ const CheckOutPage = ({
                 ))}
               </Box>
             </Box>
-            <Box className="basis-[25%] h-[70vh] sm:h-full sm:basis-full sm:!mt-3">
+            <Box className="basis-[25%] h-[70vh] sm:h-full sm:basis-full">
               <div className="h-full">
                 <PaymentCard
                   handlePay={() => {
