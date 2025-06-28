@@ -136,7 +136,7 @@ export const StoreCreditTransaction = () => {
               />
             </Typography>
           </div>
-          <div className="bg-textInitialGrey p-3 rounded-lg">
+          <div className="bg-lightPink p-3 rounded-lg">
             <Typography className="text-xs text-textColorGray400">
               Meal Credit Used
             </Typography>
