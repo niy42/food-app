@@ -407,7 +407,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               className: "border border-gray-300 rounded-md text-sm",
             }}
             isForm
-            disabled={!meal?.sides}
+            disabled={!!meal?.sides}
             options={meal?.sides ?? []}
             itemTextClassName="text-sm text-textColorGray600"
             itemClassName="bg-white !py-2"
