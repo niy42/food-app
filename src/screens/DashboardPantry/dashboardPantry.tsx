@@ -25,7 +25,6 @@ import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
 import { PFModal } from "@/components/PFModal";
 import BizLogo from "@/assets/svg/companyLogo.svg";
 import Settings from "@/assets/svg/settings.svg";
-import useUser from "@/utils/useUser";
 import { PFDropdown } from "@/components/PFDropdown";
 
 const DashboardPantry = ({

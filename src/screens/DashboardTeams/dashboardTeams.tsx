@@ -440,7 +440,7 @@ const DashboardTeams = ({
     },
   ];
 
-  const onSelect = (value: any) => {
+  const onSelect = (value: string) => {
     if (value === "logout") {
       logoutUser();
     }

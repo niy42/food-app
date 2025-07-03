@@ -13,7 +13,7 @@ export function Users_Logout_Options() {
   const logoutUser = async (): Promise<void> => {
     await removeUserSession();
     await resetUserReduxData();
-    let link: string = AuthRoutes.login;
+    const link: string = AuthRoutes.login;
     // if (data) {
     //   //link = appendQueryParams(AuthRoutes.login, { role: "admin" });
     // }
