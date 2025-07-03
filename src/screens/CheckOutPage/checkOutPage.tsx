@@ -12,7 +12,7 @@ import { PFButton } from "@/components/PFButton";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 //import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
-import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
+import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 //import PFLogo from "@/assets/svg/pf-logo.svg";
 import Settings from "@/assets/svg/settings.svg";
@@ -196,32 +196,40 @@ const CheckOutPage = ({
             {/* Mobile section*/}
             <Box className="hidden sm:block overflow-y-auto hide-scrollbar">
               <Box className="flex flex-col gap-y-3">
-                <Box>
-                  <div className="flex items-center align-middle justify-between mb-2">
+                <Box className="mb-4">
+                  <div className="flex items-center justify-between mb-2">
                     <div>
                       <Typography className=" sm:flex text-lg !font-cormorant font-bold">
                         Order checkout
                       </Typography>
                     </div>
 
-                    <div className="flex flex-row gap-x-2">
-                      <Settings
-                        className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                        onClick={navigateToSettings}
-                      />
-                      <button onClick={() => logoutUser()}>
-                        {business?.logoUrl ? (
-                          <Image
-                            src={business?.logoUrl || ""}
-                            className="h-10 w-10 rounded-full"
-                            height={44}
-                            width={44}
-                            alt="business-logo"
-                          />
-                        ) : (
-                          <BizLogo className="h-10 w-10" />
-                        )}
-                      </button>
+                    <div className="hidden sm:flex flex-row items-center justify-between">
+                      <div className="flex flex-row gap-x-2">
+                        <Settings
+                          className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                          onClick={navigateToSettings}
+                        />
+                        <PFDropdown
+                          triggerComponent={
+                            business?.logoUrl ? (
+                              <Image
+                                src={business?.logoUrl || ""}
+                                className="h-10 w-10 rounded-full"
+                                height={44}
+                                width={44}
+                                alt="business-logo"
+                              />
+                            ) : (
+                              <BizLogo className="h-10 w-10" />
+                            )
+                          }
+                          options={Users_Logout_Options()}
+                          itemClassName="!p-1 !py-2"
+                          dialogBodyClassName="!p-2 !overflow-y-hidden"
+                          onSelect={onSelect}
+                        />
+                      </div>
                     </div>
                   </div>
                   <Typography className=" sm:block font-bold text-xs text-textColorGray500">
@@ -294,7 +302,7 @@ const CheckOutPage = ({
                       <BizLogo className="h-10 w-10" />
                     )
                   }
-                  options={USERS_LOGOUT_OPTIONS}
+                  options={Users_Logout_Options()}
                   itemClassName="!p-1 !py-2"
                   onSelect={onSelect}
                 />

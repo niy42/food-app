@@ -47,6 +47,7 @@ type DashboardPantryHook = {
   vendorMeals: any[];
   handleSelectedMeal: (mealDetails: any) => void;
   isLoadingVendorPantries: boolean;
+  business?: any;
 };
 
 const useDashboardPantry = ({
@@ -68,7 +69,7 @@ const useDashboardPantry = ({
   const [isSaving, setIsSaving] = useState(false);
   const { successToast, errorToast } = useToast();
   const { handleNavigation } = usePush();
-  const { resetUserReduxData } = useUser();
+  const { business, resetUserReduxData } = useUser();
 
   const openModal = () => {
     setIsOpen(true);
@@ -254,6 +255,7 @@ const useDashboardPantry = ({
   }
 
   return {
+    business,
     openModal,
     closeModal,
     isOpen,

@@ -77,7 +77,7 @@ const useDashboardTeam = ({
   const [isGroupLoading, setIsGroupLoading] = useState(false);
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
   const { handleNavigation } = usePush();
-  const { resetUserReduxData } = useUser();
+  const { business, resetUserReduxData } = useUser();
 
   const toggleOpenValue = (num: number) => {
     setMobileOpenValue(num === mobileOpenValue ? null : num);
@@ -188,6 +188,7 @@ const useDashboardTeam = ({
   }, [handleFetchTeamGroup, teamGroups]);
 
   return {
+    business,
     teamGroups,
     teamMembers,
     isCreateTeamModalOpen,
