@@ -87,7 +87,7 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
               />
 
               {/* Price Badge */}
-              <Box className="absolute top-2 right-2 z-10">
+              <Box className="absolute top-2 right-2">
                 {meal?.isActive ? (
                   <CashViewer
                     amount={meal?.price}

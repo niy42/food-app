@@ -31,6 +31,7 @@ import { useRouter } from "next/navigation";
 import { appendQueryParams, setDashboardTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { DietaryNeeds } from "@/components/DietaryNeeds";
+import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 
 const DashboardMenu = ({
   setUserTabPantry,
@@ -66,43 +67,6 @@ const DashboardMenu = ({
     setDashboardTab("pantry");
   };
 
-  const USERS_LOGOUT_OPTIONS = [
-    {
-      name: "business",
-      value: "business",
-      component: (
-        <Typography className="flex flex-row items-center gap-x-1 text-xs">
-          {business?.logoUrl ? (
-            <Image
-              src={business?.logoUrl || ""}
-              className="h-5 w-5 rounded-full"
-              height={20}
-              width={20}
-              alt="business-logo"
-            />
-          ) : (
-            <BizLogo className="h-5 w-5" />
-          )}
-
-          {business?.name}
-        </Typography>
-      ),
-    },
-    {
-      name: "logout",
-      value: "logout",
-      component: (
-        <Typography
-          className="flex flex-row items-center gap-x-1 text-xs"
-          onClick={() => logoutUser("employee")}
-        >
-          <LogoutIcon className="h-5 w-5" />
-          Logout
-        </Typography>
-      ),
-    },
-  ];
-
   const onSelect = (value: any) => {
     if (value === "logout") {
       logoutUser();
@@ -121,24 +85,32 @@ const DashboardMenu = ({
             <div className="flex flex-col gap-y-5">
               <div className="flex flex-row items-center justify-between">
                 <PFLogo className="h-11 w-[30vw]" />
-                <div className="flex flex-row gap-x-2">
-                  <Settings
-                    className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                    onClick={navigateToSettings}
-                  />
-                  <button onClick={() => logoutUser()}>
-                    {business?.logoUrl ? (
-                      <Image
-                        src={business?.logoUrl || ""}
-                        className="h-10 w-10 rounded-full"
-                        height={44}
-                        width={44}
-                        alt="business-logo"
-                      />
-                    ) : (
-                      <BizLogo className="h-10 w-10" />
-                    )}
-                  </button>
+                <div className="hidden sm:flex flex-row items-center justify-between">
+                  <div className="flex flex-row gap-x-2">
+                    <Settings
+                      className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                      onClick={navigateToSettings}
+                    />
+                    <PFDropdown
+                      triggerComponent={
+                        business?.logoUrl ? (
+                          <Image
+                            src={business?.logoUrl || ""}
+                            className="h-10 w-10 rounded-full"
+                            height={44}
+                            width={44}
+                            alt="business-logo"
+                          />
+                        ) : (
+                          <BizLogo className="h-10 w-10" />
+                        )
+                      }
+                      options={Users_Logout_Options()}
+                      itemClassName="!p-1 !py-2"
+                      dialogBodyClassName="!p-2 !overflow-y-hidden"
+                      onSelect={onSelect}
+                    />
+                  </div>
                 </div>
               </div>
               <div className="flex flex-row gap-x-3 items-center">
@@ -518,7 +490,7 @@ const DashboardMenu = ({
                           <BizLogo className="h-10 w-10" />
                         )
                       }
-                      options={USERS_LOGOUT_OPTIONS}
+                      options={Users_Logout_Options()}
                       itemClassName="!p-1 !py-2"
                       onSelect={onSelect}
                     />

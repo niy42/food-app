@@ -34,7 +34,6 @@ import DP from "@/assets/image/user-default.png";
 import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActions";
 import BizLogo from "@/assets/svg/companyLogo.svg";
 import Settings from "@/assets/svg/settings.svg";
-import useUser from "@/utils/useUser";
 import { PauseOrderModal } from "./TeamModals/PauseOrderModal";
 import { ActivateOrderModal } from "./TeamModals/ActivateOrderModal";
 import { ToggleActiveModal } from "./TeamModals/ToggleActiveModal";
@@ -47,6 +46,7 @@ import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
 import { Group } from "./hooks/useDashboardTeam";
 import DeleteGroupModal from "./TeamModals/DeleteGroupModal/deleteGroupModal";
+import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 
 type GroupType = {
   orderStatus?: string;
@@ -75,6 +75,7 @@ const DashboardTeams = ({
   setTeamTabGroup: Dispatch<number>;
 }) => {
   const {
+    business,
     teamGroups,
     teamMembers,
     openTeamModal,
@@ -101,7 +102,6 @@ const DashboardTeams = ({
     isEditTeamModal,
     setIsEditTeamModal,
   } = useCustomTableActions();
-  const { business } = useUser();
   const router = useRouter();
   const { successToast, errorToast } = useToast();
   const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
@@ -440,6 +440,12 @@ const DashboardTeams = ({
     },
   ];
 
+  const onSelect = (value: string) => {
+    if (value === "logout") {
+      logoutUser();
+    }
+  };
+
   return (
     <>
       <Box>
@@ -448,30 +454,38 @@ const DashboardTeams = ({
             <Typography className="sm:hidden text-lg !font-cormorant font-bold">
               Team members
             </Typography>
-            <div className="flex items-center justify-between mb-2">
+            <div className="hidden sm:flex items-center justify-between mb-2">
               <div>
-                <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
+                <Typography className="text-lg !font-cormorant font-bold">
                   Team
                 </Typography>
               </div>
-              <div className="sm:flex sm:flex-row sm:gap-x-2 hidden">
-                <Settings
-                  className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                  onClick={navigateToSettings}
-                />
-                <button onClick={() => logoutUser()}>
-                  {business?.logoUrl ? (
-                    <Image
-                      src={business?.logoUrl || ""}
-                      className="h-10 w-10 rounded-full"
-                      height={44}
-                      width={44}
-                      alt="business-logo"
-                    />
-                  ) : (
-                    <BizLogo className="h-10 w-10" />
-                  )}
-                </button>
+              <div className="sm:flex flex-row items-center justify-between">
+                <div className="flex flex-row gap-x-2">
+                  <Settings
+                    className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                    onClick={navigateToSettings}
+                  />
+                  <PFDropdown
+                    triggerComponent={
+                      business?.logoUrl ? (
+                        <Image
+                          src={business?.logoUrl || ""}
+                          className="h-10 w-10 rounded-full"
+                          height={44}
+                          width={44}
+                          alt="business-logo"
+                        />
+                      ) : (
+                        <BizLogo className="h-10 w-10" />
+                      )
+                    }
+                    options={Users_Logout_Options()}
+                    itemClassName="!p-1 !py-2"
+                    dialogBodyClassName="!p-2 !overflow-y-hidden"
+                    onSelect={onSelect}
+                  />
+                </div>
               </div>
             </div>
             <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
@@ -512,7 +526,7 @@ const DashboardTeams = ({
             />
             <button
               onClick={openTeamModal}
-              className={`bg-pfOrange  cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
+              className={`bg-pfOrange cursor-pointer rounded-full py-[5px] px-3 flex items-center gap-x-[6px]`}
             >
               <AddIcon className="text-xs" />
               <Typography className="text-xs !font-medium">
