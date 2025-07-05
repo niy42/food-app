@@ -50,7 +50,9 @@ const AuthGuard = (props: AuthGuardProps) => {
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         {children}
-        <PFToast />
+        <div className="pointer-events-none">
+          <PFToast />
+        </div>
       </PersistGate>
     </Provider>
   );

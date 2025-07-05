@@ -222,7 +222,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         />
       ) : triggerComponent ? (
         <MuiButton
-          className="!rounded-full !p-0 !min-w-0 flex items-center justify-center relative !z-50 cursor-pointer 
+          className="!rounded-full !p-0 !min-w-0 flex relative !z-50 !cursor-pointer 
              transition duration-150 ease-in-out hover:scale-105 active:scale-95"
           onClick={handleClickOpen}
           role="button"
