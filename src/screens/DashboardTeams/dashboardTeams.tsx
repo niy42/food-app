@@ -32,7 +32,8 @@ import OptionsIcon from "@/assets/svg/optionsIcon.svg";
 import Image from "next/image";
 import DP from "@/assets/image/user-default.png";
 import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActions";
-import BizLogo from "@/assets/svg/companyLogo.svg";
+//import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { PauseOrderModal } from "./TeamModals/PauseOrderModal";
 import { ActivateOrderModal } from "./TeamModals/ActivateOrderModal";
@@ -293,30 +294,30 @@ const DashboardTeams = ({
     );
   };
 
-  const tableEmptyState = (
-    <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-      <EmptyState className="h-[100px] w-[100px]" />
-      <div className="w-[40%]">
-        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-          No team member or team group
-        </Typography>
-        <Typography className=" text-center text-xs font-medium text-textColor">
-          You don’t have any team member or team group available yet. Click
-          either buttons to create one
-        </Typography>
-        <div className="flex flex-row gap-x-3 mt-2">
-          <button className="flex-1 flex flex-row gap-x-1 items-center text-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium">
-            <AddIcon />
-            Create team group
-          </button>
-          <button className="flex-1 flex flex-row gap-x-1 items-center text-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium">
-            <InviteIcon />
-            Invite team member
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+  // const tableEmptyState = (
+  //   <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+  //     <EmptyState className="h-[100px] w-[100px]" />
+  //     <div className="w-[40%]">
+  //       <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+  //         No team member or team group
+  //       </Typography>
+  //       <Typography className=" text-center text-xs font-medium text-textColor">
+  //         You don’t have any team member or team group available yet. Click
+  //         either buttons to create one
+  //       </Typography>
+  //       <div className="flex flex-row gap-x-3 mt-2">
+  //         <button className="flex-1 flex flex-row gap-x-1 items-center text-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium">
+  //           <AddIcon />
+  //           Create team group
+  //         </button>
+  //         <button className="flex-1 flex flex-row gap-x-1 items-center text-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium">
+  //           <InviteIcon />
+  //           Invite team member
+  //         </button>
+  //       </div>
+  //     </div>
+  //   </div>
+  // );
 
   const dropdownFilterOptions = [
     {
@@ -460,7 +461,7 @@ const DashboardTeams = ({
                   Team
                 </Typography>
               </div>
-              <div className="sm:flex flex-row items-center justify-between">
+              <div className="sm:flex flex-row items-center justify-center">
                 <div className="flex flex-row gap-x-2">
                   <Settings
                     className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
@@ -471,9 +472,9 @@ const DashboardTeams = ({
                       business?.logoUrl ? (
                         <Image
                           src={business?.logoUrl || ""}
-                          className="h-10 w-10 rounded-full"
-                          height={44}
-                          width={44}
+                          className="h-full w-full rounded-full block object-cover"
+                          height={40}
+                          width={40}
                           alt="business-logo"
                         />
                       ) : (
@@ -483,7 +484,6 @@ const DashboardTeams = ({
                     options={Users_Logout_Options()}
                     itemClassName="!p-1 !py-2"
                     dialogBodyClassName="!p-2 !overflow-y-hidden"
-                    onSelect={onSelect}
                   />
                 </div>
               </div>

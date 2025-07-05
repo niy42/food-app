@@ -19,7 +19,8 @@ import Settings from "@/assets/svg/settings.svg";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import AddIcon from "@mui/icons-material/Add";
 import { PFDropdown } from "@/components/PFDropdown";
-import BizLogo from "@/assets/svg/companyLogo.svg";
+//import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
 import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
@@ -215,9 +216,9 @@ const CheckOutPage = ({
                             business?.logoUrl ? (
                               <Image
                                 src={business?.logoUrl || ""}
-                                className="h-10 w-10 rounded-full"
-                                height={44}
-                                width={44}
+                                className="h-full w-full rounded-full block object-cover"
+                                height={40}
+                                width={40}
                                 alt="business-logo"
                               />
                             ) : (
