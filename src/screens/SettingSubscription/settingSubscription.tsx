@@ -42,7 +42,7 @@ const SettingSubscription = () => {
     isLoading,
     teamGroups,
   } = useSettingSubscription();
-
+  const others = "others";
   return (
     <>
       <div className="h-full w-full bg-white rounded-2xl p-4 flex flex-col gap-y-6 sm:overflow-y-auto sm:h-[calc(100vh-200px)] sm:overflow-x-hidden hide-scrollbar">
@@ -80,13 +80,17 @@ const SettingSubscription = () => {
             teamGroups?.length > 0 &&
             [...teamGroups]
               .sort((a, b) =>
-                a.groupName === "Others" ? -1 : b.groupName === "Others" ? 1 : 0
+                a.groupName.toLowerCase() === others
+                  ? -1
+                  : b.groupName.toLowerCase() === others
+                  ? 1
+                  : 0
               )
               .map((item: any, index: number) => (
                 <div key={index} className="flex flex-col gap-y-3 w-full">
                   <Typography
                     className={`!font-cormorant !font-bold ${
-                      item?.groupName === "Others"
+                      item?.groupName.toLowerCase() === others
                         ? ""
                         : `invisible sm:hidden ${index >= 4 && "md:hidden"}`
                     }`}
@@ -99,7 +103,7 @@ const SettingSubscription = () => {
                     <div className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-2 h-32">
                       <div className="flex flex-row items-center justify-between">
                         <span className="bg-otpBorder p-1 px-2 w-fit text-xs rounded-2xl">
-                          {item?.groupName === "Others"
+                          {item?.groupName.toLowerCase() === others
                             ? "Default"
                             : `${capitalizeFirstLetter(
                                 item?.groupName
