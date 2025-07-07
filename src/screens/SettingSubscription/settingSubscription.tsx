@@ -77,86 +77,100 @@ const SettingSubscription = () => {
         <div className="grid sm:grid-cols-1 grid-cols-4 gap-4 w-full">
           {teamGroups &&
             Array.isArray(teamGroups) &&
-            !!teamGroups?.length &&
             teamGroups?.length > 0 &&
-            teamGroups.map((item: any, index: number) => (
-              <div key={index} className="flex flex-col gap-y-3 w-full">
-                <Typography className="!font-cormorant !font-bold">
-                  {capitalizeFirstLetter(item?.groupName)} Payments
-                </Typography>
-                <div className="gap-2 sm:w-full h-auto">
-                  {/* Default Card */}
-                  <div className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-2 h-32">
-                    <div className="flex flex-row items-center justify-between">
-                      <span className="bg-otpBorder p-1 px-2 text-xs rounded-2xl">
-                        Default
-                      </span>
-                      <button
-                        className="text-xs underline"
-                        onClick={openPaymentModal}
-                      >
-                        Edit
-                      </button>
-                    </div>
-                    <Typography className="text-xs font-semibold">
-                      {business?.member_percentage === 100 ? "Solo" : "Split"}{" "}
-                      payment
-                    </Typography>
-                    <Typography className="text-xs">
-                      Management:{" "}
-                      <span className="font-semibold">
-                        {business?.management_percentage}%
-                      </span>
-                    </Typography>
-                    <Typography className="text-xs">
-                      Team members:{" "}
-                      <span className="font-semibold">
-                        {business?.member_percentage}%
-                      </span>
-                    </Typography>
-                  </div>
-                  {/* Group Cards */}
-                  {groups && Array.isArray(groups) && !!groups?.length
-                    ? groups.map((groupItem: GroupProps, index: number) => (
-                        <div
-                          className="border databasesolid border-otpBorder rounded-lg p-3 flex flex-col gap-y-1 h-32"
-                          key={index}
+            [...teamGroups]
+              .sort((a, b) =>
+                a.groupName === "Others" ? -1 : b.groupName === "Others" ? 1 : 0
+              )
+              .map((item: any, index: number) => (
+                <div key={index} className="flex flex-col gap-y-3 w-full">
+                  <Typography
+                    className={`!font-cormorant !font-bold ${
+                      item?.groupName === "Others"
+                        ? ""
+                        : `invisible sm:hidden ${index >= 4 && "md:hidden"}`
+                    }`}
+                  >
+                    {`${capitalizeFirstLetter(item?.groupName)} Payments`}
+                  </Typography>
+
+                  <div className="gap-2 sm:w-full h-auto">
+                    {/* Default Card */}
+                    <div className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-2 h-32">
+                      <div className="flex flex-row items-center justify-between">
+                        <span className="bg-otpBorder p-1 px-2 w-fit text-xs rounded-2xl">
+                          {item?.groupName === "Others"
+                            ? "Default"
+                            : `${capitalizeFirstLetter(
+                                item?.groupName
+                              )} Payments`}
+                        </span>
+                        <button
+                          className="text-xs underline"
+                          onClick={openPaymentModal}
                         >
-                          <div className="flex flex-row items-center justify-between">
-                            <span className="bg-otpBorder p-1 text-xs rounded-2xl">
-                              {groupItem.member_percentage === 100
-                                ? "Solo"
-                                : "Split"}{" "}
-                              payment
-                            </span>
-                            <button
-                              className="text-xs underline"
-                              onClick={() => openGroupPaymentModal(groupItem)}
-                            >
-                              Edit
-                            </button>
+                          Edit
+                        </button>
+                      </div>
+                      <Typography className="text-xs font-semibold">
+                        {business?.member_percentage === 100 ? "Solo" : "Split"}{" "}
+                        payment
+                      </Typography>
+                      <Typography className="text-xs">
+                        Management:{" "}
+                        <span className="font-semibold">
+                          {business?.management_percentage}%
+                        </span>
+                      </Typography>
+                      <Typography className="text-xs">
+                        Team members:{" "}
+                        <span className="font-semibold">
+                          {business?.member_percentage}%
+                        </span>
+                      </Typography>
+                    </div>
+                    {/* Group Cards */}
+                    {groups && Array.isArray(groups) && !!groups?.length
+                      ? groups.map((groupItem: GroupProps, index: number) => (
+                          <div
+                            className="border databasesolid border-otpBorder rounded-lg p-3 flex flex-col gap-y-1 h-32"
+                            key={index}
+                          >
+                            <div className="flex flex-row items-center justify-between">
+                              <span className="bg-otpBorder p-1 text-xs rounded-2xl">
+                                {groupItem.member_percentage === 100
+                                  ? "Solo"
+                                  : "Split"}{" "}
+                                payment
+                              </span>
+                              <button
+                                className="text-xs underline"
+                                onClick={() => openGroupPaymentModal(groupItem)}
+                              >
+                                Edit
+                              </button>
+                            </div>
+                            <Typography className="text-xs font-semibold">
+                              {capitalizeFirstLetter(groupItem.name)}
+                            </Typography>
+                            <Typography className="text-xs">
+                              Management:{" "}
+                              <span className="font-semibold">
+                                {groupItem.management_percentage}%
+                              </span>
+                            </Typography>
+                            <Typography className="text-xs">
+                              Team members:{" "}
+                              <span className="font-semibold">
+                                {groupItem.member_percentage}%
+                              </span>
+                            </Typography>
                           </div>
-                          <Typography className="text-xs font-semibold">
-                            {capitalizeFirstLetter(groupItem.name)}
-                          </Typography>
-                          <Typography className="text-xs">
-                            Management:{" "}
-                            <span className="font-semibold">
-                              {groupItem.management_percentage}%
-                            </span>
-                          </Typography>
-                          <Typography className="text-xs">
-                            Team members:{" "}
-                            <span className="font-semibold">
-                              {groupItem.member_percentage}%
-                            </span>
-                          </Typography>
-                        </div>
-                      ))
-                    : null}
+                        ))
+                      : null}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
         </div>
       </div>
       {/*<PFButton className="hidden w-full sm:block mt-8">Save changes</PFButton>*/}
