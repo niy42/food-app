@@ -17,7 +17,8 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import Settings from "@/assets/svg/settings.svg";
 import Image from "next/image";
-import BizLogo from "@/assets/svg/companyLogo.svg";
+//import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 import useUser from "@/utils/useUser";
 // import { appendQueryParams, removeUserSession } from "@/utils/utils";
@@ -117,9 +118,9 @@ const OrderPage = ({
                       business?.logoUrl ? (
                         <Image
                           src={business?.logoUrl || ""}
-                          className="h-10 w-10 rounded-full"
-                          height={44}
-                          width={44}
+                          className="h-full w-full rounded-full block object-cover"
+                          height={40}
+                          width={40}
                           alt="business-logo"
                         />
                       ) : (

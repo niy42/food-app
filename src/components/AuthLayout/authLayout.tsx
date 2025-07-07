@@ -51,7 +51,9 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
             </div>
           </div>
         )}
-        <PFToast />
+        <div className="pointer-events-none">
+          <PFToast />
+        </div>
       </PersistGate>
     </Provider>
   );

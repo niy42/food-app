@@ -20,7 +20,7 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
 import EmptyState from "@/assets/svg/orders-empty.svg";
-import LogoutIcon from "@/assets/svg/log-out.svg";
+//import LogoutIcon from "@/assets/svg/log-out.svg";
 import EmptyOrdersState from "@/assets/svg/empty-orders-state.svg";
 import PFLogo from "@/assets/svg/pf-logo.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
@@ -96,9 +96,9 @@ const DashboardMenu = ({
                         business?.logoUrl ? (
                           <Image
                             src={business?.logoUrl || ""}
-                            className="h-10 w-10 rounded-full"
-                            height={44}
-                            width={44}
+                            className="h-full w-full rounded-full block object-cover"
+                            height={40}
+                            width={40}
                             alt="business-logo"
                           />
                         ) : (
@@ -108,7 +108,6 @@ const DashboardMenu = ({
                       options={Users_Logout_Options()}
                       itemClassName="!p-1 !py-2"
                       dialogBodyClassName="!p-2 !overflow-y-hidden"
-                      onSelect={onSelect}
                     />
                   </div>
                 </div>
