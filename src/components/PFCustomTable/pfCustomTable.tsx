@@ -1,12 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, {
-  useState,
-  useEffect,
-  Fragment,
-  ChangeEvent,
-  MouseEvent,
-} from "react";
+import React, { useState, useEffect, Fragment, ChangeEvent } from "react";
 import IconButton from "@mui/material/IconButton";
 import Checkbox from "@mui/material/Checkbox";
 import Table from "@mui/material/Table";
@@ -22,7 +16,7 @@ import KeyboardArrowDownIcon from "@/assets/svg/dropdown-chevron-down.svg";
 import { PFBadge } from "../PFBadge/pfBadge";
 import { PFAvatarVisual } from "../PFAvatarVisual";
 import { PFDropdown } from "../PFDropdown";
-import { DropdownOptionProps } from "@/utils/interfaces";
+//import { DropdownOptionProps } from "@/utils/interfaces";
 import { PFModal } from "../PFModal";
 import { CreateTeamModal } from "@/screens/DashboardTeams/TeamModals/createTeamModal";
 import InviteIcon from "@/assets/svg/user-plus.svg";

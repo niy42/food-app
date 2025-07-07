@@ -32,7 +32,7 @@ interface TeamMember {
 }
 
 interface Group {
-  groupId: number;
+  groupId?: number;
   groupName: string;
   isChecked?: boolean;
   members: TeamMember[];

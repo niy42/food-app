@@ -90,7 +90,7 @@ const DashboardTeams = ({
     isGroupLoading,
     handleFetchTeamGroup,
     navigateToSettings,
-    logoutUser,
+    //logoutUser,
   } = useDashboardTeam({
     setTeamTabGroup,
   });
@@ -102,7 +102,9 @@ const DashboardTeams = ({
     groupOptionsArray,
     isEditTeamModal,
     setIsEditTeamModal,
+    handleClickGroup,
   } = useCustomTableActions();
+
   const router = useRouter();
   const { successToast, errorToast } = useToast();
   const [isOptionsModalOpen, setIsOptionsModalOpen] = React.useState(false);
@@ -282,6 +284,7 @@ const DashboardTeams = ({
               if (option.name === "Edit group" && group?.groupId) {
                 openEditTeamModal();
               } else if (option.name === "Delete group" && group?.groupId) {
+                handleClickGroup(group as Group);
                 openDeleteTeamModal();
               }
               onClose();
@@ -441,11 +444,11 @@ const DashboardTeams = ({
     },
   ];
 
-  const onSelect = (value: string) => {
-    if (value === "logout") {
-      logoutUser();
-    }
-  };
+  // const onSelect = (value: string) => {
+  //   if (value === "logout") {
+  //     logoutUser();
+  //   }
+  // };
 
   return (
     <>
@@ -546,7 +549,7 @@ const DashboardTeams = ({
       {/* Mobile view */}
       <Box>
         <div className="hidden sm:block border-0 border-none sm:bg-transparent sm:h-[calc(100vh-260px)] sm:overflow-y-auto">
-          {teamGroups && !!teamGroups?.length ? (
+          {teamGroups && Array.isArray(teamGroups) && !!teamGroups?.length ? (
             <div className="flex flex-col gap-y-3">
               {teamGroups.map((item, index: number) => (
                 <div key={index}>
@@ -554,7 +557,7 @@ const DashboardTeams = ({
                     <div className="rounded-lg flex flex-row items-center justify-between px-4 py-3 bg-white">
                       <div className="flex flex-row items-center gap-x-4">
                         <Typography className="font-medium">
-                          {item?.groupName || ""}
+                          {item?.groupName}
                         </Typography>
                         <Typography className="rounded-2xl bg-tabBadge px-2 py-1 text-textSecondaryGrey font-medium text-xs">
                           {item?.members && !!item?.members?.length
