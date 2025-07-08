@@ -1,5 +1,6 @@
 import React from "react";
 import classNames from "classnames";
+import MUIButton from "@mui/material/Button";
 
 interface CustomPaginationProps {
   count: number;
@@ -56,53 +57,62 @@ const CustomPagination: React.FC<CustomPaginationProps> = ({
       )}
     >
       {/* Previous Button */}
-      <button
+      <MUIButton
         onClick={() => handlePageClick(page - 1)}
         disabled={page === 1}
+        variant="contained"
         className={classNames(
-          "!h-10 !w-20 !rounded-l-lg !text-sm !font-medium !border-0",
+          "!h-10 !w-20 !rounded-l-lg !text-xs !font-medium !border-0",
           page === 1
             ? "!bg-gray-200 !text-gray-400 !cursor-not-allowed"
             : "!bg-sky-100 !text-gray-600"
         )}
+        disableElevation
+        classes={{ root: "!normal-case" }}
       >
         Previous
-      </button>
+      </MUIButton>
 
       {/* Page Numbers */}
       <div className="flex gap-1">
         {getPageNumbers().map((pageNum, index) => (
-          <button
+          <MUIButton
             key={index}
             onClick={() => handlePageClick(pageNum)}
             disabled={pageNum === "..." || pageNum === page}
+            variant="contained"
             className={classNames(
-              "!h-10 !w-10 !text-xs !font-medium !border-0 !rounded-lg",
+              "!h-8 !min-w-0 !text-xs !font-medium !border-0 !rounded-lg",
               pageNum === page
                 ? "!bg-primary50 !text-warning600"
                 : pageNum === "..."
                 ? "!bg-transparent !text-gray-600 !cursor-default"
-                : "!text-gray-600"
+                : "!bg-transparent !text-gray-600 !cursor-default"
             )}
+            classes={{ root: "!normal-case" }}
+            disableElevation
           >
             {pageNum}
-          </button>
+          </MUIButton>
         ))}
       </div>
 
       {/* Next Button */}
-      <button
+      <MUIButton
         onClick={() => handlePageClick(page + 1)}
         disabled={page === totalPages}
+        variant="contained"
         className={classNames(
-          "!h-10 !w-20 !rounded-r-lg !text-sm !font-medium !border-0",
+          "!h-10 !w-20 !rounded-r-lg !text-xs !font-medium !border-0 custom-button",
           page === totalPages
             ? "!bg-gray-200 !text-gray-400 !cursor-not-allowed"
             : "!bg-sky-100 !text-gray-600"
         )}
+        classes={{ root: "!normal-case" }}
+        disableElevation
       >
         Next
-      </button>
+      </MUIButton>
     </div>
   );
 };
