@@ -56,29 +56,12 @@ export default function DesktopCardComponent() {
               groups
             </Typography>
           </div>
-          {/*<PFButton className="sm:hidden">Save changes</PFButton>*/}
-        </div>
-        <div className="w-[45%] sm:w-full gap-y-4 sm:mt-0 hidden">
-          <PFDropdown
-            options={options.map((item: any) => ({
-              ...item,
-              endIcon: selectedPlan.value === item.value ? <Check /> : <span />,
-            }))}
-            isForm
-            alignDialog={alignDialog}
-            textFieldProps={textFieldProps}
-            offset={offset}
-            onSelect={onSelect}
-            itemClassName="!p-0"
-            itemTextClassName="text-xs font-medium text-textSecondaryGrey"
-            value={selectedPlan}
-          />
         </div>
         <div className="grid sm:grid-cols-1 grid-cols-4 gap-4 w-full">
           {displayedItems &&
             Array.isArray(displayedItems) &&
             displayedItems.length > 0 &&
-            displayedItems.map((item: any, index: number) => (
+            displayedItems.map((item, index: number) => (
               <div key={index} className="flex flex-col gap-y-3 w-full">
                 <Typography
                   className={classNames(
@@ -220,7 +203,7 @@ export function MobileCardComponent() {
                   ? 1
                   : 0
               )
-              .map((item: any, index: number) => (
+              .map((item, index: number) => (
                 <div key={index} className="flex flex-col gap-y-3 w-full">
                   <Typography
                     className={`!font-cormorant !font-bold ${

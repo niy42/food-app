@@ -20,7 +20,7 @@ const CustomPagination: React.FC<CustomPaginationProps> = ({
     const pages: (number | string)[] = [];
     const maxPagesToShow = 5;
     let startPage = Math.max(1, page - Math.floor(maxPagesToShow / 2));
-    let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+    const endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
 
     if (endPage === totalPages) {
       startPage = Math.max(1, totalPages - maxPagesToShow + 1);
