@@ -224,7 +224,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
           />
         </div>
       </Box>
-      <div className="bg-white rounded-lg shadow-md p-4">
+      <div className="bg-white mb-1 rounded-lg shadow-md p-4">
         <PFButton
           loading={isLoadingPayment}
           disabled={isDisablePayment}

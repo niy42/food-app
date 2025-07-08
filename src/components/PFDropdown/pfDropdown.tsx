@@ -17,6 +17,7 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import MenuItem from "@mui/material/MenuItem";
 import MenuList from "@mui/material/MenuList";
 import Typography from "@mui/material/Typography";
+import MuiButton from "@mui/material/Button";
 
 import classNames from "classnames";
 
@@ -220,9 +221,15 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
           {...textFieldProps}
         />
       ) : triggerComponent ? (
-        <div className="cursor-pointer" onClick={handleClickOpen}>
+        <MuiButton
+          className="!rounded-full !p-0 !min-w-0 flex relative !z-50 !cursor-pointer 
+             transition duration-150 ease-in-out hover:scale-105 active:scale-95"
+          onClick={handleClickOpen}
+          role="button"
+          tabIndex={0}
+        >
           {triggerComponent}
-        </div>
+        </MuiButton>
       ) : (
         dropdownButton()
       )}

@@ -12,14 +12,15 @@ import { PFButton } from "@/components/PFButton";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 //import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
-import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
+import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 //import PFLogo from "@/assets/svg/pf-logo.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import AddIcon from "@mui/icons-material/Add";
 import { PFDropdown } from "@/components/PFDropdown";
-import BizLogo from "@/assets/svg/companyLogo.svg";
+//import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
 import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
@@ -30,7 +31,7 @@ import PaystackCheckout from "@/components/PaystackCheckout/paystackCheckout";
 const CheckOutPage = ({
   setUserTabCheckout,
 }: {
-  setUserTabCheckout: Dispatch<any>;
+  setUserTabCheckout: Dispatch<number>;
 }) => {
   const { isAdmin } = useUser();
   const {
@@ -99,40 +100,40 @@ const CheckOutPage = ({
 
   const { business } = useUser();
 
-  const dayOrder = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const dayOrder = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
-const getClosestAvailableDay = (today: any, schedule: any) => {
-  const todayIndex = dayOrder?.indexOf(today);
-  const activeDays = Object.keys(schedule || {}).filter(
-    day => Array.isArray(schedule?.[day]) && schedule?.[day]?.length > 0
-  );
+  const getClosestAvailableDay = (today: any, schedule: any) => {
+    const todayIndex = dayOrder?.indexOf(today);
+    const activeDays = Object.keys(schedule || {}).filter(
+      (day) => Array.isArray(schedule?.[day]) && schedule?.[day]?.length > 0
+    );
 
-  if (activeDays.includes(today)) return today;
+    if (activeDays.includes(today)) return today;
 
-  // Sort available days by how far in the future they are
-  const sorted = activeDays.sort((a, b) => {
-    const diffA = (dayOrder.indexOf(a) - todayIndex + 7) % 7;
-    const diffB = (dayOrder.indexOf(b) - todayIndex + 7) % 7;
-    return diffA - diffB;
-  });
+    // Sort available days by how far in the future they are
+    const sorted = activeDays.sort((a, b) => {
+      const diffA = (dayOrder.indexOf(a) - todayIndex + 7) % 7;
+      const diffB = (dayOrder.indexOf(b) - todayIndex + 7) % 7;
+      return diffA - diffB;
+    });
 
-  return sorted[0] || null;
-};
+    return sorted[0] || null;
+  };
 
   const today = useMemo(
-    () => new Date().toLocaleString('en-US', { weekday: 'short' }).toUpperCase(),
+    () =>
+      new Date().toLocaleString("en-US", { weekday: "short" }).toUpperCase(),
     []
   );
   useEffect(() => {
-    const schedule = business?.delivery_schedule || {} as any;
+    const schedule = business?.delivery_schedule || ({} as any);
     const validDay = getClosestAvailableDay(today, schedule);
-    const deliveryWindow = schedule?.[validDay]?.[0] || '';
+    const deliveryWindow = schedule?.[validDay]?.[0] || "";
 
     if (validDay) {
       onScheduleDelivery({ date: validDay, deliveryWindow });
     }
   }, [today, business]);
-
 
   const periodData = TIME_PERIODS.filter((item) =>
     business?.delivery_window?.includes(item.value)
@@ -194,34 +195,42 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
               </div>
             </Box>
             {/* Mobile section*/}
-            <Box className="hidden sm:block mb-4 overflow-y-auto hide-scrollbar">
+            <Box className="hidden sm:block overflow-y-auto hide-scrollbar">
               <Box className="flex flex-col gap-y-3">
-                <Box>
-                  <div className="flex items-center align-middle justify-between mb-2">
+                <Box className="mb-4">
+                  <div className="flex items-center justify-between mb-2">
                     <div>
                       <Typography className=" sm:flex text-lg !font-cormorant font-bold">
                         Order checkout
                       </Typography>
                     </div>
 
-                    <div className="flex flex-row gap-x-2">
-                      <Settings
-                        className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                        onClick={navigateToSettings}
-                      />
-                      <button onClick={() => logoutUser()}>
-                        {business?.logoUrl ? (
-                          <Image
-                            src={business?.logoUrl || ""}
-                            className="h-10 w-10 rounded-full"
-                            height={44}
-                            width={44}
-                            alt="business-logo"
-                          />
-                        ) : (
-                          <BizLogo className="h-10 w-10" />
-                        )}
-                      </button>
+                    <div className="hidden sm:flex flex-row items-center justify-between">
+                      <div className="flex flex-row gap-x-2">
+                        <Settings
+                          className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                          onClick={navigateToSettings}
+                        />
+                        <PFDropdown
+                          triggerComponent={
+                            business?.logoUrl ? (
+                              <Image
+                                src={business?.logoUrl || ""}
+                                className="h-full w-full rounded-full block object-cover"
+                                height={40}
+                                width={40}
+                                alt="business-logo"
+                              />
+                            ) : (
+                              <BizLogo className="h-10 w-10" />
+                            )
+                          }
+                          options={Users_Logout_Options()}
+                          itemClassName="!p-1 !py-2"
+                          dialogBodyClassName="!p-2 !overflow-y-hidden"
+                          onSelect={onSelect}
+                        />
+                      </div>
                     </div>
                   </div>
                   <Typography className=" sm:block font-bold text-xs text-textColorGray500">
@@ -253,7 +262,7 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
                 ))}
               </Box>
             </Box>
-            <Box className="basis-[25%] h-[70vh] sm:h-full sm:basis-full sm:!mt-3">
+            <Box className="basis-[25%] h-[70vh] sm:h-full sm:basis-full">
               <div className="h-full">
                 <PaymentCard
                   handlePay={() => {
@@ -294,7 +303,7 @@ const getClosestAvailableDay = (today: any, schedule: any) => {
                       <BizLogo className="h-10 w-10" />
                     )
                   }
-                  options={USERS_LOGOUT_OPTIONS}
+                  options={Users_Logout_Options()}
                   itemClassName="!p-1 !py-2"
                   onSelect={onSelect}
                 />
