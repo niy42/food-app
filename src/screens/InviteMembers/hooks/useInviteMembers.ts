@@ -18,7 +18,7 @@ const useInviteMembers = () => {
   const inviteNewTeamMembers = async () => {
     if (emails.length < 1){
       return errorToast("Please enter an email")
-    } 
+    }
     setIsLoading(true);
     try {
       const invitees = emails.map((item) => ({
@@ -26,7 +26,7 @@ const useInviteMembers = () => {
       }));
       await inviteMembers({ invitees });
       successToast("Member Invite Success!");
-      handleNavigation(AuthRoutes.subscription);
+      handleNavigation(AuthRoutes.paymentType);
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
@@ -35,9 +35,10 @@ const useInviteMembers = () => {
   };
 
   const handleSkip = () => {
-    handleNavigation(AuthRoutes.subscription);
+
+    handleNavigation(AuthRoutes.paymentType);
   }
-  
+
   return {
     inviteNewTeamMembers,
     isLoading,

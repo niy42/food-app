@@ -28,8 +28,8 @@ const PantryReview = (): ReactNode => {
   } = usePantryReview();
 
   return (
-    <div className="flex w-full sm:px-4 sm:py-4 min-h-screen">
-      <div className="flex flex-col gap-y-4">
+    <div className="flex w-full sm:px-4 sm:py-4">
+      <div className="flex flex-col gap-y-4 w-full">
         <div className="flex flex-col gap-y-3">
           <Typography className="text-2xl !font-cormorant font-bold">
             Review pantry
@@ -38,7 +38,7 @@ const PantryReview = (): ReactNode => {
             Give a second glance at the list of meals you selected
           </Typography>
         </div>
-        <div className="flex flex-col gap-y-3 h-[calc(100vh-300px)] overflow-y-auto hide-scrollbar">
+        <div className="flex flex-col gap-y-3 h-[calc(100vh-300px)] overflow-y-auto hide-scrollbar w-full">
           {pantries.map((item: any, index) => (
             <PFMenuItem
               key={index}
