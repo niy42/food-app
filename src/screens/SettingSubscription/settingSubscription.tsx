@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFButton } from "@/components/PFButton";
 import { Box, Radio, RadioGroup, Typography } from "@mui/material";
-import React from "react";
 import { options } from "../CreatePantry/create-pantry.constant";
 import { PFDropdown } from "@/components/PFDropdown";
 import useSettingSubscription, {
@@ -41,11 +40,12 @@ const SettingSubscription = () => {
     selectedGroupPlan,
     handleGroupPayment,
     isLoading,
+    teamGroups,
   } = useSettingSubscription();
-
+  const others = "others";
   return (
     <>
-      <div className="h-full w-full bg-white rounded-2xl p-4 flex flex-col gap-y-6">
+      <div className="h-full w-full bg-white rounded-2xl p-4 flex flex-col gap-y-6 sm:overflow-y-auto sm:h-[calc(100vh-200px)] sm:overflow-x-hidden hide-scrollbar">
         <div className="flex flex-row sm:flex-col items-center sm:items-start justify-between sm:hidden">
           <div className="flex flex-col gap-y-1">
             <Typography className="font-bold !font-cormorant">
@@ -56,9 +56,9 @@ const SettingSubscription = () => {
               groups
             </Typography>
           </div>
-          <PFButton className="sm:hidden">Save changes</PFButton>
+          {/*<PFButton className="sm:hidden">Save changes</PFButton>*/}
         </div>
-        <div className="flex flex-col w-[45%] sm:w-full gap-y-4 sm:mt-0">
+        <div className="w-[45%] sm:w-full gap-y-4 sm:mt-0 hidden">
           <PFDropdown
             options={options.map((item) => ({
               ...item,
@@ -74,79 +74,110 @@ const SettingSubscription = () => {
             value={selectedPlan}
           />
         </div>
-        <div className="flex flex-col gap-y-1">
-          <Typography className="!font-cormorant !font-bold">
-            Group payment type
-          </Typography>
-          <div className="sm:block grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-4 w-[calc((3_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-460px)] sm:h-full overflow-y-auto hide-scrollbar">
-            <div className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-2 h-32">
-              <div className="flex flex-row items-center justify-between">
-                <span className="bg-otpBorder p-1 px-2 text-xs rounded-2xl">
-                  Default
-                </span>
-                <button
-                  className="text-xs underline"
-                  onClick={openPaymentModal}
-                >
-                  Edit
-                </button>
-              </div>
-              <Typography className="text-xs font-semibold">
-                {business?.member_percentage === 100 ? "Solo" : "Split"} payment
-              </Typography>
-              <Typography className="text-xs">
-                Management:{" "}
-                <span className="font-semibold">
-                  {business?.management_percentage}%
-                </span>
-              </Typography>
-              <Typography className="text-xs">
-                Team members:{" "}
-                <span className="font-semibold">
-                  {business?.member_percentage}%
-                </span>
-              </Typography>
-            </div>
-            {groups && !!groups?.length
-              ? groups.map((groupItem: GroupProps, index: number) => (
-                  <div
-                    className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-1 h-32"
-                    key={index}
+        <div className="grid sm:grid-cols-1 grid-cols-4 gap-4 w-full">
+          {teamGroups &&
+            Array.isArray(teamGroups) &&
+            teamGroups?.length > 0 &&
+            [...teamGroups]
+              .sort((a, b) =>
+                a.groupName.toLowerCase() === others
+                  ? -1
+                  : b.groupName.toLowerCase() === others
+                  ? 1
+                  : 0
+              )
+              .map((item: any, index: number) => (
+                <div key={index} className="flex flex-col gap-y-3 w-full">
+                  <Typography
+                    className={`!font-cormorant !font-bold ${
+                      item?.groupName.toLowerCase() === others
+                        ? ""
+                        : `invisible sm:hidden ${index >= 4 && "md:hidden"}`
+                    }`}
                   >
-                    <div className="flex flex-row items-center justify-between">
-                      <span className="bg-otpBorder p-1 text-xs rounded-2xl">
-                        {groupItem.member_percentage === 100 ? "Solo" : "Split"}{" "}
+                    {`${capitalizeFirstLetter(item?.groupName)} Payments`}
+                  </Typography>
+
+                  <div className="gap-2 sm:w-full h-auto">
+                    {/* Default Card */}
+                    <div className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-2 h-32">
+                      <div className="flex flex-row items-center justify-between">
+                        <span className="bg-otpBorder p-1 px-2 w-fit text-xs rounded-2xl">
+                          {item?.groupName.toLowerCase() === others
+                            ? "Default"
+                            : `${capitalizeFirstLetter(
+                                item?.groupName
+                              )} Payments`}
+                        </span>
+                        <button
+                          className="text-xs underline"
+                          onClick={openPaymentModal}
+                        >
+                          Edit
+                        </button>
+                      </div>
+                      <Typography className="text-xs font-semibold">
+                        {business?.member_percentage === 100 ? "Solo" : "Split"}{" "}
                         payment
-                      </span>
-                      <button
-                        className="text-xs underline"
-                        onClick={() => openGroupPaymentModal(groupItem)}
-                      >
-                        Edit
-                      </button>
+                      </Typography>
+                      <Typography className="text-xs">
+                        Management:{" "}
+                        <span className="font-semibold">
+                          {business?.management_percentage}%
+                        </span>
+                      </Typography>
+                      <Typography className="text-xs">
+                        Team members:{" "}
+                        <span className="font-semibold">
+                          {business?.member_percentage}%
+                        </span>
+                      </Typography>
                     </div>
-                    <Typography className="text-xs font-semibold">
-                      {capitalizeFirstLetter(groupItem.name)}
-                    </Typography>
-                    <Typography className="text-xs">
-                      Management:{" "}
-                      <span className="font-semibold">
-                        {groupItem.management_percentage}%
-                      </span>
-                    </Typography>
-                    <Typography className="text-xs">
-                      Team members:{" "}
-                      <span className="font-semibold">
-                        {groupItem.member_percentage}%
-                      </span>
-                    </Typography>
+                    {/* Group Cards */}
+                    {groups && Array.isArray(groups) && !!groups?.length
+                      ? groups.map((groupItem: GroupProps, index: number) => (
+                          <div
+                            className="border databasesolid border-otpBorder rounded-lg p-3 flex flex-col gap-y-1 h-32"
+                            key={index}
+                          >
+                            <div className="flex flex-row items-center justify-between">
+                              <span className="bg-otpBorder p-1 text-xs rounded-2xl">
+                                {groupItem.member_percentage === 100
+                                  ? "Solo"
+                                  : "Split"}{" "}
+                                payment
+                              </span>
+                              <button
+                                className="text-xs underline"
+                                onClick={() => openGroupPaymentModal(groupItem)}
+                              >
+                                Edit
+                              </button>
+                            </div>
+                            <Typography className="text-xs font-semibold">
+                              {capitalizeFirstLetter(groupItem.name)}
+                            </Typography>
+                            <Typography className="text-xs">
+                              Management:{" "}
+                              <span className="font-semibold">
+                                {groupItem.management_percentage}%
+                              </span>
+                            </Typography>
+                            <Typography className="text-xs">
+                              Team members:{" "}
+                              <span className="font-semibold">
+                                {groupItem.member_percentage}%
+                              </span>
+                            </Typography>
+                          </div>
+                        ))
+                      : null}
                   </div>
-                ))
-              : null}
-          </div>
+                </div>
+              ))}
         </div>
       </div>
-      <PFButton className="hidden w-full sm:block mt-8">Save changes</PFButton>
+      {/*<PFButton className="hidden w-full sm:block mt-8">Save changes</PFButton>*/}
       <PFModal isOpen={isPaymentModalOpen} onClose={closePaymentModal}>
         <div className="flex flex-col gap-y-4">
           <div className="flex flex-row items-start justify-between">
@@ -308,7 +339,7 @@ const SettingSubscription = () => {
                 />
               ))}
             </RadioGroup>
-            <div className="flex flex-row gap-x-5">
+            <div className="sm:flex-col w-full sm:gap-y-3 flex flex-row gap-x-5">
               <PFButton
                 variant="outlined"
                 className="w-full text-base text-textSecondaryGrey font-semibold bg-transparent border border-otpBorder border-solid"
