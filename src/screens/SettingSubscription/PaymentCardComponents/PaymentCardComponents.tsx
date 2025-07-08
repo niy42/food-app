@@ -1,12 +1,9 @@
 "use client";
 
 import { Typography } from "@mui/material";
-import { options } from "../../CreatePantry/create-pantry.constant";
-import { PFDropdown } from "@/components/PFDropdown";
 import useSettingSubscription, {
   GroupProps,
 } from "../hooks/useSettingSubscription";
-import Check from "@/assets/svg/check.svg";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import CustomPagination from "@/components/CustomPagination/CustomPagination";
 import classNames from "classnames";
@@ -14,11 +11,6 @@ import { useState } from "react";
 
 export default function DesktopCardComponent() {
   const {
-    selectedPlan,
-    alignDialog,
-    offset,
-    textFieldProps,
-    onSelect,
     business,
     openPaymentModal,
     groups,
@@ -188,7 +180,6 @@ export function MobileCardComponent() {
               groups
             </Typography>
           </div>
-          {/*<PFButton className="sm:hidden">Save changes</PFButton>*/}
         </div>
 
         <div className="grid sm:grid-cols-1 grid-cols-4 gap-4 w-full">
