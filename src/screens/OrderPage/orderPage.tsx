@@ -70,18 +70,9 @@ const OrderPage = ({
     setUserTabOrder,
   });
   const { top, left, right, bottom } = anchorPosition;
-
-  //const { teamMembers, isLoadingTeamMembers } = useFetchData();
   const { business } = useUser();
-  //const { handleNavigation } = usePush();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     handleFetchOrders(data?.page);
-  };
-
-  const onSelect = (value: any) => {
-    if (value === "logout") {
-      //logoutUser();
-    }
   };
 
   const tableEmptyState = (
@@ -130,7 +121,6 @@ const OrderPage = ({
                     options={Users_Logout_Options()}
                     itemClassName="!p-1 !py-2"
                     dialogBodyClassName="!p-2 !overflow-y-hidden"
-                    onSelect={onSelect}
                   />
                 </div>
               </div>
