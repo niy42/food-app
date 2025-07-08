@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from "react";
 import { usePush } from "@/utils/usePush";
@@ -21,7 +22,7 @@ const usePaymentType = () => {
   const searchParams = useSearchParams();
   const tempSub = getTempSub() || "";
   const sub = btoa(tempSub) || searchParams.get("sub");
-  const backLink = appendQueryParams(AuthRoutes.subscription, { sub });
+  const backLink = appendQueryParams(AuthRoutes.inviteMembers, { sub });
 
   const handleSoloPercentage = (id: number) => {
     setFirstValue("");
@@ -47,7 +48,7 @@ const usePaymentType = () => {
       setReduxUserBusiness(responseData);
       const link = appendQueryParams(AuthRoutes.createPantry, { sub });
       successToast("Payment Setup Successful!");
-      handleNavigation(link);
+      handleNavigation(AuthRoutes.createPantry);
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);

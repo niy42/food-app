@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import React from "react";
@@ -10,6 +11,7 @@ import Radio from "@mui/material/Radio";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import usePaymentType from "./hooks/usePaymentType";
+import { AuthRoutes } from "@/routes/auth.routes";
 
 export const menuItemSubData = [
   {
@@ -234,7 +236,7 @@ export const PaymentType = () => {
       </Box>
       <Typography className="w-full text-center text-textColorGray500 mt-6 text-sm">
         <Link
-          href={backLink}
+          href={AuthRoutes.inviteMembers}
           className="font-bold text-textColor flex gap-2 items-center"
         >
           <KeyboardBackspaceIcon className="text-sm" />

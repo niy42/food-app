@@ -102,7 +102,7 @@ const useCreatePantry = () => {
     async (props?: FilterPantryProps) => {
       try {
         const { data } = await getSettingPantry({
-          priceTier: selectedPlan?.value,
+          ...(selectedPlan?.value ? { priceTier: selectedPlan?.value } : {}),
           category:
             selectedCategory && selectedCategory?.name !== "All meals"
               ? selectedCategory?.name
@@ -192,12 +192,12 @@ const useCreatePantry = () => {
     const tempSelectedPantry = getTempPantry();
     console.log("Temp Pantry on Init:", tempSelectedPantry);
     setSelectedPastries(tempSelectedPantry || []);
-  }, [handleFetchSystemPantries]);
+  }, []);
 
   useEffect(() => {
     handleInitFetches();
     fetchVendors();
-  }, [handleInitFetches, fetchVendors]);
+  }, []);
 
   return {
     handleNavigation,
