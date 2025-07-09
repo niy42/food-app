@@ -209,7 +209,10 @@ const useSettingSubscription = () => {
   const fetchGroups = async () => {
     try {
       const { data } = await getTeamGroups();
-      const resData = data
+      console.log("unfilteredData: " + JSON.stringify(data, null, 2));
+      const groupArray = data?.groups || [];
+
+      const resData = groupArray
         ?.filter((item: any) => item.name !== "Others")
         .map((item: any) => ({
           name: item.name || "",
@@ -217,6 +220,7 @@ const useSettingSubscription = () => {
           management_percentage: parseInt(item.management_percentage),
           groupId: item.id,
         }));
+      console.log("resData: " + JSON.stringify(resData, null, 2));
       setGroups(resData);
     } catch (error) {
       console.log(error);

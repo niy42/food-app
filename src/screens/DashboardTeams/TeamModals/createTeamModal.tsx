@@ -26,6 +26,7 @@ interface CreateTeamModalProps {
   teamMembers?: any;
   handleClose: () => void;
   handleFetchTeamGroup: () => void;
+  handleSelectedGroup?: () => void;
   selectedGroup?: any;
 }
 export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
@@ -35,10 +36,11 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   handleClose,
   handleFetchTeamGroup,
   selectedGroup,
+  ...props
 }) => {
+  const { handleSelectedGroup } = props;
   const [selectedInputArray, setSelectedInputArray] = useState<NewItem[]>([]);
   const [inputValues, setInputValues] = useState<string>("Select");
-
   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
   const [keepOpen, setKeepOpen] = useState(true);
 
@@ -67,6 +69,10 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     selectedGroup,
     teamMembers,
   });
+
+  if (handleSelectedGroup) {
+    handleSelectedGroup();
+  }
 
   const SelectedImg = () => {
     return (

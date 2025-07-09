@@ -31,6 +31,7 @@ const SettingSubscription = () => {
     openGroupPaymentModal,
     isLoading,
   } = useSettingSubscription();
+  console.log("menuItemSubdata: ", menuItemSubData);
 
   return (
     <>
