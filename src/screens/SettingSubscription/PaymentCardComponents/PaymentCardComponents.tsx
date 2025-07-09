@@ -63,7 +63,7 @@ export default function DesktopCardComponent({
                       : `invisible sm:hidden ${index >= 4 && "md:hidden"}`
                   )}
                 >
-                  {`${capitalizeFirstLetter(item?.groupName)} Payments`}
+                  {capitalizeFirstLetter(item?.groupName)}
                 </Typography>
                 <div className="gap-2 sm:w-full h-auto">
                   <div className="border border-solid border-otpBorder rounded-lg p-3 flex flex-col gap-y-2 h-32">
@@ -71,9 +71,7 @@ export default function DesktopCardComponent({
                       <span className="bg-otpBorder p-1 px-2 w-fit text-xs rounded-2xl">
                         {item?.groupName.toLowerCase() === others
                           ? "Default"
-                          : `${capitalizeFirstLetter(
-                              item?.groupName
-                            )} Payments`}
+                          : `${capitalizeFirstLetter(item?.groupName)}`}
                       </span>
                       <button
                         className="text-xs underline"
@@ -203,7 +201,7 @@ export function MobileCardComponent({
                         : `invisible sm:hidden ${index >= 4 && "md:hidden"}`
                     }`}
                   >
-                    {`${capitalizeFirstLetter(item?.groupName)} Payments`}
+                    {capitalizeFirstLetter(item?.groupName)}
                   </Typography>
 
                   <div className="gap-2 sm:w-full h-auto">
@@ -213,9 +211,7 @@ export function MobileCardComponent({
                         <span className="bg-otpBorder p-1 px-2 w-fit text-xs rounded-2xl">
                           {item?.groupName.toLowerCase() === others
                             ? "Default"
-                            : `${capitalizeFirstLetter(
-                                item?.groupName
-                              )} Payments`}
+                            : `${capitalizeFirstLetter(item?.groupName)}`}
                         </span>
                         <button
                           className="text-xs underline"
