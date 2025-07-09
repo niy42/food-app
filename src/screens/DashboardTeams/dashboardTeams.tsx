@@ -284,6 +284,8 @@ const DashboardTeams = ({
               if (option.name === "Edit group" && group?.groupId) {
                 openEditTeamModal();
               } else if (option.name === "Delete group" && group?.groupId) {
+                console.log("Group: " + JSON.stringify(group, null, 2));
+                console.log("Group: ", group);
                 handleClickGroup(group as Group);
                 openDeleteTeamModal();
               }
@@ -658,7 +660,7 @@ const DashboardTeams = ({
                     ))}
                 </div>
               ))}
-              <Box className="absolute right-5 bottom-20 flex items-center gap-x-2">
+              <Box className="absolute right-16 bottom-20 flex items-center gap-x-2">
                 {isActionButtonsVisible && (
                   <Box
                     className="absolute bottom-16 right-10 w-full flex justify-center"
@@ -833,7 +835,6 @@ const DashboardTeams = ({
           buttonActionText="Save changes"
           handleClose={() => setIsEditTeamModal(false)}
           handleFetchTeamGroup={handleFetchTeamGroup}
-          selectedGroup={selectedGroup}
           teamMembers={teamMembers}
         />
       </PFModal>

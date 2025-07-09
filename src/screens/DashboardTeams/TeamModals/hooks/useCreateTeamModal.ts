@@ -47,6 +47,10 @@ const useCreateTeamModal = ({
     if (groupName === "") {
       return errorToast("Enter Group name");
     }
+
+    if (!removeInputField || !selectedTeamMembers?.length)
+      return errorToast("Add atleast one member");
+
     setIsGroupLoading(true);
     try {
       const reqData: TeamGroup | UpdateTeamGroup = {
@@ -57,10 +61,18 @@ const useCreateTeamModal = ({
         management_percentage: +firstValue,
         member_percentage: +secondValue,
       };
+      console.log("Request: " + JSON.stringify(reqData, null, 2));
+
       if (selectedGroup) {
+        console.log(
+          "Request for selected: " + JSON.stringify(reqData, null, 2)
+        );
         reqData.groupId = selectedGroup.id || 0;
         await updateTeamGroup(reqData as UpdateTeamGroup);
       } else {
+        console.log(
+          "Request for new group: " + JSON.stringify(reqData, null, 2)
+        );
         await createTeamGroup(reqData as TeamGroup);
       }
       successToast("Group created successfully!");

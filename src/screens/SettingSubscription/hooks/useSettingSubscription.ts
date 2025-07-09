@@ -200,7 +200,7 @@ const useSettingSubscription = () => {
       closePaymentModal();
       successToast("Payment Setup Successful!");
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
     setIsLoading(false);
@@ -209,7 +209,8 @@ const useSettingSubscription = () => {
   const fetchGroups = async () => {
     try {
       const { data } = await getTeamGroups();
-      const resData = data
+      const groupArray = data?.groups || [];
+      const resData = groupArray
         ?.filter((item: any) => item.name !== "Others")
         .map((item: any) => ({
           name: item.name || "",
@@ -219,7 +220,7 @@ const useSettingSubscription = () => {
         }));
       setGroups(resData);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -243,7 +244,7 @@ const useSettingSubscription = () => {
       await fetchGroups();
       successToast("Update Group Successful!");
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
     setIsLoading(false);
