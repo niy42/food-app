@@ -822,10 +822,6 @@ const DashboardTeams = ({
           buttonActionText="Create group"
           teamMembers={teamMembers}
           handleClose={closeTeamModal}
-          handleSelectedGroup={() => {
-            handleClickGroup(group as Group);
-            console.log("Same Group: " + JSON.stringify(group, null, 2));
-          }}
           handleFetchTeamGroup={handleFetchTeamGroup}
         />
       </PFModal>
@@ -839,7 +835,6 @@ const DashboardTeams = ({
           buttonActionText="Save changes"
           handleClose={() => setIsEditTeamModal(false)}
           handleFetchTeamGroup={handleFetchTeamGroup}
-          selectedGroup={selectedGroup}
           teamMembers={teamMembers}
         />
       </PFModal>

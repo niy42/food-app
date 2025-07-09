@@ -9,16 +9,11 @@ import CustomPagination from "@/components/CustomPagination/CustomPagination";
 import { useState } from "react";
 
 export default function DesktopCardComponent({
-  openPaymentModal,
   openGroupPaymentModal,
 }: {
-  openPaymentModal: () => void;
   openGroupPaymentModal: (item: GroupProps) => Promise<void>;
 }) {
   const { groups } = useSettingSubscription();
-  console.log("Team Groups: " + JSON.stringify(groups, null, 2));
-  console.log("Team Groups is an array?: ", Array.isArray(groups));
-
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
   const totalItems = groups?.length || 0;
@@ -100,10 +95,8 @@ export default function DesktopCardComponent({
 }
 
 export function MobileCardComponent({
-  openPaymentModal,
   openGroupPaymentModal,
 }: {
-  openPaymentModal: () => void;
   openGroupPaymentModal: (item: GroupProps) => Promise<void>;
 }) {
   const { groups } = useSettingSubscription();

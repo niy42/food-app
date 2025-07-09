@@ -24,38 +24,29 @@ const SettingSubscription = () => {
     handleSoloPercentage,
     handlePayment,
     closePaymentModal,
-    openPaymentModal,
+    //openPaymentModal,
     isPaymentModalOpen,
     selectedGroupPlan,
     handleGroupPayment,
     openGroupPaymentModal,
     isLoading,
   } = useSettingSubscription();
-  console.log("menuItemSubdata: ", menuItemSubData);
 
   return (
     <>
-      <DesktopCardComponent
-        openPaymentModal={openPaymentModal}
-        openGroupPaymentModal={openGroupPaymentModal}
-      />
-      <MobileCardComponent
-        openPaymentModal={openPaymentModal}
-        openGroupPaymentModal={openGroupPaymentModal}
-      />
+      <DesktopCardComponent openGroupPaymentModal={openGroupPaymentModal} />
+      <MobileCardComponent openGroupPaymentModal={openGroupPaymentModal} />
       <PFModal isOpen={isPaymentModalOpen} onClose={closePaymentModal}>
         <div className="flex flex-col gap-y-4">
           <div className="flex flex-row items-start justify-between">
             <div className="flex flex-col gap-y-1">
               <Typography className="!font-cormorant font-bold">
-                {!selectedGroupPlan
-                  ? "Edit payment type"
-                  : "Group payment type"}
+                {selectedGroupPlan ? "Edit payment type" : "Group payment type"}
               </Typography>
               <Typography className="text-xs text-textColorGray500">
-                {!selectedGroupPlan
+                {selectedGroupPlan
                   ? "Change the payment type of your team"
-                  : "Change the payment type of a team group"}
+                  : "Select payment type of a team group"}
               </Typography>
             </div>
             <CloseIcon onClick={closePaymentModal} className="cursor-pointer" />
