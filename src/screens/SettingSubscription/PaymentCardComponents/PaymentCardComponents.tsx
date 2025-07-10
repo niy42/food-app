@@ -1,9 +1,7 @@
 "use client";
 
 import { Typography } from "@mui/material";
-import useSettingSubscription, {
-  GroupProps,
-} from "../hooks/useSettingSubscription";
+import { GroupProps } from "../hooks/useSettingSubscription";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import CustomPagination from "@/components/CustomPagination/CustomPagination";
 import { useState } from "react";
@@ -15,8 +13,6 @@ export default function DesktopCardComponent({
   groups: GroupProps[] | null;
   openGroupPaymentModal: (item: GroupProps) => Promise<void>;
 }) {
-  console.log("Groups: " + JSON.stringify(groups, null, 2));
-  console.log("test");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
   const totalItems = groups?.length || 0;

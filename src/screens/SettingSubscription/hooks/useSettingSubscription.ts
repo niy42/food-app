@@ -269,9 +269,7 @@ const useSettingSubscription = () => {
             ? 0
             : 100,
       };
-      console.log("reqData: " + JSON.stringify(reqData, null, 2));
       const { data: updatedGroup } = await updateTeamGroup(reqData);
-      console.log("reqDataUpdated: " + JSON.stringify(updatedGroup, null, 2));
       setGroups(
         (prevGroups) =>
           prevGroups?.map((group) =>
@@ -305,7 +303,6 @@ const useSettingSubscription = () => {
       //await fetchGroups();
       //await handleFetchTeamGroup();
       closePaymentModal();
-      console.log("Groups in HGP" + JSON.stringify(groups, null, 2));
       successToast("Update Group Successful!");
     } catch (error: any) {
       console.error("Error updating group:", error);
