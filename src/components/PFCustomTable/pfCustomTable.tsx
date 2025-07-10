@@ -22,7 +22,7 @@ import { CreateTeamModal } from "@/screens/DashboardTeams/TeamModals/createTeamM
 import InviteIcon from "@/assets/svg/user-plus.svg";
 import AddIcon from "@/assets/svg/plus.svg";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
-import { Box, CircularProgress, Skeleton } from "@mui/material";
+import { CircularProgress, Skeleton } from "@mui/material";
 import useCustomTableActions from "./useCustomTableActions";
 import PauseOrderModal from "./Modals/PauseOrderModal/pauseOrderModal";
 import MoveTeamMember from "./Modals/MoveTeamMember/moveTeamMember";
@@ -70,15 +70,15 @@ interface Group {
 function GroupRow({
   group,
   groupIndex,
-  groupState,
+  // groupState,
   onGroupCheckboxChange,
   onMemberCheckboxChange,
-  openTeamModal,
-  openInviteTeamModal,
-  closeTeamModal,
-  closeInviteTeamModal,
-  isCreateTeamModalOpen,
-  isInviteTeamModalOpen,
+  // openTeamModal,
+  // openInviteTeamModal,
+  // closeTeamModal,
+  // closeInviteTeamModal,
+  // isCreateTeamModalOpen,
+  // isInviteTeamModalOpen,
   isOpen,
   onToggle,
   handleFetchTeamGroup,
@@ -102,7 +102,7 @@ function GroupRow({
   openInviteTeamModal: () => void;
   closeTeamModal: () => void;
   closeInviteTeamModal: () => void;
-  isCreateTeamModalOpen: boolean;
+  isCreateTeamModalOpen?: boolean | undefined;
   isInviteTeamModalOpen: boolean;
   isOpen: boolean;
   onToggle: () => void;
@@ -414,7 +414,7 @@ export default function PFCustomTable({
   openInviteTeamModal,
   closeTeamModal,
   closeInviteTeamModal,
-  isCreateTeamModalOpen,
+  //isCreateTeamModalOpen,
   isInviteTeamModalOpen,
   isGroupLoading,
   handleFetchTeamGroup,
@@ -426,7 +426,7 @@ export default function PFCustomTable({
   openInviteTeamModal: () => void;
   closeTeamModal: () => void;
   closeInviteTeamModal: () => void;
-  isCreateTeamModalOpen: boolean;
+  isCreateTeamModalOpen?: boolean;
   isInviteTeamModalOpen: boolean;
   isGroupLoading: boolean;
   handleFetchTeamGroup: () => void;
@@ -602,7 +602,6 @@ export default function PFCustomTable({
                   closeTeamModal={closeTeamModal}
                   openInviteTeamModal={openInviteTeamModal}
                   closeInviteTeamModal={closeInviteTeamModal}
-                  isCreateTeamModalOpen={isCreateTeamModalOpen}
                   isInviteTeamModalOpen={isInviteTeamModalOpen}
                   isOpen={openGroupIndex === groupIndex}
                   onToggle={() => handleGroupToggle(groupIndex)}

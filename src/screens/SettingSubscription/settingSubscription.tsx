@@ -30,12 +30,19 @@ const SettingSubscription = () => {
     handleGroupPayment,
     openGroupPaymentModal,
     isLoading,
+    groups,
   } = useSettingSubscription();
 
   return (
     <>
-      <DesktopCardComponent openGroupPaymentModal={openGroupPaymentModal} />
-      <MobileCardComponent openGroupPaymentModal={openGroupPaymentModal} />
+      <DesktopCardComponent
+        groups={groups}
+        openGroupPaymentModal={openGroupPaymentModal}
+      />
+      <MobileCardComponent
+        groups={groups}
+        openGroupPaymentModal={openGroupPaymentModal}
+      />
       <PFModal isOpen={isPaymentModalOpen} onClose={closePaymentModal}>
         <div className="flex flex-col gap-y-4">
           <div className="flex flex-row items-start justify-between">
