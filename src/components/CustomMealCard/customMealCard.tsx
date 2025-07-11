@@ -105,7 +105,7 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
 
             {/* Content Section */}
             <Box className="flex flex-col gap-y-2 mt-4 h-[140px] relative">
-              <Typography className="font-bold text-textColor text-[16px] leading-[22px] truncate">
+              <Typography className="!text-2xl !font-bold !capitalize text-textColor text-[16px] leading-[22px] truncate">
                 {meal?.name || ""}
               </Typography>
               <Box className="flex gap-x-1 items-start justify-start text-textOrange500">

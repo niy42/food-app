@@ -200,11 +200,8 @@ const DashboardPantry = ({
             </div>*/}
 
             <div className="flex flex-col gap-y-2 ">
-              <Typography className="!font-cormorant font-bold sm:text-xl">
-                Select Dishes For Your Pantry
-              </Typography>
               <div className="sm:mt-5 flex flex-col space-y-2">
-                <Typography className="!font-cormorant font-bold text-xl hidden sm:block">
+                <Typography className="!font-cormorant font-bold text-xl">
                   Vendors
                 </Typography>
                 <Typography className="text-xs text-textColorGray500">
@@ -252,6 +249,11 @@ const DashboardPantry = ({
                 isLoadingVendorPantries && "h-full rounded-lg"
               }`}
             >
+               <Box className="px-4 py-4">
+               <Typography className="!font-cormorant !font-bold sm:text-xl">
+                Select Dishes For Your Pantry
+              </Typography>
+               </Box>
               <DataRenderer
                 isLoading={isLoadingVendorPantries}
                 isEmpty={!vendorMeals.length}
@@ -304,7 +306,7 @@ const DashboardPantry = ({
         </div>
 
         {/* My Pantry Section (Desktop Only) */}
-        <div className="w-max sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
+        <div className="w-[380px] sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
           <Typography className="!font-cormorant font-bold">
             My Pantry
           </Typography>
