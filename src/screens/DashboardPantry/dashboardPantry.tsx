@@ -258,16 +258,18 @@ const DashboardPantry = ({
                 isLoading={isLoadingVendorPantries}
                 isEmpty={!vendorMeals.length}
                 renderEmpty={
-                  <div className="sm:h-auto sm:mt-20 w-full h-full flex flex-col sm:justify-center sm:items-center rounded-2xl gap-y-5 items-center justify-center bg-white">
-                    <EmptyState className="w-40 h-40" />
-                    <Typography className="text-xs font-medium">
-                      No Meals Selected
-                    </Typography>
+                  <div className="relative w-full h-full flex flex-col gap-y-5 items-center rounded-2xl justify-center bg-white min-h-[300px] sm:min-h-[250px]">
+                    <div className="absolute sm:-translate-y-1/2 top-1/2 left-1/2 -translate-x-1/2">
+                      <EmptyState className="w-40 h-40" />
+                      <Typography className="text-xs font-medium">
+                        No Meals Selected
+                      </Typography>
+                    </div>
                   </div>
                 }
               >
                 {() => (
-                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] 2xl:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full h-[calc(100vh-150px)] sm:h-[calc(100vh-440px)] overflow-y-auto hide-scrollbar">
+                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] 2xl:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full h-[calc(100vh-150px)] sm:h-[calc(100vh-450px)] overflow-y-auto hide-scrollbar">
                     {vendorMeals.map((meal: any, index: number) => (
                       <div
                         key={index}

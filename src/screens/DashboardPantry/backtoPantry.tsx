@@ -1,21 +1,19 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
-// import Star from "@/assets/image/star.png";
-// import Image from "next/image";
+import React, { useState } from "react";
 import Link from "next/link";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard";
 import Box from "@/assets/svg/box-icon.svg";
 import Calendar from "@/assets/svg/calendar-icon.svg";
-import { Pagination, PaginationItem } from "@mui/material";
-import classNames from "classnames";
 import BackArrow from "@/assets/svg/back-arrow.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { DataRenderer } from "@/components/DataRenderer";
 import { useBackToPantry } from "./hooks/useBackToPantry";
+import CustomPagination from "@/components/CustomPagination/CustomPagination";
+
 interface BacktoPantryPageProps {
   setUserTabPantry: React.Dispatch<React.SetStateAction<number>>;
   id: string;
@@ -31,49 +29,11 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   const [currentPage, setPage] = useState(0);
   const rowsPerPage = 3;
   const totalItems = vendorPantry?.length || 0;
-  const hasMore = (currentPage + 1) * rowsPerPage < totalItems;
 
   // Calculate the slice of pantry items to display
   const startIndex = currentPage * rowsPerPage;
   const endIndex = startIndex + rowsPerPage;
   const displayedItems = vendorPantry?.slice(startIndex, endIndex) || [];
-
-  // Pagination handlers
-  const handlePageChange = useCallback(
-    (_: React.ChangeEvent<unknown>, page: number) => {
-      if (page > currentPage + 1 && hasMore) {
-        // Optional: Implement onLoadMore for fetching more data if needed
-      }
-      setPage(page - 1);
-    },
-    [currentPage, hasMore]
-  );
-
-  //   const renderPaginationItem = (item: any) => (
-  //     <PaginationItem
-  //       slots={{
-  //         previous: () => "Previous",
-  //         next: () => "Next",
-  //       }}
-  //       {...item}
-  //       className={classNames("!rounded-0 !border-0 !border-none !h-10", {
-  //         "!bg-sky-100 text-gray-800 !rounded-l-lg !w-20":
-  //           item.type === "previous",
-  //         "!bg-sky-100 !text-gray-800 rounded-r-lg !w-16": item.type === "next",
-  //         "!bg-orange-100 !text-orange-600 !w-10": item.selected,
-  //         "!bg-sky-100 text-gray-800 !w-10":
-  //           item.type !== "previous" && item.type !== "next" && !item.selected,
-  //       })}
-  //     />
-  //   );
-
-  //   const getShowingInfo = () => {
-  //     const start = startIndex + 1;
-  //     const end = Math.min(endIndex, totalItems);
-  //     return totalItems > 0
-  //       ? `Showing ${start} to ${end} of ${totalItems} entries`
-  //       : "No items to display";
-  //   };
 
   return (
     <div className="relative min-h-screen bg-bgColor p-2">
@@ -119,50 +79,12 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
                   ))}
                 </div>
                 <div className="mt-6 flex justify-between items-center w-full">
-                  {/*<span className="text-gray-600 text-sm">{getShowingInfo()}</span>*/}
                   <div className="mt-6 w-full">
-                    <Pagination
+                    <CustomPagination
                       count={Math.max(1, Math.ceil(totalItems / rowsPerPage))}
                       page={currentPage + 1}
-                      onChange={handlePageChange}
-                      renderItem={(item) => {
-                        const baseClass =
-                          "!rounded-0 !border-0 !border-none !h-10 text-sm font-medium";
-                        const prevClass =
-                          "!bg-sky-100 text-gray-800 !rounded-l-lg w-20 relative -left-[300px]";
-                        const nextClass =
-                          "!bg-sky-100 text-gray-800 !rounded-r-lg w-20 relative -right-[300px]";
-                        const selectedClass =
-                          "!bg-orange-100 text-orange-600 w-10";
-                        const defaultClass = "!bg-sky-100 text-gray-800 w-10";
-
-                        return (
-                          <PaginationItem
-                            slots={{
-                              previous: () => "Previous",
-                              next: () => "Next",
-                            }}
-                            {...item}
-                            className={classNames(baseClass, {
-                              [prevClass]: item.type === "previous",
-                              [nextClass]: item.type === "next",
-                              [selectedClass]: item.selected,
-                              [defaultClass]:
-                                item.type !== "previous" &&
-                                item.type !== "next" &&
-                                !item.selected,
-                            })}
-                          />
-                        );
-                      }}
-                      className="flex justify-center items-center"
-                      sx={{
-                        "& .MuiPagination-ul": {
-                          justifyContent: "center",
-                          position: "relative",
-                          gap: 1.5,
-                        },
-                      }}
+                      onPageChange={(page) => setPage(page - 1)}
+                      className="flex justify-between items-center"
                     />
                   </div>
                 </div>
