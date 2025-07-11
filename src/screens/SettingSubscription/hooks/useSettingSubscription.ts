@@ -206,7 +206,7 @@ const useSettingSubscription = () => {
     setIsLoading(false);
   };
 
-  const fetchGroups = async () => {
+  const fetchGroups = useCallback(async () => {
     try {
       const { data } = await getTeamGroups();
       const groupArray = data?.groups || [];
@@ -219,36 +219,11 @@ const useSettingSubscription = () => {
           groupId: item.id,
         }));
       setGroups(resData);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const handleGroupPayment = async () => {
-    setIsLoading(true);
-    try {
-      const reqData: GroupProps = {
-        name: selectedGroupPlan?.name || "",
-        groupId: selectedGroupPlan?.groupId || 0,
-        management_percentage:
-          selectedValue === 1 ? Number(firstValue) : isSoloManagement ? 100 : 0,
-        member_percentage:
-          selectedValue === 1
-            ? Number(secondValue)
-            : isSoloManagement
-            ? 0
-            : 100,
-      };
-      await updateTeamGroup(reqData);
-      closePaymentModal();
-      await fetchGroups();
-      successToast("Update Group Successful!");
     } catch (error: any) {
       console.error(error);
-      errorToast(error.message);
+      errorToast(error?.message || "Failed to fetch groups");
     }
-    setIsLoading(false);
-  };
+  }, [errorToast]);
 
   useEffect(() => {
     if (!selectedGroupPlan) {
@@ -277,6 +252,66 @@ const useSettingSubscription = () => {
     business?.member_percentage,
     selectedGroupPlan,
   ]);
+
+  const handleGroupPayment = async () => {
+    setIsLoading(true);
+    const prevGroups = groups;
+    try {
+      const reqData: GroupProps = {
+        name: selectedGroupPlan?.name || "",
+        groupId: selectedGroupPlan?.groupId || 0,
+        management_percentage:
+          selectedValue === 1 ? Number(firstValue) : isSoloManagement ? 100 : 0,
+        member_percentage:
+          selectedValue === 1
+            ? Number(secondValue)
+            : isSoloManagement
+            ? 0
+            : 100,
+      };
+      const { data: updatedGroup } = await updateTeamGroup(reqData);
+      setGroups(
+        (prevGroups) =>
+          prevGroups?.map((group) =>
+            group.groupId === reqData.groupId
+              ? {
+                  ...group,
+                  management_percentage:
+                    updatedGroup.management_percentage ||
+                    reqData.management_percentage,
+                  member_percentage:
+                    updatedGroup.member_percentage || reqData.member_percentage,
+                }
+              : group
+          ) || [updatedGroup]
+      );
+      setTeamGroups(
+        (prevTeamGroups) =>
+          prevTeamGroups?.map((group) =>
+            group.id === reqData.groupId
+              ? {
+                  ...group,
+                  management_percentage:
+                    updatedGroup.management_percentage ||
+                    reqData.management_percentage,
+                  member_percentage:
+                    updatedGroup.member_percentage || reqData.member_percentage,
+                }
+              : group
+          ) || null
+      );
+      //await fetchGroups();
+      //await handleFetchTeamGroup();
+      closePaymentModal();
+      successToast("Update Group Successful!");
+    } catch (error: any) {
+      console.error("Error updating group:", error);
+      setGroups(prevGroups);
+      errorToast(error.message || "Failed to update group");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleFetchTeamGroup = useCallback(async () => {
     setIsGroupLoading(true);

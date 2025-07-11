@@ -12,6 +12,7 @@ import { PFDropdown } from "@/components/PFDropdown";
 import styles from "./teamModal.module.css";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import Checkbox from "@/assets/svg/Checkbox.svg";
+import Plus from "@/assets/svg/plus.svg";
 import useCreateTeamModal from "./hooks/useCreateTeamModal";
 import { PFButton } from "@/components/PFButton";
 import DP from "@/assets/image/user-default.png";
@@ -39,7 +40,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   ...props
 }) => {
   const { handleSelectedGroup } = props;
-  const [selectedInputArray, setSelectedInputArray] = useState<NewItem[]>([]);
+  // const [selectedInputArray, setSelectedInputArray] = useState<NewItem[]>([]);
   const [inputValues, setInputValues] = useState<string>("Select");
   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
   const [keepOpen, setKeepOpen] = useState(true);
@@ -59,7 +60,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     isGroupLoading,
     removeInputField,
     setRemoveInputField,
-    selectedMenuItemSubDataId,
+    //selectedMenuItemSubDataId,
     setSelectedMenuItemSubDataId,
     selectedItem,
     setSelectedItem,
@@ -113,7 +114,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   };
 
   return (
-    <Box className="">
+    <Box>
       <Box className="flex justify-between items-center">
         <Typography className="text-xl font-cormorant font-bold text-textColor mb-2">
           {headerText}
@@ -142,14 +143,15 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
         {removeInputField ? (
           <PFDropdown
             alignDialog={{ vertical: "center" }}
+            triggerComponentClass="!mx-5 !rounded-xl !w-fit"
             triggerComponent={
               <div
-                className={`${styles.noScrollBar} border border-solid border-slate-400 p-2 h-20 w-full rounded-lg flex flex-wrap gap-x-2 gap-y-2 overflow-y-scroll`}
+                className={`${styles.noScrollBar} border border-solid border-slate-400 p-2 h-auto w-auto justify-center items-center rounded-xl flex flex-wrap gap-x-2 gap-y-2 overflow-y-scroll`}
               >
                 {selectedTeamMembers && !!selectedTeamMembers?.length ? (
                   selectedTeamMembers.map((item: any, index: number) => (
                     <div
-                      className="flex gap-2 items-center py-1 px-2 bg-badgeBg rounded-full w-fit h-fit"
+                      className="flex gap-2 justify-center items-center py-1 px-2 bg-badgeBg rounded-full w-fit h-fit"
                       key={item?.id || index}
                     >
                       <PFAvatarVisual
@@ -172,7 +174,12 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                     </div>
                   ))
                 ) : (
-                  <span />
+                  <div className="flex gap-2 justify-center items-center">
+                    <span className="!text-xs">Add</span>
+                    <div className="h-5 w-5 rounded-full flex justify-center items-center border border-slate-400 border-dashed">
+                      <Plus />
+                    </div>
+                  </div>
                 )}
               </div>
             }

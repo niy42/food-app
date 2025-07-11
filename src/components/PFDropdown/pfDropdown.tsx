@@ -87,6 +87,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   triggerIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
   triggerComponent?: React.ReactNode;
+  triggerComponentClass?: string;
   selectedValues?: T[] | DropdownOption<T>[];
   dialogActionContent?: React.ReactNode;
 
@@ -133,6 +134,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     textFieldProps,
     isMultipleSelect,
     triggerComponent,
+    triggerComponentClass,
     dialogTitleClasses,
     searchContainerClassName,
     searchInputClassName,
@@ -222,11 +224,12 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         />
       ) : triggerComponent ? (
         <MuiButton
-          className="!rounded-full !p-0 !min-w-0 flex relative !z-50 !cursor-pointer 
-             transition duration-150 ease-in-out hover:scale-105 active:scale-95"
+          className={`!rounded-full !p-0 !min-w-0 flex relative !z-50 !cursor-pointer 
+             transition duration-150 ease-in-out hover:scale-105 active:scale-95 ${triggerComponentClass}`}
           onClick={handleClickOpen}
           role="button"
           tabIndex={0}
+          classes={{ root: "!normal-case" }}
         >
           {triggerComponent}
         </MuiButton>

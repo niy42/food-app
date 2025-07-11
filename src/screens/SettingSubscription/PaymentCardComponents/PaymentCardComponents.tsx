@@ -1,19 +1,18 @@
 "use client";
 
 import { Typography } from "@mui/material";
-import useSettingSubscription, {
-  GroupProps,
-} from "../hooks/useSettingSubscription";
+import { GroupProps } from "../hooks/useSettingSubscription";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import CustomPagination from "@/components/CustomPagination/CustomPagination";
 import { useState } from "react";
 
 export default function DesktopCardComponent({
+  groups,
   openGroupPaymentModal,
 }: {
+  groups: GroupProps[] | null;
   openGroupPaymentModal: (item: GroupProps) => Promise<void>;
 }) {
-  const { groups } = useSettingSubscription();
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
   const totalItems = groups?.length || 0;
@@ -95,11 +94,12 @@ export default function DesktopCardComponent({
 }
 
 export function MobileCardComponent({
+  groups,
   openGroupPaymentModal,
 }: {
+  groups: GroupProps[] | null;
   openGroupPaymentModal: (item: GroupProps) => Promise<void>;
 }) {
-  const { groups } = useSettingSubscription();
   return (
     <>
       <div className="h-full w-full hidden bg-white rounded-2xl p-4 sm:flex flex-col gap-y-6 sm:overflow-y-auto sm:h-[calc(100vh-200px)] sm:overflow-x-hidden hide-scrollbar">

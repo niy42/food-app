@@ -299,31 +299,6 @@ const DashboardTeams = ({
     );
   };
 
-  // const tableEmptyState = (
-  //   <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-  //     <EmptyState className="h-[100px] w-[100px]" />
-  //     <div className="w-[40%]">
-  //       <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-  //         No team member or team group
-  //       </Typography>
-  //       <Typography className=" text-center text-xs font-medium text-textColor">
-  //         You don’t have any team member or team group available yet. Click
-  //         either buttons to create one
-  //       </Typography>
-  //       <div className="flex flex-row gap-x-3 mt-2">
-  //         <button className="flex-1 flex flex-row gap-x-1 items-center text-center py-[6px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium">
-  //           <AddIcon />
-  //           Create team group
-  //         </button>
-  //         <button className="flex-1 flex flex-row gap-x-1 items-center text-center py-[6px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium">
-  //           <InviteIcon />
-  //           Invite team member
-  //         </button>
-  //       </div>
-  //     </div>
-  //   </div>
-  // );
-
   const dropdownFilterOptions = [
     {
       value: 1,
@@ -776,7 +751,6 @@ const DashboardTeams = ({
           teamGroup={teamGroups}
           openInviteTeamModal={openInviteTeamModal}
           closeInviteTeamModal={closeInviteTeamModal}
-          isCreateTeamModalOpen={isCreateTeamModalOpen}
           isInviteTeamModalOpen={isInviteTeamModalOpen}
           isGroupLoading={isGroupLoading}
           handleFetchTeamGroup={handleFetchTeamGroup}
@@ -815,7 +789,7 @@ const DashboardTeams = ({
       <PFModal
         isOpen={isCreateTeamModalOpen}
         onClose={closeTeamModal}
-        className="p-4 rounded-lg w-[440px]"
+        className="p-4 h-auto rounded-lg w-[440px]"
       >
         <CreateTeamModal
           headerText="Create group"
