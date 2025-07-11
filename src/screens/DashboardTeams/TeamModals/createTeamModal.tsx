@@ -129,7 +129,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           e.preventDefault();
         }}
         action="submit"
-        className="h-[350px] overflow-y-auto hide-scrollbar"
+        className=" overflow-y-auto hide-scrollbar"
       >
         <PFTextField
           placeholder="Group name"
@@ -309,15 +309,12 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           </Typography>
           <PFDropdown
             alignDialog={{ vertical: "top" }}
-            triggerComponent={
-              <PFTextField
-                defaultValue={inputValues}
-                readOnly
-                endIcon={<KeyboardArrowDownIcon />}
-                inputClasses="text-textColor text-base font-medium"
-                className="mb-6 ml-2"
-              />
-            }
+            isForm
+            textFieldProps={{
+              defaultValue: inputValues,
+              inputClasses: "text-textColor text-base font-medium",
+              className: "mb-6",
+            }}
             dialogWidth={404}
             itemClassName={`${styles.removePaddingSec}`}
             options={[

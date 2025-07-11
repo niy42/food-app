@@ -157,7 +157,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           }
         </Box>
 
-        <Typography className="text-2xl font-bold text-textColor !font-cormorant">
+        <Typography className="!text-2xl !font-bold !capitalize text-textColor !font-cormorant">
           {meal?.name || ""}
         </Typography>
         <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
@@ -407,7 +407,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               className: "border border-gray-300 rounded-md text-sm",
             }}
             isForm
-            disabled={meal?.sides.length > 0 ? false : true}
+            disabled={meal?.sides?.length > 0 ? false : true}
             options={meal?.sides ?? []}
             itemTextClassName="text-sm text-textColorGray600"
             itemClassName="bg-white !py-2"

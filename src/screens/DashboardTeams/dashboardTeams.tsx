@@ -491,7 +491,7 @@ const DashboardTeams = ({
             offset={{ vertical: 8, horizontal: -40 }}
             triggerComponent={
               <PFBadge
-                className={`bg-white  cursor-pointer rounded-full py-[5px] px-3 h-full flex items-center gap-x-[6px]`}
+                className={`bg-white !text-textColor !capitalize cursor-pointer rounded-full py-[5px] px-3 h-full flex items-center gap-x-[6px]`}
               >
                 <FilterIcon className="text-xs" />
                 <Typography className="text-xs font-medium">
