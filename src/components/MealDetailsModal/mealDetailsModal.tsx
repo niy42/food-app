@@ -28,7 +28,7 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
 }) => {
   return (
     <PFModal isOpen={isOpen} onClose={onClose}>
-      <Box className="flex flex-row gap-x-6">
+      <Box className="flex flex-row gap-x-6 w-[400px]">
         {/* Left Section - Image and Description */}
         <Box className="flex flex-col gap-y-2 w-full">
           <Box className="w-full h-[250px] overflow-hidden rounded-lg">
