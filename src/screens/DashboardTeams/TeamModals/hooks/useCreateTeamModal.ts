@@ -14,7 +14,6 @@ const useCreateTeamModal = ({
   handleClose,
   handleFetchTeamGroup,
   selectedGroup,
-  teamMembers,
 }: {
   handleClose: () => void;
   handleFetchTeamGroup: () => void;
@@ -24,8 +23,8 @@ const useCreateTeamModal = ({
   const { errorToast, successToast } = useToast();
   const [groupName, setGroupName] = useState<any>("");
   const [isGroupLoading, setIsGroupLoading] = useState<boolean>(false);
-  const [selectedSubValue, setSelectedSubValue] = useState<any>(null);
-  const [selectedTeamMembers, setSelectedTeamMembers] = useState<any>(null);
+  const [selectedSubValue, setSelectedSubValue] = useState<number>(0);
+  const [selectedTeamMembers, setSelectedTeamMembers] = useState<any | []>([]);
   const [removeInputField, setRemoveInputField] = useState(false);
   const [selectedMenuItemSubDataId, setSelectedMenuItemSubDataId] = useState<
     number | null
@@ -61,18 +60,11 @@ const useCreateTeamModal = ({
         management_percentage: +firstValue,
         member_percentage: +secondValue,
       };
-      console.log("Request: " + JSON.stringify(reqData, null, 2));
 
       if (selectedGroup) {
-        console.log(
-          "Request for selected: " + JSON.stringify(reqData, null, 2)
-        );
         reqData.groupId = selectedGroup.id || 0;
         await updateTeamGroup(reqData as UpdateTeamGroup);
       } else {
-        console.log(
-          "Request for new group: " + JSON.stringify(reqData, null, 2)
-        );
         await createTeamGroup(reqData as TeamGroup);
       }
       successToast("Group created successfully!");
