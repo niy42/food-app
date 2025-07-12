@@ -23,6 +23,7 @@ import Plus from "@/assets/svg/plus.svg";
 import useCreateTeamModal from "./hooks/useCreateTeamModal";
 import { PFButton } from "@/components/PFButton";
 import DP from "@/assets/image/user-default.png";
+import { Group } from "@/components/PFCustomTable/useCustomTableActions";
 
 interface TeamMember {
   id: number;
@@ -43,6 +44,7 @@ interface CreateTeamModalProps {
   handleClose: () => void;
   handleFetchTeamGroup: () => void;
   handleSelectedGroup?: () => void;
+  selectedGroup?: Group | null;
 }
 
 export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
@@ -350,61 +352,63 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               onSelect={() => setKeepOpen(true)}
               options={
                 teamMembers?.length
-                  ? teamMembers.map((item: TeamMember) => ({
-                      value: item.id,
-                      name: `${item?.invitee?.first_name || ""} ${
-                        item?.invitee?.last_name || ""
-                      }`,
-                      component: (
-                        <div
-                          id={`member-option-${item.id}`}
-                          className="flex justify-between items-center"
-                          onClick={() => {
-                            const newItem: TeamMember = {
-                              id: item.id,
-                              name: `${item?.invitee?.first_name} ${item?.invitee?.last_name}`,
-                              image: item?.invitee?.avatarUrl,
-                            };
-                            const isInTheArray = selectedTeamMembers.some(
-                              (element: TeamMember) => element.id === item.id
-                            );
-                            setSelectedTeamMembers(
-                              isInTheArray
-                                ? selectedTeamMembers.filter(
-                                    (itemVal: TeamMember) =>
-                                      itemVal.id !== item.id
-                                  )
-                                : [...selectedTeamMembers, newItem]
-                            );
-                            setIsChecked((prev) => ({
-                              ...prev,
-                              [item.id]: !isInTheArray,
-                            }));
-                            setKeepOpen(true);
-                          }}
-                        >
-                          <div className="flex items-center gap-2">
-                            <PFAvatarVisual
-                              className="rounded-full border border-solid border-textColor"
-                              size={20}
-                              imageLink={item?.invitee?.avatarUrl || DP}
-                            />
-                            {`${item.invitee?.first_name || ""} ${
-                              item.invitee?.last_name || ""
-                            }`}
-                          </div>
-                          <input
-                            type="checkbox"
+                  ? teamMembers
+                      .filter((item: TeamMember) => item?.invitee !== null)
+                      .map((item: TeamMember) => ({
+                        value: item.id,
+                        name: `${item?.invitee?.first_name || ""} ${
+                          item?.invitee?.last_name || ""
+                        }`,
+                        component: (
+                          <div
                             id={`member-option-${item.id}`}
-                            checked={selectedTeamMembers.some(
-                              (itemVal: unknown) =>
-                                (itemVal as TeamMember).id === item.id
-                            )}
-                            readOnly
-                          />
-                        </div>
-                      ),
-                    }))
+                            className="flex justify-between items-center"
+                            onClick={() => {
+                              const newItem: TeamMember = {
+                                id: item.id,
+                                name: `${item?.invitee?.first_name} ${item?.invitee?.last_name}`,
+                                image: item?.invitee?.avatarUrl,
+                              };
+                              const isInTheArray = selectedTeamMembers.some(
+                                (element: TeamMember) => element.id === item.id
+                              );
+                              setSelectedTeamMembers(
+                                isInTheArray
+                                  ? selectedTeamMembers.filter(
+                                      (itemVal: TeamMember) =>
+                                        itemVal.id !== item.id
+                                    )
+                                  : [...selectedTeamMembers, newItem]
+                              );
+                              setIsChecked((prev) => ({
+                                ...prev,
+                                [item.id]: !isInTheArray,
+                              }));
+                              setKeepOpen(true);
+                            }}
+                          >
+                            <div className="flex items-center gap-2">
+                              <PFAvatarVisual
+                                className="rounded-full border border-solid border-textColor"
+                                size={20}
+                                imageLink={item?.invitee?.avatarUrl || DP}
+                              />
+                              {`${item.invitee?.first_name || ""} ${
+                                item.invitee?.last_name || ""
+                              }`}
+                            </div>
+                            <input
+                              type="checkbox"
+                              id={`member-option-${item.id}`}
+                              checked={selectedTeamMembers.some(
+                                (itemVal: unknown) =>
+                                  (itemVal as TeamMember).id === item.id
+                              )}
+                              readOnly
+                            />
+                          </div>
+                        ),
+                      }))
                   : []
               }
             />
