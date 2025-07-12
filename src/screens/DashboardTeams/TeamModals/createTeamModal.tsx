@@ -31,6 +31,7 @@ interface TeamMember {
     last_name?: string;
     avatarUrl?: string;
   };
+  accepted?: boolean;
   name?: string;
   image?: string;
 }
@@ -42,7 +43,6 @@ interface CreateTeamModalProps {
   handleClose: () => void;
   handleFetchTeamGroup: () => void;
   handleSelectedGroup?: () => void;
-  selectedGroup?: any;
 }
 
 export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
@@ -51,7 +51,6 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   teamMembers,
   handleClose,
   handleFetchTeamGroup,
-  selectedGroup,
   ...props
 }) => {
   const { handleSelectedGroup } = props;
@@ -84,7 +83,6 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   } = useCreateTeamModal({
     handleClose,
     handleFetchTeamGroup,
-    selectedGroup,
     teamMembers,
   });
 
@@ -143,13 +141,6 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               size={20}
               imageLink={item?.image || DP}
             />
-            <label htmlFor={`member-${item.id}`} className="text-xs font-light">
-              {selectedGroup
-                ? item.name
-                : `${item?.invitee?.last_name || ""} ${
-                    item?.invitee?.first_name || ""
-                  }`}
-            </label>
             <input
               type="checkbox"
               id={`member-${item.id}`}
@@ -171,12 +162,17 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   );
 
   const filteredTeamMembers = useMemo(() => {
-    if (!searchQuery) return teamMembers || [];
+    if (!searchQuery)
+      return (
+        teamMembers?.filter((item: TeamMember) => item?.accepted === true) || []
+      );
     return (
-      teamMembers?.filter((item: TeamMember) =>
-        `${item.invitee?.first_name || ""} ${item.invitee?.last_name || ""}`
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase())
+      teamMembers?.filter(
+        (item: TeamMember) =>
+          item?.invitee !== null &&
+          `${item.invitee?.first_name || ""} ${item.invitee?.last_name || ""}`
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase())
       ) || []
     );
   }, [teamMembers, searchQuery]);
@@ -203,12 +199,13 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                 image: item?.invitee?.avatarUrl,
               };
               const isInTheArray = selectedTeamMembers.some(
-                (element: any) => element.id === item.id
+                (element: unknown) => (element as TeamMember).id === item.id
               );
               setSelectedTeamMembers(
                 isInTheArray
                   ? selectedTeamMembers.filter(
-                      (itemVal: any) => itemVal.id !== item.id
+                      (itemVal: unknown) =>
+                        (itemVal as TeamMember).id !== item.id
                     )
                   : [...selectedTeamMembers, newItem]
               );
@@ -222,7 +219,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                 size={20}
                 imageLink={item?.invitee?.avatarUrl || DP}
               />
-              {`${item.invitee?.first_name || ""} ${
+              {`${item.invitee?.first_name || "uninvited user"} ${
                 item.invitee?.last_name || ""
               }`}
             </div>
@@ -230,7 +227,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               type="checkbox"
               id={`member-option-${item.id}`}
               checked={selectedTeamMembers.some(
-                (itemVal: any) => itemVal.id === item.id
+                (itemVal: unknown) => (itemVal as TeamMember).id === item.id
               )}
               readOnly
             />
@@ -301,7 +298,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           placeholder="Group name"
           className=""
           value={groupName}
-          onChange={(e: any) => setGroupName(e.target.value)}
+          onChange={(e) => setGroupName(e.target.value)}
         />
         <Typography className="text-sm text-textSecondaryGrey mt-3 mb-1">
           Add Team members
@@ -369,12 +366,13 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                               image: item?.invitee?.avatarUrl,
                             };
                             const isInTheArray = selectedTeamMembers.some(
-                              (element: any) => element.id === item.id
+                              (element: TeamMember) => element.id === item.id
                             );
                             setSelectedTeamMembers(
                               isInTheArray
                                 ? selectedTeamMembers.filter(
-                                    (itemVal: any) => itemVal.id !== item.id
+                                    (itemVal: TeamMember) =>
+                                      itemVal.id !== item.id
                                   )
                                 : [...selectedTeamMembers, newItem]
                             );
@@ -399,7 +397,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                             type="checkbox"
                             id={`member-option-${item.id}`}
                             checked={selectedTeamMembers.some(
-                              (itemVal: any) => itemVal.id === item.id
+                              (itemVal: unknown) =>
+                                (itemVal as TeamMember).id === item.id
                             )}
                             readOnly
                           />
@@ -548,7 +547,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                             endIcon={<Box className="text-xl">%</Box>}
                             type="number"
                             value={index === 0 ? firstValue : secondValue}
-                            onChange={(e: any) => {
+                            onChange={(e) => {
                               const value = Math.max(
                                 0,
                                 Math.min(
