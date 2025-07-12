@@ -94,7 +94,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
 
   const SelectedImg = () => (
     <Box component="div" className="flex flex-row px-3">
-      {selectedTeamMembers.length === 1 ? (
+      {selectedTeamMembers?.length === 1 ? (
         <PFAvatarVisual
           className="rounded-full border border-solid border-textColor w-11 h-11"
           size={44}
@@ -433,7 +433,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               setKeepOpen(false);
             }}
           >
-            <Box>{selectedTeamMembers?.length && <SelectedImg />}</Box>
+            <Box>{selectedTeamMembers?.length > 0 && <SelectedImg />}</Box>
             <Typography className="text-xs text-textSecondaryGrey font-semibold">
               {selectedTeamMembers?.length || 0} members added
             </Typography>
