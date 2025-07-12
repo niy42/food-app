@@ -317,7 +317,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
   // Modal Content for Mobile
   const MobileModalContent = () => (
-    <Box className="flex flex-col w-full rounded-lg overflow-y-auto pt-6">
+    <Box className="flex flex-col w-full rounded-lg pt-6">
       {/* Image Section */}
       <Box className="w-full h-[200px] overflow-hidden">
         <Image

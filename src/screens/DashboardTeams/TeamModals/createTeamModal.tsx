@@ -322,7 +322,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                     )
                   );
                 }}
-                height="80vh"
+                maxHeight="80vh"
                 width="100%"
                 radius="16px 16px 0 0"
                 modalStyle={{ padding: 0 }}
