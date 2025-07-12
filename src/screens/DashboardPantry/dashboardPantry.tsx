@@ -75,7 +75,7 @@ const DashboardPantry = ({
           <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center bg-white">
             <EmptyState className="w-24 h-24" />
             <Typography className="text-xs font-medium">
-              No Vendors fround
+              No Vendors found
             </Typography>
           </div>
         }
