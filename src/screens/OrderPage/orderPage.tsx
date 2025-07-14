@@ -31,6 +31,7 @@ import { PFButton } from "@/components/PFButton";
 import { OrderCardMobile } from "@/components/OrderCardMobile";
 import { DataRenderer } from "@/components/DataRenderer";
 import { Pagination } from "@/components/Pagination";
+import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 
 const OrderPage = ({
   setUserTabOrder,
@@ -39,7 +40,6 @@ const OrderPage = ({
 }) => {
   const {
     headers,
-    triggerFilterComponent,
     filterDropdownOptions,
     isDateOpen,
     onDateClose,
@@ -144,7 +144,12 @@ const OrderPage = ({
             </PFIconButton>
           </div>
           <PFDropdown
-            triggerComponent={triggerFilterComponent}
+            triggerComponent={
+                <button className="bg-white whitespace-nowrap !text-textColor sm:hidden text-xs flex flex-row gap-x-[6px] items-center justify-center rounded-full py-[5px] px-3">
+                    <FilterAltOutlinedIcon className="text-xs" />
+                    Filter by
+                  </button>
+            }
             options={filterDropdownOptions}
             alignDialog={{ horizontal: "right" }}
             offset={{ horizontal: 118 }}

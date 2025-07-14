@@ -17,7 +17,6 @@ import OrderIcon from "@/assets/svg/order.svg";
 import CancelIcon from "@/assets/svg/shopping-cart-grey.svg";
 import ChevronRight from "@/assets/svg/rightCircleIcon.svg";
 import { Typography } from "@mui/material";
-import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import { getDialogRenderPosition } from "@/utils/getDalogRenderPosition";
 import { DropdownOptionProps } from "@/utils/interfaces";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
@@ -320,12 +319,6 @@ const useOrdersPage = ({
     []
   );
 
-  const triggerFilterComponent = (
-    <button className="bg-white sm:hidden text-xs flex flex-row gap-x-[6px] items-center justify-center rounded-full py-[5px] px-3">
-      <FilterAltOutlinedIcon className="text-xs" />
-      Filter by
-    </button>
-  );
 
   const headers = [
     "Order No.",
@@ -578,7 +571,6 @@ const useOrdersPage = ({
   return {
     headers: isAdmin ? headers : employeeHeaders,
     triggerComponent,
-    triggerFilterComponent,
     filterDropdownOptions,
     isDateOpen,
     isTeamFilterOpen,
