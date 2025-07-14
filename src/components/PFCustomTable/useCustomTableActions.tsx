@@ -31,7 +31,7 @@ interface TeamMember {
   invitee?: Invitee;
 }
 
-interface Group {
+export interface Group {
   groupId?: number;
   groupName: string;
   isChecked?: boolean;

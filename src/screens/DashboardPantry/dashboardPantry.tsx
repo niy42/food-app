@@ -19,11 +19,9 @@ import CustomMealCard from "@/components/CustomMealCard/customMealCard";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 import DefaultImage from "@/assets/image/pf-default.jpg";
 import Image from "next/image";
-//import CompanyLogo from "@/assets/svg/pf-logo.svg";
 import { CashViewer } from "@/components/CashViewer";
 import ChefHeartIcon from "@/assets/svg/chef-hat.svg";
 import { PFModal } from "@/components/PFModal";
-//import BizLogo from "@/assets/svg/companyLogo.svg";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { PFDropdown } from "@/components/PFDropdown";
@@ -51,14 +49,12 @@ const DashboardPantry = ({
     isLoadingVendors,
     setFilters,
     onSaveChanges,
-    logoutUser,
     navigateToSettings,
   } = useDashboardPantry({
     setUserTabPantry,
   });
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
   const [isVendorModalOpen, setIsVendorModalOpen] = useState(false);
-
   const handleOpenPantryModal = () => setIsPantryModalOpen(true);
   const handleClosePantryModal = () => setIsPantryModalOpen(false);
   const handleOpenVendorModal = () => setIsVendorModalOpen(true);
@@ -79,7 +75,7 @@ const DashboardPantry = ({
           <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center bg-white">
             <EmptyState className="w-24 h-24" />
             <Typography className="text-xs font-medium">
-              No Vendors fround
+              No Vendors found
             </Typography>
           </div>
         }
@@ -144,12 +140,6 @@ const DashboardPantry = ({
     </>
   );
 
-  const onSelect = (value: any) => {
-    if (value === "logout") {
-      logoutUser();
-    }
-  };
-
   return (
     <>
       <div className="relative flex flex-row sm:flex-col gap-5 w-full h-[calc(100vh-150px)] sm:h-full">
@@ -182,7 +172,6 @@ const DashboardPantry = ({
                   options={Users_Logout_Options()}
                   itemClassName="!p-1 !py-2"
                   dialogBodyClassName="!p-2 !overflow-y-hidden"
-                  onSelect={onSelect}
                 />
               </div>
             </div>
@@ -194,13 +183,9 @@ const DashboardPantry = ({
 
         {/* Main Section */}
         <div className="sm:bg-white sm:mt-2 sm:rounded-t-2xl flex sm:flex-col flex-row gap-x-5 sm:w-full w-11/12 sm:h-fit">
-          <div className="sm:flex-col sm:gap-y-4 sm:bg-white sm:p-4 sm:pt-12 md:-ml-5 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
-            {/*<div className="absolute sm:left-4 sm:-top-8 hidden sm:block">
-            <CompanyLogo className="h-36 w-36" />
-            </div>*/}
-
+          <div className="sm:flex-col sm:gap-y-4 sm:bg-white sm:p-4 sm:pt-3 md:-ml-5 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
             <div className="flex flex-col gap-y-2 ">
-              <div className="sm:mt-5 flex flex-col space-y-2">
+              <div className="sm:mt-2 flex flex-col space-y-2">
                 <Typography className="!font-cormorant font-bold text-xl">
                   Vendors
                 </Typography>
@@ -249,17 +234,17 @@ const DashboardPantry = ({
                 isLoadingVendorPantries && "h-full rounded-lg"
               }`}
             >
-               <Box className="px-4 py-4">
-               <Typography className="!font-cormorant !font-bold sm:text-xl">
-                Select Dishes For Your Pantry
-              </Typography>
-               </Box>
+              <Box className="px-4 py-4">
+                <Typography className="!font-cormorant !font-bold sm:text-xl">
+                  Select Dishes For Your Pantry
+                </Typography>
+              </Box>
               <DataRenderer
                 isLoading={isLoadingVendorPantries}
                 isEmpty={!vendorMeals.length}
                 renderEmpty={
                   <div className="relative w-full h-full flex flex-col gap-y-5 items-center rounded-2xl justify-center bg-white min-h-[300px] sm:min-h-[250px]">
-                    <div className="absolute sm:-translate-y-1/2 top-1/2 left-1/2 -translate-x-1/2">
+                    <div className="absolute -translate-y-1/2 top-1/2 left-1/2 -translate-x-1/2">
                       <EmptyState className="w-40 h-40" />
                       <Typography className="text-xs font-medium">
                         No Meals Selected

@@ -32,7 +32,6 @@ import OptionsIcon from "@/assets/svg/optionsIcon.svg";
 import Image from "next/image";
 import DP from "@/assets/image/user-default.png";
 import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActions";
-//import BizLogo from "@/assets/svg/companyLogo.svg";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { PauseOrderModal } from "./TeamModals/PauseOrderModal";
@@ -90,7 +89,6 @@ const DashboardTeams = ({
     isGroupLoading,
     handleFetchTeamGroup,
     navigateToSettings,
-    //logoutUser,
   } = useDashboardTeam({
     setTeamTabGroup,
   });
@@ -421,12 +419,6 @@ const DashboardTeams = ({
     },
   ];
 
-  // const onSelect = (value: string) => {
-  //   if (value === "logout") {
-  //     logoutUser();
-  //   }
-  // };
-
   return (
     <>
       <Box className="flex flex-row sm:flex-col sm:gap-y-3 gap-x-6 justify-between mb-8">
@@ -754,7 +746,7 @@ const DashboardTeams = ({
           isInviteTeamModalOpen={isInviteTeamModalOpen}
           isGroupLoading={isGroupLoading}
           handleFetchTeamGroup={handleFetchTeamGroup}
-          teamMembers={teamMembers}
+          teamMembers={teamMembers ?? undefined}
         />
       </Box>
       {/* Mobile Modals */}
@@ -794,7 +786,7 @@ const DashboardTeams = ({
         <CreateTeamModal
           headerText="Create group"
           buttonActionText="Create group"
-          teamMembers={teamMembers}
+          teamMembers={teamMembers ?? []}
           handleClose={closeTeamModal}
           handleFetchTeamGroup={handleFetchTeamGroup}
         />
@@ -809,7 +801,7 @@ const DashboardTeams = ({
           buttonActionText="Save changes"
           handleClose={() => setIsEditTeamModal(false)}
           handleFetchTeamGroup={handleFetchTeamGroup}
-          teamMembers={teamMembers}
+          teamMembers={teamMembers ?? []}
         />
       </PFModal>
       <PFModal

@@ -20,7 +20,6 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
 import EmptyState from "@/assets/svg/orders-empty.svg";
-//import LogoutIcon from "@/assets/svg/log-out.svg";
 import EmptyOrdersState from "@/assets/svg/empty-orders-state.svg";
 import PFLogo from "@/assets/svg/pf-logo.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
@@ -130,32 +129,7 @@ const DashboardMenu = ({
             </div>
           </div>
           <div className="basis-[80%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
-            {/* <Typography className="text-xl !font-cormorant font-bold">
-              Team&apos;s favourites
-            </Typography> */}
             <div className="h-full flex flex-col gap-y-[18px]">
-              {/* <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-              </div>
-              <div className="hidden sm:block">
-                <div
-                  className="flex flex-row gap-x-5 overflow-x-scroll w-[calc(100vw-32px)]"
-                  style={{ scrollSnapType: "x mandatory" }}
-                >
-                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
-                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
-                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
-                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
-                </div>
-              </div>
-              <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
-                <Typography className="text-sm text-center font-medium w-[70%]">
-                  No favorites to display.
-                </Typography>
-              </div> */}
               {/* MOBILE VIEW BLOCK */}
               <div className="hidden sm:block mt-3">
                 <div className="flex flex-col gap-y-4">
@@ -656,79 +630,6 @@ const DashboardMenu = ({
           </PFModal>
         </>
       ) : null}
-      {/* <PFModal
-        isOpen={isOpen}
-        onClose={() => {
-          setIsOpen(false);
-        }}
-        className="rounded-2xl w-[400px]"
-      >
-        <div className="flex flex-col gap-y-6">
-          <div className="flex flex-row items-start justify-between">
-            <div className="flex flex-col gap-y-1">
-              <Typography className="font-bold !font-cormorant">
-                Quantity
-              </Typography>
-              <Typography className="text-xs text-textColorGray500">
-                Add quantity of this meal
-              </Typography>
-            </div>
-            <CancelIcon
-              onClick={() => {
-                setIsOpen(false);
-              }}
-            />
-          </div>
-          <div className="flex flex-col gap-y-3">
-            <div className="flex flex-row gap-x-2">
-              <Image
-                src={meal.imageUrl || Product}
-                alt="qty-image"
-                className="h-11 w-11 rounded-lg"
-                width={100}
-                height={100}
-              />
-              <div className="flex flex-col gap-y-1">
-                <Typography className="!font-cormorant font-semibold">
-                  {selectedMeal?.name}
-                </Typography>
-                <CashViewer
-                  amount={selectedMeal?.price}
-                  valueClassName="text-textColorGray500 text-xs"
-                  symbolClassName="text-textColorGray500 text-xs"
-                />
-              </div>
-            </div>
-            <PFTextField
-              type="number"
-              endIcon={<span>Qty</span>}
-              value={value}
-              onChange={(e: any) => {
-                const value = Math.max(1, parseInt(e.target.value || "", 10));
-                setValue(value);
-              }}
-            />
-          </div>
-          <div className="flex flex-row gap-x-2">
-            <button
-              className="flex-1 border border-solid border-otpBorder rounded-full font-semibold text-xs py-[5px] px-3"
-              onClick={() => {
-                setIsOpen(false);
-              }}
-            >
-              Cancel
-            </button>
-            <button
-              className="flex-1 font-semibold text-xs text-white bg-orange rounded-full py-[5px] px-3"
-              onClick={() => {
-                setIsOpen(false);
-              }}
-            >
-              Add to checkout
-            </button>
-          </div>
-        </div>
-      </PFModal> */}
     </div>
   );
 };
