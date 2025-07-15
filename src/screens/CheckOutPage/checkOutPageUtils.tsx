@@ -31,7 +31,6 @@ const useCheckOutPageUtils = () => {
   const { handleNavigation } = usePush();
   const { updateDashboardCheckout } = useDashboardCounts();
 
-
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
@@ -162,7 +161,7 @@ const useCheckOutPageUtils = () => {
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center">
-              {/* <input
+            {/* <input
                 className={`sm:hidden ${
                   isEmployee && allChecked && "sm:block"
                 }`}
@@ -371,7 +370,8 @@ const useCheckOutPageUtils = () => {
           status: "success",
           message: message,
         });
-        return openToastModal();
+        openToastModal();
+        return setIsLoadingPayment(false);
       }
 
       const { access_code, payment_link } = data;

@@ -95,6 +95,7 @@ export const removeUserSession = () => {
   sessionStorage.removeItem("pfUser");
   sessionStorage.removeItem("pfTempPantry");
   sessionStorage.removeItem("pfTempSub");
+  removeDashboardTab();
 };
 
 export const setDontShowIntro = (data: any) => {
@@ -182,7 +183,7 @@ export const setDashboardTab = (data: string) => {
   sessionStorage.setItem("pfDashboardTab", encryptedString);
 };
 
-export const removeDashboardTab = (data: any) => {
+export const removeDashboardTab = () => {
   sessionStorage.removeItem("pfDashboardTab");
 };
 

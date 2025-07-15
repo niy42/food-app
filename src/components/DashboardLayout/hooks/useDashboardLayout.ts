@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -163,27 +164,22 @@ export const useDashboardLayout = () => {
     if (section) {
       switch (section) {
         case "menu":
-          setValue(0);
+          setValue((prev) => 0);
           break;
         case "orders":
-          setValue(1);
+          setValue((prev) => 1);
           break;
         case "teams":
-          setValue(2);
+          setValue((prev) => 2);
           break;
         case "pantry":
-          if (isEmployee) {
-            setValue(2);
-          } else {
-            setValue(3);
-          }
-
+          setValue((prev) => 3);
           break;
         case "checkout":
           if (isEmployee) {
-            setValue(3);
+            setValue((prev) => 2);
           } else {
-            setValue(4);
+            setValue((prev) => 4);
           }
           break;
         default:

@@ -7,7 +7,7 @@ import { removeUserSession, setDashboardTab } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getUserPantry } from "@/service/user.profile.service";
 import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
@@ -22,6 +22,7 @@ const useDashboardMenu = () => {
   const [userPantry, setUserPantry] = useState<any | null>(null);
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
   const [isPantryLoading, setIsPantryLoading] = useState(false);
+  const hasFetched = useRef(false);
 
   const handleFetchTeamMembers = async () => {
     try {
@@ -98,14 +99,23 @@ const useDashboardMenu = () => {
   }, [updateDashboardPantry]);
 
   useEffect(() => {
+    if (hasFetched.current) return;
     if (isAdmin && !teamMembers?.length) {
       handleFetchTeamMembers();
       fetchPantry();
     }
-    if (isEmployee) {
+    if (isEmployee && !userPantry?.length) {
       fetchUserPantry();
     }
-  }, [fetchPantry, fetchUserPantry, isAdmin, isEmployee, teamMembers?.length]);
+    hasFetched.current = true;
+  }, [
+    fetchPantry,
+    fetchUserPantry,
+    isAdmin,
+    isEmployee,
+    teamMembers?.length,
+    userPantry?.length,
+  ]);
 
   return {
     business,

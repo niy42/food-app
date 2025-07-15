@@ -23,13 +23,14 @@ import { PFDropdown } from "@/components/PFDropdown";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
-import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
+import PaymentMethodModal, {
+  paymentMethodsEnum,
+} from "@/components/PaymentMethodModal/paymentMethodModal";
 import MobileProfileCard from "./components/mobileProfileCard";
 import Filter from "@/assets/svg/filter-empty.svg";
 import PaystackCheckout from "@/components/PaystackCheckout/paystackCheckout";
 
 const CheckOutPage = () => {
-  const { isAdmin } = useUser();
   const {
     headers,
     employeeHeaders,
@@ -92,7 +93,7 @@ const CheckOutPage = () => {
     setCheckoutData(pageData);
   };
 
-  const { business } = useUser();
+  const { business, isAdmin } = useUser();
 
   const dayOrder = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
@@ -417,7 +418,11 @@ const CheckOutPage = () => {
                   loading={isLoadingPayment}
                   disabled={!checkoutData?.length}
                   onClick={() => {
-                    setIsOpenPayment(true);
+                    if (isAdmin) {
+                      setIsOpenPayment(true);
+                    } else {
+                      initializeTransaction(paymentMethodsEnum.card);
+                    }
                   }}
                 >
                   Pay now

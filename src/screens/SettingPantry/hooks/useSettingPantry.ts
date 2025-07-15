@@ -214,7 +214,6 @@ const useSettingPantry = () => {
     if (isEmployee) {
       fetchUserPantry();
     }
-    console.log("Fetch Pantry =>> ");
     fetchPantry();
   }, [
     selectedPlan,
