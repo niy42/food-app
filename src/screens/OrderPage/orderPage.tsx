@@ -30,16 +30,12 @@ import useOrdersPage from "./hooks/userOrdersPage";
 import { PFButton } from "@/components/PFButton";
 import { OrderCardMobile } from "@/components/OrderCardMobile";
 import { DataRenderer } from "@/components/DataRenderer";
-// import { Pagination } from "@/components/Pagination";
+import { Pagination } from "@/components/Pagination";
+import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 
-const OrderPage = ({
-  setUserTabOrder,
-}: {
-  setUserTabOrder?: Dispatch<any>;
-}) => {
+const OrderPage = () => {
   const {
     headers,
-    triggerFilterComponent,
     filterDropdownOptions,
     isDateOpen,
     onDateClose,
@@ -66,9 +62,7 @@ const OrderPage = ({
     setActiveFilters,
     setPreselectedFilters,
     handleFetchOrders,
-  } = useOrdersPage({
-    setUserTabOrder,
-  });
+  } = useOrdersPage();
   const { top, left, right, bottom } = anchorPosition;
   const { business } = useUser();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
@@ -91,8 +85,8 @@ const OrderPage = ({
     <>
       <div className="flex flex-col gap-y-3 h-full">
         <div className="flex flex-row sm:flex-col sm:gap-y-3 sm:items-start items-center justify-between">
-          <div className="w-full sm:mb-2">
-            <div className="sm:flex justify-between items-center w-full">
+          <div className="w-full sm:mb-4">
+            <div className="sm:flex justify-between items-center w-full mb-2">
               <div className="sm:flex flex-col hidden">
                 <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
                   Orders
@@ -107,16 +101,13 @@ const OrderPage = ({
                   <PFDropdown
                     triggerComponent={
                       business?.logoUrl ? (
-                        <div className="h-10 w-10 rounded-full border border-gray-100 border-solid">
-                          {" "}
-                          <Image
-                            src={business?.logoUrl || ""}
-                            className="h-full w-full rounded-full block object-cover"
-                            height={35}
-                            width={35}
-                            alt="business-logo"
-                          />
-                        </div>
+                        <Image
+                          src={business?.logoUrl || ""}
+                          className="h-full w-full rounded-full block object-cover"
+                          height={40}
+                          width={40}
+                          alt="business-logo"
+                        />
                       ) : (
                         <BizLogo className="h-10 w-10" />
                       )
@@ -128,7 +119,7 @@ const OrderPage = ({
                 </div>
               </div>
             </div>
-            <Typography className="hidden sm:block -mt-2 font-medium text-xs text-textColorGray500">
+            <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
               Manage all your orders
             </Typography>
           </div>
@@ -147,7 +138,12 @@ const OrderPage = ({
             </PFIconButton>
           </div>
           <PFDropdown
-            triggerComponent={triggerFilterComponent}
+            triggerComponent={
+              <button className="bg-white whitespace-nowrap !text-textColor sm:hidden text-xs flex flex-row gap-x-[6px] items-center justify-center rounded-full py-[5px] px-3">
+                <FilterAltOutlinedIcon className="text-xs" />
+                Filter by
+              </button>
+            }
             options={filterDropdownOptions}
             alignDialog={{ horizontal: "right" }}
             offset={{ horizontal: 118 }}
@@ -245,13 +241,13 @@ const OrderPage = ({
               </Box>
             )}
           </DataRenderer>
-          {/* <Pagination
+          <Pagination
             activePage={+currentPage}
             totalCount={count}
             onChange={(event) => {
               onPageChange({ page: event?.page, rowsPerPage: event?.limit });
             }}
-          /> */}
+          />
         </div>
       </div>
       <PFModal
