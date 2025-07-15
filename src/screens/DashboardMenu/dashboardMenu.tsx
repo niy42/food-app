@@ -93,13 +93,16 @@ const DashboardMenu = ({
                     <PFDropdown
                       triggerComponent={
                         business?.logoUrl ? (
-                          <Image
-                            src={business?.logoUrl || ""}
-                            className="h-full w-full rounded-full block object-cover"
-                            height={40}
-                            width={40}
-                            alt="business-logo"
-                          />
+                          <div className="h-10 w-10 rounded-full border border-gray-100 border-solid">
+                            {" "}
+                            <Image
+                              src={business?.logoUrl || ""}
+                              className="h-full w-full rounded-full block object-cover"
+                              height={35}
+                              width={35}
+                              alt="business-logo"
+                            />
+                          </div>
                         ) : (
                           <BizLogo className="h-10 w-10" />
                         )

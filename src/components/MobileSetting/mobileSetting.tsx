@@ -19,8 +19,6 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
   const { infoToast } = useToast();
   const { handleNavigation } = usePush();
 
-  console.log(value);
-
   let title;
   let description;
 
@@ -114,7 +112,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
             Back
           </Typography>
         </button>
-        <Box className="flex flex-col space-y-5 mb-6">
+        <Box className="flex flex-col space-y-5 mb-2">
           <Typography className="text-xl !font-cormorant font-bold">
             {title}
           </Typography>

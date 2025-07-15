@@ -422,11 +422,11 @@ const DashboardTeams = ({
   return (
     <>
       <Box className="flex flex-row sm:flex-col sm:gap-y-3 gap-x-6 justify-between mb-8">
-        <div className="flex flex-col sm:w-full sm:mb-4">
+        <div className="flex flex-col sm:w-full mb-2">
           <Typography className="sm:hidden text-lg !font-cormorant font-bold">
             Team members
           </Typography>
-          <div className="hidden sm:flex items-center justify-between mb-2">
+          <div className="hidden sm:flex items-center justify-between">
             <div>
               <Typography className="text-lg !font-cormorant font-bold">
                 Team
@@ -441,13 +441,16 @@ const DashboardTeams = ({
                 <PFDropdown
                   triggerComponent={
                     business?.logoUrl ? (
-                      <Image
-                        src={business?.logoUrl || ""}
-                        className="h-full w-full rounded-full block object-cover"
-                        height={40}
-                        width={40}
-                        alt="business-logo"
-                      />
+                      <div className="h-10 w-10 rounded-full border border-gray-100 border-solid">
+                        {" "}
+                        <Image
+                          src={business?.logoUrl || ""}
+                          className="h-full w-full rounded-full block object-cover"
+                          height={35}
+                          width={35}
+                          alt="business-logo"
+                        />
+                      </div>
                     ) : (
                       <BizLogo className="h-10 w-10" />
                     )
@@ -459,7 +462,7 @@ const DashboardTeams = ({
               </div>
             </div>
           </div>
-          <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
+          <Typography className="hidden sm:flex -mt-2 font-medium text-xs text-textColorGray500">
             Manage team members
           </Typography>
         </div>
@@ -639,7 +642,7 @@ const DashboardTeams = ({
                   >
                     <div className="relative flex flex-col w-auto max-w-[600px] gap-y-2">
                       <AnimatedActionButton
-                        className="absolute -right-6 bottom-8 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium slide-enter"
+                        className="absolute -right-6 bottom-8 flex flex-row w-[150px] gap-x-1 items-center justify-center py-[4px] px-3 bg-warning600 rounded-2xl text-xs text-white font-medium slide-enter"
                         onClick={() => {
                           openInviteTeamModal();
                           toggleActionButtons();
@@ -649,7 +652,7 @@ const DashboardTeams = ({
                         Invite team member
                       </AnimatedActionButton>
                       <AnimatedActionButton
-                        className="absolute -right-10 bottom-0 flex flex-row w-[200px] gap-x-1 items-center justify-center py-[2px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium slide-enter"
+                        className="absolute -right-10 bottom-0 flex flex-row w-[145px] gap-x-1 items-center justify-center py-[4px] px-3 bg-pfOrange rounded-2xl text-xs text-textColor font-medium slide-enter"
                         onClick={() => {
                           openTeamModal();
                           toggleActionButtons();
