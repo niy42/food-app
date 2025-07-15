@@ -7,7 +7,7 @@ import {
 } from "../PFDropdown";
 import { PFModal } from "../PFModal";
 import { PFTextField } from "../PFTextField/pfTextField";
-import { Box, useMediaQuery, useTheme } from "@mui/material";
+import { useMediaQuery, useTheme } from "@mui/material";
 import React, { useState, useMemo } from "react";
 
 interface DropdownError {
@@ -18,7 +18,7 @@ interface DropdownError {
 interface BDDropdownProps<T extends DropdownValue = DropdownValue>
   extends DropdownProps<T> {
   name: string;
-  control: Control<any>;
+  control: Control;
 }
 
 export const BDDropdown = <T extends DropdownValue = DropdownValue>({
@@ -60,18 +60,35 @@ export const BDDropdown = <T extends DropdownValue = DropdownValue>({
         aria-label="Search roles"
       />
       {filteredOptions.length ? (
-        filteredOptions.map((item) => (
-          <button
-            key={(item as any)?.value}
-            className="text-start text-textColorGray900 text-xs font-medium p-2 hover:bg-gray-100"
-            onClick={() => {
-              onChange(item as any);
-              setModalOpen(false);
-            }}
-          >
-            {(item as any)?.value}
-          </button>
-        ))
+        filteredOptions.map((item, idx) => {
+          if (typeof item === "object" && item !== null && "value" in item) {
+            return (
+              <button
+                key={String((item as DropdownOption<T>).value)}
+                className="text-start text-textColorGray900 text-xs font-medium p-2 hover:bg-gray-100"
+                onClick={() => {
+                  onChange(item as T);
+                  setModalOpen(false);
+                }}
+              >
+                {String((item as DropdownOption<T>).value)}
+              </button>
+            );
+          }
+          // Fallback for string/number options
+          return (
+            <button
+              key={String(item) + idx}
+              className="text-start text-textColorGray900 text-xs font-medium p-2 hover:bg-gray-100"
+              onClick={() => {
+                onChange(item as T);
+                setModalOpen(false);
+              }}
+            >
+              {String(item)}
+            </button>
+          );
+        })
       ) : (
         <div>No roles found</div>
       )}
