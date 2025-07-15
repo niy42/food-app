@@ -16,11 +16,13 @@ export interface DashboardSearchProps {
   isOpen: boolean;
   onClose: () => void;
   searchResults: any | null;
+  searchValue?: string;
 }
 
 const DashboardSearch: FC<DashboardSearchProps> = ({
   isOpen,
   onClose,
+  searchValue,
   searchResults,
 }) => {
   const modalSx = {
@@ -48,7 +50,7 @@ const DashboardSearch: FC<DashboardSearchProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       modalStyle={modalSx}
-      className="!top-[280px] mt-2 -ml-3 w-[525px] h-[306px] rounded-2xl"
+      className="!top-[100px] mt-2 -ml-3 w-[525px] h-[306px] rounded-2xl"
       disableEnforceFocus={isOpen}
       defaultTop={false}
     >
@@ -57,8 +59,8 @@ const DashboardSearch: FC<DashboardSearchProps> = ({
           Search results
         </Typography>
         <div className="flex flex-col gap-y-3 overflow-y-auto max-h-[250px]">
-          {searchResults && !!searchResults?.length ? (
-            searchResults.map((item: any, index: number) => (
+          {!!searchResults?.length ? (
+            searchResults?.map((item: any, index: number) => (
               <PFMenuItem
                 onClick={() => handleNavigate(item.type, item.id)}
                 className="p-0"
@@ -83,10 +85,10 @@ const DashboardSearch: FC<DashboardSearchProps> = ({
             <div className="flex flex-col gap-y-3 items-center justify-center">
               <EmptyState className="w-[150px] h-[150px]" />
               <Typography className="mt-1 text-lg !font-cormorant font-bold">
-                Search not found
+                {searchValue ? "Search not found" : "Search"}
               </Typography>
               <Typography className="text-xs font-medium">
-                Try entering a different input for search
+                {searchValue ? "Try entering a different input for search" : "Try entering search value"}
               </Typography>
             </div>
           )}

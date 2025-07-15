@@ -33,6 +33,7 @@ import MakeMembersActive from "./Modals/MakeMembersActive/makeMembersActive";
 import ActivateOrderModal from "./Modals/ActivateOrderModal/activateOrderModal";
 import DP from "@/assets/image/user-default.png";
 import DeleteGroupModal from "./Modals/DeleteGroupModal/deleteGroupModal";
+import { useRouter } from "next/navigation";
 
 interface Invitee {
   id: number;
@@ -137,7 +138,7 @@ function GroupRow({
     loadingMemberId,
     setIsDeleteTeamModal,
   } = useCustomTableActions();
-
+  const router = useRouter();
   return (
     <Fragment>
       <TableRow
@@ -238,7 +239,12 @@ function GroupRow({
                         }}
                       />
                     )}
-                    <div className="flex gap-2 items-center">
+                    <div
+                      className="flex gap-2 items-center cursor-pointer"
+                      onClick={() => {
+                        router.push(`/dashboard/teams/${member.teamMemberId}`);
+                      }}
+                    >
                       <PFAvatarVisual
                         className={`rounded-full border border-solid border-textColor ${
                           member?.unverified && "blur-[6px]"

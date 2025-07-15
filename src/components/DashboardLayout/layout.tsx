@@ -80,7 +80,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
     openNotification,
     closeNotification,
   } = useDashboardLayout();
-  const { control } = formInstance;
+  const { control, watch } = formInstance;
 
   const { isAdmin, business } = useUser();
 
@@ -395,6 +395,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       </div>
       <DashboardSearch
         isOpen={isSearchOpen}
+        searchValue={watch('search')}
         onClose={closeSearch}
         searchResults={searchResults}
       />
