@@ -6,6 +6,7 @@ import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
 interface Invitee {
   id: number;
@@ -65,11 +66,7 @@ export interface Group {
   }[];
 }
 
-const useDashboardTeam = ({
-  setTeamTabGroup,
-}: {
-  setTeamTabGroup: React.Dispatch<number>;
-}) => {
+const useDashboardTeam = () => {
   const [teamGroups, setTeamGroups] = useState<Group[] | null>(null);
   const [teamMembers, setTeamMembers] = useState<TeamMember[] | null>(null);
   const [isCreateTeamModalOpen, setIsCreateTeamModalOpen] = useState(false);
@@ -78,6 +75,7 @@ const useDashboardTeam = ({
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
   const { handleNavigation } = usePush();
   const { business, resetUserReduxData } = useUser();
+  const { updateDashboardTeamMembers } = useDashboardCounts();
 
   const toggleOpenValue = (num: number) => {
     setMobileOpenValue(num === mobileOpenValue ? null : num);
@@ -144,12 +142,12 @@ const useDashboardTeam = ({
 
       setTeamGroups(updatedGroup);
       setTeamMembers(teamMembers);
-      setTeamTabGroup(groups?.length);
+      updateDashboardTeamMembers(groups?.length);
     } catch (error) {
       console.error("Error fetching team groups:", error);
     }
     setIsGroupLoading(false);
-  }, [setTeamTabGroup]);
+  }, [updateDashboardTeamMembers]);
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();

@@ -16,6 +16,7 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
 type DashboardPantryHook = {
   openModal: () => void;
@@ -50,11 +51,7 @@ type DashboardPantryHook = {
   business?: any;
 };
 
-const useDashboardPantry = ({
-  setUserTabPantry,
-}: {
-  setUserTabPantry: Dispatch<any>;
-}): DashboardPantryHook => {
+const useDashboardPantry = (): DashboardPantryHook => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
@@ -70,6 +67,7 @@ const useDashboardPantry = ({
   const { successToast, errorToast } = useToast();
   const { handleNavigation } = usePush();
   const { business, resetUserReduxData } = useUser();
+  const { updateDashboardPantry } = useDashboardCounts();
 
   const openModal = () => {
     setIsOpen(true);
@@ -234,14 +232,14 @@ const useDashboardPantry = ({
       const idsToAdd = toAdd.map((item) => item.id);
       if (idsToAdd.length > 0) {
         await addToBusinessPantries({ pantryItemIds: idsToAdd });
-        setUserTabPantry(selectedMeal?.length);
+        updateDashboardPantry(selectedMeal?.length);
       }
 
       // Handle removing unselected items - collect all IDs to remove
       const idsToRemove = toRemove.map((item) => item.id);
       if (idsToRemove.length > 0) {
         await removeFromBusinessPantries({ pantryItemIds: idsToRemove });
-        setUserTabPantry(selectedMeal?.length);
+        updateDashboardPantry(selectedMeal?.length);
       }
 
       successToast("Changes saved successfully");

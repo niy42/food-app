@@ -23,15 +23,15 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { paymentMethodsEnum } from "@/components/PaymentMethodModal";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
-const useCheckOutPageUtils = ({
-  setUserTabCheckout,
-}: {
-  setUserTabCheckout: Dispatch<any>;
-}) => {
+const useCheckOutPageUtils = () => {
   const { successToast, errorToast } = useToast();
   const { isEmployee, user, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
+  const { updateDashboardCheckout } = useDashboardCounts();
+
+
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
@@ -309,7 +309,7 @@ const useCheckOutPageUtils = ({
     setIsCheckoutLoading(true);
     try {
       const { data } = await fetchCheckout();
-      setUserTabCheckout(data.length);
+      updateDashboardCheckout(data.length);
       const totalAmount = await data.reduce((total: any, item: any) => {
         const subTotal = item.pantryItem.price * item.quantity;
         return total + subTotal;

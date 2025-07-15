@@ -32,13 +32,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { DietaryNeeds } from "@/components/DietaryNeeds";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 
-const DashboardMenu = ({
-  setUserTabPantry,
-  setUserTabCheckout,
-}: {
-  setUserTabPantry: Dispatch<number | null>;
-  setUserTabCheckout: Dispatch<number | null>;
-}) => {
+const DashboardMenu = () => {
   const {
     business,
     isAdmin,
@@ -54,9 +48,8 @@ const DashboardMenu = ({
     navigateToSettings,
     isPantryLoading,
     isEmployee,
-  } = useDashboardMenu({
-    setUserTabPantry,
-  });
+    updateDashboardCheckout,
+  } = useDashboardMenu();
 
   const router = useRouter();
   const handleNavigateToPantryPage = () => {
@@ -245,7 +238,6 @@ const DashboardMenu = ({
                           <PFMealDetailsCard
                             containerClassName="h-full"
                             data={item}
-                            setUserTabCheckout={setUserTabCheckout}
                           />
                         </div>
                       ))}
@@ -258,7 +250,6 @@ const DashboardMenu = ({
                           <PFMealDetailsCard
                             containerClassName="h-auto w-full flex flex-col"
                             data={item}
-                            setUserTabCheckout={setUserTabCheckout}
                             sx={{
                               backgroundImage: "none",
                               backgroundColor: "transparent",
@@ -571,7 +562,6 @@ const DashboardMenu = ({
                           containerClassName="h-[200px] w-full"
                           data={item}
                           key={index}
-                          setUserTabCheckout={setUserTabCheckout}
                         />
                       ))}
                     </div>

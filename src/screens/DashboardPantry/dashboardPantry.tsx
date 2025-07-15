@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, Typography } from "@mui/material";
-import React, { Dispatch, useState } from "react";
+import React, { useState } from "react";
 import FilterIcon from "@/assets/svg/filter-empty.svg";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import Checkbox from "@/assets/svg/Checkbox.svg";
@@ -26,11 +26,7 @@ import BizLogo from "@/assets/svg/companyBuilding.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { PFDropdown } from "@/components/PFDropdown";
 
-const DashboardPantry = ({
-  setUserTabPantry,
-}: {
-  setUserTabPantry: Dispatch<any>;
-}) => {
+const DashboardPantry = () => {
   const {
     business,
     openModal,
@@ -50,9 +46,7 @@ const DashboardPantry = ({
     setFilters,
     onSaveChanges,
     navigateToSettings,
-  } = useDashboardPantry({
-    setUserTabPantry,
-  });
+  } = useDashboardPantry();
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
   const [isVendorModalOpen, setIsVendorModalOpen] = useState(false);
   const handleOpenPantryModal = () => setIsPantryModalOpen(true);
