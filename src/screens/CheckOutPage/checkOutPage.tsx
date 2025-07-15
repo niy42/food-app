@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { Dispatch, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
 import { TIME_PERIODS } from "@/constants";
@@ -28,11 +28,7 @@ import MobileProfileCard from "./components/mobileProfileCard";
 import Filter from "@/assets/svg/filter-empty.svg";
 import PaystackCheckout from "@/components/PaystackCheckout/paystackCheckout";
 
-const CheckOutPage = ({
-  setUserTabCheckout,
-}: {
-  setUserTabCheckout: Dispatch<number>;
-}) => {
+const CheckOutPage = () => {
   const { isAdmin } = useUser();
   const {
     headers,
@@ -58,9 +54,7 @@ const CheckOutPage = ({
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,
     scheduledWindow,
-  } = useCheckOutPageUtils({
-    setUserTabCheckout,
-  });
+  } = useCheckOutPageUtils();
 
   const [isOpenPayment, setIsOpenPayment] = useState(false);
   const [currentDate, setCurrentDate] = useState("");

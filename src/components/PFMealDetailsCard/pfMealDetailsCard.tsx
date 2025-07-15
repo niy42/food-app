@@ -33,11 +33,14 @@ import {
 import { DietaryNeeds } from "../DietaryNeeds";
 import { PFTextArea } from "../PFTextArea/pfTextArea";
 import { capitalizeFirstLetter } from "@/utils/helpers";
+import classNames from "classnames";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
+  mealCardContainerClassName?: string;
+  mealImageContainerClassName?: string;
   data?: any;
-  setUserTabCheckout: Dispatch<any>;
   children?: (props: {
     openModal: () => void;
     mealData: {
@@ -60,8 +63,9 @@ export interface PFMealDetailsCardProps {
 
 export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   containerClassName,
+  mealCardContainerClassName,
+  mealImageContainerClassName,
   data,
-  setUserTabCheckout,
   children,
   sx,
 }) => {
@@ -70,6 +74,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [value, setValue] = useState(1);
   const { successToast, errorToast } = useToast();
+  const { updateDashboardCheckout, reduxDashboardCount } = useDashboardCounts();
 
   const openModal = () => {
     if (!meal?.isActive) {
@@ -90,7 +95,9 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     try {
       await addToCheckout(reqData);
       setIsOpen(false);
-      setUserTabCheckout((prev: number) => prev + 1);
+      updateDashboardCheckout(
+        reduxDashboardCount?.checkout ? reduxDashboardCount?.checkout + 1 : 0
+      );
       successToast("Meal added to checkout!");
     } catch (error: any) {
       errorToast(error?.message);
@@ -513,9 +520,16 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         {children ? (
           children({ openModal, mealData })
         ) : (
-          <Box className="min-w-[300px]">
+          <Box
+            className={classNames("min-w-[300px]", mealCardContainerClassName)}
+          >
             <CardContent className="flex flex-col p-3">
-              <Box className="relative w-full h-[170px] rounded-lg overflow-hidden">
+              <Box
+                className={classNames(
+                  "relative w-full h-[170px] rounded-lg overflow-hidden",
+                  mealImageContainerClassName
+                )}
+              >
                 <Image
                   src={meal?.imageUrl || Product}
                   alt={meal?.name || "Meal Image"}

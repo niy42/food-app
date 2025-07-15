@@ -69,11 +69,7 @@ interface InviteMemberRequestBody {
   invitees: MemberInviteProps[];
 }
 
-const DashboardTeams = ({
-  setTeamTabGroup,
-}: {
-  setTeamTabGroup: Dispatch<number>;
-}) => {
+const DashboardTeams = () => {
   const {
     business,
     teamGroups,
@@ -89,9 +85,7 @@ const DashboardTeams = ({
     isGroupLoading,
     handleFetchTeamGroup,
     navigateToSettings,
-  } = useDashboardTeam({
-    setTeamTabGroup,
-  });
+  } = useDashboardTeam();
 
   const {
     selectedGroup,

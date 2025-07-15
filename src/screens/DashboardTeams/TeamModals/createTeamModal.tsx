@@ -96,7 +96,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     <Box component="div" className="flex flex-row px-3">
       {selectedTeamMembers?.length === 1 ? (
         <PFAvatarVisual
-          className="rounded-full border border-solid border-textColor w-11 h-11"
+          className="rounded-full border border-solid border-textColor w-8 h-8"
           size={44}
           imageLink={selectedTeamMembers[0]?.image || DP}
         />
@@ -104,7 +104,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
         selectedTeamMembers.map((member: TeamMember, index: number) => (
           <PFAvatarVisual
             key={index}
-            className="rounded-full -ml-3 border border-solid border-textColor w-11 h-11"
+            className="rounded-full -ml-3 border border-solid border-textColor w-8 h-8"
             size={44}
             imageLink={member?.image || DP}
           />
@@ -128,21 +128,20 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     <div
       className={`${
         styles.noScrollBar
-      } border border-solid border-slate-400 p-2 h-auto w-auto justify-start items-start rounded-xl ${
-        selectedTeamMembers?.length ? "grid grid-cols-5" : "flex"
-      } gap-x-2 gap-y-2 overflow-y-scroll`}
+      } border border-solid border-slate-400 p-2 h-auto justify-start items-start rounded-xl flex flex-wrap gap-x-2 gap-y-2 overflow-y-scroll ${selectedTeamMembers?.length ? ' w-full' : ' w-auto'}`}
     >
       {selectedTeamMembers?.length ? (
         selectedTeamMembers.map((item: TeamMember, index: number) => (
           <div
-            className="flex gap-2 justify-center items-center py-1 px-2 bg-badgeBg rounded-full w-fit h-fit"
+            className="flex gap-2 items-center py-1 px-2 bg-badgeBg rounded-full "
             key={item?.id || index}
           >
             <PFAvatarVisual
-              className="rounded-full border border-solid border-textColor"
-              size={20}
+              className="rounded-full border border-solid border-textColor min-w-4 h-4 w-4"
+              size={15}
               imageLink={item?.image || DP}
             />
+            <Typography className="!text-xs !font-light !text-textColor">{item?.name}</Typography>
             <input
               type="checkbox"
               id={`member-${item.id}`}
@@ -155,7 +154,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
       ) : (
         <div className="flex gap-2 justify-center items-center">
           <span className="!text-xs">Add</span>
-          <div className="h-5 w-5 rounded-full flex justify-center items-center border border-slate-400 border-dashed">
+          <div className="h-4 w-4 rounded-full flex justify-center items-center border border-slate-400 border-dashed">
             <Plus />
           </div>
         </div>
@@ -308,7 +307,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
         {removeInputField ? (
           isMobile ? (
             <>
-              <Box className="cursor-pointer" onClick={() => setKeepOpen(true)}>
+              <Box className="cursor-pointer w-full" onClick={() => setKeepOpen(true)}>
                 {renderTriggerContent()}
               </Box>
               <PFModal
@@ -332,7 +331,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           ) : (
             <PFDropdown
               alignDialog={{ vertical: "center" }}
-              triggerComponentClass="!mx-3 !rounded-xl !w-fit"
+              triggerComponentClass="px-2 !rounded-xl !w-full !justify-start"
               triggerComponent={renderTriggerContent()}
               maxHeight={330}
               dialogWidth={402}
@@ -427,7 +426,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
 
         {removeInputField && (
           <Box
-            className="flex gap-x-6 py-4 items-center"
+            className="flex gap-x-3 py-4 items-center"
             onClick={() => {
               setRemoveInputField(false);
               setKeepOpen(false);
@@ -474,8 +473,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               dialogWidth={404}
               itemClassName={`${styles.removePaddingSec}`}
               options={menuItemSubData.map((createGroupItem) => ({
-                value: 1,
-                name: "Active",
+                value: createGroupItem?.id,
+                name: createGroupItem?.firstText,
                 component: (
                   <MenuItem
                     className="text-textColor text-xs font-medium"

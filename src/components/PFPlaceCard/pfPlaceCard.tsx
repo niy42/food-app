@@ -134,7 +134,7 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
               )
             )}
             <Typography className="text-sm">
-              {vendorData.rating} out of 5 ({vendorData.reviews} reviews)
+              {vendorData.rating} out of 5 ({vendorData.reviews} revidews)
             </Typography>
           </Box>
           <Typography className="text-sm">
@@ -220,13 +220,13 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
         }}
         role="button"
         tabIndex={0}
-        onClick={openModal}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openModal();
-          }
-        }}
+        // onClick={openModal}
+        // onKeyDown={(e) => {
+        //   if (e.key === "Enter" || e.key === " ") {
+        //     e.preventDefault();
+        //     openModal();
+        //   }
+        // }}
       >
         {children ? (
           children({ openModal, vendorData })
@@ -274,7 +274,7 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
                     )}
                   </Box>
                   <Typography className="text-gray-400 text-xs">
-                    ({vendorData.reviews} reviews)
+                    {vendorData.reviews && `(${vendorData.reviews} reviews)`}
                   </Typography>
                 </Box>
               </Box>

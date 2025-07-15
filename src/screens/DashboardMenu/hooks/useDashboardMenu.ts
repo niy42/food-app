@@ -7,16 +7,16 @@ import { removeUserSession, setDashboardTab } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
-import { Dispatch, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getUserPantry } from "@/service/user.profile.service";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
-const useDashboardMenu = ({
-  setUserTabPantry,
-}: {
-  setUserTabPantry: Dispatch<any>;
-}) => {
+const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, resetUserReduxData } = useUser();
+  const { updateDashboardPantry, updateDashboardCheckout } =
+    useDashboardCounts();
+
   const [teamMembers, setTeamMembers] = useState<TeamMemberProps[]>([]);
   const [businessPantry, setBusinessPantry] = useState<any | null>(null);
   const [userPantry, setUserPantry] = useState<any | null>(null);
@@ -66,12 +66,12 @@ const useDashboardMenu = ({
     try {
       const { data } = await getBusinessPantry();
       setBusinessPantry(data);
-      setUserTabPantry(data.length);
+      updateDashboardPantry(data.length);
     } catch (error) {
       console.log(error);
     }
     setIsPantryLoading(false);
-  }, [setUserTabPantry]);
+  }, [updateDashboardPantry]);
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -90,12 +90,12 @@ const useDashboardMenu = ({
     try {
       const { data } = await getUserPantry();
       setUserPantry(data);
-      setUserTabPantry(data.length);
+      updateDashboardPantry(data.length);
     } catch (error) {
       console.log(error);
     }
     setIsPantryLoading(false);
-  }, [setUserTabPantry]);
+  }, [updateDashboardPantry]);
 
   useEffect(() => {
     if (isAdmin && !teamMembers?.length) {
@@ -124,6 +124,7 @@ const useDashboardMenu = ({
     userPantry,
     navigateToSettings,
     isPantryLoading,
+    updateDashboardCheckout,
   };
 };
 

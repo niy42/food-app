@@ -71,16 +71,13 @@ const Layout = ({ children }: { children: ReactNode }) => {
     teamMember,
     userOrder,
     userCheckout,
-    setUserTabPantry,
-    setTeamTabGroup,
-    setUserTabCheckout,
     formInstance,
     searchResults,
     isNotificationOpen,
     openNotification,
     closeNotification,
   } = useDashboardLayout();
-  const { control } = formInstance;
+  const { control, watch } = formInstance;
 
   const { isAdmin, business } = useUser();
 
@@ -150,12 +147,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </Typography>
       ),
       icon: <Menu className="h-3 w-3" />,
-      component: (
-        <DashboardMenu
-          setUserTabPantry={setUserTabPantry}
-          setUserTabCheckout={setUserTabCheckout}
-        />
-      ),
+      component: <DashboardMenu />,
       isAdminOnly: false,
     },
     {
@@ -183,7 +175,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </Typography>
       ),
       icon: <Team className="h-3 w-3" />,
-      component: <DashboardTeams setTeamTabGroup={setTeamTabGroup} />,
+      component: <DashboardTeams />,
       isAdminOnly: true,
     },
     {
@@ -197,7 +189,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </Typography>
       ),
       icon: <Pantry className="h-3 w-3 text-textColor" />,
-      component: <DashboardPantry setUserTabPantry={setUserTabPantry} />,
+      component: <DashboardPantry />,
       isAdminOnly: true,
     },
     {
@@ -211,7 +203,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </Typography>
       ),
       icon: <Checkout className="h-3 w-3" />,
-      component: <DynamicCheckout setUserTabCheckout={setUserTabCheckout} />,
+      component: <DynamicCheckout />,
       isAdminOnly: false,
     },
   ];
@@ -395,6 +387,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       </div>
       <DashboardSearch
         isOpen={isSearchOpen}
+        searchValue={watch("search")}
         onClose={closeSearch}
         searchResults={searchResults}
       />

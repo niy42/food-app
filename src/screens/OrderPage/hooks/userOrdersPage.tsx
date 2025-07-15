@@ -17,7 +17,6 @@ import OrderIcon from "@/assets/svg/order.svg";
 import CancelIcon from "@/assets/svg/shopping-cart-grey.svg";
 import ChevronRight from "@/assets/svg/rightCircleIcon.svg";
 import { Typography } from "@mui/material";
-import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import { getDialogRenderPosition } from "@/utils/getDalogRenderPosition";
 import { DropdownOptionProps } from "@/utils/interfaces";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
@@ -32,14 +31,13 @@ import { PFButton } from "@/components/PFButton";
 import CloseIcon from "@/assets/svg/x-cancel.svg";
 import dayjs from "dayjs";
 import { ITEMS_PER_PAGE } from "@/constants";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
-const useOrdersPage = ({
-  setUserTabOrder,
-}: {
-  setUserTabOrder?: Dispatch<any>;
-}) => {
+const useOrdersPage = () => {
   const { handleNavigation } = usePush();
   const { isAdmin } = useUser();
+  const { updateDashboardOrders } = useDashboardCounts();
+
   const [isDateOpen, setIsDateOpen] = useState(false);
   const [isTeamFilterOpen, setIsTeamFilterOpen] = useState(false);
   const [isGroupFilterOpen, setIsGroupFilterOpen] = useState(false);
@@ -49,8 +47,10 @@ const useOrdersPage = ({
   const [isLoading, setIsLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [count, setCount] = useState<number>(0);
-  const [meta, setMeta] = useState({completedOrdersCount: 0,
-    ongoingOrdersCount: 0 })
+  const [meta, setMeta] = useState({
+    completedOrdersCount: 0,
+    ongoingOrdersCount: 0,
+  });
 
   const [allOrders, setAllOrders] = useState([]);
   const [anchorPosition, setAnchorPosition] = useState<{
@@ -320,13 +320,6 @@ const useOrdersPage = ({
     []
   );
 
-  const triggerFilterComponent = (
-    <button className="bg-white sm:hidden text-xs flex flex-row gap-x-[6px] items-center justify-center rounded-full py-[5px] px-3">
-      <FilterAltOutlinedIcon className="text-xs" />
-      Filter by
-    </button>
-  );
-
   const headers = [
     "Order No.",
     "Delivery date",
@@ -477,7 +470,6 @@ const useOrdersPage = ({
           ),
           6: (
             <div className="">
-
               <div className="flex flex-row gap-x-2 items-center justify-center py-3">
                 <div className="flex flex-row">
                   {item?.checkouts
@@ -497,7 +489,6 @@ const useOrdersPage = ({
                   </Typography>
                 )}
               </div>
-
             </div>
           ),
           7: (
@@ -525,7 +516,7 @@ const useOrdersPage = ({
   const handleFetchOrders = useCallback(
     async (page: number = 1) => {
       setIsLoading(true);
-      setCurrentPage(page  as number)
+      setCurrentPage(page as number);
       try {
         const { data } = await getBusinessOrders({
           status: activeTab === "ALL" ? "" : activeTab,
@@ -559,8 +550,8 @@ const useOrdersPage = ({
         }));
         setCount(data?.pagination?.total);
         setAllOrders(ordersData);
-        setMeta(data?.meta)
-        // setUserTabOrder?.(data?.pagination?.total);
+        setMeta(data?.meta);
+        // updateDashboardOrders?.(data?.pagination?.total);
       } catch (error) {}
       setIsLoading(false);
     },
@@ -578,7 +569,6 @@ const useOrdersPage = ({
   return {
     headers: isAdmin ? headers : employeeHeaders,
     triggerComponent,
-    triggerFilterComponent,
     filterDropdownOptions,
     isDateOpen,
     isTeamFilterOpen,
