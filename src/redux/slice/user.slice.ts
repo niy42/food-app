@@ -92,6 +92,7 @@ const initialState: UserStateProps = {
   },
   business: {
     address: "",
+    delivery_window: [],
   },
   pantry: null,
 };

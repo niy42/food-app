@@ -1,9 +1,10 @@
-import OrderDetails from "@/screens/OrderDetails/orderDetails";
+"use client";
 import React from "react";
+import BacktoPantryPage from "@/screens/DashboardPantry/backtoPantry";
 
 const page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const id = (await params).id;
-  return <OrderDetails id={id} />;
+  return <BacktoPantryPage id={id} />;
 };
 
 export default page;

@@ -20,6 +20,7 @@ import useUser from "@/utils/useUser";
 import EmptyState from "@/assets/svg/myPantry-empty.svg";
 import OrdersEmptyState from "@/assets/svg/orders-empty.svg";
 import { capitalizeFirstLetter } from "@/utils/helpers";
+import CustomMealCard from "@/components/CustomMealCard/customMealCard";
 
 const SettingPantry = () => {
   const {
@@ -43,6 +44,8 @@ const SettingPantry = () => {
     isPantryLoading,
   } = useSettingPantry();
   const { isAdmin, business, isEmployee } = useUser();
+  console.log(selectedBusinessPantry);
+  console.log(pantry);
 
   return (
     <>
@@ -68,33 +71,15 @@ const SettingPantry = () => {
               <div className="px-5 grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc(3_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar">
                 <>
                   {userPantry.map((item: any, index: number) => (
-                    <div className="flex flex-col gap-y-2" key={index}>
-                      <div className="relative aspect-square">
-                        <Image
-                          src={item?.imageUrl || DefaultImage}
-                          alt="pantry-img"
-                          className="w-full h-full object-cover rounded-lg"
-                          width={150}
-                          height={150}
-                        />
-                        <button
-                          className="absolute rounded-full top-1 right-1 h-7 w-7 flex items-center justify-center bg-white"
-                          onClick={() => openPantryModal(item)}
-                        >
-                          <DeleteIcon className="text-trashRed" />
-                        </button>
-                      </div>
-                      <div className="flex flex-col gap-y-1">
-                        <Typography className="text-sm font-medium">
-                          {item?.name}
-                        </Typography>
-                        <CashViewer
-                          amount={item?.price}
-                          symbolClassName="text-textColorGray500 text-xs font-medium"
-                          valueClassName="text-textColorGray500 text-xs font-medium"
-                        />
-                      </div>
-                    </div>
+                    <CustomMealCard
+                      key={index}
+                      data={item}
+                      onClickButton={() => openPantryModal(item)}
+                      customActionIcon={
+                        <DeleteIcon className="text-white h-5 w-5" />
+                      }
+                      isActionable={false}
+                    />
                   ))}
                 </>
               </div>

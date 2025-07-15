@@ -8,7 +8,7 @@ import {
   resetUserData,
 } from "@/redux/slice/user.slice";
 import { getUserProfile } from "@/service/user.profile.service";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { getRole } from "./utils";
 
 export interface NewUserProps {
@@ -29,25 +29,31 @@ const useUser = () => {
   const { user, business } = useSelector((state: StateProps) => state.user);
   const reduxDispatch = useDispatch();
 
-  const setReduxUser = (newUserData: NewUserProps) => {
-    reduxDispatch(
-      setUserData({
-        ...user,
-        ...newUserData,
-      })
-    );
-  };
+  const setReduxUser = useCallback(
+    (newUserData: NewUserProps) => {
+      reduxDispatch(
+        setUserData({
+          ...user,
+          ...newUserData,
+        })
+      );
+    },
+    [reduxDispatch, user]
+  );
 
-  const setReduxUserBusiness = (newBusinessData: UserBusiness) => {
-    reduxDispatch(
-      setUserBusiness({
-        ...business,
-        ...newBusinessData,
-      })
-    );
-  };
+  const setReduxUserBusiness = useCallback(
+    (newBusinessData: UserBusiness) => {
+      reduxDispatch(
+        setUserBusiness({
+          ...business,
+          ...newBusinessData,
+        })
+      );
+    },
+    [business, reduxDispatch]
+  );
 
-  const handleFetchUser = async () => {
+  const handleFetchUser = useCallback(async () => {
     try {
       const { data } = await getUserProfile();
       const { ownedBusiness, ...rest } = data;
@@ -56,7 +62,7 @@ const useUser = () => {
     } catch (error: any) {
       console.log(error);
     }
-  };
+  }, [setReduxUser, setReduxUserBusiness]);
 
   const resetUserReduxData = () => {
     reduxDispatch(resetUserData());
@@ -70,7 +76,7 @@ const useUser = () => {
     if (!user?.first_name) {
       handleFetchUser();
     }
-  }, []);
+  }, [user?.first_name]);
 
   return {
     user,

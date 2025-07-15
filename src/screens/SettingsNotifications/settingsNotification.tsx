@@ -4,6 +4,7 @@ import React from "react";
 import { NOTIFICATION_TIMING } from "./settings.notification.constant";
 import Check from "@/assets/svg/check.svg";
 import useSettingsNotifications from "./hooks/useSettingsNotifications";
+import { PFButton } from "@/components/PFButton";
 
 const SettingsNotification = () => {
   const {
@@ -16,17 +17,19 @@ const SettingsNotification = () => {
     onEmailChange,
     pushValue,
     emailValue,
+    handleNotificationChanges,
+    isLoading,
   } = useSettingsNotifications();
 
   return (
     <div className="h-full w-full bg-white rounded-2xl p-4 flex flex-col gap-y-1">
-      <Typography className="font-bold !font-cormorant">
+      <Typography className="font-bold !font-cormorant sm:hidden">
         Notifications
       </Typography>
-      <Typography className="text-xs text-textColorGray500">
+      <Typography className="text-xs text-textColorGray500 sm:hidden">
         Set when you want to receive a notification before an order
       </Typography>
-      <div className="mt-5 flex flex-col gap-y-4 w-[40%] sm:w-full">
+      <div className="mt-5 sm:mt-0 flex flex-col gap-y-4 w-[40%] sm:w-full">
         <PFDropdown
           options={NOTIFICATION_TIMING.map((item) => ({
             ...item,
@@ -65,6 +68,9 @@ const SettingsNotification = () => {
             }}
           />
         </FormGroup>
+        <PFButton onClick={handleNotificationChanges} loading={isLoading}>
+          Save changes
+        </PFButton>
       </div>
     </div>
   );

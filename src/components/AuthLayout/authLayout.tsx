@@ -16,6 +16,7 @@ export interface AuthLayoutProps {
 
 export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
   const { noLayout, isImgCentered } = useAuthLayout();
+
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
@@ -23,16 +24,22 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
           children
         ) : (
           <div className="flex flex-row gap-x-[28px] px-7 py-6 sm:px-4 sm:py-4 h-screen">
-            <div
-              className={`basis-[45%] sm:w-full sm:basis-full h-full rounded-3xl bg-white py-5 sm:py-6 px-10 sm:px-4 flex flex-col gap-y-[20px] min-w-[370px] sm:min-w-[250px] ${
-                isImgCentered && "items-center"
-              } `}
-            >
-              <div className="w-[169px] h-[56px] sm:w-full">
-                <LogoIcon className="w-full h-full object-cover" />
+            {/* Left Section */}
+            <div className="basis-[45%] sm:w-full sm:basis-full h-full rounded-3xl bg-white py-5 sm:py-6 px-10 sm:px-4 flex flex-col gap-y-[20px] min-w-[370px] sm:min-w-[250px]">
+              <div className="w-[169px] h-[56px] sm:w-[169px]">
+                <LogoIcon className="w-[169px] h-[56px]" />
               </div>
-              {children}
+              {/* Conditionally centered content */}
+              <div
+                className={`flex flex-col flex-1 ${
+                  isImgCentered ? "items-center" : ""
+                } mb-6`}
+              >
+                {children}
+              </div>
             </div>
+
+            {/* Right Image Section */}
             <div className="sm:hidden basis-[55%]">
               <Image
                 src={LayoutImage}
@@ -44,7 +51,9 @@ export const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
             </div>
           </div>
         )}
-        <PFToast />
+        <div className="pointer-events-none">
+          <PFToast />
+        </div>
       </PersistGate>
     </Provider>
   );

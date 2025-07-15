@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFModal } from "@/components/PFModal";
 import { Typography } from "@mui/material";
@@ -62,17 +63,16 @@ const PauseOrderModal = ({
   const handlePauseOrder = async () => {
     setIsLoading(true);
     try {
-      const futureData = await getDateNDaysFromToday(daysValue || 0);
+      const futureData = getDateNDaysFromToday(daysValue || 0);
       const reqData = {
-        teamMemberId: member.id,
+        teamMemberId: member?.groupMemberId,
         pauseOrderTill: futureData,
       };
       await pauseMemberOrders(reqData);
       successToast("Member orders paused");
-      handleClose();
       await handleFetchTeamGroup();
+      handleClose();
     } catch (error: any) {
-      console.log(error);
       errorToast(error.message);
     }
     setIsLoading(false);

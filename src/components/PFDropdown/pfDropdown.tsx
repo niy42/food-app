@@ -17,6 +17,7 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import MenuItem from "@mui/material/MenuItem";
 import MenuList from "@mui/material/MenuList";
 import Typography from "@mui/material/Typography";
+import MuiButton from "@mui/material/Button";
 
 import classNames from "classnames";
 
@@ -54,6 +55,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   showSelectedOnActionDialog?: boolean;
   disabled?: boolean;
   hasClose?: boolean;
+  triggerIconRequired?: boolean;
 
   itemClassName?: string;
   itemTextClassName?: string;
@@ -71,10 +73,12 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   menuListClassName?: string;
 
   textFieldProps?: PFTextFieldProps;
+  placeholder?: string;
   searchPlaceholder?: string;
   maxHeight?: number;
   minWidth?: number;
   dialogWidth?: number;
+  dialogWidth2?: number;
   maxDialogWidth?: number;
   title?: string;
 
@@ -83,6 +87,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   triggerIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
   triggerComponent?: React.ReactNode;
+  triggerComponentClass?: string;
   selectedValues?: T[] | DropdownOption<T>[];
   dialogActionContent?: React.ReactNode;
 
@@ -106,6 +111,14 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
     vertical?: number;
     horizontal?: number;
   };
+
+  dialogPosition?: {
+    top?: number;
+    left?: number;
+    right?: number;
+    bottom?: number;
+  };
+  autoSearchFocus?: boolean;
 }
 
 export const PFDropdown = <T extends DropdownValue = DropdownValue>(
@@ -121,6 +134,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     textFieldProps,
     isMultipleSelect,
     triggerComponent,
+    triggerComponentClass,
     dialogTitleClasses,
     searchContainerClassName,
     searchInputClassName,
@@ -128,6 +142,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     titleClassName,
     dialogClassName,
     dialogBodyClassName,
+    dialogWidth2,
     itemTextClassName,
     showSelectedOnActionDialog,
     itemClassName,
@@ -139,6 +154,9 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogActionClassNames,
     hasClose,
     menuListClassName,
+    dialogPosition,
+    autoSearchFocus = true,
+    triggerIconRequired = true,
   } = props;
 
   const {
@@ -162,27 +180,34 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogHeight,
   } = useDropdown<T>(props);
 
-  console.log(multipleSelection);
-
   const multipleSelectionData = multipleSelection.map((item) =>
     JSON.parse(item)
   );
 
   const dropdownButton = () => {
     return (
-      triggerIcon || (
-        <IconButton
-          size="small"
-          onClick={handleClickOpen}
-          className="!bg-skyblue-shade w-5 h-5 rounded-full p-0 flex items-center justify-center"
-        >
-          {open ? (
-            <ExpandLessIcon className="" style={{ transform: "scale(0.8)" }} />
-          ) : (
-            <ExpandMoreIcon className="" style={{ transform: "scale(0.8)" }} />
-          )}
-        </IconButton>
-      )
+      <>
+        {triggerIconRequired &&
+          (triggerIcon || (
+            <IconButton
+              size="small"
+              onClick={handleClickOpen}
+              className="!bg-skyblue-shade w-5 h-5 rounded-full p-0 flex items-center justify-center"
+            >
+              {open ? (
+                <ExpandLessIcon
+                  className=""
+                  style={{ transform: "scale(0.8)" }}
+                />
+              ) : (
+                <ExpandMoreIcon
+                  className=""
+                  style={{ transform: "scale(0.8)" }}
+                />
+              )}
+            </IconButton>
+          ))}
+      </>
     );
   };
 
@@ -198,9 +223,16 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
           {...textFieldProps}
         />
       ) : triggerComponent ? (
-        <div className="cursor-pointer" onClick={handleClickOpen}>
+        <MuiButton
+          className={`!rounded-full !p-0 !min-w-0 flex relative !z-50 !cursor-pointer 
+             transition duration-150 ease-in-out hover:scale-105 active:scale-95 ${triggerComponentClass}`}
+          onClick={handleClickOpen}
+          role="button"
+          tabIndex={0}
+          classes={{ root: "!normal-case" }}
+        >
           {triggerComponent}
-        </div>
+        </MuiButton>
       ) : (
         dropdownButton()
       )}
@@ -212,13 +244,13 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         PaperProps={{
           className: classNames("!rounded-lg", dialogClassName),
           sx: {
-            width: dialogWidth,
+            width: dialogWidth2 ?? dialogWidth,
             position: "absolute",
-            top: anchorPosition.top,
-            left: anchorPosition.left,
-            right: anchorPosition.right,
-            bottom: anchorPosition.bottom,
-            minWidth: dialogWidth,
+            top: dialogPosition?.top ?? anchorPosition.top,
+            left: dialogPosition?.left ?? anchorPosition.left,
+            right: dialogPosition?.right ?? anchorPosition.right,
+            bottom: dialogPosition?.bottom ?? anchorPosition.bottom,
+            minWidth: dialogWidth2 ?? dialogWidth,
             maxWidth: triggerWidth,
             maxHeight: dialogHeight,
             margin: 0,
@@ -251,6 +283,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                 handleSearch={handleSearch}
                 inputClassName={searchInputClassName}
                 containerClassName={searchContainerClassName}
+                autoFocus={autoSearchFocus}
                 placeholder={
                   searchPlaceholder || (title ? `Search ${title}` : "Search")
                 }
@@ -335,7 +368,11 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                 {isMultipleSelect ? (
                   <Box className="flex flex-1 gap-1 overflow-x-scroll whitespace-nowrap py-1">
                     {multipleSelectionData.map((item: any, index: number) => (
-                      <Typography className="text-xs" key={index}>{`${item?.name}${multipleSelectionData?.length - 1 === index ? '.' : ','}`}</Typography>
+                      <Typography className="text-xs" key={index}>{`${
+                        item?.name
+                      }${
+                        multipleSelectionData?.length - 1 === index ? "." : ","
+                      }`}</Typography>
                     ))}
                   </Box>
                 ) : (
@@ -361,6 +398,7 @@ interface SelectSearchProps {
   placeholder?: string;
   inputClassName?: string;
   containerClassName?: string;
+  autoFocus?: boolean;
 }
 
 const DropdownSearch: React.FC<SelectSearchProps> = ({
@@ -369,6 +407,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
   placeholder,
   inputClassName,
   containerClassName,
+  autoFocus,
 }) => {
   return (
     <Box className={classNames("bg-mistGray w-full", containerClassName)}>
@@ -376,6 +415,7 @@ const DropdownSearch: React.FC<SelectSearchProps> = ({
         // isSearch
         value={value}
         placeholder={placeholder}
+        autoFocus={autoFocus}
         onChange={handleSearch}
         className={inputClassName}
       />

@@ -3,7 +3,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { pantryCategories } from "@/constants";
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
@@ -37,33 +37,24 @@ const useCreatePantry = () => {
   const [selectedCategory, setSelectedCategory] = useState(pantryCategories[0]);
   const [selectedPastries, setSelectedPastries] = useState<any>([]);
   const [allPantryCategories, setAllPantryCategories] = useState<any>([]);
-  const [vendorPantries, setVendorPantries] = useState<any[]>([])
+  const [vendorPantries, setVendorPantries] = useState<any[]>([]);
   const [allPantry, setAllPantry] = useState<any>([]);
   const [selectedVendor, setSelectedVendor] = useState<number[]>([]);
   const [vendors, setVendors] = useState([]);
-  const [isLoadingVendor, setIsLoadingVendor] = useState(false)
-  const [filters, setFilters] = useState({})
-  const [isLoadingVendorPantries, setIsLoadingVendorPantries] = useState(false)
+  const [isLoadingVendor, setIsLoadingVendor] = useState(false);
+  const [filters, setFilters] = useState({});
+  const [isLoadingVendorPantries, setIsLoadingVendorPantries] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
   );
   const [isOpen, setIsOpen] = useState(false);
-  const openModal = () => {
-    setIsOpen(true);
-  };
 
-  const closeModal = () => {
-    setIsOpen(false);
-  };
+  const openModal = () => setIsOpen(true);
+  const closeModal = () => setIsOpen(false);
 
   const onSelect = async (value: any, option: any) => {
-    setSelectedPlan({
-      name: option.name,
-      value: option.value,
-    });
-    await handleFetchSystemPantries({
-      priceTier: option.value,
-    });
+    setSelectedPlan({ name: option.name, value: option.value });
+    await handleFetchSystemPantries({ priceTier: option.value });
   };
 
   const alignDialog: {
@@ -74,10 +65,7 @@ const useCreatePantry = () => {
     vertical: "bottom",
   };
 
-  const offset = {
-    vertical: 0,
-    horizontal: 0,
-  };
+  const offset = { vertical: 0, horizontal: 0 };
 
   const textFieldProps: PFTextFieldProps = {
     className: "!h-8",
@@ -85,15 +73,14 @@ const useCreatePantry = () => {
   };
 
   const handleClickCategories = async (type: { id: number; name: string }) => {
-    await setSelectedCategory(type);
-    handleFetchSystemPantries({
-      ...(type != pantryCategories[0] ? { category: type.name } : {}),
+    setSelectedCategory(type);
+    await handleFetchSystemPantries({
+      ...(type.name !== "All meals" ? { category: type.name } : {}),
     });
   };
 
-  const isIdPresent = (id: number) => {
-    return (selectedPastries || []).some((item: any) => item.id === id);
-  };
+  const isIdPresent = (id: number) =>
+    (selectedPastries || []).some((item: any) => item.id === id);
 
   const handleClickPastries = (type: {
     id: number;
@@ -101,45 +88,39 @@ const useCreatePantry = () => {
     amount: number;
     isActive: boolean;
   }) => {
-    if (type.isActive) {
-      const exists = selectedPastries.some(
-        (pastry: any) => pastry.id === type.id
-      );
-
+    if (!type.isActive) return;
+    setSelectedPastries((prev: any[]) => {
+      const exists = prev.some((pastry) => pastry.id === type.id);
       if (exists) {
-        setSelectedPastries(
-          selectedPastries.filter((pastry: any) => pastry.id !== type.id)
-        );
-      } else {
-        setSelectedPastries([...selectedPastries, type]);
+        return prev.filter((pastry) => pastry.id !== type.id);
       }
-    } else {
-      return;
-    }
+      return [...prev, type];
+    });
   };
 
-  const handleFetchSystemPantries = async (props?: FilterPantryProps) => {
-    try {
-      const { data } = await getSettingPantry({
-        priceTier: selectedPlan.value,
-        category:
-          selectedCategory && selectedCategory.name !== "All meals"
-            ? selectedCategory.name
-            : "",
-        ...props,
-      });
-      console.log("System Pantry", data);
-
-      const newData = data.filter(
-        (pantryItem: any) =>
-          !allPantry.some((appItem: any) => appItem.id === pantryItem.id)
-      );
-
-      setAllPantry([...allPantry, ...newData]);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  const handleFetchSystemPantries = useCallback(
+    async (props?: FilterPantryProps) => {
+      try {
+        const { data } = await getSettingPantry({
+          ...(selectedPlan?.value ? { priceTier: selectedPlan?.value } : {}),
+          category:
+            selectedCategory && selectedCategory?.name !== "All meals"
+              ? selectedCategory?.name
+              : "",
+          ...props,
+        });
+        console.log("System Pantry", data);
+        const newData = data.filter(
+          (pantryItem: any) =>
+            !allPantry.some((appItem: any) => appItem.id === pantryItem.id)
+        );
+        setAllPantry([...allPantry, ...newData]);
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    [setAllPantry, allPantry, selectedCategory, selectedPlan?.value]
+  );
 
   const handleFetchPantryCategory = async () => {
     try {
@@ -156,68 +137,62 @@ const useCreatePantry = () => {
         "Select two or more items to be added to your pantry to continue"
       );
     }
+    console.log("Saving Temp Pantry:", selectedPastries);
     setTempPantry(selectedPastries);
     handleNavigation(AuthRoutes.reviewPantry);
-  };
-
-  const handleInitFetches = async () => {
-    await handleFetchSystemPantries();
-    await handleFetchPantryCategory();
-    const tempSelectedPantry = getTempPantry();
-    setSelectedPastries(tempSelectedPantry);
   };
 
   const handleClickRadio = (vendorDetails: any) => {
     const id = vendorDetails.id;
     const ifExist = selectedVendor.includes(id);
     if (!ifExist) {
-      if (selectedVendor.length === 3) {
-        return;
-      }
+      if (selectedVendor.length >= 3) return;
       setSelectedVendor([...selectedVendor, id]);
-      // setVendorMeals([...vendorMeals, ...vendorDetails.meals]);
     } else {
       setSelectedVendor(selectedVendor.filter((item) => item !== id));
-      // setVendorMeals(
-      //   vendorMeals.filter(
-      //     (item: any) => item.vendorName !== vendorDetails.name
-      //   )
-      // );
-      // setSelectedMeal(
-      //   selectedMeal.filter(
-      //     (item: any) => item.vendorName !== vendorDetails.name
-      //   )
-      // );
     }
   };
 
-    async function fetchVendors() {
-      setIsLoadingVendor(true)
-      const { data } = await getVendors();
-      setVendors(data || []);
-      setIsLoadingVendor(false)
-    }
-  async function fetchPantries() {
-    if(!selectedVendor?.length) {
-      setVendorPantries([])
+  const fetchVendors = useCallback(async () => {
+    setIsLoadingVendor(true);
+    const { data } = await getVendors();
+    setVendors(data || []);
+    setIsLoadingVendor(false);
+  }, []);
+
+  const fetchPantries = useCallback(async () => {
+    if (!selectedVendor?.length) {
+      setVendorPantries([]);
+      setSelectedPastries([]); // Clear selections if no vendors
       return;
     }
+    setIsLoadingVendorPantries(true);
+    const pantryPromises = selectedVendor.map((vendorId) =>
+      getPantries({ vendorBusinessId: vendorId, ...filters })
+    );
+    const results = await Promise.all(pantryPromises);
+    const combinedPantries = results.flatMap((result) => result.data || []);
+    setVendorPantries(combinedPantries);
+    // Filter selectedPastries to keep only items in new vendorPantries
+    setSelectedPastries((prev: any[]) =>
+      prev.filter((pastry) =>
+        combinedPantries.some((item) => item.id === pastry.id)
+      )
+    );
+    setIsLoadingVendorPantries(false);
+  }, [selectedVendor, filters]);
 
-    setIsLoadingVendorPantries(true)
-      const pantryPromises = selectedVendor.map((vendorId) =>
-    getPantries({ vendorBusinessId: vendorId, ...filters })
-  );
-     const results = await Promise.all(pantryPromises);
+  useEffect(() => {
+    fetchPantries();
+  }, [selectedVendor, filters, fetchPantries]);
 
-      const combinedPantries = results.flatMap(result => result.data || []);
-
-      setVendorPantries(combinedPantries)
-
-  setIsLoadingVendorPantries(false)
-
-  }
-
-  useEffect(() => {fetchPantries()}, [selectedVendor, filters])
+  const handleInitFetches = useCallback(async () => {
+    await handleFetchSystemPantries();
+    await handleFetchPantryCategory();
+    const tempSelectedPantry = getTempPantry();
+    console.log("Temp Pantry on Init:", tempSelectedPantry);
+    setSelectedPastries(tempSelectedPantry || []);
+  }, []);
 
   useEffect(() => {
     handleInitFetches();

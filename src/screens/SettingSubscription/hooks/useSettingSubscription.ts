@@ -1,11 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
 import { paymentSettings } from "@/service/payment.service";
-import { getTeamGroups, updateTeamGroup } from "@/service/team.service";
+import {
+  FetchTeamMembers,
+  getTeamGroups,
+  updateTeamGroup,
+} from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
 import useUser from "@/utils/useUser";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export interface GroupProps {
   name: string;
@@ -14,11 +20,71 @@ export interface GroupProps {
   groupId: number;
 }
 
+interface Invitee {
+  id: number;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone_no: string;
+  avatarUrl: string;
+}
+
+interface TeamMember {
+  id: number;
+  email: string;
+  token: string;
+  accepted: boolean;
+  invitee?: Invitee;
+  role?: string;
+}
+
+interface GroupMember {
+  id: number;
+  first_name: string;
+  last_name: string;
+  email: string;
+  isActive: boolean;
+  orderPausedTill: string | null;
+  role: { name: string };
+  avatarUrl?: string;
+  unverified?: boolean;
+}
+
+interface GroupItem {
+  id: number;
+  name: string;
+  management_percentage: number;
+  member_percentage: number;
+  members: GroupMember[];
+}
+
+export interface Group {
+  groupName: string;
+  isChecked: boolean;
+  id: number;
+  management_percentage: number;
+  member_percentage: number;
+  members: {
+    isChecked: boolean;
+    name: string;
+    status: string;
+    orderStatus: string;
+    role: string;
+    email: string;
+    image?: string;
+    teamMemberId: number;
+    groupMemberId: number;
+    unverified: boolean;
+  }[];
+}
+
 const useSettingSubscription = () => {
   const { business } = useUser();
   const [selectedPlan, setSelectedPlan] = useState(options[0]);
   const { successToast, errorToast } = useToast();
   const { setReduxUserBusiness } = useUser();
+  const [teamGroups, setTeamGroups] = useState<Group[] | null>(null);
+  const [isGroupLoading, setIsGroupLoading] = useState(false);
   const [selectedValue, setSelectedValue] = useState(0);
   const [selectedSubValue, setSelectedSubValue] = useState(0);
   const [firstValue, setFirstValue] = useState<number | "">("");
@@ -97,11 +163,11 @@ const useSettingSubscription = () => {
     inputClasses: "!h-8",
     label: "Preferred budget",
     labelOnTop: true,
-    labelClassName: "text-xs text-textColorGray500 font-medium",
+    labelClassName: "text-xs text-textColorGray500 font-medium !mb-1",
     errorText:
       "Please note that your pantry would be updated when your budget is changed",
     errorTextClassName:
-      "!mt-0 text-xs !text-textColorGray500 !font-light sm:hidden",
+      "!mt-0 !sm:mt-1 text-xs !text-textColorGray500 !font-light",
   };
 
   const onSelect = (value: any, option: any) => {
@@ -134,17 +200,18 @@ const useSettingSubscription = () => {
       closePaymentModal();
       successToast("Payment Setup Successful!");
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
     setIsLoading(false);
   };
 
-  const fetchGroups = async () => {
+  const fetchGroups = useCallback(async () => {
     try {
       const { data } = await getTeamGroups();
-      const resData = data
-        .filter((item: any) => item.name !== "Others")
+      const groupArray = data?.groups || [];
+      const resData = groupArray
+        ?.filter((item: any) => item.name !== "Others")
         .map((item: any) => ({
           name: item.name || "",
           member_percentage: parseInt(item.member_percentage),
@@ -152,36 +219,11 @@ const useSettingSubscription = () => {
           groupId: item.id,
         }));
       setGroups(resData);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  const handleGroupPayment = async () => {
-    setIsLoading(true);
-    try {
-      const reqData: GroupProps = {
-        name: selectedGroupPlan?.name || "",
-        groupId: selectedGroupPlan?.groupId || 0,
-        management_percentage:
-          selectedValue === 1 ? Number(firstValue) : isSoloManagement ? 100 : 0,
-        member_percentage:
-          selectedValue === 1
-            ? Number(secondValue)
-            : isSoloManagement
-            ? 0
-            : 100,
-      };
-      await updateTeamGroup(reqData);
-      closePaymentModal();
-      await fetchGroups();
-      successToast("Update Group Successful!");
     } catch (error: any) {
-      console.log(error);
-      errorToast(error.message);
+      console.error(error);
+      errorToast(error?.message || "Failed to fetch groups");
     }
-    setIsLoading(false);
-  };
+  }, [errorToast]);
 
   useEffect(() => {
     if (!selectedGroupPlan) {
@@ -205,7 +247,152 @@ const useSettingSubscription = () => {
       }
     }
     fetchGroups();
+  }, [
+    business?.management_percentage,
+    business?.member_percentage,
+    selectedGroupPlan,
+  ]);
+
+  const handleGroupPayment = async () => {
+    setIsLoading(true);
+    const prevGroups = groups;
+    try {
+      const reqData: GroupProps = {
+        name: selectedGroupPlan?.name || "",
+        groupId: selectedGroupPlan?.groupId || 0,
+        management_percentage:
+          selectedValue === 1 ? Number(firstValue) : isSoloManagement ? 100 : 0,
+        member_percentage:
+          selectedValue === 1
+            ? Number(secondValue)
+            : isSoloManagement
+            ? 0
+            : 100,
+      };
+      const { data: updatedGroup } = await updateTeamGroup(reqData);
+      setGroups(
+        (prevGroups) =>
+          prevGroups?.map((group) =>
+            group.groupId === reqData.groupId
+              ? {
+                  ...group,
+                  management_percentage:
+                    updatedGroup.management_percentage ||
+                    reqData.management_percentage,
+                  member_percentage:
+                    updatedGroup.member_percentage || reqData.member_percentage,
+                }
+              : group
+          ) || [updatedGroup]
+      );
+      setTeamGroups(
+        (prevTeamGroups) =>
+          prevTeamGroups?.map((group) =>
+            group.id === reqData.groupId
+              ? {
+                  ...group,
+                  management_percentage:
+                    updatedGroup.management_percentage ||
+                    reqData.management_percentage,
+                  member_percentage:
+                    updatedGroup.member_percentage || reqData.member_percentage,
+                }
+              : group
+          ) || null
+      );
+      //await fetchGroups();
+      //await handleFetchTeamGroup();
+      closePaymentModal();
+      successToast("Update Group Successful!");
+    } catch (error: any) {
+      console.error("Error updating group:", error);
+      setGroups(prevGroups);
+      errorToast(error.message || "Failed to update group");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleFetchTeamGroup = useCallback(async () => {
+    setIsGroupLoading(true);
+    try {
+      const [groupResponse, membersResponse] = await Promise.all([
+        getTeamGroups(),
+        FetchTeamMembers({}),
+      ]);
+
+      const groups = Array.isArray(groupResponse.data.groups)
+        ? groupResponse.data.groups
+        : [];
+      const unverified = Array.isArray(groupResponse.data.unverified)
+        ? groupResponse.data.unverified
+        : [];
+      const teamMembers = Array.isArray(membersResponse.data.teamMembers)
+        ? membersResponse.data.teamMembers
+        : [];
+
+      const getTeamMemberId = (email: string): number | undefined => {
+        const member = teamMembers.find((m: TeamMember) => m.email === email);
+        return member?.id;
+      };
+
+      const filteredUnverified = unverified.map((item: GroupMember) => ({
+        ...item,
+        first_name: item.email,
+        last_name: "",
+        unverified: true,
+        orderPausedTill: true,
+      }));
+
+      const newGroup: GroupItem[] = groups.map((item: GroupItem) => ({
+        ...item,
+        members:
+          item.name === "Others"
+            ? [...item.members, ...filteredUnverified]
+            : item.members,
+      }));
+
+      const updatedGroup: Group[] = newGroup?.length
+        ? newGroup.map((group) => ({
+            groupName: group.name,
+            isChecked: false,
+            id: group.id,
+            management_percentage: group.management_percentage,
+            member_percentage: group.member_percentage,
+            members: Array.isArray(group.members)
+              ? group.members.map((item: GroupMember) => {
+                  const teamMemberId = getTeamMemberId(item.email);
+                  return {
+                    isChecked: false,
+                    name:
+                      `${item.first_name || ""} ${
+                        item.last_name || ""
+                      }`.trim() || item.email,
+                    status: item.isActive ? "Active" : "Inactive",
+                    orderStatus: item.orderPausedTill ? "Off" : "On",
+                    role: item.role?.name || "Unknown",
+                    email: item.email,
+                    image: item.avatarUrl,
+                    teamMemberId: teamMemberId || item.id,
+                    groupMemberId: item.id,
+                    unverified: !!item.unverified,
+                  };
+                })
+              : [],
+          }))
+        : [];
+
+      setTeamGroups(updatedGroup);
+    } catch (error: any) {
+      console.error("Error fetching team groups:", error);
+      errorToast(error.message || "Failed to fetch team groups");
+    }
+    setIsGroupLoading(false);
   }, []);
+
+  useEffect(() => {
+    handleFetchTeamGroup();
+  }, [handleFetchTeamGroup]);
 
   return {
     selectedPlan,
@@ -232,6 +419,8 @@ const useSettingSubscription = () => {
     selectedGroupPlan,
     handleGroupPayment,
     isLoading,
+    teamGroups,
+    isGroupLoading,
   };
 };
 

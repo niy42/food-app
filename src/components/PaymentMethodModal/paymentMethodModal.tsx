@@ -144,7 +144,12 @@ const PaymentMethodModal: FC<{
           )}
           <PFMenuItem
             className="!p-0"
-            onClick={() => setPayWithCard(!payWithCard)}
+            onClick={() => {
+              setPayWithCard(!payWithCard)
+              if(!payWithCard){
+                setPaWithStoreCredit(!!payWithCard)
+              }
+            }}
             menuItemClassName="flex flex-row items-start gap-x-4 h-full bg-[#F9FAFB] rounded-lg justify-between"
             centerItem={
               <div className="flex flex-col gap-y-2">

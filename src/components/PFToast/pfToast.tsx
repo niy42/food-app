@@ -30,17 +30,20 @@ export const PFToast = () => {
     reduxDispatch(setToastData({ message: "" }));
   };
   return (
-    <Toast
-      open={!!message}
-      message={message}
-      duration={duration}
-      onClose={handleDismiss}
-      showDismissButton={showDismissButton}
-      ContentProps={{
-        classes: { root: toastContentClassNameMap[type as ToastType] },
-      }}
-      anchorOrigin={{ vertical: "top", horizontal: "center" }}
-      dismissBtnClassName="text-textColor opacity-50"
-    />
+    <>
+      {" "}
+      <Toast
+        open={!!message}
+        message={message}
+        duration={duration}
+        onClose={handleDismiss}
+        showDismissButton={showDismissButton}
+        ContentProps={{
+          classes: { root: toastContentClassNameMap[type as ToastType] },
+        }}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+        dismissBtnClassName="text-textColor opacity-50"
+      />
+    </>
   );
 };

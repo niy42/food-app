@@ -17,6 +17,8 @@ import Link from "next/link";
 import { getUserPantry } from "@/service/user.profile.service";
 import { useToast } from "@/utils/useToast";
 import { getSettingTab, setSettingTab } from "@/utils/utils";
+import MobileSetting from "../MobileSetting/mobileSetting";
+import BrevoChatWidget from "../BrevoChatWidget";
 
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -51,6 +53,12 @@ function a11yProps(index: number) {
   };
 }
 
+const handleOpenChat = () => {
+  if ((window as any)?.BrevoConversations) {
+    (window as any).BrevoConversations("openChat", true);
+  }
+};
+
 const SettingLayout = () => {
   const [value, setValue] = useState(0);
   const { isAdmin, isEmployee } = useUser();
@@ -73,8 +81,9 @@ const SettingLayout = () => {
         window.open(link, "_blank");
         return;
       } else if (newValue === 5) {
-        const link = "https://wa.me/c/2349074549181";
-        window.open(link, "_blank");
+        // const link = "https://wa.me/c/2349074549181";
+        // window.open(link, "_blank");
+        handleOpenChat();
         return;
       }
     } else {
@@ -83,8 +92,9 @@ const SettingLayout = () => {
         window.open(link, "_blank");
         return;
       } else if (newValue === 6) {
-        const link = "https://wa.me/c/2349074549181";
-        window.open(link, "_blank");
+        // const link = "https://wa.me/c/2349074549181";
+        // window.open(link, "_blank");
+        handleOpenChat();
         return;
       }
     }
@@ -121,17 +131,17 @@ const SettingLayout = () => {
           break;
       }
     }
-  }, [tab]);
+  }, [tab, isEmployee]);
 
   const filterSettingsFields = (fields: any) => {
     return fields
       .filter((field: any) => {
         if (isAdmin) {
-          return field.value !== "Meal schedule";
+          return field.value !== "Meal schedule" && field.value !== "Pantry";
         } else {
           return (
             field.value !== "Manage subscriptions" &&
-            field.value !== "Manage delivery"
+            field.value !== "Meal Credit"
           );
         }
       })
@@ -152,104 +162,113 @@ const SettingLayout = () => {
   const filteredFields = filterSettingsFields(SETTINGS_FIELDS);
 
   return (
-    <div className="h-[calc(100vh-156px)] sm:w-full flex flex-row gap-x-6 sm:gap-x-2">
-      <div className="h-full flex flex-col">
-        <div className="flex flex-col gap-y-4">
-          <Box
-            sx={{
-              flexGrow: 1,
-              display: "flex",
-              height: "100%",
-            }}
-          >
-            <Tabs
-              TabIndicatorProps={{
-                children: <span className="MuiTabs-indicatorSpan" />,
-              }}
-              orientation="vertical"
-              value={value}
-              onChange={handleChange}
-              aria-label="Vertical tabs example"
+    <>
+      <div className="h-[calc(100vh-156px)] sm:hidden flex flex-row gap-x-6 sm:gap-x-2">
+        <div className="h-full flex flex-col">
+          <div className="flex flex-col gap-y-4 justify-between flex-1">
+            <Box
               sx={{
-                width: {
-                  xs: "150px",
-                  sm: "266px",
-                },
-                backgroundColor: "white",
-                borderRadius: "8px",
-                gap: "4px",
-                padding: "6px !important",
-                "& .MuiTabs-indicator": {
-                  display: "none",
-                  maxHeight: 0,
-                  height: 0,
-                },
+                // flexGrow: 1,
+                display: "flex",
+                // height: "100%",
               }}
             >
-              {filteredFields.map((item: any, index: number) => (
-                <Tab
-                  key={index}
-                  icon={item.icon}
-                  iconPosition="start"
-                  label={item.value}
-                  className="!justify-start min-h-7 !h-9 !py-[6px] !px-3 !normal-case text-sm font-normal rounded-lg"
-                  sx={{
-                    "&.Mui-selected": {
-                      color: "#2e0352 !important",
-                      fontWeight: "600 !important",
-                      backgroundColor: "#f2f4f7",
-                      "@media (max-width: 640px)": {
-                        overflow: "scroll",
+              <Tabs
+                TabIndicatorProps={{
+                  children: <span className="MuiTabs-indicatorSpan" />,
+                }}
+                orientation="vertical"
+                value={value}
+                onChange={handleChange}
+                aria-label="Vertical tabs example"
+                sx={{
+                  width: {
+                    xs: "150px",
+                    sm: "266px",
+                  },
+                  backgroundColor: "white",
+                  borderRadius: "8px",
+                  gap: "4px",
+                  padding: "6px !important",
+                  "& .MuiTabs-indicator": {
+                    display: "none",
+                    maxHeight: 0,
+                    height: 0,
+                  },
+                }}
+              >
+                {filteredFields.map((item: any, index: number) => (
+                  <Tab
+                    key={index}
+                    icon={item.icon}
+                    iconPosition="start"
+                    label={item.value}
+                    className="!justify-start min-h-7 !h-9 !py-[6px] !px-3 !normal-case text-sm font-normal rounded-lg"
+                    sx={{
+                      "&.Mui-selected": {
+                        color: "#2e0352 !important",
+                        fontWeight: "600 !important",
+                        backgroundColor: "#f2f4f7",
+                        "@media (max-width: 640px)": {
+                          overflow: "scroll",
+                        },
                       },
-                    },
-                  }}
-                  {...a11yProps(index)}
-                />
-              ))}
-            </Tabs>
-          </Box>
-          <div className="flex flex-col gap-y-4 bg-white rounded-lg w-[266px] sm:w-full px-[14px] pt-[10px] pb-5">
-            <Typography className="text-xs text-textSecondaryGrey">
-              Connect with us on socials
-            </Typography>
-            <div className="flex flex-row gap-x-4">
-              <Link href="https://www.facebook.com/TryPocketfood?mibextid=ZbWKwL">
-                <Facebook />
-              </Link>
-              <Link href="https://www.tiktok.com/@pocketfood.io?_t=8rzIlQRcRNY&_r=1">
-                <Tiktok />
-              </Link>
-              <Link href="https://www.instagram.com/pocketfood.io?igsh=Yzd3aHhxZWY1bGt3">
-                <Instagram />
-              </Link>
-              <Link href="https://www.linkedin.com/company/pocketfood/">
-                <Linkedin />
-              </Link>
+                    }}
+                    {...a11yProps(index)}
+                  />
+                ))}
+              </Tabs>
+            </Box>
+            <div className="flex flex-col gap-y-4 bg-white rounded-lg w-[266px] sm:w-full px-[14px] pt-[10px] pb-5">
+              <Typography className="text-xs text-textSecondaryGrey">
+                Connect with us on socials
+              </Typography>
+              <div className="flex flex-row gap-x-4">
+                <Link href="https://www.facebook.com/TryPocketfood?mibextid=ZbWKwL">
+                  <Facebook />
+                </Link>
+                <Link href="https://www.tiktok.com/@pocketfood.io?_t=8rzIlQRcRNY&_r=1">
+                  <Tiktok />
+                </Link>
+                <Link href="https://www.instagram.com/pocketfood.io?igsh=Yzd3aHhxZWY1bGt3">
+                  <Instagram />
+                </Link>
+                <Link href="https://www.linkedin.com/company/pocketfood/">
+                  <Linkedin />
+                </Link>
+              </div>
             </div>
           </div>
+          <Typography className="text-xs mt-4 text-textSecondaryGrey w-[266px] sm:w-[150px] font-medium flex items-end">
+            &copy; Copyright 2024.{" "}
+            <span className="inline sm:hidden">Pocketfood Inc.</span>
+          </Typography>
         </div>
-        <Typography className="text-xs text-textSecondaryGrey h-full w-[266px] sm:w-[150px] font-medium flex items-end">
-          &copy; Copyright 2024.{" "}
-          <span className="inline sm:hidden">Pocketfood Inc.</span>
-        </Typography>
+        <div className="w-full h-full">
+          {filteredFields.map((item: any, index: number) => (
+            <div
+              key={index}
+              id={`simple-tab2panel-${index}`}
+              role="tab2panel"
+              hidden={value !== index}
+              aria-labelledby={`simple-tab2-${index}`}
+              className="w-full h-full"
+            >
+              {value === index && (
+                <Box sx={{ width: "100%", height: "100%" }}>
+                  {item.component}
+                </Box>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="w-full h-full">
-        {filteredFields.map((item: any, index: number) => (
-          <div
-            key={index}
-            id={`simple-tab2panel-${index}`}
-            role="tab2panel"
-            hidden={value !== index}
-            aria-labelledby={`simple-tab2-${index}`}
-            className="w-full h-full"
-          >
-            {value === index && (
-              <Box sx={{ width: "100%", height: "100%" }}>{item.component}</Box>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
+      <Box className="hidden sm:block">
+        <MobileSetting filteredFields={filteredFields} />
+      </Box>
+
+      <BrevoChatWidget />
+    </>
   );
 };
 

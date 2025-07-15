@@ -5,11 +5,10 @@
 import React, { useEffect, useState, Dispatch } from "react";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Checkbox, Typography } from "@mui/material";
-import { ITEMS_PER_PAGE, MEMBERS_CHECKOUT_TABLE_FIELDS } from "@/constants";
+import { ITEMS_PER_PAGE } from "@/constants";
 import { PFDropdown } from "@/components/PFDropdown";
 import { DropdownOptionProps } from "@/utils/interfaces";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
-import { EMPLOYEE_CHECKOUT_FIELDS } from "./checkout.constant";
 import {
   fetchCheckout,
   initializeOrderPayment,
@@ -23,34 +22,35 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
-import useServerEvent from "@/utils/useServerEvent";
 import { paymentMethodsEnum } from "@/components/PaymentMethodModal";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
-const useCheckOutPageUtils = ({
-  setUserTabCheckout,
-}: {
-  setUserTabCheckout: Dispatch<any>;
-}) => {
+const useCheckOutPageUtils = () => {
   const { successToast, errorToast } = useToast();
-  const { isEmployee, resetUserReduxData } = useUser();
+  const { isEmployee, user, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
+  const { updateDashboardCheckout } = useDashboardCounts();
+
+
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
-  const [checkedData, setCheckedData] = useState<any>([]);
   const [checkoutTotalAmount, setCheckoutTotalAmount] = useState(0);
   const [checkoutTotalAdminPayment, setCheckoutTotalAdminPayment] = useState(0);
-  const [checkoutTotalPaidAmount, setCheckoutTotalPaidAmount] = useState(0);
-  const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
+  const [checkoutTotalPaidAmount, setCheckoutTotalPaidAmount] =
+    useState<number>(0);
+  const [isCheckoutLoading, setIsCheckoutLoading] = useState<boolean>(false);
+  const [checkoutUrl, setCheckoutUrl] = useState<string>("");
   const [responseMessage, setResponseMessage] = useState<{
     status: "error" | "success";
     message: string;
   }>({ status: "error", message: "" });
   const [isToastModalOpen, setIsToastModalOpen] = useState(false);
-  const [isLoadingPayment, setIsLoadingPayment] = useState(false)
-  const { data: paymentReceived, error } = useServerEvent("paymentReceived");
+  const [isLoadingPayment, setIsLoadingPayment] = useState(false);
 
-  const popup = new PaystackPop();
-
+  const [scheduledWindow, setScheduledWindow] = useState({
+    date: "",
+    deliveryWindow: "",
+  });
   const itemsPage = screen.width < 640 ? 5 : ITEMS_PER_PAGE;
 
   const openToastModal = () => {
@@ -126,12 +126,12 @@ const useCheckOutPageUtils = ({
 
   const headers = [
     <Box className="flex gap-1 items-center" key={0}>
-      <input
+      {/* <input
         checked={allChecked}
         onChange={(e) => handleToggleAll()}
         type="checkbox"
         className={`${isEmployee && "sm:hidden"}`}
-      />
+      /> */}
       <Typography className="text-xs font-medium">Name</Typography>
     </Box>,
     "Meals Selected(Qty)",
@@ -162,8 +162,7 @@ const useCheckOutPageUtils = ({
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center">
-            {allChecked && (
-              <input
+              {/* <input
                 className={`sm:hidden ${
                   isEmployee && allChecked && "sm:block"
                 }`}
@@ -171,8 +170,7 @@ const useCheckOutPageUtils = ({
                 checked={allChecked}
                 onChange={() => {}}
                 type="checkbox"
-              />
-            )}
+              /> */}
             <div className="flex gap-2 items-center">
               {isEmployee ? (
                 <div>
@@ -311,7 +309,7 @@ const useCheckOutPageUtils = ({
     setIsCheckoutLoading(true);
     try {
       const { data } = await fetchCheckout();
-      setUserTabCheckout(data.length);
+      updateDashboardCheckout(data.length);
       const totalAmount = await data.reduce((total: any, item: any) => {
         const subTotal = item.pantryItem.price * item.quantity;
         return total + subTotal;
@@ -360,12 +358,14 @@ const useCheckOutPageUtils = ({
 
   useEffect(() => {
     fetchBusinessCheckout();
-  }, [paymentReceived]);
+  }, []);
 
   const initializeTransaction = async (paymentType: paymentMethodsEnum) => {
-    setIsLoadingPayment(true)
+    setIsLoadingPayment(true);
     try {
-      const { data, message } = await initializeOrderPayment({applyMealCredit: paymentType === paymentMethodsEnum.storeCredit});
+      const { data, message } = await initializeOrderPayment({
+        applyMealCredit: paymentType === paymentMethodsEnum.storeCredit,
+      });
       if (message === "Checkout completed") {
         setResponseMessage({
           status: "success",
@@ -373,23 +373,24 @@ const useCheckOutPageUtils = ({
         });
         return openToastModal();
       }
-      const { access_code, reference } = data;
-      if(access_code){
-        await popup.resumeTransaction(access_code);
-        return;
-      } else {
-      successToast("Order placed successfully")
-      }
 
+      const { access_code, payment_link } = data;
+
+      if (payment_link) {
+        setCheckoutUrl(payment_link);
+
+        //  popup.resumeTransaction(access_code);
+      } else {
+        successToast("Order placed successfully");
+      }
     } catch (error: any) {
-      console.log(error);
       setResponseMessage({
         status: "error",
         message: error.message,
       });
       openToastModal();
     }
-    setIsLoadingPayment(false)
+    setIsLoadingPayment(false);
   };
 
   const navigateToSettings = () => {
@@ -421,9 +422,20 @@ const useCheckOutPageUtils = ({
     }
   };
 
+  function onPaymentSuccessful() {
+    setCheckoutUrl("");
+    successToast("Order placed successfully");
+    fetchBusinessCheckout();
+  }
+
+  function onScheduleDelivery(event: { date: string; deliveryWindow: string }) {
+    setScheduledWindow(event);
+  }
+
   return {
     headers,
     employeeHeaders,
+    checkoutUrl,
     initializeTransaction,
     checkoutData,
     setCheckoutData,
@@ -438,9 +450,13 @@ const useCheckOutPageUtils = ({
     isToastModalOpen,
     openToastModal,
     closeToastModal,
+    setCheckoutUrl,
+    onPaymentSuccessful,
     responseMessage,
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,
+    scheduledWindow,
+    onScheduleDelivery,
   };
 };
 

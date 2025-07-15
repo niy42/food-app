@@ -1,46 +1,68 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import { Box, MenuItem, Radio, RadioGroup, Typography } from "@mui/material";
-import React, { useState } from "react";
+import {
+  Box,
+  MenuItem,
+  Radio,
+  RadioGroup,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
+import React, { useState, useMemo } from "react";
 import { menuItemSubData } from "../../PaymentType";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import CloseIcon from "@mui/icons-material/Close";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { PFDropdown } from "@/components/PFDropdown";
+import { PFModal } from "@/components/PFModal";
 import styles from "./teamModal.module.css";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import Checkbox from "@/assets/svg/Checkbox.svg";
+import Plus from "@/assets/svg/plus.svg";
 import useCreateTeamModal from "./hooks/useCreateTeamModal";
 import { PFButton } from "@/components/PFButton";
 import DP from "@/assets/image/user-default.png";
+import { Group } from "@/components/PFCustomTable/useCustomTableActions";
 
-interface NewItem {
+interface TeamMember {
   id: number;
-  value: any;
+  invitee?: {
+    first_name?: string;
+    last_name?: string;
+    avatarUrl?: string;
+  };
+  accepted?: boolean;
+  name?: string;
+  image?: string;
 }
+
 interface CreateTeamModalProps {
   headerText: string;
   buttonActionText: string;
-  teamMembers?: any;
+  teamMembers?: TeamMember[];
   handleClose: () => void;
   handleFetchTeamGroup: () => void;
-  selectedGroup?: any;
+  handleSelectedGroup?: () => void;
+  selectedGroup?: Group | null;
 }
+
 export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   headerText,
   buttonActionText,
   teamMembers,
   handleClose,
   handleFetchTeamGroup,
-  selectedGroup,
+  ...props
 }) => {
-  const [selectedInputArray, setSelectedInputArray] = useState<NewItem[]>([]);
+  const { handleSelectedGroup } = props;
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [inputValues, setInputValues] = useState<string>("Select");
-
   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>({});
-  const [keepOpen, setKeepOpen] = useState(true);
+  const [keepOpen, setKeepOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
 
   const {
     selectedTeamMembers,
@@ -57,59 +79,206 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     isGroupLoading,
     removeInputField,
     setRemoveInputField,
-    selectedMenuItemSubDataId,
     setSelectedMenuItemSubDataId,
     selectedItem,
     setSelectedItem,
   } = useCreateTeamModal({
     handleClose,
     handleFetchTeamGroup,
-    selectedGroup,
     teamMembers,
   });
 
-  const SelectedImg = () => {
-    return (
-      <>
-        <Box component="div" className="flex flex-row px-3">
-          {" "}
-          {selectedTeamMembers.length === 1 ? (
-            <PFAvatarVisual
-              className="rounded-full border border-solid border-textColor w-11 h-11"
-              size={44}
-              imageLink={selectedTeamMembers[0]?.image || DP}
-            />
-          ) : selectedTeamMembers.length >= 1 &&
-            selectedTeamMembers.length <= 2 ? (
-            selectedTeamMembers.map((member: any, index: number) => (
-              <PFAvatarVisual
-                key={index}
-                className="rounded-full -ml-3 border border-solid border-textColor w-11 h-11"
-                size={44}
-                imageLink={member?.image || DP}
-              />
-            ))
-          ) : (
-            selectedTeamMembers
-              .slice(0, 3)
-              .map((member: any, index: number) => (
-                <PFAvatarVisual
-                  key={index}
-                  className="rounded-full -ml-3 border border-solid border-textColor"
-                  size={44}
-                  imageLink={member?.image || DP}
-                />
-              ))
-          )}
-        </Box>
-      </>
-    );
-  };
+  if (handleSelectedGroup) {
+    handleSelectedGroup();
+  }
 
-  console.log(selectedTeamMembers);
+  const SelectedImg = () => (
+    <Box component="div" className="flex flex-row px-3">
+      {selectedTeamMembers?.length === 1 ? (
+        <PFAvatarVisual
+          className="rounded-full border border-solid border-textColor w-8 h-8"
+          size={44}
+          imageLink={selectedTeamMembers[0]?.image || DP}
+        />
+      ) : selectedTeamMembers.length >= 2 && selectedTeamMembers.length <= 2 ? (
+        selectedTeamMembers.map((member: TeamMember, index: number) => (
+          <PFAvatarVisual
+            key={index}
+            className="rounded-full -ml-3 border border-solid border-textColor w-8 h-8"
+            size={44}
+            imageLink={member?.image || DP}
+          />
+        ))
+      ) : (
+        selectedTeamMembers
+          .slice(0, 3)
+          .map((member: TeamMember, index: number) => (
+            <PFAvatarVisual
+              key={index}
+              className="rounded-full -ml-3 border border-solid border-textColor"
+              size={44}
+              imageLink={member?.image || DP}
+            />
+          ))
+      )}
+    </Box>
+  );
+
+  const renderTriggerContent = () => (
+    <div
+      className={`${
+        styles.noScrollBar
+      } border border-solid border-slate-400 p-2 h-auto justify-start items-start rounded-xl flex flex-wrap gap-x-2 gap-y-2 overflow-y-scroll ${selectedTeamMembers?.length ? ' w-full' : ' w-auto'}`}
+    >
+      {selectedTeamMembers?.length ? (
+        selectedTeamMembers.map((item: TeamMember, index: number) => (
+          <div
+            className="flex gap-2 items-center py-1 px-2 bg-badgeBg rounded-full "
+            key={item?.id || index}
+          >
+            <PFAvatarVisual
+              className="rounded-full border border-solid border-textColor min-w-4 h-4 w-4"
+              size={15}
+              imageLink={item?.image || DP}
+            />
+            <Typography className="!text-xs !font-light !text-textColor">{item?.name}</Typography>
+            <input
+              type="checkbox"
+              id={`member-${item.id}`}
+              checked={isChecked[item.id]}
+              className="hidden"
+              readOnly
+            />
+          </div>
+        ))
+      ) : (
+        <div className="flex gap-2 justify-center items-center">
+          <span className="!text-xs">Add</span>
+          <div className="h-4 w-4 rounded-full flex justify-center items-center border border-slate-400 border-dashed">
+            <Plus />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  const filteredTeamMembers = useMemo(() => {
+    if (!searchQuery)
+      return (
+        teamMembers?.filter((item: TeamMember) => item?.accepted === true) || []
+      );
+    return (
+      teamMembers?.filter(
+        (item: TeamMember) =>
+          item?.invitee !== null &&
+          `${item.invitee?.first_name || ""} ${item.invitee?.last_name || ""}`
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase())
+      ) || []
+    );
+  }, [teamMembers, searchQuery]);
+
+  const renderOptionsContent = () => (
+    <div className="flex flex-col gap-2 p-4">
+      <input
+        type="text"
+        placeholder="Search team members..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="w-full p-2 mb-4 border border-slate-300 rounded-lg"
+      />
+      {filteredTeamMembers.length ? (
+        filteredTeamMembers.map((item: TeamMember) => (
+          <div
+            id={`member-option-${item.id}`}
+            className="flex justify-between items-center p-2 hover:bg-gray-100 cursor-pointer"
+            key={item.id}
+            onClick={() => {
+              const newItem: TeamMember = {
+                id: item.id,
+                name: `${item?.invitee?.first_name} ${item?.invitee?.last_name}`,
+                image: item?.invitee?.avatarUrl,
+              };
+              const isInTheArray = selectedTeamMembers.some(
+                (element: unknown) => (element as TeamMember).id === item.id
+              );
+              setSelectedTeamMembers(
+                isInTheArray
+                  ? selectedTeamMembers.filter(
+                      (itemVal: unknown) =>
+                        (itemVal as TeamMember).id !== item.id
+                    )
+                  : [...selectedTeamMembers, newItem]
+              );
+              setIsChecked((prev) => ({ ...prev, [item.id]: !isInTheArray }));
+              if (!isMobile) setKeepOpen(true);
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <PFAvatarVisual
+                className="rounded-full border border-solid border-textColor"
+                size={20}
+                imageLink={item?.invitee?.avatarUrl || DP}
+              />
+              {`${item.invitee?.first_name || "uninvited user"} ${
+                item.invitee?.last_name || ""
+              }`}
+            </div>
+            <input
+              type="checkbox"
+              id={`member-option-${item.id}`}
+              checked={selectedTeamMembers.some(
+                (itemVal: unknown) => (itemVal as TeamMember).id === item.id
+              )}
+              readOnly
+            />
+          </div>
+        ))
+      ) : (
+        <div>No team members found</div>
+      )}
+    </div>
+  );
+
+  const renderPaymentTriggerContent = () => (
+    <PFTextField
+      value={inputValues}
+      readOnly
+      inputClasses="text-textColor text-base font-medium"
+      className="mb-6"
+      placeholder="Select Payment Type"
+      onClick={() => setPaymentModalOpen(true)}
+    />
+  );
+
+  const renderPaymentOptionsContent = () => (
+    <div className="flex flex-col gap-2 p-4">
+      {menuItemSubData.length ? (
+        menuItemSubData.map((createGroupItem) => (
+          <MenuItem
+            className="text-textColor text-xs font-medium p-2 hover:bg-gray-100"
+            key={createGroupItem.id}
+            value={createGroupItem.firstText}
+            onClick={() => {
+              setSelectedMenuItemSubDataId(createGroupItem.id);
+              setSelectedItem(
+                menuItemSubData.find((item) => item.id === createGroupItem.id)
+              );
+              setInputValues(createGroupItem.firstText);
+              setPaymentModalOpen(false);
+            }}
+          >
+            {createGroupItem.firstText}
+          </MenuItem>
+        ))
+      ) : (
+        <div>No payment types available</div>
+      )}
+    </div>
+  );
 
   return (
-    <Box className="">
+    <Box>
       <Box className="flex justify-between items-center">
         <Typography className="text-xl font-cormorant font-bold text-textColor mb-2">
           {headerText}
@@ -124,148 +293,132 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
           e.preventDefault();
         }}
         action="submit"
-        className="h-[350px] overflow-y-auto hide-scrollbar"
+        className="overflow-y-auto hide-scrollbar"
       >
         <PFTextField
           placeholder="Group name"
           className=""
           value={groupName}
-          onChange={(e: any) => setGroupName(e.target.value)}
+          onChange={(e) => setGroupName(e.target.value)}
         />
-        <Typography className=" text-sm text-textSecondaryGrey mt-3 mb-1">
+        <Typography className="text-sm text-textSecondaryGrey mt-3 mb-1">
           Add Team members
         </Typography>
         {removeInputField ? (
-          <PFDropdown
-            alignDialog={{ vertical: "center" }}
-            triggerComponent={
-              <div
-                className={`${styles.noScrollBar} border border-solid border-slate-400 p-2 h-20 w-full rounded-lg flex flex-wrap gap-x-2 gap-y-2 overflow-y-scroll`}
+          isMobile ? (
+            <>
+              <Box className="cursor-pointer w-full" onClick={() => setKeepOpen(true)}>
+                {renderTriggerContent()}
+              </Box>
+              <PFModal
+                isOpen={keepOpen}
+                onClose={() => {
+                  setKeepOpen(false);
+                  setIsChecked((prev) =>
+                    Object.fromEntries(
+                      Object.keys(prev).map((key) => [key, false])
+                    )
+                  );
+                }}
+                maxHeight="80vh"
+                width="100%"
+                radius="16px 16px 0 0"
+                modalStyle={{ padding: 0 }}
               >
-                {selectedTeamMembers && !!selectedTeamMembers?.length ? (
-                  selectedTeamMembers.map((item: any, index: number) => (
-                    <div
-                      className="flex gap-2 items-center py-1 px-2 bg-badgeBg rounded-full w-fit h-fit"
-                      key={item?.id || index}
-                    >
-                      <PFAvatarVisual
-                        className="rounded-full border border-solid border-textColor"
-                        size={20}
-                        imageLink={item?.image || DP}
-                      />
-                      <label htmlFor={item} className="text-xs font-light">
-                        {selectedGroup
-                          ? item.name
-                          : `${item?.invitee?.last_name || ""} ${
-                              item?.invitee?.first_name || ""
-                            }`}
-                      </label>
-                      <input
-                        type="checkbox"
-                        checked={isChecked[item.id]}
-                        className="hidden"
-                      />
-                    </div>
-                  ))
-                ) : (
-                  <span />
-                )}
-              </div>
-            }
-            maxHeight={330}
-            dialogWidth={402}
-            itemClassName={`${styles.removePaddingSec}`}
-            dialogBodyClassName={`${styles.noScrollBar}`}
-            hasSearch
-            keepOpen={keepOpen}
-            onClose={() => {
-              setKeepOpen(false);
-              setIsChecked((prevState) => {
-                const updatedState = Object.fromEntries(
-                  Object.keys(prevState).map((key) => [key, false])
+                {renderOptionsContent()}
+              </PFModal>
+            </>
+          ) : (
+            <PFDropdown
+              alignDialog={{ vertical: "center" }}
+              triggerComponentClass="px-2 !rounded-xl !w-full !justify-start"
+              triggerComponent={renderTriggerContent()}
+              maxHeight={330}
+              dialogWidth={402}
+              itemClassName={`${styles.removePaddingSec}`}
+              dialogBodyClassName={`${styles.noScrollBar}`}
+              hasSearch
+              keepOpen={keepOpen}
+              onClose={() => {
+                setKeepOpen(false);
+                setIsChecked((prev) =>
+                  Object.fromEntries(
+                    Object.keys(prev).map((key) => [key, false])
+                  )
                 );
-                return updatedState;
-              });
-            }}
-            handleClickOpen={() => {
-              setKeepOpen(true);
-            }}
-            onSelect={(e) => {
-              setKeepOpen(true);
-            }}
-            options={
-              teamMembers && !!teamMembers?.length
-                ? [
-                    ...teamMembers.map((item: any) => ({
-                      value: item.id,
-                      name: item,
-                      component: (
-                        <div
-                          id={String(item.id)}
-                          className="flex justify-between items-center"
-                          onClick={(e) => {
-                            setKeepOpen(true);
-                            const newItem: any = {
-                              id: item.id,
-                              name: `${item?.invitee?.first_name} ${item?.invitee?.last_name}`,
-                              image: item?.invitee?.avatarUrl,
-                              value: item,
-                            };
-                            const isInTheArray = (
-                              selectedTeamMembers || []
-                            ).some((element: any) => element.id === item.id);
-                            isInTheArray
-                              ? setSelectedTeamMembers(
-                                  [
-                                    ...(selectedTeamMembers &&
-                                    !!selectedTeamMembers?.length
-                                      ? selectedTeamMembers
-                                      : []),
-                                  ].filter((itemVal) => itemVal.id !== item.id)
-                                )
-                              : setSelectedTeamMembers([
-                                  ...(selectedTeamMembers &&
-                                  !!selectedTeamMembers?.length
-                                    ? selectedTeamMembers
-                                    : []),
-                                  newItem,
-                                ]);
-                            setIsChecked(() => ({ [item.id]: !isInTheArray }));
-                          }}
-                        >
-                          <div className="flex items-center gap-2">
-                            {" "}
-                            <PFAvatarVisual
-                              className="rounded-full border border-solid border-textColor"
-                              size={20}
-                              imageLink={item?.invitee?.avatarUrl || DP}
-                            />{" "}
-                            {`${item.invitee.first_name} ${item.invitee.last_name}`}
+              }}
+              handleClickOpen={() => setKeepOpen(true)}
+              onSelect={() => setKeepOpen(true)}
+              options={
+                teamMembers?.length
+                  ? teamMembers
+                      .filter((item: TeamMember) => item?.invitee !== null)
+                      .map((item: TeamMember) => ({
+                        value: item.id,
+                        name: `${item?.invitee?.first_name || ""} ${
+                          item?.invitee?.last_name || ""
+                        }`,
+                        component: (
+                          <div
+                            id={`member-option-${item.id}`}
+                            className="flex justify-between items-center"
+                            onClick={() => {
+                              const newItem: TeamMember = {
+                                id: item.id,
+                                name: `${item?.invitee?.first_name} ${item?.invitee?.last_name}`,
+                                image: item?.invitee?.avatarUrl,
+                              };
+                              const isInTheArray = selectedTeamMembers.some(
+                                (element: TeamMember) => element.id === item.id
+                              );
+                              setSelectedTeamMembers(
+                                isInTheArray
+                                  ? selectedTeamMembers.filter(
+                                      (itemVal: TeamMember) =>
+                                        itemVal.id !== item.id
+                                    )
+                                  : [...selectedTeamMembers, newItem]
+                              );
+                              setIsChecked((prev) => ({
+                                ...prev,
+                                [item.id]: !isInTheArray,
+                              }));
+                              setKeepOpen(true);
+                            }}
+                          >
+                            <div className="flex items-center gap-2">
+                              <PFAvatarVisual
+                                className="rounded-full border border-solid border-textColor"
+                                size={20}
+                                imageLink={item?.invitee?.avatarUrl || DP}
+                              />
+                              {`${item.invitee?.first_name || ""} ${
+                                item.invitee?.last_name || ""
+                              }`}
+                            </div>
+                            <input
+                              type="checkbox"
+                              id={`member-option-${item.id}`}
+                              checked={selectedTeamMembers.some(
+                                (itemVal: unknown) =>
+                                  (itemVal as TeamMember).id === item.id
+                              )}
+                              readOnly
+                            />
                           </div>
-                          <input
-                            checked={
-                              selectedTeamMembers &&
-                              !!selectedTeamMembers.length
-                                ? selectedTeamMembers
-                                    .map((itemVal: any) => itemVal.id)
-                                    .includes(item.id)
-                                : false
-                            }
-                            type="checkbox"
-                          />
-                        </div>
-                      ),
-                    })),
-                  ]
-                : []
-            }
-          />
+                        ),
+                      }))
+                  : []
+              }
+            />
+          )
         ) : (
           <PFTextField
             readOnly
-            defaultValue={""}
+            defaultValue=""
             onClick={() => {
-              setRemoveInputField(!removeInputField);
+              setRemoveInputField(true);
+              setKeepOpen(true);
             }}
             placeholder="Click to add member"
           />
@@ -273,46 +426,55 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
 
         {removeInputField && (
           <Box
-            className="flex gap-x-6 py-4 items-center"
+            className="flex gap-x-3 py-4 items-center"
             onClick={() => {
-              setRemoveInputField(!removeInputField);
+              setRemoveInputField(false);
+              setKeepOpen(false);
             }}
           >
-            <Box>
-              {" "}
-              {selectedTeamMembers && !!selectedTeamMembers?.length && (
-                <SelectedImg />
-              )}{" "}
-            </Box>
+            <Box>{selectedTeamMembers?.length > 0 && <SelectedImg />}</Box>
             <Typography className="text-xs text-textSecondaryGrey font-semibold">
-              {selectedTeamMembers && !!selectedTeamMembers.length
-                ? selectedTeamMembers.length
-                : 0}{" "}
-              members added
+              {selectedTeamMembers?.length || 0} members added
             </Typography>
           </Box>
         )}
         <div>
-          <Typography className=" text-sm text-textSecondaryGrey mt-3 mb-1">
+          <Typography className="text-sm text-textSecondaryGrey mt-3 mb-1">
             Payment Type
           </Typography>
-          <PFDropdown
-            alignDialog={{ vertical: "top" }}
-            triggerComponent={
-              <PFTextField
-                defaultValue={inputValues}
-                readOnly
-                endIcon={<KeyboardArrowDownIcon />}
-                inputClasses="text-textColor text-base font-medium"
-                className="mb-6"
-              />
-            }
-            dialogWidth={404}
-            itemClassName={`${styles.removePaddingSec}`}
-            options={[
-              ...menuItemSubData.map((createGroupItem) => ({
-                value: 1,
-                name: "Active",
+          {isMobile ? (
+            <>
+              <Box
+                className="cursor-pointer"
+                onClick={() => setPaymentModalOpen(true)}
+              >
+                {renderPaymentTriggerContent()}
+              </Box>
+              <PFModal
+                isOpen={paymentModalOpen}
+                onClose={() => setPaymentModalOpen(false)}
+                height="50vh"
+                width="100%"
+                radius="16px 16px 0 0"
+                modalStyle={{ padding: 0 }}
+              >
+                {renderPaymentOptionsContent()}
+              </PFModal>
+            </>
+          ) : (
+            <PFDropdown
+              alignDialog={{ vertical: "top" }}
+              isForm
+              textFieldProps={{
+                defaultValue: inputValues,
+                inputClasses: "text-textColor text-base font-medium",
+                className: "mb-6",
+              }}
+              dialogWidth={404}
+              itemClassName={`${styles.removePaddingSec}`}
+              options={menuItemSubData.map((createGroupItem) => ({
+                value: createGroupItem?.id,
+                name: createGroupItem?.firstText,
                 component: (
                   <MenuItem
                     className="text-textColor text-xs font-medium"
@@ -331,9 +493,9 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                     {createGroupItem.firstText}
                   </MenuItem>
                 ),
-              })),
-            ]}
-          />
+              }))}
+            />
+          )}
 
           {selectedItem &&
             selectedItem.splitMethodQAOptions.map(
@@ -388,7 +550,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                             endIcon={<Box className="text-xl">%</Box>}
                             type="number"
                             value={index === 0 ? firstValue : secondValue}
-                            onChange={(e: any) => {
+                            onChange={(e) => {
                               const value = Math.max(
                                 0,
                                 Math.min(
@@ -400,7 +562,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                                 setFirstValue(value === 0 ? "" : value);
                                 setSecondValue(value === 0 ? "" : 100 - value);
                               } else {
-                                setSecondValue(value === 0 ? "" : value);
+                                setSecondValue(value === 0 ? "" : 100 - value);
                                 setFirstValue(value === 0 ? "" : 100 - value);
                               }
                             }}
@@ -418,20 +580,17 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                 </RadioGroup>
               )
             )}
-          {/* <Typography className="text-base text-textSecondaryGrey font-semibold font-jost mt-3 mb-7 ">
-            No member added
-          </Typography> */}
         </div>
 
-        <Box className="w-full flex justify-between ">
+        <Box className="w-full sm:flex-col gap-1 sm:w-full sm:max-w-none flex justify-between">
           <button
             onClick={handleClose}
-            className="bg-transparent py-2 px-3 text-base font-semibold w-48 text-black rounded-full  border-solid border border-textColorGray500"
+            className="bg-transparent py-2 px-3 text-base font-semibold w-48 sm:w-full text-textColorGray500 rounded-full border-solid border border-textColorGray500"
           >
             Cancel
-          </button>{" "}
+          </button>
           <PFButton
-            className=" py-2 px-3 text-base text-white w-48 font-semibold rounded-full bg-orange"
+            className="py-2 px-3 text-base text-white w-48 sm:w-full font-semibold rounded-full bg-orange"
             onClick={createGroup}
             loading={isGroupLoading}
           >

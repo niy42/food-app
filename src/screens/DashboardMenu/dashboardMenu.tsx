@@ -5,16 +5,13 @@
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Box, Skeleton, Typography } from "@mui/material";
-import Link from "next/link";
 import React, { Dispatch } from "react";
 import DP from "@/assets/image/user-default.png";
 import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
-import ArrowRight from "@/assets/svg/arrow-right.svg";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
-import Pantry from "@/assets/image/pf-default.jpg";
 import Settings from "@/assets/svg/settings.svg";
-import PlusIcon from "@/assets/svg/plus.svg";
+import Chef from "@/assets/image/chef.png";
 import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
 import { PFModal } from "@/components/PFModal";
@@ -23,27 +20,24 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
 import EmptyState from "@/assets/svg/orders-empty.svg";
-import LogoutIcon from "@/assets/svg/log-out.svg";
 import EmptyOrdersState from "@/assets/svg/empty-orders-state.svg";
 import PFLogo from "@/assets/svg/pf-logo.svg";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { CashViewer } from "@/components/CashViewer";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
+import { useRouter } from "next/navigation";
+import { appendQueryParams, setDashboardTab } from "@/utils/utils";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { DietaryNeeds } from "@/components/DietaryNeeds";
+import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 
-const DashboardMenu = ({
-  setUserTabPantry,
-  setUserTabCheckout,
-}: {
-  setUserTabPantry: Dispatch<any>;
-  setUserTabCheckout: Dispatch<any>;
-}) => {
+const DashboardMenu = () => {
   const {
     business,
     isAdmin,
-
-    pantry,
     navigateToPantrySettings,
+    pantry,
     navigateToTeam,
     openPantryModal,
     closePantryModal,
@@ -54,52 +48,25 @@ const DashboardMenu = ({
     navigateToSettings,
     isPantryLoading,
     isEmployee,
-  } = useDashboardMenu({
-    setUserTabPantry,
-  });
+    updateDashboardCheckout,
+  } = useDashboardMenu();
 
-  const USERS_LOGOUT_OPTIONS = [
-    {
-      name: "business",
-      value: "business",
-      component: (
-        <Typography className="flex flex-row items-center gap-x-1 text-xs">
-          {business?.logoUrl ? (
-            <Image
-              src={business?.logoUrl || ""}
-              className="h-5 w-5 rounded-full"
-              height={20}
-              width={20}
-              alt="business-logo"
-            />
-          ) : (
-            <BizLogo className="h-5 w-5" />
-          )}
-
-          {business?.name}
-        </Typography>
-      ),
-    },
-    {
-      name: "logout",
-      value: "logout",
-      component: (
-        <Typography
-          className="flex flex-row items-center gap-x-1 text-xs"
-          onClick={() => logoutUser("employee")}
-        >
-          <LogoutIcon className="h-5 w-5" />
-          Logout
-        </Typography>
-      ),
-    },
-  ];
+  const router = useRouter();
+  const handleNavigateToPantryPage = () => {
+    router.push(
+      appendQueryParams(DashboardRoutes.root, { section: btoa("pantry") })
+    );
+    setDashboardTab("pantry");
+  };
 
   const onSelect = (value: any) => {
     if (value === "logout") {
       logoutUser();
     }
   };
+
+  const formatText = (text = "") =>
+    text.length > 8 ? `${text.slice(0, 8)}...` : text;
 
   return (
     <div className="flex flex-row sm:flex-col gap-x-6 h-full">
@@ -110,24 +77,31 @@ const DashboardMenu = ({
             <div className="flex flex-col gap-y-5">
               <div className="flex flex-row items-center justify-between">
                 <PFLogo className="h-11 w-[30vw]" />
-                <div className="flex flex-row gap-x-2">
-                  <Settings
-                    className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                    onClick={navigateToSettings}
-                  />
-                  <button onClick={() => logoutUser()}>
-                    {business?.logoUrl ? (
-                      <Image
-                        src={business?.logoUrl || ""}
-                        className="h-10 w-10 rounded-full"
-                        height={44}
-                        width={44}
-                        alt="business-logo"
-                      />
-                    ) : (
-                      <BizLogo className="h-10 w-10" />
-                    )}
-                  </button>
+                <div className="hidden sm:flex flex-row items-center justify-between">
+                  <div className="flex flex-row gap-x-2">
+                    <Settings
+                      className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                      onClick={navigateToSettings}
+                    />
+                    <PFDropdown
+                      triggerComponent={
+                        business?.logoUrl ? (
+                          <Image
+                            src={business?.logoUrl || ""}
+                            className="h-full w-full rounded-full block object-cover"
+                            height={40}
+                            width={40}
+                            alt="business-logo"
+                          />
+                        ) : (
+                          <BizLogo className="h-10 w-10" />
+                        )
+                      }
+                      options={Users_Logout_Options()}
+                      itemClassName="!p-1 !py-2"
+                      dialogBodyClassName="!p-2 !overflow-y-hidden"
+                    />
+                  </div>
                 </div>
               </div>
               <div className="flex flex-row gap-x-3 items-center">
@@ -147,33 +121,8 @@ const DashboardMenu = ({
               </div>
             </div>
           </div>
-          <div className="basis-[75%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
-            {/* <Typography className="text-xl !font-cormorant font-bold">
-              Team&apos;s favourites
-            </Typography> */}
+          <div className="basis-[80%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
             <div className="h-full flex flex-col gap-y-[18px]">
-              {/* <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_8px*2)_+_8px)]">
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-                <PFMealDetailsCard containerClassName="flex-1 h-[300px]" />
-              </div>
-              <div className="hidden sm:block">
-                <div
-                  className="flex flex-row gap-x-5 overflow-x-scroll w-[calc(100vw-32px)]"
-                  style={{ scrollSnapType: "x mandatory" }}
-                >
-                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
-                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
-                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
-                  <PFMealDetailsCard containerClassName="w-[220px] h-[300px] flex-shrink-0" />
-                </div>
-              </div>
-              <div className="w-full py-11 bg-white rounded-lg flex items-center justify-center">
-                <Typography className="text-sm text-center font-medium w-[70%]">
-                  No favorites to display.
-                </Typography>
-              </div> */}
               {/* MOBILE VIEW BLOCK */}
               <div className="hidden sm:block mt-3">
                 <div className="flex flex-col gap-y-4">
@@ -189,51 +138,73 @@ const DashboardMenu = ({
                       View all
                     </button>
                   </div>
-                  <div className="flex flex-row gap-x-6 hide-scrollbar">
-                    {isPantryLoading ? (
-                      [...Array(5)].map((_, j) => (
-                        <Box key={j}>
-                          <Skeleton
-                            variant="rounded"
-                            height={40}
-                            width="100%"
-                          />
-                        </Box>
-                      ))
-                    ) : teamMembers?.length ? (
-                      [teamMembers[0]].map((member, index) => (
-                        <div key={index} className="flex flex-col gap-y-[14px]">
-                          <span className="relative">
-                            <Image
-                              src={member?.invitee?.avatarUrl || DP}
-                              alt="dp"
-                              className="w-12 h-12 rounded-full"
-                              width={100}
-                              height={100}
+                  <div className="overflow-x-auto hide-scrollbar">
+                    <div className="flex flex-row gap-x-6 w-max">
+                      {isPantryLoading ? (
+                        [...Array(5)].map((_, j) => (
+                          <Box key={j}>
+                            <Skeleton
+                              variant="rounded"
+                              height={40}
+                              width="100%"
                             />
-                            <PFBadge className="absolute -bottom-1 left-[18%] text-xs bg-pfOrange px-3 rounded-2xl">
-                              0
-                            </PFBadge>
-                          </span>
-                          {member?.invitee ? (
-                            <Typography className="text-center text-xs">
-                              {member?.invitee.first_name}{" "}
-                              {member?.invitee.last_name}{" "}
-                            </Typography>
-                          ) : (
-                            <Typography className="text-center text-xs text-textColorGray500">
-                              {member?.email}
-                            </Typography>
-                          )}
+                          </Box>
+                        ))
+                      ) : Array.isArray(teamMembers) && teamMembers?.length ? (
+                        teamMembers
+                          .slice()
+                          .sort((a, b) => {
+                            const isAInActive =
+                              !a?.invitee ||
+                              (a.invitee && !a.invitee?.isActive);
+                            const isBInActive =
+                              !b?.invitee ||
+                              (b.invitee && !b?.invitee.isActive);
+                            return Number(isAInActive) - Number(isBInActive);
+                          })
+                          .map((member, index) => (
+                            <div
+                              key={index}
+                              className="flex flex-col gap-y-[14px]"
+                            >
+                              <span className="relative">
+                                <Image
+                                  src={member?.invitee?.avatarUrl || DP}
+                                  alt="dp"
+                                  className="w-12 h-12 rounded-full"
+                                  width={100}
+                                  height={100}
+                                />
+                                <PFBadge className="absolute -bottom-1 left-[18%] text-xs bg-pfOrange px-3 rounded-2xl">
+                                  0
+                                </PFBadge>
+                              </span>
+
+                              <Typography
+                                className={`text-center text-xs ${
+                                  member?.email &&
+                                  (member?.invitee?.first_name ||
+                                    member?.invitee?.last_name)
+                                    ? "text-textColor"
+                                    : "text-textColorGray500"
+                                }`}
+                              >
+                                {member?.invitee
+                                  ? formatText(
+                                      `${member?.invitee.first_name} ${member?.invitee.last_name}`
+                                    )
+                                  : formatText(member?.email)}
+                              </Typography>
+                            </div>
+                          ))
+                      ) : (
+                        <div className="w-full py-11 rounded-lg flex items-center justify-center">
+                          <Typography className="text-sm text-center font-medium w-[70%]">
+                            No Team members to display.
+                          </Typography>
                         </div>
-                      ))
-                    ) : (
-                      <div className="w-full py-11 rounded-lg flex items-center justify-center">
-                        <Typography className="text-sm text-center font-medium w-[70%]">
-                          No Team members to display.
-                        </Typography>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -245,7 +216,7 @@ const DashboardMenu = ({
                   </Typography>
                   <button
                     className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"
-                    onClick={navigateToPantrySettings}
+                    onClick={handleNavigateToPantryPage}
                   >
                     <AddIcon className="text-xs" /> Add to menu
                   </button>
@@ -253,58 +224,116 @@ const DashboardMenu = ({
                 {isPantryLoading ? (
                   <div className="flex flex-row flex-wrap gap-4">
                     {[...Array(3)].map((_, j) => (
-                      <Box key={j} className="w-[30%]">
+                      <Box key={j} className="w-[30%] sm:w-[45%]">
                         <Skeleton variant="rounded" height={250} />
                       </Box>
                     ))}
                   </div>
                 ) : !!pantry?.length ? (
                   <>
-                    {/* DESKTOP VIEW */}
-                    <div className="sm:hidden grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc((3_*_min(1fr)+_24px*2)_+_24px)]">
+                    {/* Desktop view */}
+                    <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-full auto-rows-fr xl:min-w-[900px] mx-auto ">
                       {pantry.map((item: any, index: number) => (
-                        <PFMealDetailsCard
-                          containerClassName="flex-1 h-[300px]"
-                          data={item}
-                          key={index}
-                          setUserTabCheckout={setUserTabCheckout}
-                        />
+                        <div className="h-full" key={index}>
+                          <PFMealDetailsCard
+                            containerClassName="h-full"
+                            data={item}
+                          />
+                        </div>
                       ))}
                     </div>
-                    {/* MOBILE VIEW */}
-                    <div className="hidden sm:grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] sm:h-[400px] overflow-y-auto">
+
+                    {/* Mobile View */}
+                    <div className="hidden sm:grid grid-cols-2 gap-3 sm:w-full h-full overflow-y-auto pb-24">
                       {pantry.map((item: any, index: number) => (
-                        <div
-                          key={index}
-                          className="w-full flex flex-col gap-y-2"
-                        >
-                          <div className="flex-1">
-                            <div className="relative flex w-full h-[140px] flex-col">
-                              <Image
-                                src={item?.pantryItem?.imageUrl || DP}
-                                alt="dp"
-                                className="rounded-lg object-cover w-full h-full"
-                                width={100}
-                                height={100}
-                              />
-                              <span className="absolute top-2 left-2">
-                                <CashViewer
-                                  amount={item?.pantryItem?.price || 0}
-                                  className="bg-white rounded-full px-2"
-                                  valueClassName="font-semibold text-xs"
-                                  symbolClassName="font-semibold text-xs"
-                                  decimal={0}
-                                />
-                              </span>
-                              <button className="absolute bottom-2 right-2 bg-bgColor w-8 h-8 rounded-full flex items-center justify-center">
-                                <PlusIcon />
-                              </button>
-                            </div>
-                          </div>
-                          <Typography className="mt-1 font-medium text-sm">
-                            {item?.pantryItem?.name || ""}
-                          </Typography>
-                          <Typography></Typography>
+                        <div key={index} className="bg-white p-2 rounded-lg">
+                          <PFMealDetailsCard
+                            containerClassName="h-auto w-full flex flex-col"
+                            data={item}
+                            sx={{
+                              backgroundImage: "none",
+                              backgroundColor: "transparent",
+                              boxShadow: "none",
+                              borderRadius: "8px",
+                              height: "100%",
+                              position: "relative",
+                            }}
+                          >
+                            {({ openModal, mealData }) => (
+                              <>
+                                <div className="relative w-full h-[140px]">
+                                  <Image
+                                    src={
+                                      item?.pantryItem?.imageUrl ||
+                                      mealData?.imageUrl ||
+                                      DP
+                                    }
+                                    alt="meal-image"
+                                    className="rounded-lg object-cover w-full h-full"
+                                    width={100}
+                                    height={100}
+                                  />
+                                  <button
+                                    className="absolute top-2 right-2 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      openModal();
+                                    }}
+                                  >
+                                    <AddIcon className="text-gray-800 w-5 h-5" />
+                                  </button>
+                                </div>
+                                <div className="flex flex-col gap-y-2 mt-2">
+                                  <Typography
+                                    className="font-semibold text-sm text-textColor leading-tight truncate"
+                                    style={{
+                                      letterSpacing: "-0.1px",
+                                    }}
+                                  >
+                                    {item?.pantryItem?.name || mealData.name}
+                                  </Typography>
+                                  <div className="flex items-center gap-x-1 w-full">
+                                    <Image
+                                      src={Chef}
+                                      alt="chef-cap"
+                                      className="h-3 w-3"
+                                    />
+                                    <Typography className="text-xs text-orange">
+                                      {item?.pantryItem?.business?.name ||
+                                        mealData.vendor ||
+                                        ""}
+                                    </Typography>
+                                  </div>
+                                  <Typography
+                                    className="text-xs text-textColorGray500 line-clamp-1 truncate"
+                                    style={{
+                                      fontFamily: "Inter, sans-serif",
+                                      letterSpacing: "-0.1px",
+                                    }}
+                                  >
+                                    {mealData.description || ""}{" "}
+                                  </Typography>
+                                  <div className="">
+                                    <CashViewer
+                                      amount={
+                                        item?.pantryItem?.price ||
+                                        mealData.price ||
+                                        0
+                                      }
+                                      className="bg-white rounded-full py-0.5 inline-flex items-center"
+                                      valueClassName="font-semibold text-xs text-textColorGray500"
+                                      symbolClassName="font-semibold text-xs text-textColorGray500"
+                                      decimal={0}
+                                    />
+                                  </div>
+                                  <DietaryNeeds
+                                    meal={item?.pantryItem || mealData}
+                                    maxNumberShown={1}
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </PFMealDetailsCard>
                         </div>
                       ))}
                     </div>
@@ -326,7 +355,7 @@ const DashboardMenu = ({
             </div>
           </div>
           {/* DESKTOP VIEW BLOCK */}
-          <div className="basis-[25%] flex flex-col justify-start gap-y-4 sm:hidden">
+          <div className="basis-[20%] flex flex-col justify-start gap-y-4 sm:hidden">
             <div className="flex flex-row items-center justify-between">
               <Typography className="text-xl !font-cormorant font-bold">
                 Team members ({teamMembers?.length})
@@ -340,39 +369,47 @@ const DashboardMenu = ({
             </div>
             <div className="flex flex-col gap-y-4 h-[calc(100vh-196px)] overflow-y-auto bg-white rounded-2xl p-4 hide-scrollbar">
               {teamMembers?.length ? (
-                teamMembers.map((member, index) => (
-                  <PFMenuItem
-                    className="p-0"
-                    menuItemClassName="flex-1 flex flex-row gap-x-3 p-0"
-                    key={index}
-                    startItem={
-                      <Image
-                        src={member?.invitee?.avatarUrl || DP}
-                        alt="dp"
-                        className="w-9 h-9 rounded-full"
-                        width={100}
-                        height={100}
-                      />
-                    }
-                    centerItem={
-                      <div className="flex flex-col gap-y-1">
-                        {member?.invitee ? (
-                          <Typography className="text-center text-xs">
-                            {member?.invitee.first_name}{" "}
-                            {member?.invitee.last_name}{" "}
+                [...teamMembers]
+                  .sort((a, b) => {
+                    const isAInActive =
+                      !a.accepted || (a.invitee && !a.invitee?.isActive);
+                    const isBInActive =
+                      !b.accepted || (b.invitee && !b.invitee?.isActive);
+                    return Number(isAInActive) - Number(isBInActive);
+                  })
+                  .map((member, index) => (
+                    <PFMenuItem
+                      className="p-0"
+                      menuItemClassName="flex-1 flex flex-row gap-x-3 p-0"
+                      key={index}
+                      startItem={
+                        <Image
+                          src={member?.invitee?.avatarUrl || DP}
+                          alt="dp"
+                          className="w-9 h-9 rounded-full"
+                          width={100}
+                          height={100}
+                        />
+                      }
+                      centerItem={
+                        <div className="flex flex-col gap-y-1">
+                          {member?.invitee ? (
+                            <Typography className="text-center text-xs">
+                              {member?.invitee.first_name}{" "}
+                              {member?.invitee.last_name}{" "}
+                            </Typography>
+                          ) : (
+                            <Typography className="text-center text-xs text-textColorGray500 text-wrap">
+                              {member?.email}
+                            </Typography>
+                          )}
+                          <Typography className="text-textColorGray500 text-xs">
+                            0 dishes
                           </Typography>
-                        ) : (
-                          <Typography className="text-center text-xs text-textColorGray500 text-wrap">
-                            {member?.email}
-                          </Typography>
-                        )}
-                        <Typography className="text-textColorGray500 text-xs">
-                          0 dishes
-                        </Typography>
-                      </div>
-                    }
-                  />
-                ))
+                        </div>
+                      }
+                    />
+                  ))
               ) : (
                 <div className="sm:block sm:bg-white w-ful; h-full rounded-lg flex items-center justify-center">
                   <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
@@ -417,7 +454,7 @@ const DashboardMenu = ({
                           <BizLogo className="h-10 w-10" />
                         )
                       }
-                      options={USERS_LOGOUT_OPTIONS}
+                      options={Users_Logout_Options()}
                       itemClassName="!p-1 !py-2"
                       onSelect={onSelect}
                     />
@@ -517,30 +554,28 @@ const DashboardMenu = ({
                       <AddIcon className="text-xs" /> Add to menu
                     </button>
                   </div>
-                  <>
-                    {userPantry && !!userPantry?.length ? (
-                      <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-310px)] sm:h-[calc(100vh-430px)] overflow-y-auto hide-scrollbar">
-                        {userPantry.map((item: any, index: number) => (
-                          <PFMealDetailsCard
-                            containerClassName="flex-1 h-[200px]"
-                            data={item}
-                            key={index}
-                            setUserTabCheckout={setUserTabCheckout}
-                          />
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="flex-1 w-full h-full bg-white flex flex-col items-center justify-center text-center">
-                        <EmptyState className="h-[100px] w-[100px]" />
-                        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                          No Pantry yet.
-                        </Typography>
-                        <Typography className=" text-center text-xs text-textColorGray500">
-                          Go to your user pantry to add items to your pantry.
-                        </Typography>
-                      </div>
-                    )}
-                  </>
+
+                  {userPantry && !!userPantry.length ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 w-full h-full overflow-y-auto hide-scrollbar">
+                      {userPantry.map((item: any, index: number) => (
+                        <PFMealDetailsCard
+                          containerClassName="h-[200px] w-full"
+                          data={item}
+                          key={index}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex-1 w-full h-full bg-white flex flex-col items-center justify-center text-center">
+                      <EmptyState className="h-[100px] w-[100px]" />
+                      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                        No Pantry yet.
+                      </Typography>
+                      <Typography className="text-center text-xs text-textColorGray500">
+                        Go to your user pantry to add items to your pantry.
+                      </Typography>
+                    </div>
+                  )}
                 </div>
               </>
             )}
@@ -585,79 +620,6 @@ const DashboardMenu = ({
           </PFModal>
         </>
       ) : null}
-      {/* <PFModal
-        isOpen={isOpen}
-        onClose={() => {
-          setIsOpen(false);
-        }}
-        className="rounded-2xl w-[400px]"
-      >
-        <div className="flex flex-col gap-y-6">
-          <div className="flex flex-row items-start justify-between">
-            <div className="flex flex-col gap-y-1">
-              <Typography className="font-bold !font-cormorant">
-                Quantity
-              </Typography>
-              <Typography className="text-xs text-textColorGray500">
-                Add quantity of this meal
-              </Typography>
-            </div>
-            <CancelIcon
-              onClick={() => {
-                setIsOpen(false);
-              }}
-            />
-          </div>
-          <div className="flex flex-col gap-y-3">
-            <div className="flex flex-row gap-x-2">
-              <Image
-                src={meal.imageUrl || Product}
-                alt="qty-image"
-                className="h-11 w-11 rounded-lg"
-                width={100}
-                height={100}
-              />
-              <div className="flex flex-col gap-y-1">
-                <Typography className="!font-cormorant font-semibold">
-                  {selectedMeal?.name}
-                </Typography>
-                <CashViewer
-                  amount={selectedMeal?.price}
-                  valueClassName="text-textColorGray500 text-xs"
-                  symbolClassName="text-textColorGray500 text-xs"
-                />
-              </div>
-            </div>
-            <PFTextField
-              type="number"
-              endIcon={<span>Qty</span>}
-              value={value}
-              onChange={(e: any) => {
-                const value = Math.max(1, parseInt(e.target.value || "", 10));
-                setValue(value);
-              }}
-            />
-          </div>
-          <div className="flex flex-row gap-x-2">
-            <button
-              className="flex-1 border border-solid border-otpBorder rounded-full font-semibold text-xs py-[5px] px-3"
-              onClick={() => {
-                setIsOpen(false);
-              }}
-            >
-              Cancel
-            </button>
-            <button
-              className="flex-1 font-semibold text-xs text-white bg-orange rounded-full py-[5px] px-3"
-              onClick={() => {
-                setIsOpen(false);
-              }}
-            >
-              Add to checkout
-            </button>
-          </div>
-        </div>
-      </PFModal> */}
     </div>
   );
 };

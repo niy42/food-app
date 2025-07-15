@@ -7,16 +7,16 @@ import { removeUserSession, setDashboardTab } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
-import { Dispatch, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getUserPantry } from "@/service/user.profile.service";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
-const useDashboardMenu = ({
-  setUserTabPantry,
-}: {
-  setUserTabPantry: Dispatch<any>;
-}) => {
+const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, resetUserReduxData } = useUser();
+  const { updateDashboardPantry, updateDashboardCheckout } =
+    useDashboardCounts();
+
   const [teamMembers, setTeamMembers] = useState<TeamMemberProps[]>([]);
   const [businessPantry, setBusinessPantry] = useState<any | null>(null);
   const [userPantry, setUserPantry] = useState<any | null>(null);
@@ -39,6 +39,11 @@ const useDashboardMenu = ({
     handleNavigation(DashboardRoutes.settings);
   };
 
+  const navigateToPantryPage = () => {
+    setDashboardTab("pantry");
+    handleNavigation(DashboardRoutes.dashboardPantry);
+  };
+
   const navigateToSettings = () => {
     handleNavigation(DashboardRoutes.settings);
   };
@@ -56,21 +61,23 @@ const useDashboardMenu = ({
     handleNavigation(DashboardRoutes.root);
   };
 
-  const fetchPantry = async () => {
+  const fetchPantry = useCallback(async () => {
     setIsPantryLoading(true);
     try {
       const { data } = await getBusinessPantry();
       setBusinessPantry(data);
-      setUserTabPantry(data.length);
+      updateDashboardPantry(data.length);
     } catch (error) {
       console.log(error);
     }
     setIsPantryLoading(false);
-  };
+  }, [updateDashboardPantry]);
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();
     await resetUserReduxData();
+
+    console.log("Logout triggered, but redirect disabled");
     let link: string = AuthRoutes.login;
     if (data) {
       link = appendQueryParams(AuthRoutes.login, { role: "employee" });
@@ -78,17 +85,17 @@ const useDashboardMenu = ({
     handleNavigation(link);
   };
 
-  const fetchUserPantry = async () => {
+  const fetchUserPantry = useCallback(async () => {
     setIsPantryLoading(true);
     try {
       const { data } = await getUserPantry();
       setUserPantry(data);
-      setUserTabPantry(data.length);
+      updateDashboardPantry(data.length);
     } catch (error) {
       console.log(error);
     }
     setIsPantryLoading(false);
-  };
+  }, [updateDashboardPantry]);
 
   useEffect(() => {
     if (isAdmin && !teamMembers?.length) {
@@ -98,7 +105,7 @@ const useDashboardMenu = ({
     if (isEmployee) {
       fetchUserPantry();
     }
-  }, []);
+  }, [fetchPantry, fetchUserPantry, isAdmin, isEmployee, teamMembers?.length]);
 
   return {
     business,
@@ -106,6 +113,7 @@ const useDashboardMenu = ({
     isEmployee,
     pantry: businessPantry,
     navigateToPantrySettings,
+    navigateToPantryPage,
     navigateToTeam,
     openPantryModal,
     closePantryModal,
@@ -116,6 +124,7 @@ const useDashboardMenu = ({
     userPantry,
     navigateToSettings,
     isPantryLoading,
+    updateDashboardCheckout,
   };
 };
 

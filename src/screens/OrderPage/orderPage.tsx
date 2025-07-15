@@ -2,11 +2,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Typography } from "@mui/material";
-import React, { Dispatch, useEffect, useState } from "react";
+import { Box, Typography } from "@mui/material";
+import React, { Dispatch } from "react";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
-import useOrderUtils from "./hooks/userOrdersPage";
+//import useOrderUtils from "./hooks/userOrdersPage";
 import { PFDropdown } from "@/components/PFDropdown";
 import FilterCalendar from "@/components/FilterCalendar/filterCalendar";
 import { PFModal } from "@/components/PFModal";
@@ -15,82 +15,59 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 import Filter from "@/assets/svg/filter-empty.svg";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
-import PFLogo from "@/assets/svg/pf-logo.svg";
 import Settings from "@/assets/svg/settings.svg";
 import Image from "next/image";
-import BizLogo from "@/assets/svg/companyLogo.svg";
-import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
+//import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
+import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 import useUser from "@/utils/useUser";
-import { appendQueryParams, removeUserSession } from "@/utils/utils";
-import { AuthRoutes } from "@/routes/auth.routes";
-import { usePush } from "@/utils/usePush";
+// import { appendQueryParams, removeUserSession } from "@/utils/utils";
+// import { AuthRoutes } from "@/routes/auth.routes";
+// import { usePush } from "@/utils/usePush";
 import useOrdersPage from "./hooks/userOrdersPage";
-import { FilterOption } from "@/components/FilterOption";
-import useFetchData from "./hooks/useFetchData";
+// import { FilterOption } from "@/components/FilterOption";
+// import useFetchData from "./hooks/useFetchData";
 import { PFButton } from "@/components/PFButton";
+import { OrderCardMobile } from "@/components/OrderCardMobile";
+import { DataRenderer } from "@/components/DataRenderer";
+import { Pagination } from "@/components/Pagination";
+import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 
-const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
+const OrderPage = () => {
   const {
     headers,
-    tableData,
-    triggerFilterComponent,
     filterDropdownOptions,
     isDateOpen,
     onDateClose,
-    // openDateModal,
+    //openDateModal,
     anchorPosition,
-    setOngoing,
-    setCompleted,
-    setAll,
     onCloseCancelOrder,
     isCancelOrderOpen,
     navigateToSettings,
     tabValue,
-    isTeamFilterOpen,
-    setIsTeamFilterOpen,
+    //isTeamFilterOpen,
+    //setIsTeamFilterOpen,
     onClickFilter,
-    isGroupFilterOpen,
-    setIsGroupFilterOpen,
-    activeFilters,
+    //isGroupFilterOpen,
+    //setIsGroupFilterOpen,
+    preselectedFilters,
+    activeTab,
+    allOrders,
+    isAdmin,
+    isLoading,
+    count,
+    currentPage,
+    formatTableData,
+    employeeFormatTableData,
     setActiveFilters,
-  } = useOrdersPage({
-    setUserTabOrder,
-  });
+    setPreselectedFilters,
+    handleFetchOrders,
+  } = useOrdersPage();
   const { top, left, right, bottom } = anchorPosition;
-  const [customTableData, setTableData] = useState(
-    tableData.slice(0, ITEMS_PER_PAGE)
-  );
-  const { teamMembers, isLoadingTeamMembers } = useFetchData();
-  const { business, resetUserReduxData } = useUser();
-  const { handleNavigation } = usePush();
+  const { business } = useUser();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
-    const { page, rowsPerPage } = data;
-
-    const startIndex = (page - 1) * rowsPerPage;
-
-    const pageData = tableData.slice(startIndex, startIndex + rowsPerPage);
-    setTableData(pageData);
+    handleFetchOrders(data?.page);
   };
-
-  const logoutUser = async (data?: string) => {
-    await removeUserSession();
-    await resetUserReduxData();
-    let link: string = AuthRoutes.login;
-    if (data) {
-      link = appendQueryParams(AuthRoutes.login, { role: "employee" });
-    }
-    handleNavigation(link);
-  };
-
-  const onSelect = (value: any) => {
-    if (value === "logout") {
-      logoutUser();
-    }
-  };
-
-  useEffect(() => {
-    setTableData(tableData.slice(0, ITEMS_PER_PAGE));
-  }, [tableData]);
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
@@ -106,42 +83,45 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
 
   return (
     <>
-      <div className="flex flex-col gap-y-3">
+      <div className="flex flex-col gap-y-3 h-full">
         <div className="flex flex-row sm:flex-col sm:gap-y-3 sm:items-start items-center justify-between">
-          <div className="flex flex-col sm:hidden">
-            <Typography className="font-bold !font-cormorant">
-              Orders
-            </Typography>
-            <Typography className="hidden sm:block text-xs text-textColorGray500">
+          <div className="w-full sm:mb-4">
+            <div className="sm:flex justify-between items-center w-full mb-2">
+              <div className="sm:flex flex-col hidden">
+                <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
+                  Orders
+                </Typography>
+              </div>
+              <div className="hidden sm:flex flex-row items-center justify-between">
+                <div className="flex flex-row gap-x-2">
+                  <Settings
+                    className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                    onClick={navigateToSettings}
+                  />
+                  <PFDropdown
+                    triggerComponent={
+                      business?.logoUrl ? (
+                        <Image
+                          src={business?.logoUrl || ""}
+                          className="h-full w-full rounded-full block object-cover"
+                          height={40}
+                          width={40}
+                          alt="business-logo"
+                        />
+                      ) : (
+                        <BizLogo className="h-10 w-10" />
+                      )
+                    }
+                    options={Users_Logout_Options()}
+                    itemClassName="!p-1 !py-2"
+                    dialogBodyClassName="!p-2 !overflow-y-hidden"
+                  />
+                </div>
+              </div>
+            </div>
+            <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
               Manage all your orders
             </Typography>
-          </div>
-          <div className="hidden sm:flex flex-row w-full items-center justify-between">
-            <PFLogo className="h-11 w-[30vw]" />
-            <div className="flex flex-row gap-x-2">
-              <Settings
-                className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
-                onClick={navigateToSettings}
-              />
-              <PFDropdown
-                triggerComponent={
-                  business?.logoUrl ? (
-                    <Image
-                      src={business?.logoUrl || ""}
-                      className="h-10 w-10 rounded-full"
-                      height={44}
-                      width={44}
-                      alt="business-logo"
-                    />
-                  ) : (
-                    <BizLogo className="h-10 w-10" />
-                  )
-                }
-                options={USERS_LOGOUT_OPTIONS}
-                itemClassName="!p-1 !py-2"
-                onSelect={onSelect}
-              />
-            </div>
           </div>
           <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
             <PFTextField
@@ -153,12 +133,17 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
                 },
               }}
             />{" "}
-            <PFIconButton shape={ButtonShapes.rounded}>
+            <PFIconButton shape={ButtonShapes.rounded} className="bg-pfOrange">
               <Filter className="text-textColor text-sm" />
             </PFIconButton>
           </div>
           <PFDropdown
-            triggerComponent={triggerFilterComponent}
+            triggerComponent={
+                <button className="bg-white whitespace-nowrap !text-textColor sm:hidden text-xs flex flex-row gap-x-[6px] items-center justify-center rounded-full py-[5px] px-3">
+                    <FilterAltOutlinedIcon className="text-xs" />
+                    Filter by
+                  </button>
+            }
             options={filterDropdownOptions}
             alignDialog={{ horizontal: "right" }}
             offset={{ horizontal: 118 }}
@@ -168,8 +153,14 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
             itemClassName="!px-1 !py-1.5 bg-[#F2F4F7]"
             itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
             listItemIconClassName="!min-w-4"
+            dialogActionClick={() => {}}
             dialogActionContent={
-              <PFButton className="w-full rounded-md">Update</PFButton>
+              <PFButton
+                className="w-full rounded-md"
+                onClick={() => setActiveFilters(preselectedFilters)}
+              >
+                Update
+              </PFButton>
             }
           />
         </div>
@@ -178,54 +169,85 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
           {tabValue.map((item, index) => (
             <button
               className={`rounded-3xl flex-shrink-0 flex flex-row ${
-                item.isFilter
+                item.value === activeTab
                   ? "bg-pfOrange !text-textSecondaryGrey"
                   : "bg-white !text-textColorGray500"
               } py-[5px] px-3 text-xs`}
               key={index}
-              onClick={() => onClickFilter(item.id)}
+              onClick={() => onClickFilter(item)}
             >
               <Typography className="w-full text-xs">{item.name}</Typography>
               <span
                 className={`${
-                  item.isFilter ? "bg-[#34405441]" : "bg-otpBorder"
+                  item.value === activeTab ? "bg-[#34405441]" : "bg-otpBorder"
                 } px-2 py-[2px] ml-1 rounded-lg`}
               >
-                {item.value}
+                {item?.count}
               </span>
             </button>
           ))}
         </div>
 
-        <div>
-          <PFTable
-            className=" h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
-            tableData={customTableData}
-            emptyState={tableEmptyState}
-            headers={headers}
-            isCondense
-            isCollapse
-            isCellCustomized
-            headerRowClassName="!h-6"
-            headerCellClassName="py-[6px] text-start px-4 text-xs"
-            bodyCellClassName="text-start border-b border-solid border-badgeBg !py-2 !px-4 text-xs"
-            hasMore={tableData?.length > ITEMS_PER_PAGE}
-            initRowsPagePage={ITEMS_PER_PAGE}
-            onPageChange={onPageChange}
-            totalItems={tableData?.length}
-            customCellClassName="text-end"
+        <PFTable
+          isLoading={isLoading}
+          className=" h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
+          tableData={
+            isAdmin
+              ? employeeFormatTableData(allOrders)
+              : formatTableData(allOrders)
+          }
+          emptyState={tableEmptyState}
+          headers={headers}
+          isCondense
+          isCollapse
+          isCellCustomized
+          headerRowClassName="!h-6"
+          headerCellClassName="py-[6px] text-start px-4 text-xs"
+          bodyCellClassName="text-start border-b border-solid border-badgeBg !py-2 !px-4 text-xs"
+          // hasMore={tableData?.length > ITEMS_PER_PAGE}
+          initRowsPagePage={ITEMS_PER_PAGE}
+          onPageChange={onPageChange}
+          totalItems={count}
+          customCellClassName="text-end"
+        />
+        <div className="hidden sm:flex h-[calc(100vh-200px)] sm:h-[calc(100vh-240px)] flex-col">
+          <DataRenderer
+            isLoading={isLoading}
+            isEmpty={!allOrders?.length}
+            renderEmpty={
+              <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white">
+                <EmptyState className="h-[100px] w-[100px]" />
+                <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                  No orders
+                </Typography>
+                <Typography className=" text-center text-xs text-textColor">
+                  You don’t have any orders yet.
+                </Typography>
+              </div>
+            }
+          >
+            {() => (
+              <Box className="flex flex-col overflow-y-auto gap-2 flex-1">
+                {allOrders.map((item: any, index) => (
+                  <OrderCardMobile
+                    orderId={item?.order_no}
+                    id={item?.id}
+                    status={item?.status}
+                    amount={item?.amount}
+                    date={item?.createdAt}
+                    key={index}
+                  />
+                ))}
+              </Box>
+            )}
+          </DataRenderer>
+          <Pagination
+            activePage={+currentPage}
+            totalCount={count}
+            onChange={(event) => {
+              onPageChange({ page: event?.page, rowsPerPage: event?.limit });
+            }}
           />
-          <div className="hidden sm:block sm:bg-white sm:h-[calc(100vh-320px)]">
-            <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-              <EmptyState className="h-[100px] w-[100px]" />
-              <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                No orders
-              </Typography>
-              <Typography className=" text-center text-xs text-textColor">
-                You don’t have any orders yet.
-              </Typography>
-            </div>
-          </div>
         </div>
       </div>
       <PFModal
@@ -238,9 +260,10 @@ const OrderPage = ({ setUserTabOrder }: { setUserTabOrder: Dispatch<any> }) => {
       >
         <FilterCalendar
           onConfirm={(e) => {
-            setActiveFilters({...activeFilters, date: e as any })
+            setPreselectedFilters({ ...preselectedFilters, date: e as any });
             onDateClose();
           }}
+          endDateRequired={true}
         />
       </PFModal>
 

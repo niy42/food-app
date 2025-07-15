@@ -25,15 +25,13 @@ const MakeMembersInactive = ({
     setIsLoading(true);
     try {
       const reqData = {
-        teamMemberId: member.id,
+        teamMemberId: member?.groupMemberId,
       };
       await toggleMemberActive(reqData);
-      console.log("Run Reload!!");
       await handleFetchTeamGroup();
       successToast("Member status deactivated");
       handleClose();
     } catch (error: any) {
-      console.log(error);
       errorToast(error.message);
     }
     setIsLoading(false);

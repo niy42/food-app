@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "node ./node_modules/next/dist/bin/next build",
-    "start": "node ./node_modules/next/dist/bin/next start -p $PORT",
+    "preview": "next build && next start",
+    "start": "node ./node_modules/next/dist/bin/next start",
     "lint": "next lint",
+    "lint:fix": "next lint --fix=",
     "build:tailwind": "npx tailwindcss -i ./src/styles/globals.css -o ./src/output.css --watch"
   },
   "dependencies": {
@@ -31,7 +33,7 @@
     "react-calendar": "^5.1.0",
     "react-country-flag": "^3.1.0",
     "react-dom": "^18",
-    "react-hook-form": "^7.53.1",
+    "react-hook-form": "^7.56.4",
     "react-paystack": "^6.0.0",
     "react-pin-field": "^3.1.5",
     "react-query": "^3.39.3",

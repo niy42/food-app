@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { options } from "../setting-pantry.constant";
 import useUser from "@/utils/useUser";
 import {
@@ -75,7 +75,7 @@ const useSettingPantry = () => {
     inputClasses: "!h-8",
   };
 
-  const fetchPantry = async () => {
+  const fetchPantry = useCallback(async () => {
     try {
       const data = await handleFetchBusinessPantry();
       if (isAdmin) {
@@ -83,14 +83,14 @@ const useSettingPantry = () => {
         setSelectedBusinessPantry(data.map((item: any) => item.pantryItem));
         setSavedUserPantry(data.map((item: any) => item.pantryItem));
       } else {
-        setBusinessPantry(data.map((item: any) => item.pantryItem));
+        setBusinessPantry(data);
       }
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [handleFetchBusinessPantry, isAdmin]);
 
-  const fetchSystemPantryWithCategories = async () => {
+  const fetchSystemPantryWithCategories = useCallback(async () => {
     try {
       const reqData = {
         priceTier: selectedPlan.value,
@@ -100,7 +100,7 @@ const useSettingPantry = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [selectedPlan.value]);
 
   const handleDeletePantry = async () => {
     try {
@@ -127,7 +127,7 @@ const useSettingPantry = () => {
     }
   };
 
-  const fetchUserPantry = async () => {
+  const fetchUserPantry = useCallback(async () => {
     try {
       const data = await handleFetchUserPantry();
       setUserPantry(data.map((item: any) => item.pantryItem));
@@ -136,7 +136,7 @@ const useSettingPantry = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [handleFetchUserPantry]);
 
   const handleAddToUserPantry = async () => {
     setIsPantryLoading(true);
@@ -214,8 +214,16 @@ const useSettingPantry = () => {
     if (isEmployee) {
       fetchUserPantry();
     }
+    console.log("Fetch Pantry =>> ");
     fetchPantry();
-  }, [selectedPlan]);
+  }, [
+    selectedPlan,
+    fetchPantry,
+    fetchSystemPantryWithCategories,
+    fetchUserPantry,
+    isAdmin,
+    isEmployee,
+  ]);
 
   return {
     onSelect,

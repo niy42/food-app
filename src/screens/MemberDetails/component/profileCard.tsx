@@ -6,73 +6,60 @@ import styles from "./profileCard.module.css";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
 import DP from "@/assets/image/user-default.png";
 
-const ProfileCard = ({ teamMember }: { teamMember: any }) => {
-  
-  // const orderRecord = [
-  //   {
-  //     id: 1,
-  //     day: "MONDAY",
-  //     food: "Jollof Rice and Beef",
-  //     drink: "Fruit Salad",
-  //   },
-  //   {
-  //     id: 2,
-  //     day: " WEDNESDAY",
-  //     food: "Stir-fry Spaghetti",
-  //     drink: "Fruit Salad",
-  //   },
-  //   {
-  //     id: 3,
-  //     day: " MONDAY",
-  //     food: "Jollof Rice and Beef",
-  //     drink: "Fruit Salad",
-  //   },
-  //   {
-  //     id: 4,
-  //     day: " TUESDAY",
-  //     food: "Stir-fry Spaghetti",
-  //     drink: "Fruit Salad",
-  //   },
-  //   {
-  //     id: 5,
-  //     day: " THURSDAY",
-  //     food: "Jollof Rice and Beef",
-  //     drink: "Fruit Salad",
-  //   },
-  //   {
-  //     id: 6,
-  //     day: " TUESDAY",
-  //     food: "Stir-fry Spaghetti",
-  //     drink: "Fruit Salad",
-  //   },
-  // ];
+interface Invitee {
+  avatarUrl?: string;
+  first_name?: string;
+  last_name?: string;
+  phone_no?: string;
+}
 
+interface TeamMember {
+  invitee?: Invitee;
+  email?: string;
+  role?: {
+    isActive?: boolean;
+    name?: string;
+    orderPausedTill?: string;
+  };
+  unverified?: boolean;
+  name?: string;
+}
+
+const ProfileCard = ({ teamMember }: { teamMember: TeamMember | null }) => {
   const orderRecord: any = [];
 
-  console.log(teamMember);
+  const displayName =
+    teamMember?.name ||
+    `${teamMember?.invitee?.first_name || ""} ${
+      teamMember?.invitee?.last_name || ""
+    }`.trim() ||
+    "";
+  const displayEmail = teamMember?.email || "";
 
   return (
     <div
-      className={`${styles.noScrollBar} min-w-96 overflow-x-scroll h-full p-4 bg-white rounded-lg shadow-md`}
+      className={`${styles.noScrollBar} min-w-96 overflow-x-scroll h-dvh p-4 bg-white rounded-lg shadow-md`}
     >
-      <div className="flex items-center mb-4">
+      <div className="flex gap-2 items-center mb-4">
         <PFAvatarVisual
-          className=" rounded-full"
-          size={48}
+          className={`rounded-full border border-solid border-textColor ${
+            teamMember?.unverified && "blur-[6px]"
+          }`}
+          size={30}
           imageLink={teamMember?.invitee?.avatarUrl || DP}
         />
-        <div className="ml-4">
-          <h2 className="text-lg font-semibold !font-cormorant">{`${
-            teamMember?.invitee?.first_name || ""
-          } ${teamMember?.invitee?.last_name || ""}`}</h2>
-          <p className="text-sm text-gray-500">{teamMember?.email || ""}</p>
+        <div className="flex flex-col">
+          <Typography className="!text-sm">{displayName}</Typography>
+          <Typography className="!text-[10px] !text-textColorGray500">
+            {displayEmail}
+          </Typography>
         </div>
       </div>
 
       <Box className="grid grid-cols-2 gap-x-6">
         <Box className="flex flex-col gap-3">
           <div className="flex flex-col">
-            <span className=" text-xs text-textColorGray500 font-normal">
+            <span className="text-xs text-textColorGray500 font-normal">
               Phone number
             </span>
             <span className="text-textColor text-sm font-medium">
@@ -80,7 +67,7 @@ const ProfileCard = ({ teamMember }: { teamMember: any }) => {
             </span>
           </div>
           <div className="flex flex-col">
-            <span className=" text-xs text-textColorGray500 font-normal">
+            <span className="text-xs text-textColorGray500 font-normal">
               Status
             </span>
             <span className="text-textColor text-sm font-medium">
@@ -91,13 +78,13 @@ const ProfileCard = ({ teamMember }: { teamMember: any }) => {
 
         <Box className="flex flex-col gap-3">
           <div className="flex flex-col">
-            <span className=" text-xs text-textColorGray500">Role</span>
+            <span className="text-xs text-textColorGray500">Role</span>
             <span className="text-textColor text-sm font-medium">
-              {teamMember?.role?.name || ""}
+              {teamMember?.role?.name || "staff"}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className=" text-xs text-textColorGray500">Order status</span>
+            <span className="text-xs text-textColorGray500">Order status</span>
             <span className="text-textColor text-sm font-medium">
               {teamMember?.role?.orderPausedTill ? "On" : "Paused"}
             </span>

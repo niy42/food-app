@@ -43,6 +43,12 @@ const nextConfig = {
         port: "",
         pathname: "/pocketfood/product-images/**",
       },
+      {
+        protocol: "https",
+        hostname: "example.com",
+        port: "",
+        pathname: "/images/**",
+      },
     ],
     // domains: ["encrypted-tbn0.gstatic.com"],
   },

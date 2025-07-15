@@ -36,7 +36,6 @@ import DashboardMenu from "@/screens/DashboardMenu/dashboardMenu";
 import DashboardTeams from "@/screens/DashboardTeams/dashboardTeams";
 import OrderPage from "@/screens/OrderPage/orderPage";
 import DashboardSearch from "../DashboardSearch/dashboardSearch";
-import { capitalizeFirstLetters } from "@/utils/utils";
 import Link from "next/link";
 import DynamicCheckout from "@/screens/CheckOutPage/dynamicCheckout";
 import { BDTextField } from "../FormFields/BDTextField";
@@ -72,17 +71,13 @@ const Layout = ({ children }: { children: ReactNode }) => {
     teamMember,
     userOrder,
     userCheckout,
-    setUserTabPantry,
-    setTeamTabGroup,
-    setUserTabOrder,
-    setUserTabCheckout,
     formInstance,
     searchResults,
     isNotificationOpen,
     openNotification,
     closeNotification,
   } = useDashboardLayout();
-  const { control } = formInstance;
+  const { control, watch } = formInstance;
 
   const { isAdmin, business } = useUser();
 
@@ -142,7 +137,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
 
   const defaultTabOptions: TabValueProps[] = [
     {
-      name: "menu",
+      name: "Menu",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Menu{" "}
@@ -152,16 +147,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </Typography>
       ),
       icon: <Menu className="h-3 w-3" />,
-      component: (
-        <DashboardMenu
-          setUserTabPantry={setUserTabPantry}
-          setUserTabCheckout={setUserTabCheckout}
-        />
-      ),
+      component: <DashboardMenu />,
       isAdminOnly: false,
     },
     {
-      name: "orders",
+      name: "Orders",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Orders{" "}
@@ -171,11 +161,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </Typography>
       ),
       icon: <Orders className="h-3 w-3" />,
-      component: <OrderPage setUserTabOrder={setUserTabOrder} />,
+      component: <OrderPage />,
       isAdminOnly: false,
     },
     {
-      name: "team",
+      name: "Team",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Teams{" "}
@@ -185,16 +175,16 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </Typography>
       ),
       icon: <Team className="h-3 w-3" />,
-      component: <DashboardTeams setTeamTabGroup={setTeamTabGroup} />,
+      component: <DashboardTeams />,
       isAdminOnly: true,
     },
     {
-      name: "pantry",
+      name: "Pantry",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Pantry{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            {0}
+            {userPantry || 0}
           </PFBadge>
         </Typography>
       ),
@@ -203,7 +193,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       isAdminOnly: true,
     },
     {
-      name: "checkout",
+      name: "Checkout",
       value: (
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Checkout{" "}
@@ -213,7 +203,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         </Typography>
       ),
       icon: <Checkout className="h-3 w-3" />,
-      component: <DynamicCheckout setUserTabCheckout={setUserTabCheckout} />,
+      component: <DynamicCheckout />,
       isAdminOnly: false,
     },
   ];
@@ -230,7 +220,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
 
   return (
     <>
-      <div className="py-10 sm:py-4 px-[60px] sm:px-4 flex flex-col gap-y-8 h-screen sm:w-[100vw-32px]">
+      <div className="py-10 sm:py-4 px-[15px] sm:px-4 flex flex-col gap-y-8 min-h-screen sm:w-[100vw-32px] overflow-hidden">
         <div className="flex flex-row justify-between sm:hidden">
           <div className="w-[125px] h-10">
             <Link href={DashboardRoutes.root}>
@@ -334,11 +324,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
           </div>
         </div>
         <div>
-          {" "}
           {pathname.includes("/dashboard") &&
             !pathname.includes(DashboardRoutes.settings) &&
             !pathname.includes(DashboardRoutes.teams) &&
             !pathname.includes(DashboardRoutes.orderDetails) &&
+            !pathname.includes(DashboardRoutes.backtoPantry) &&
             tabOptions.map((item, index) => (
               <CustomTabPanel value={value} index={index} key={item.name}>
                 {item.component}
@@ -347,49 +337,57 @@ const Layout = ({ children }: { children: ReactNode }) => {
           {pathname.includes(DashboardRoutes.orderDetails) && children}
           {pathname.includes(DashboardRoutes.teams) && children}
           {pathname.includes(DashboardRoutes.settings) && children}
+          {pathname.includes(DashboardRoutes.backtoPantry) && children}
         </div>
-        <Paper
-          className="hidden sm:block bg-transparent"
-          sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}
-          elevation={0}
-        >
-          <BottomNavigation
-            className="bg-transparent"
-            showLabels
-            value={value}
-            onChange={handleChange}
+        {pathname !== DashboardRoutes.settings && (
+          <Paper
+            className="hidden sm:block bg-transparent border-t-4 border-t-gray-200"
+            sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}
+            elevation={0}
           >
-            {tabOptions.map((item, index) => (
-              <BottomNavigationAction
-                icon={item.icon}
-                label={capitalizeFirstLetters(item.name)}
-                key={index}
-                sx={{
-                  "& svg": {
-                    height: "20px !important",
-                    width: "48px !important",
-                  },
-                  "span.MuiBottomNavigationAction-label": {
-                    fontSize: "16px",
-                  },
-                  "&.Mui-selected": {
-                    color: "#2e0352",
+            <BottomNavigation
+              className="bg-background shadow-lg rounded-lg"
+              showLabels
+              value={value}
+              onChange={handleChange}
+            >
+              {tabOptions.map((item, index) => (
+                <BottomNavigationAction
+                  icon={item.icon}
+                  label={item.name}
+                  key={index}
+                  sx={{
                     "& svg": {
-                      borderRadius: "20px",
-                      display: "inline-block",
-                      backgroundColor: "#f8c189 !important",
-                      paddingLeft: "16px",
-                      paddingRight: "16px",
+                      height: "20px !important",
+                      width: "48px !important",
                     },
-                  },
-                }}
-              />
-            ))}
-          </BottomNavigation>
-        </Paper>
+                    "span.MuiBottomNavigationAction-label": {
+                      fontSize: "16px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "4px",
+                    },
+                    "&.Mui-selected": {
+                      color: "#2e0352",
+                      "& svg": {
+                        borderRadius: "20px",
+                        display: "inline-block",
+                        backgroundColor: "#f8c189 !important",
+                        paddingLeft: "16px",
+                        paddingRight: "16px",
+                      },
+                    },
+                  }}
+                />
+              ))}
+            </BottomNavigation>
+          </Paper>
+        )}
       </div>
       <DashboardSearch
         isOpen={isSearchOpen}
+        searchValue={watch("search")}
         onClose={closeSearch}
         searchResults={searchResults}
       />

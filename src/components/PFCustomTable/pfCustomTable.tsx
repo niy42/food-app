@@ -1,12 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, {
-  useState,
-  useEffect,
-  Fragment,
-  ChangeEvent,
-  MouseEvent,
-} from "react";
+import React, { useState, useEffect, Fragment, ChangeEvent } from "react";
 import IconButton from "@mui/material/IconButton";
 import Checkbox from "@mui/material/Checkbox";
 import Table from "@mui/material/Table";
@@ -22,13 +16,13 @@ import KeyboardArrowDownIcon from "@/assets/svg/dropdown-chevron-down.svg";
 import { PFBadge } from "../PFBadge/pfBadge";
 import { PFAvatarVisual } from "../PFAvatarVisual";
 import { PFDropdown } from "../PFDropdown";
-import { DropdownOptionProps } from "@/utils/interfaces";
+//import { DropdownOptionProps } from "@/utils/interfaces";
 import { PFModal } from "../PFModal";
 import { CreateTeamModal } from "@/screens/DashboardTeams/TeamModals/createTeamModal";
 import InviteIcon from "@/assets/svg/user-plus.svg";
 import AddIcon from "@/assets/svg/plus.svg";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
-import { Box, CircularProgress, Skeleton } from "@mui/material";
+import { CircularProgress, Skeleton } from "@mui/material";
 import useCustomTableActions from "./useCustomTableActions";
 import PauseOrderModal from "./Modals/PauseOrderModal/pauseOrderModal";
 import MoveTeamMember from "./Modals/MoveTeamMember/moveTeamMember";
@@ -39,18 +33,36 @@ import MakeMembersActive from "./Modals/MakeMembersActive/makeMembersActive";
 import ActivateOrderModal from "./Modals/ActivateOrderModal/activateOrderModal";
 import DP from "@/assets/image/user-default.png";
 import DeleteGroupModal from "./Modals/DeleteGroupModal/deleteGroupModal";
+import { useRouter } from "next/navigation";
+
+interface Invitee {
+  id: number;
+  first_name: string;
+  last_name: string;
+  address: string;
+  email: string;
+  phone_no: string;
+  avatarUrl: string;
+}
 
 interface TeamMember {
+  teamMemberId: number;
+  groupMemberId: number;
   name: string;
+  email?: string;
   status: string;
   isChecked?: boolean;
   orderStatus: string;
   role: string;
   image?: string;
   unverified?: boolean;
+  accepted?: boolean;
+  token?: string;
+  invitee?: Invitee;
 }
 
-interface Group {
+export interface Group {
+  groupId: number;
   groupName: string;
   isChecked?: boolean;
   members: TeamMember[];
@@ -59,15 +71,15 @@ interface Group {
 function GroupRow({
   group,
   groupIndex,
-  groupState,
+  // groupState,
   onGroupCheckboxChange,
   onMemberCheckboxChange,
-  openTeamModal,
-  openInviteTeamModal,
-  closeTeamModal,
-  closeInviteTeamModal,
-  isCreateTeamModalOpen,
-  isInviteTeamModalOpen,
+  // openTeamModal,
+  // openInviteTeamModal,
+  // closeTeamModal,
+  // closeInviteTeamModal,
+  // isCreateTeamModalOpen,
+  // isInviteTeamModalOpen,
   isOpen,
   onToggle,
   handleFetchTeamGroup,
@@ -91,7 +103,7 @@ function GroupRow({
   openInviteTeamModal: () => void;
   closeTeamModal: () => void;
   closeInviteTeamModal: () => void;
-  isCreateTeamModalOpen: boolean;
+  isCreateTeamModalOpen?: boolean | undefined;
   isInviteTeamModalOpen: boolean;
   isOpen: boolean;
   onToggle: () => void;
@@ -126,7 +138,7 @@ function GroupRow({
     loadingMemberId,
     setIsDeleteTeamModal,
   } = useCustomTableActions();
-
+  const router = useRouter();
   return (
     <Fragment>
       <TableRow
@@ -227,7 +239,12 @@ function GroupRow({
                         }}
                       />
                     )}
-                    <div className="flex gap-2 items-center">
+                    <div
+                      className="flex gap-2 items-center cursor-pointer"
+                      onClick={() => {
+                        router.push(`/dashboard/teams/${member.teamMemberId}`);
+                      }}
+                    >
                       <PFAvatarVisual
                         className={`rounded-full border border-solid border-textColor ${
                           member?.unverified && "blur-[6px]"
@@ -235,9 +252,14 @@ function GroupRow({
                         size={30}
                         imageLink={member?.image || DP}
                       />
-                      <Typography className={`text-sm`}>
-                        <>{member.name}</>
-                      </Typography>
+                      <div className="flex flex-col">
+                        <Typography className="!text-sm">
+                          {member.name}
+                        </Typography>
+                        <Typography className="!text-[10px] !text-textColorGray500">
+                          {member?.email}
+                        </Typography>
+                      </div>
                     </div>
                   </Typography>
                 </TableCell>
@@ -304,7 +326,7 @@ function GroupRow({
                     <PFDropdown
                       options={memberDropdownOptions}
                       triggerComponent={
-                        loadingMemberId === (member as any)?.id ? (
+                        loadingMemberId === member?.groupMemberId ? (
                           <CircularProgress
                             className="text-[#F18313]"
                             size={24}
@@ -398,7 +420,7 @@ export default function PFCustomTable({
   openInviteTeamModal,
   closeTeamModal,
   closeInviteTeamModal,
-  isCreateTeamModalOpen,
+  //isCreateTeamModalOpen,
   isInviteTeamModalOpen,
   isGroupLoading,
   handleFetchTeamGroup,
@@ -410,7 +432,7 @@ export default function PFCustomTable({
   openInviteTeamModal: () => void;
   closeTeamModal: () => void;
   closeInviteTeamModal: () => void;
-  isCreateTeamModalOpen: boolean;
+  isCreateTeamModalOpen?: boolean;
   isInviteTeamModalOpen: boolean;
   isGroupLoading: boolean;
   handleFetchTeamGroup: () => void;
@@ -534,7 +556,7 @@ export default function PFCustomTable({
               sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
               className="text-textColorGray500 text-xs text-center"
             >
-              Order Status
+              Order status
             </TableCell>
             <TableCell
               sx={{ height: "10px", padding: "0px", borderBottom: "0px" }}
@@ -586,7 +608,6 @@ export default function PFCustomTable({
                   closeTeamModal={closeTeamModal}
                   openInviteTeamModal={openInviteTeamModal}
                   closeInviteTeamModal={closeInviteTeamModal}
-                  isCreateTeamModalOpen={isCreateTeamModalOpen}
                   isInviteTeamModalOpen={isInviteTeamModalOpen}
                   isOpen={openGroupIndex === groupIndex}
                   onToggle={() => handleGroupToggle(groupIndex)}

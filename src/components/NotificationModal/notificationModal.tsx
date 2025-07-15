@@ -10,9 +10,14 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 interface NotificationModalProps {
   isOpen: boolean;
   onClose: () => void;
+  notificationClassName?: string;
 }
 
-const NotificationModal: FC<NotificationModalProps> = ({ isOpen, onClose }) => {
+const NotificationModal: FC<NotificationModalProps> = ({
+  isOpen,
+  onClose,
+  notificationClassName,
+}) => {
   const { allNotifications, toggleShowMore, clearNotifications } =
     useNotificationModal();
   return (
@@ -21,7 +26,7 @@ const NotificationModal: FC<NotificationModalProps> = ({ isOpen, onClose }) => {
       onClose={onClose}
       className={`w-[327px] rounded-lg ${
         !allNotifications.length
-          ? "md:!top-[38%]"
+          ? `md:!top-[38%] ${notificationClassName}`
           : allNotifications.length > 2
           ? "md:!top-[44%]"
           : "md:!top-[30%]"

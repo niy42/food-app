@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { getToken, removeUserSession } from "@/utils/utils";
@@ -85,7 +86,16 @@ export async function request(
       .then((res) => {
         if (!res.ok) {
           return new Promise(async (resolve, reject) => {
-            reject(await res.json());
+            let errorBody;
+            try {
+              const text = await res.text();
+              errorBody = text
+                ? JSON.parse(text)
+                : { message: "Empty response" };
+            } catch (e: any) {
+              errorBody = e?.message || { message: "Invalid JSON response" };
+            }
+            reject(errorBody);
           });
         } else {
           return res.json();

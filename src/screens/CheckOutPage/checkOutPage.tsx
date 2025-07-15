@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { Dispatch, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
 import { TIME_PERIODS } from "@/constants";
@@ -10,25 +10,25 @@ import useUser from "@/utils/useUser";
 import { CashViewer } from "@/components/CashViewer";
 import { PFButton } from "@/components/PFButton";
 import EmptyState from "@/assets/svg/orders-empty.svg";
-import { capitalizeFirstLetter } from "@/utils/helpers";
+//import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
-import { USERS_LOGOUT_OPTIONS } from "@/components/DashboardLayout/dashboard.layout.constant";
+import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-import PFLogo from "@/assets/svg/pf-logo.svg";
+//import PFLogo from "@/assets/svg/pf-logo.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import AddIcon from "@mui/icons-material/Add";
 import { PFDropdown } from "@/components/PFDropdown";
-import BizLogo from "@/assets/svg/companyLogo.svg";
+//import BizLogo from "@/assets/svg/companyLogo.svg";
+import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
 import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
+import MobileProfileCard from "./components/mobileProfileCard";
+import Filter from "@/assets/svg/filter-empty.svg";
+import PaystackCheckout from "@/components/PaystackCheckout/paystackCheckout";
 
-const CheckOutPage = ({
-  setUserTabCheckout,
-}: {
-  setUserTabCheckout: Dispatch<any>;
-}) => {
+const CheckOutPage = () => {
   const { isAdmin } = useUser();
   const {
     headers,
@@ -45,15 +45,42 @@ const CheckOutPage = ({
     isCheckoutLoading,
     isToastModalOpen,
     isLoadingPayment,
+    checkoutUrl,
     closeToastModal,
+    setCheckoutUrl,
+    onPaymentSuccessful,
+    onScheduleDelivery,
     responseMessage,
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,
-  } = useCheckOutPageUtils({
-    setUserTabCheckout,
-  });
+    scheduledWindow,
+  } = useCheckOutPageUtils();
 
   const [isOpenPayment, setIsOpenPayment] = useState(false);
+  const [currentDate, setCurrentDate] = useState("");
+
+  useEffect(() => {
+    const today = new Date();
+    const day = today.getDate();
+    const month = today.toLocaleDateString("en-US", { month: "short" });
+    const year = today.getFullYear();
+    const weekday = today.toLocaleDateString("en-US", { weekday: "short" });
+    const suffix = (day: number) => {
+      if (day > 3 && day < 21) return "th";
+      switch (day % 10) {
+        case 1:
+          return "st";
+        case 2:
+          return "nd";
+        case 3:
+          return "rd";
+        default:
+          return "th";
+      }
+    };
+    const formattedDate = `${weekday}, ${day}${suffix(day)} ${month}, ${year}`;
+    setCurrentDate(formattedDate);
+  }, []);
 
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
     const { page, rowsPerPage } = data;
@@ -66,6 +93,41 @@ const CheckOutPage = ({
   };
 
   const { business } = useUser();
+
+  const dayOrder = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+  const getClosestAvailableDay = (today: any, schedule: any) => {
+    const todayIndex = dayOrder?.indexOf(today);
+    const activeDays = Object.keys(schedule || {}).filter(
+      (day) => Array.isArray(schedule?.[day]) && schedule?.[day]?.length > 0
+    );
+
+    if (activeDays.includes(today)) return today;
+
+    // Sort available days by how far in the future they are
+    const sorted = activeDays.sort((a, b) => {
+      const diffA = (dayOrder.indexOf(a) - todayIndex + 7) % 7;
+      const diffB = (dayOrder.indexOf(b) - todayIndex + 7) % 7;
+      return diffA - diffB;
+    });
+
+    return sorted[0] || null;
+  };
+
+  const today = useMemo(
+    () =>
+      new Date().toLocaleString("en-US", { weekday: "short" }).toUpperCase(),
+    []
+  );
+  useEffect(() => {
+    const schedule = business?.delivery_schedule || ({} as any);
+    const validDay = getClosestAvailableDay(today, schedule);
+    const deliveryWindow = schedule?.[validDay]?.[0] || "";
+
+    if (validDay) {
+      onScheduleDelivery({ date: validDay, deliveryWindow });
+    }
+  }, [today, business]);
 
   const periodData = TIME_PERIODS.filter((item) =>
     business?.delivery_window?.includes(item.value)
@@ -93,12 +155,19 @@ const CheckOutPage = ({
     <>
       {isAdmin ? (
         <div>
-          <Typography className=" mb-4 text-lg !font-cormorant font-bold">
+          <Typography className="sm:hidden mb-4 text-lg !font-cormorant font-bold">
             Order checkout
           </Typography>
-          <div className="flex flex-row gap-x-6 sm:flex-col sm:h-[calc(100vh-200px)] sm:overflow-y-auto sm:gap-y-6">
-            <Box className="basis-[75%] sm:basis-[65%]">
-              <div className=" h-[70vh] sm:h-full">
+          <div
+            className={`flex flex-row gap-x-6 sm:flex-col sm:gap-y-6 sm:overflow-y-auto hide-scrollbar ${
+              checkoutTotalAmount || checkoutTotalPaidAmount
+                ? "sm:min-h-[900px]"
+                : "sm:h-full"
+            } w-full`}
+          >
+            {/* Desktop section*/}
+            <Box className="basis-[75%] sm:hidden">
+              <div className=" h-[70vh]">
                 <PFTable
                   className="h-[calc(100vh-250px)] sm:h-full overflow-y-auto"
                   tableData={checkoutData}
@@ -119,15 +188,86 @@ const CheckOutPage = ({
                 />
               </div>
             </Box>
-            <Box className="basis-[25%] h-[70vh] sm:h-[calc(100vh-730px)] sm:basis-[35%]">
-              <div className=" h-[70vh] sm:h-full">
+            {/* Mobile section*/}
+            <Box className="hidden sm:block overflow-y-auto hide-scrollbar">
+              <Box className="flex flex-col gap-y-3">
+                <Box className="mb-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <Typography className=" sm:flex text-lg !font-cormorant font-bold">
+                        Order checkout
+                      </Typography>
+                    </div>
+
+                    <div className="hidden sm:flex flex-row items-center justify-between">
+                      <div className="flex flex-row gap-x-2">
+                        <Settings
+                          className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
+                          onClick={navigateToSettings}
+                        />
+                        <PFDropdown
+                          triggerComponent={
+                            business?.logoUrl ? (
+                              <Image
+                                src={business?.logoUrl || ""}
+                                className="h-full w-full rounded-full block object-cover"
+                                height={40}
+                                width={40}
+                                alt="business-logo"
+                              />
+                            ) : (
+                              <BizLogo className="h-10 w-10" />
+                            )
+                          }
+                          options={Users_Logout_Options()}
+                          itemClassName="!p-1 !py-2"
+                          dialogBodyClassName="!p-2 !overflow-y-hidden"
+                          onSelect={onSelect}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <Typography className=" sm:block font-bold text-xs text-textColorGray500">
+                    Manage meal order checkouts
+                  </Typography>
+                </Box>
+                <Box className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
+                  <PFTextField
+                    isSearch
+                    className="rounded-full"
+                    placeholder="Search an order"
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "80px !important",
+                      },
+                    }}
+                  />{" "}
+                  <PFIconButton
+                    shape={ButtonShapes.rounded}
+                    className="bg-pfOrange"
+                  >
+                    <Filter className="text-textColor text-sm" />
+                  </PFIconButton>
+                </Box>
+              </Box>
+              <Box className="mt-2">
+                {allCheckoutData.map((item: any, index: number) => (
+                  <MobileProfileCard key={index} checkout={item} />
+                ))}
+              </Box>
+            </Box>
+            <Box className="basis-[25%] h-[70vh] sm:h-full sm:basis-full">
+              <div className="h-full">
                 <PaymentCard
                   handlePay={() => {
                     setIsOpenPayment(true);
                   }}
+                  onScheduleDelivery={onScheduleDelivery}
+                  scheduledWindow={scheduledWindow}
                   isLoadingPayment={isLoadingPayment}
                   totalAmount={checkoutTotalAmount}
                   checkoutTotalPaidAmount={checkoutTotalPaidAmount}
+                  isDisablePayment={!checkoutData?.length}
                 />
               </div>
             </Box>
@@ -137,7 +277,7 @@ const CheckOutPage = ({
         <div>
           <div className="flex flex-col gap-y-5">
             <div className="hidden sm:flex flex-row items-center justify-between">
-              <PFLogo className="h-11 w-[30vw]" />
+              {/*<PFLogo className="h-11 w-[30vw]" />*/}
               <div className="flex flex-row gap-x-2">
                 <Settings
                   className="w-10 h-10 p-2 rounded-full border border-white border-solid cursor-pointer"
@@ -157,7 +297,7 @@ const CheckOutPage = ({
                       <BizLogo className="h-10 w-10" />
                     )
                   }
-                  options={USERS_LOGOUT_OPTIONS}
+                  options={Users_Logout_Options()}
                   itemClassName="!p-1 !py-2"
                   onSelect={onSelect}
                 />
@@ -192,6 +332,7 @@ const CheckOutPage = ({
                 isCollapse
                 isCellCustomized
                 headerRowClassName="!h-6"
+                emptyState={tableEmptyState}
                 headerCellClassName="py-[6px] text-start px-4 text-xs"
                 bodyCellClassName="text-start border-b border-solid border-badgeBg !font-jost !py-2 !px-4 text-xs"
                 hasMore={checkoutData?.length > itemsPage}
@@ -208,7 +349,9 @@ const CheckOutPage = ({
                   <Typography className="text-xs text-textColorGray500">
                     Order date
                   </Typography>
-                  <Typography className="font-medium text-xs">--</Typography>
+                  <Typography className="font-medium text-xs">
+                    {currentDate || "--"}
+                  </Typography>
                 </div>
                 <div>
                   <Typography className="text-xs text-textColorGray500">
@@ -216,7 +359,10 @@ const CheckOutPage = ({
                   </Typography>
                   <Typography className="font-medium text-xs sm:mt-1">
                     {(business?.delivery_frequency || [])
-                      .map((item: string) => `${capitalizeFirstLetter(item)}`)
+                      .map(
+                        (item) =>
+                          `${item.charAt(0).toUpperCase() + item.slice(1)}`
+                      )
                       .join(", ")}
                   </Typography>
                 </div>
@@ -269,6 +415,7 @@ const CheckOutPage = ({
                 <PFButton
                   className="w-full"
                   loading={isLoadingPayment}
+                  disabled={!checkoutData?.length}
                   onClick={() => {
                     setIsOpenPayment(true);
                   }}
@@ -311,8 +458,15 @@ const CheckOutPage = ({
           </div>
         </div>
       </PFModal>
+      <PaystackCheckout
+        url={checkoutUrl}
+        onCancel={() => {
+          setCheckoutUrl("");
+        }}
+        onSuccess={onPaymentSuccessful}
+      />
       <PaymentMethodModal
-        orderId={''}
+        orderId={""}
         isVisible={isOpenPayment}
         amount={
           isAdmin

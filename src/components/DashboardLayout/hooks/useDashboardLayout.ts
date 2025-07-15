@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { usePathname } from "next/navigation";
@@ -14,12 +14,11 @@ import {
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { getBusinessPantry, searchBusiness } from "@/service/business.service";
-import {
-  getUserPantry,
-} from "@/service/user.profile.service";
+import { getUserPantry } from "@/service/user.profile.service";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
 import { useFormValidator } from "@/utils/useFormValidator";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
 interface SearchProps {
   search: string;
@@ -27,15 +26,18 @@ interface SearchProps {
 
 export const useDashboardLayout = () => {
   const { resetUserReduxData } = useUser();
+  const {
+    updateDashboardPantry,
+    updateDashboardOrders,
+    updateDashboardTeamMembers,
+    updateDashboardCheckout,
+    reduxDashboardCount,
+  } = useDashboardCounts();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const { handleNavigation } = usePush();
   const pathname = usePathname();
-  const [userTabPantry, setUserTabPantry] = useState<number | null>(null);
-  const [teamTabGroup, setTeamTabGroup] = useState<any>(0);
-  const [userTabOrder, setUserTabOrder] = useState<any>(0);
-  const [userTabCheckout, setUserTabCheckout] = useState<any>(0);
-  const [searchResults, setSearchResults] = useState<any | null>(null);
+  const [searchResults, setSearchResults] = useState<any[] | null>(null);
 
   const { isAdmin, isEmployee } = useUser();
   const formInstance = useFormValidator<SearchProps>({
@@ -54,68 +56,68 @@ export const useDashboardLayout = () => {
   const { watch, setValue: setSearchValue } = formInstance;
   const search = watch("search");
 
-  const handleFetchUserPantry = async () => {
+  const handleFetchUserPantry = useCallback(async () => {
     try {
       if (isEmployee) {
         const { data } = await getUserPantry({});
-        setUserTabPantry(data.length);
+        updateDashboardPantry(data.length);
         return data;
       }
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
-  };
+  }, [isEmployee]);
 
-  const handleFetchBusinessPantry = async () => {
+  const handleFetchBusinessPantry = useCallback(async () => {
     try {
       const { data } = await getBusinessPantry();
       if (isAdmin) {
-        setUserTabPantry(data.length);
+        updateDashboardPantry(data.length);
       }
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
-  };
+  }, [isAdmin]);
 
-  const handleFetchTeamMember = async () => {
+  const handleFetchTeamMember = useCallback(async () => {
     try {
       const { data } = await FetchTeamMembers({});
-      setTeamTabGroup(data.teamMembers?.length);
+      updateDashboardTeamMembers(data.teamMembers?.length);
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
-  };
+  }, []);
 
-  const handleFetchTeamGroups = async () => {
+  const handleFetchTeamGroups = useCallback(async () => {
     try {
       const { data } = await getTeamGroups();
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
-  };
+  }, []);
 
-  const handleFetchUserOrders = async () => {
+  const handleFetchUserOrders = useCallback(async () => {
     try {
-      const { data } = await getBusinessOrders();
-      setUserTabOrder(data.length);
+      const { data } = await getBusinessOrders({});
+      updateDashboardOrders(data?.pagination?.total || 0);
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
-  };
+  }, []);
 
-  const handleFetchCheckout = async () => {
+  const handleFetchCheckout = useCallback(async () => {
     try {
       const { data } = await fetchCheckout();
-      setUserTabCheckout(data.length);
+      updateDashboardCheckout(data.length);
       return data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
-  };
+  }, []);
   const [value, setValue] = useState<number | boolean>(0);
 
   const section = getDashboardTab();
@@ -136,11 +138,18 @@ export const useDashboardLayout = () => {
     }
   };
 
-  const handleChange = (event: any, newValue: number) => {
-    const result = event.target.textContent.split(" ")[0].toLowerCase();
-    if (section || pathname !== DashboardRoutes.root) {
+  const handleChange = (
+    event: React.SyntheticEvent | null,
+    newValue: number
+  ) => {
+    if (pathname !== DashboardRoutes.root)
       handleNavigation(DashboardRoutes.root);
-    }
+    const sections = ["menu", "orders", "team", "pantry", "checkout"];
+    const result =
+      (event?.target &&
+        (event.target as Element).textContent?.split(" ")[0].toLowerCase()) ||
+      sections[newValue] ||
+      "menu";
     setDashboardTab(result);
     setValue(newValue);
   };
@@ -151,7 +160,6 @@ export const useDashboardLayout = () => {
   };
 
   useEffect(() => {
-    if (pathname.includes(DashboardRoutes.settings)) setValue(false);
     if (section) {
       switch (section) {
         case "menu":
@@ -182,9 +190,10 @@ export const useDashboardLayout = () => {
           break;
       }
     }
-  }, [pathname, section]);
+    if (pathname.includes(DashboardRoutes.settings)) setValue(false);
+  }, [pathname, section, isEmployee]);
 
-  const handleSearchFunc = async () => {
+  const handleSearchFunc = useCallback(async () => {
     try {
       const { data } = await searchBusiness({ keyword: search });
       const { businessPantry, teamMembers } = data;
@@ -207,19 +216,25 @@ export const useDashboardLayout = () => {
       ];
       setSearchResults(filteredData);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
-  };
+  }, [search]);
 
   useEffect(() => {
-    if (!userTabPantry) {
+    if (!reduxDashboardCount?.pantry) {
       handleFetchUserPantry();
       handleFetchTeamMember();
       handleFetchTeamGroups();
       handleFetchUserOrders();
       handleFetchCheckout();
     }
-  }, []);
+  }, [
+    handleFetchUserPantry,
+    handleFetchCheckout,
+    handleFetchTeamGroups,
+    handleFetchTeamMember,
+    handleFetchUserOrders,
+  ]);
 
   useEffect(() => {
     if (search !== "") {
@@ -229,7 +244,7 @@ export const useDashboardLayout = () => {
     } else {
       setSearchResults(null);
     }
-  }, [search]);
+  }, [search, handleSearchFunc]);
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -252,14 +267,11 @@ export const useDashboardLayout = () => {
     pathname,
     gotoSettings,
     logoutUser,
-    userPantry: userTabPantry,
-    teamMember: teamTabGroup,
-    userOrder: userTabOrder,
-    userCheckout: userTabCheckout,
-    setUserTabPantry,
-    setTeamTabGroup,
-    setUserTabOrder,
-    setUserTabCheckout,
+    userPantry: reduxDashboardCount?.pantry,
+    teamMember: reduxDashboardCount?.teamMember,
+    userOrder: reduxDashboardCount?.orders,
+    userCheckout: reduxDashboardCount?.checkout,
+    setValue,
     handleFetchUserPantry,
     handleFetchBusinessPantry,
     search,

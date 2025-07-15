@@ -12,6 +12,7 @@ const url = {
   removeCheckout: `${cart}/remove`,
   initializePayment: `${checkout}`,
   verifyPayment: `${checkout}/verify`,
+  rateMeal: `${apiUrl}/ratings`,
 };
 
 interface AddCheckoutProps {
@@ -28,8 +29,15 @@ interface VerifyOrderProps {
   reference: string;
 }
 
-export const getBusinessOrders = () => {
-  return request(url.root, {}, apiMethod.GET);
+export const getBusinessOrders = (data: {
+  status?: string;
+  page?: number;
+  limit?: number;
+  startDate?: string;
+  endDate?: string;
+  employeeId?: string;
+}) => {
+  return request(url.root, data, apiMethod.GET);
 };
 
 export const addToCheckout = (data: AddCheckoutProps) => {
@@ -44,8 +52,12 @@ export const fetchCheckout = () => {
   return request(cart, {}, apiMethod.GET);
 };
 
-export const initializeOrderPayment = ({applyMealCredit}: {applyMealCredit: boolean}) => {
-  return request(url.initializePayment, {applyMealCredit}, apiMethod.POST);
+export const initializeOrderPayment = ({
+  applyMealCredit,
+}: {
+  applyMealCredit: boolean;
+}) => {
+  return request(url.initializePayment, { applyMealCredit }, apiMethod.POST);
 };
 
 export const verifyOrderPayment = (data: VerifyOrderProps) => {
@@ -54,4 +66,7 @@ export const verifyOrderPayment = (data: VerifyOrderProps) => {
 
 export const getSingleOrder = (data: { orderId: number }) => {
   return request(url.order, data, apiMethod.GET);
+};
+export const rateMeal = (data: { value: number; comment: string; pantryItemId: number }) => {
+  return request(url.rateMeal, data, apiMethod.POST);
 };

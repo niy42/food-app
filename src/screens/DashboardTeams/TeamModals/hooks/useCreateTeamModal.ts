@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { menuItemSubData } from "@/screens/PaymentType";
-import usePaymentType from "@/screens/PaymentType/hooks/usePaymentType";
 import {
   createTeamGroup,
-  FetchTeamMembers,
   TeamGroup,
   UpdateTeamGroup,
   updateTeamGroup,
@@ -16,7 +14,6 @@ const useCreateTeamModal = ({
   handleClose,
   handleFetchTeamGroup,
   selectedGroup,
-  teamMembers,
 }: {
   handleClose: () => void;
   handleFetchTeamGroup: () => void;
@@ -26,8 +23,8 @@ const useCreateTeamModal = ({
   const { errorToast, successToast } = useToast();
   const [groupName, setGroupName] = useState<any>("");
   const [isGroupLoading, setIsGroupLoading] = useState<boolean>(false);
-  const [selectedSubValue, setSelectedSubValue] = useState<any>(null);
-  const [selectedTeamMembers, setSelectedTeamMembers] = useState<any>(null);
+  const [selectedSubValue, setSelectedSubValue] = useState<number>(0);
+  const [selectedTeamMembers, setSelectedTeamMembers] = useState<any | []>([]);
   const [removeInputField, setRemoveInputField] = useState(false);
   const [selectedMenuItemSubDataId, setSelectedMenuItemSubDataId] = useState<
     number | null
@@ -49,6 +46,10 @@ const useCreateTeamModal = ({
     if (groupName === "") {
       return errorToast("Enter Group name");
     }
+
+    if (!removeInputField || !selectedTeamMembers?.length)
+      return errorToast("Add atleast one member");
+
     setIsGroupLoading(true);
     try {
       const reqData: TeamGroup | UpdateTeamGroup = {
@@ -59,6 +60,7 @@ const useCreateTeamModal = ({
         management_percentage: +firstValue,
         member_percentage: +secondValue,
       };
+
       if (selectedGroup) {
         reqData.groupId = selectedGroup.id || 0;
         await updateTeamGroup(reqData as UpdateTeamGroup);
@@ -92,7 +94,7 @@ const useCreateTeamModal = ({
         selectedGroup?.management_percentage === "100" ? 1 : 2
       );
     }
-  }, []);
+  }, [selectedGroup]);
 
   return {
     selectedTeamMembers,

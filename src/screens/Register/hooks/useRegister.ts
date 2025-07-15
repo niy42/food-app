@@ -40,8 +40,6 @@ const useRegister = () => {
   const invitedEmail = atob(searchParams.get("email") || "");
   const inviteToken = atob(searchParams.get("inviteToken") || "");
 
-  console.log(role);
-
   const [isLoading, setIsLoading] = useState(false);
 
   const formInstance = useFormValidator<RegistrationFormFieldProps>({
@@ -130,7 +128,7 @@ const useRegister = () => {
 
   useEffect(() => {
     if (invitedEmail) setValue("email", invitedEmail);
-  }, []);
+  }, [invitedEmail, setValue]);
 
   return {
     formInstance,

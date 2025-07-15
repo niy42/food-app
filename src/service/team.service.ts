@@ -13,9 +13,9 @@ const url = {
   addMembers: `${teamGroup}/add-members`,
   removeMembers: `${teamGroup}/remove-members`,
   removeMemberFromBusiness: `${root}/remove-member`,
-  pauseOrder: `${root}/unpause-member`,
-  unPauseOrder: `${root}/pause-member`,
-  toggleActive: `${root}/member/pause-member`,
+  pauseOrder: `${root}/pause-member`,
+  unPauseOrder: `${root}/unpause-member`,
+  toggleActive: `${root}/member/toggle-active`,
 };
 
 export interface InviteeProps {
@@ -26,6 +26,7 @@ export interface InviteeProps {
   email: string;
   phone_no: string;
   avatarUrl: string;
+  isActive?: boolean;
 }
 
 export interface TeamMemberProps {
@@ -71,7 +72,7 @@ export interface RemoveMemberFromBusiness {
 
 export interface PauseOrderProps {
   teamMemberId: number;
-  pauseOrderTill?: string;
+  pauseOrderTill?: string | null;
 }
 
 export interface FetchTeamProps {
