@@ -179,7 +179,7 @@ const DashboardPantry = () => {
         </div>
 
         {/* Main Section */}
-        <div className="sm:bg-white sm:mt-0 flex sm:flex-col flex-row gap-x-4 sm:w-full sm:h-fit">
+        <div className="sm:bg-white sm:mt-0 flex sm:flex-col flex-row gap-x-4 w-full sm:w-full sm:h-fit">
           <div className="sm:flex-col sm:gap-y-4 sm:bg-white md:p-4 sm:pt-0 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white rounded-2xl w-[260px]">
             <div className="flex flex-col gap-y-2 ">
               <div className="sm:mt-0 flex flex-col space-y-1">
@@ -225,7 +225,10 @@ const DashboardPantry = () => {
           </div>
 
           {/* Desktop and Mobile Meal Selection Section */}
-          <div className="flex-1 sm:px-0 p-2 sm:mt-6 rounded-2xl flex flex-col gap-y-6 bg-white">
+          <div className="flex-1 sm:px-0 p-2 sm:mt-6 rounded-2xl flex flex-col gap-y-2 bg-white w-full">
+            <Typography className=" sm:hidden mt-0 p-4 !text-sm !font-cormorant font-bold">
+              Select Dishes For Your Pantry
+            </Typography>
             <div
               className={`sm:bg-purple-50 sm:rounded-b-lg sm:rounded-t-xl sm:p-2 sm:flex-1 overflow-y-auto hide-scrollbar ${
                 isLoadingVendorPantries && "h-full rounded-lg"
@@ -235,7 +238,7 @@ const DashboardPantry = () => {
                 isLoading={isLoadingVendorPantries}
                 isEmpty={!vendorMeals.length}
                 renderEmpty={
-                  <div className="relative w-full h-full flex flex-col gap-y-5 items-center rounded-2xl justify-center bg-white min-h-[300px] sm:min-h-[250px]">
+                  <div className="relative min-w-full h-full flex flex-col gap-y-5 items-center rounded-2xl justify-center bg-white min-h-[300px] sm:min-h-[250px]">
                     <div className="absolute -translate-y-1/2 top-1/2 left-1/2 -translate-x-1/2">
                       <EmptyState className="w-40 h-40" />
                       <Typography className="text-xs font-medium">
