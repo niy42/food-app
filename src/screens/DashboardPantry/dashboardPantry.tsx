@@ -287,7 +287,7 @@ const DashboardPantry = () => {
           </div>
 
           {/* My Pantry Section (Desktop Only) */}
-          <div className="w-[540px] sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
+          <div className="w-[600px] sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
             <Typography className="!font-cormorant font-bold">
               My Pantry
             </Typography>
