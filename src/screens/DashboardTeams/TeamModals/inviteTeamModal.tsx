@@ -82,7 +82,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
     return (
       <>
         {fields.map((item, index) => (
-          <Box key={index} className="flex items-center mb-2">
+          <Box key={index} className="flex gap-2 items-center mb-2">
             <BDTextField control={control} name={`invitee${index}.email`} />
             <BDDropdown
               control={control}
@@ -93,7 +93,6 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                 inputClasses: "!rounded-l-none",
                 id: String(index),
               }}
-              offset={{ vertical: -10, horizontal: -80 }}
               hasSearch
               maxHeight={330}
               dialogWidth={402}
@@ -118,6 +117,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
                 ),
               }))}
             />
+
             <CloseIcon className="ml-2" onClick={() => deleteItem(index)} />
           </Box>
         ))}
@@ -146,7 +146,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
         Everyone is always welcome to enjoy a great meal
       </Typography>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Box className={`${styles.noScrollBar} h-60 overflow-y-scroll `}>
+        <Box className={`${styles.noScrollBar} h-50 overflow-y-scroll `}>
           {<ModalItems />}
         </Box>
         <Box className="flex gap-x-6 py-4 items-center">
@@ -161,16 +161,16 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
             member(s) already joined
           </Typography>
         </Box>
-        <Box className="w-full flex justify-between ">
+        <Box className="w-full flex sm:flex-col sm:gap-2 justify-between ">
           <button
             type="button"
             onClick={handleClose}
-            className="bg-transparent py-2 px-3 text-base font-semibold w-48 text-black rounded-full  border-solid border border-textColorGray500"
+            className="bg-transparent py-2 px-3 text-base font-semibold w-48 text-black rounded-full sm:w-full border-solid border border-textColorGray500"
           >
             Cancel
           </button>{" "}
           <button
-            className="  py-2 px-3 text-base text-white w-48 font-semibold rounded-full bg-orange"
+            className="  py-2 px-3 text-base text-white w-48 font-semibold rounded-full sm:w-full bg-orange"
             type="submit"
           >
             {isLoading ? (

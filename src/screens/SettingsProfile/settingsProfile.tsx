@@ -61,7 +61,7 @@ const SettingsProfile = () => {
   }
 
   return (
-    <div className="h-full w-full rounded-2xl p-4 bg-white">
+    <div className="h-full w-full rounded-2xl p-3 bg-white">
       {/* <div className="flex flex-col gap-y-1 p-1">
         <Typography className="!font-cormorant font-semibold">
           Profile

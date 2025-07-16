@@ -136,12 +136,12 @@ const DashboardPantry = () => {
 
   return (
     <>
-      <div className="relative flex flex-row sm:flex-col gap-5 w-full h-[calc(100vh-150px)] sm:h-full">
+      <div className="sm:bg-white sm:rounded-t-2xl relative flex flex-row sm:flex-col sm:px-3 sm:py-4 gap-0 w-full h-[calc(100vh-150px)] sm:h-full sm:overflow-y-hidden">
         {/* Header Section */}
-        <div className="flex flex-col sm:w-full sm:gap-y-2">
-          <div className="sm:flex sm:items-center align-middle sm:justify-between hidden">
-            <Typography className=" sm:flex text-lg !font-cormorant font-bold">
-              Pantry
+        <div className="flex flex-col sm:w-full ">
+          <div className="sm:flex sm:items-center sm:justify-between hidden">
+            <Typography className=" sm:flex !text-sm !font-cormorant font-bold">
+              Select Dishes For Your Pantry
             </Typography>
             <div className="hidden sm:flex flex-row items-center justify-between">
               <div className="flex flex-row gap-x-2">
@@ -152,13 +152,16 @@ const DashboardPantry = () => {
                 <PFDropdown
                   triggerComponent={
                     business?.logoUrl ? (
-                      <Image
-                        src={business?.logoUrl || ""}
-                        className="h-full w-full rounded-full block object-cover"
-                        height={40}
-                        width={40}
-                        alt="business-logo"
-                      />
+                      <div className="h-10 w-10 rounded-full border border-gray-100 border-solid">
+                        {" "}
+                        <Image
+                          src={business?.logoUrl || ""}
+                          className="h-full w-full rounded-full block object-cover"
+                          height={35}
+                          width={35}
+                          alt="business-logo"
+                        />
+                      </div>
                     ) : (
                       <BizLogo className="h-10 w-10" />
                     )
@@ -170,16 +173,16 @@ const DashboardPantry = () => {
               </div>
             </div>
           </div>
-          <Typography className="hidden sm:block font-bold text-xs text-textColorGray500">
+          <Typography className="hidden -mt-2 font-medium text-xs text-textColorGray500">
             Manage Pantry
           </Typography>
         </div>
 
         {/* Main Section */}
-        <div className="sm:bg-white sm:mt-2 sm:rounded-t-2xl flex sm:flex-col flex-row gap-x-5 sm:w-full w-11/12 sm:h-fit">
-          <div className="sm:flex-col sm:gap-y-4 sm:bg-white sm:p-4 sm:pt-3 md:-ml-5 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl w-[260px]">
+        <div className="sm:bg-white sm:mt-0 flex sm:flex-col flex-row gap-x-4 w-full sm:w-full sm:h-fit">
+          <div className="sm:flex-col flex-1 sm:gap-y-4 sm:bg-white md:p-4 sm:pt-0 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white rounded-2xl w-full md:min-w-[260px]">
             <div className="flex flex-col gap-y-2 ">
-              <div className="sm:mt-2 flex flex-col space-y-2">
+              <div className="sm:mt-0 flex flex-col space-y-1">
                 <Typography className="!font-cormorant font-bold text-xl">
                   Vendors
                 </Typography>
@@ -188,7 +191,7 @@ const DashboardPantry = () => {
                 </Typography>
               </div>
             </div>
-            <div className="sm:-mt-2 sm:flex sm:items-center sm:gap-x-2 hidden">
+            <div className="sm:mt-2 sm:flex sm:items-center sm:gap-x-2 hidden">
               <div
                 className="relative flex-1 border border-solid border-otpBorder rounded-lg p-2 text-sm text-textColorGray500 cursor-pointer"
                 onClick={handleOpenVendorModal}
@@ -222,22 +225,20 @@ const DashboardPantry = () => {
           </div>
 
           {/* Desktop and Mobile Meal Selection Section */}
-          <div className="flex-1 sm:px-4 rounded-2xl flex flex-col gap-y-6 bg-white">
+          <div className="flex-grow sm:px-0 p-2 sm:mt-6 rounded-2xl flex flex-col gap-y-2 bg-white w-full md:min-w-[650px]">
+            <Typography className=" sm:hidden mt-0 px-4 py-2 !font-cormorant !font-bold">
+              Select Dishes For Your Pantry
+            </Typography>
             <div
-              className={`sm:bg-purple-50 sm:rounded-b-lg sm:rounded-t-xl sm:p-3 sm:flex-1 sm:pb-20 ${
+              className={`sm:bg-purple-50 sm:rounded-b-lg sm:rounded-t-xl sm:p-2 sm:flex-1 overflow-y-auto hide-scrollbar ${
                 isLoadingVendorPantries && "h-full rounded-lg"
               }`}
             >
-              <Box className="px-4 py-4">
-                <Typography className="!font-cormorant !font-bold sm:text-xl">
-                  Select Dishes For Your Pantry
-                </Typography>
-              </Box>
               <DataRenderer
                 isLoading={isLoadingVendorPantries}
                 isEmpty={!vendorMeals.length}
                 renderEmpty={
-                  <div className="relative w-full h-full flex flex-col gap-y-5 items-center rounded-2xl justify-center bg-white min-h-[300px] sm:min-h-[250px]">
+                  <div className="relative min-w-full h-full flex flex-col gap-y-5 items-center rounded-2xl justify-center bg-white min-h-[300px] sm:min-h-[250px]">
                     <div className="absolute -translate-y-1/2 top-1/2 left-1/2 -translate-x-1/2">
                       <EmptyState className="w-40 h-40" />
                       <Typography className="text-xs font-medium">
@@ -248,11 +249,11 @@ const DashboardPantry = () => {
                 }
               >
                 {() => (
-                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] 2xl:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full h-[calc(100vh-150px)] sm:h-[calc(100vh-450px)] overflow-y-auto hide-scrollbar">
+                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] 2xl:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full md:h-[calc(100vh-150px)] sm:h-[calc(100vh-280px)] overflow-y-auto hide-scrollbar">
                     {vendorMeals.map((meal: any, index: number) => (
                       <div
                         key={index}
-                        className="relative sm:flex sm:flex-col sm:bg-white sm:rounded-lg sm:shadow-sm sm:p-4"
+                        className="relative sm:flex sm:flex-col sm:bg-white sm:rounded-lg sm:shadow-sm"
                       >
                         <CustomMealCard
                           containerClassName="flex-1"
@@ -274,81 +275,81 @@ const DashboardPantry = () => {
               </DataRenderer>
 
               {/* My Pantry Button for Mobile */}
-              <div className="hidden sm:fixed sm:bottom-16 sm:right-4 sm:p-2 !z-10 rounded-full bg-white sm:flex sm:justify-center">
+              <div className="hidden sm:fixed sm:bottom-[134px] sm:right-4 sm:p-1 !z-10 rounded-full bg-white sm:flex sm:justify-center">
                 <button
                   onClick={handleOpenPantryModal}
-                  className="bg-orange text-white font-semibold py-3 px-6 rounded-full flex items-center gap-2"
+                  className="bg-orange text-white font-semibold py-2 px-6 rounded-full flex items-center gap-2"
                 >
                   My Pantry ({selectedMeal.length})
                 </button>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* My Pantry Section (Desktop Only) */}
-        <div className="w-[380px] sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
-          <Typography className="!font-cormorant font-bold">
-            My Pantry
-          </Typography>
-          <div className="flex flex-col gap-y-2 h-[calc(100vh-285px)] overflow-y-auto hide-scrollbar">
-            {!!selectedMeal.length ? (
-              selectedMeal.map((item: any, index: number) => (
-                <PFMenuItem
-                  key={index}
-                  className="!p-0"
-                  menuItemClassName="flex flex-row gap-x-4 border border-solid border-textInitialGrey rounded-lg !px-2"
-                  startItem={
-                    <Image
-                      src={item?.imageUrl || DefaultImage}
-                      alt={item?.name || "Meal Image"}
-                      width={100}
-                      height={100}
-                      style={{ objectFit: "cover" }}
-                      className="h-[90px] w-[76px] rounded object-cover"
-                    />
-                  }
-                  centerItem={
-                    <Box className="flex flex-col gap-y-2 z-0">
-                      <Typography className="font-semibold text-sm">
-                        {item?.name || ""}
-                      </Typography>
-                      <Typography className="flex flex-row gap-x-1 items-center !text-[10px] !text-primary300">
-                        <ChefHeartIcon />
-                        {item?.business?.name || ""}
-                      </Typography>
-                      <CashViewer
-                        amount={item?.price || 0}
-                        valueClassName="!text-xs !text-textColorGray500"
-                        symbolClassName="!text-xs !text-textColorGray500"
+          {/* My Pantry Section (Desktop Only) */}
+          <div className="w-[600px] sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
+            <Typography className="!font-cormorant font-bold">
+              My Pantry
+            </Typography>
+            <div className="flex flex-col gap-y-2 h-[calc(100vh-285px)] overflow-y-auto hide-scrollbar">
+              {!!selectedMeal.length ? (
+                selectedMeal.map((item: any, index: number) => (
+                  <PFMenuItem
+                    key={index}
+                    className="!p-0"
+                    menuItemClassName="flex flex-row gap-x-4 border border-solid border-textInitialGrey rounded-lg !px-2"
+                    startItem={
+                      <Image
+                        src={item?.imageUrl || DefaultImage}
+                        alt={item?.name || "Meal Image"}
+                        width={100}
+                        height={100}
+                        style={{ objectFit: "cover" }}
+                        className="h-[90px] w-[76px] rounded object-cover"
                       />
-                    </Box>
-                  }
-                  endItem={
-                    <button onClick={() => handleSelectedMeal(item)}>
-                      <DeleteIcon className="!text-trashRed" />
-                    </button>
-                  }
-                  endClassName="self-center"
-                  centerClassName="flex-1"
-                />
-              ))
-            ) : (
-              <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center">
-                <PantryEmptyState className="w-40 h-40" />
-                <Typography className="text-sm font-medium">
-                  No Pantry Selected
-                </Typography>
-              </div>
-            )}
+                    }
+                    centerItem={
+                      <Box className="flex flex-col gap-y-2 z-0">
+                        <Typography className="font-semibold text-sm">
+                          {item?.name || ""}
+                        </Typography>
+                        <Typography className="flex flex-row gap-x-1 items-center !text-[10px] !text-primary300">
+                          <ChefHeartIcon />
+                          {item?.business?.name || ""}
+                        </Typography>
+                        <CashViewer
+                          amount={item?.price || 0}
+                          valueClassName="!text-xs !text-textColorGray500"
+                          symbolClassName="!text-xs !text-textColorGray500"
+                        />
+                      </Box>
+                    }
+                    endItem={
+                      <button onClick={() => handleSelectedMeal(item)}>
+                        <DeleteIcon className="!text-trashRed" />
+                      </button>
+                    }
+                    endClassName="self-center"
+                    centerClassName="flex-1"
+                  />
+                ))
+              ) : (
+                <div className="w-full h-full flex flex-col gap-y-5 items-center justify-center">
+                  <PantryEmptyState className="w-40 h-40" />
+                  <Typography className="text-sm font-medium">
+                    No Pantry Selected
+                  </Typography>
+                </div>
+              )}
+            </div>
+            <PFButton
+              loading={isSaving}
+              className="!h-11"
+              onClick={onSaveChanges}
+            >
+              Save changes
+            </PFButton>
           </div>
-          <PFButton
-            loading={isSaving}
-            className="!h-11"
-            onClick={onSaveChanges}
-          >
-            Save changes
-          </PFButton>
         </div>
 
         {/* My Pantry Modal */}

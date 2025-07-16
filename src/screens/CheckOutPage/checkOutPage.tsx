@@ -192,8 +192,8 @@ const CheckOutPage = () => {
             {/* Mobile section*/}
             <Box className="hidden sm:block overflow-y-auto hide-scrollbar">
               <Box className="flex flex-col gap-y-3">
-                <Box className="mb-4">
-                  <div className="flex items-center justify-between mb-2">
+                <div className="mb-2">
+                  <div className="flex items-center justify-between">
                     <div>
                       <Typography className=" sm:flex text-lg !font-cormorant font-bold">
                         Order checkout
@@ -209,13 +209,16 @@ const CheckOutPage = () => {
                         <PFDropdown
                           triggerComponent={
                             business?.logoUrl ? (
-                              <Image
-                                src={business?.logoUrl || ""}
-                                className="h-full w-full rounded-full block object-cover"
-                                height={40}
-                                width={40}
-                                alt="business-logo"
-                              />
+                              <div className="h-10 w-10 rounded-full border border-gray-100 border-solid">
+                                {" "}
+                                <Image
+                                  src={business?.logoUrl || ""}
+                                  className="h-full w-full rounded-full block object-cover"
+                                  height={35}
+                                  width={35}
+                                  alt="business-logo"
+                                />
+                              </div>
                             ) : (
                               <BizLogo className="h-10 w-10" />
                             )
@@ -228,10 +231,10 @@ const CheckOutPage = () => {
                       </div>
                     </div>
                   </div>
-                  <Typography className=" sm:block font-bold text-xs text-textColorGray500">
+                  <Typography className="sm:-mt-2 sm:block font-medium text-xs text-textColorGray500">
                     Manage meal order checkouts
                   </Typography>
-                </Box>
+                </div>
                 <Box className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
                   <PFTextField
                     isSearch

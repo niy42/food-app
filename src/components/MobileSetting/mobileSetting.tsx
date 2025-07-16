@@ -112,7 +112,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
             Back
           </Typography>
         </button>
-        <Box className="flex flex-col space-y-5 mb-6">
+        <Box className="flex flex-col space-y-1">
           <Typography className="text-xl !font-cormorant font-bold">
             {title}
           </Typography>
@@ -121,6 +121,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
           </Typography>
         </Box>
       </Box>
+
       <>
         {value === null ? (
           <Box className="flex flex-col gap-y-6">
@@ -164,7 +165,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
             {filteredFields.map((item: any, index: number) => (
               <Box key={index}>
                 {value === index && (
-                  <Box sx={{ width: "100%", height: "100%" }}>
+                  <Box className="mt-5" sx={{ width: "100%", height: "100%" }}>
                     {item.respComponent || item.component}
                   </Box>
                 )}
