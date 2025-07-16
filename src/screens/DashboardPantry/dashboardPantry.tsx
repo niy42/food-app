@@ -226,7 +226,7 @@ const DashboardPantry = () => {
 
           {/* Desktop and Mobile Meal Selection Section */}
           <div className="flex-1 sm:px-0 p-2 sm:mt-6 rounded-2xl flex flex-col gap-y-2 bg-white w-full">
-            <Typography className=" sm:hidden mt-0 p-4 !text-sm !font-cormorant font-bold">
+            <Typography className=" sm:hidden mt-0 px-4 py-2 !font-cormorant !font-bold">
               Select Dishes For Your Pantry
             </Typography>
             <div
