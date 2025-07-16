@@ -556,14 +556,17 @@ const DashboardMenu = () => {
                   </div>
 
                   {userPantry && !!userPantry.length ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 w-full h-full overflow-y-auto hide-scrollbar">
-                      {userPantry.map((item: any, index: number) => (
-                        <PFMealDetailsCard
-                          containerClassName="h-fit"
-                          data={item}
-                          key={index}
-                        />
-                      ))}
+                    <div className="h-[calc(100vh-200px)] overflow-y-auto hide-scrollbar">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 w-full">
+                        {userPantry.map((item: any, index: number) => (
+                          <PFMealDetailsCard
+                            containerClassName="h-fit"
+                            data={item}
+                            key={index}
+                            mealCardContainerClassName="!min-w-fit"
+                          />
+                        ))}
+                      </div>
                     </div>
                   ) : (
                     <div className="flex-1 w-full h-full bg-white flex flex-col items-center justify-center text-center">
