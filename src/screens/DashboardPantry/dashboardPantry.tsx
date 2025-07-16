@@ -180,7 +180,7 @@ const DashboardPantry = () => {
 
         {/* Main Section */}
         <div className="sm:bg-white sm:mt-0 flex sm:flex-col flex-row gap-x-4 w-full sm:w-full sm:h-fit">
-          <div className="sm:flex-col sm:gap-y-4 sm:bg-white md:p-4 sm:pt-0 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white rounded-2xl w-[260px]">
+          <div className="sm:flex-col flex-1 sm:gap-y-4 sm:bg-white md:p-4 sm:pt-0 sm:rounded-t-2xl sm:rounded-b-none sm:w-full flex flex-col gap-y-4 bg-white rounded-2xl w-full md:min-w-[260px]">
             <div className="flex flex-col gap-y-2 ">
               <div className="sm:mt-0 flex flex-col space-y-1">
                 <Typography className="!font-cormorant font-bold text-xl">
@@ -225,7 +225,7 @@ const DashboardPantry = () => {
           </div>
 
           {/* Desktop and Mobile Meal Selection Section */}
-          <div className="flex-1 sm:px-0 p-2 sm:mt-6 rounded-2xl flex flex-col gap-y-2 bg-white w-full">
+          <div className="flex-grow sm:px-0 p-2 sm:mt-6 rounded-2xl flex flex-col gap-y-2 bg-white w-full md:min-w-[650px]">
             <Typography className=" sm:hidden mt-0 px-4 py-2 !font-cormorant !font-bold">
               Select Dishes For Your Pantry
             </Typography>
@@ -287,7 +287,7 @@ const DashboardPantry = () => {
           </div>
 
           {/* My Pantry Section (Desktop Only) */}
-          <div className="w-[380px] sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
+          <div className="w-[540px] sm:hidden flex flex-col gap-y-4 bg-white p-4 pt-4 rounded-2xl">
             <Typography className="!font-cormorant font-bold">
               My Pantry
             </Typography>
