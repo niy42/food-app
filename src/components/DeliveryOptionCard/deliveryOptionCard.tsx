@@ -35,6 +35,9 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
                 .includes(item?.value)
           )}
           dialogWidth={200}
+          textFieldProps={{
+            placeholder: 'Select Day'
+          }}
           itemClassName="!py-1"
           onSelect={onSelectDay}
           itemTextClassName="text-sm"
@@ -45,6 +48,9 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
           isForm
           options={TIME_PERIODS}
           dialogWidth={250}
+          textFieldProps={{
+            placeholder: 'Select Delivery Time'
+          }}
           itemClassName="!py-1"
           value={deliverySchedules}
           onSelect={onSelectDeliverySchedule}

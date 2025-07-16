@@ -107,7 +107,7 @@ const DashboardPantry = ({
                   </div>
                 }
                 endItem={
-                  <Link href={`/dashboard/back-to-pantry/${vendorItem?.id}`}>
+                  <Link href={`/dashboard/vendor/${vendorItem?.id}`}>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();

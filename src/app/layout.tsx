@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import "./globals.css";
 import Script from "next/script";
 import AuthGuard from "@/components/AuthGuard/authGuard";
+import 'react-phone-input-2/lib/style.css'
+
 
 export const metadata: Metadata = {
   title: "PocketFood",

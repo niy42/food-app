@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -45,6 +46,11 @@ const CreatePantry = () => {
     openModal,
   } = useCreatePantry();
 
+  const selectedVendorMeals = vendors.filter((item: any) => selectedVendor?.includes(item?.id))?.reduce(
+    (acc, single: any) => acc.concat(single?.menu || []),
+    []
+  );
+
   return (
     <>
       <div className="flex md:flex-row gap-x-[28px] px-7 py-12 sm:px-4 sm:py-4 min-h-screen">
@@ -70,7 +76,7 @@ const CreatePantry = () => {
                 <FilterIcon className="text-textColorGray500" />
               </button>
             </div>
-            <div className="flex flex-row gap-x-3 w-full overflow-x-auto hide-scrollbar">
+            {/* <div className="flex flex-row gap-x-3 w-full overflow-x-auto hide-scrollbar">
               {allPantryCategories.map((item: any, index: number) => (
                 <PFBadge
                   className={`py-1 px-4 rounded-[40px] cursor-pointer ${
@@ -84,29 +90,28 @@ const CreatePantry = () => {
                   {item.name}
                 </PFBadge>
               ))}
-            </div>
+            </div> */}
 
             <div className="flex-1">
               <DataRenderer
-                isLoading={isLoadingVendorPantries}
-                // isEmpty
+                isEmpty={!selectedVendorMeals?.length}
                 renderEmpty={
                   <div className="bg-white w-full h-fll rounded-lg flex items-center justify-center">
                     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
                       <EmptyState className="h-[100px] w-[100px]" />
                       <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                        No Pantry yet.
+                        No Meal.
                       </Typography>
                       <Typography className=" text-center text-xs text-textColorGray500">
-                        No meals under this category.
+                      Select vendors to start viewing meals they offer.
                       </Typography>
                     </div>
                   </div>
                 }
               >
                 {() => (
-                  <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] overflow-y-auto sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-420px)] sm:h-[calc(100vh-420px)] hide-scrollbar">
-                    {allPantry.map((item: any, index: number) => (
+                  <div className="grid grid-cols-[repeat(4,_minmax(0,_1fr))] overflow-y-auto sm:grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[18px] w-[calc((4_*_min(1fr)+_8px*2)_+_8px)] sm:w-[calc((2_*_min(1fr)+_8px*2)_+_8px)] h-[calc(100vh-320px)] sm:h-[calc(100vh-420px)] hide-scrollbar">
+                    {selectedVendorMeals?.map((item: any, index: number) => (
                       <div
                         className="flex flex-col gap-y-2 basis-[23%] sm:basis-[48%] flex-1"
                         key={index}
@@ -227,11 +232,18 @@ const CreatePantry = () => {
                       </div>
                     }
                     endItem={
-                      <button className="py-1 px-2 bg-orange  rounded-[32px]">
+                      <Link href={`/dashboard/vendor/${vendorItem?.id}`}>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                        }}
+                        className="py-1 px-2 bg-orange rounded-[32px]"
+                      >
                         <Typography className="!text-[10px] text-white">
                           View
                         </Typography>
                       </button>
+                    </Link>
                     }
                     endClassName="self-center"
                     centerClassName="flex-1"

@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard";
 import Box from "@/assets/svg/box-icon.svg";
@@ -13,6 +11,7 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { DataRenderer } from "@/components/DataRenderer";
 import { useBackToPantry } from "./hooks/useBackToPantry";
 import CustomPagination from "@/components/CustomPagination/CustomPagination";
+import { useRouter } from "next/navigation";
 
 interface BacktoPantryPageProps {
   setUserTabPantry: React.Dispatch<React.SetStateAction<number>>;
@@ -24,6 +23,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   id,
 }) => {
   const { vendorDetails, vendorPantry } = useBackToPantry({ id });
+  const router = useRouter()
 
   // Pagination state
   const [currentPage, setPage] = useState(0);
@@ -38,14 +38,12 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   return (
     <div className="relative min-h-screen bg-bgColor p-2">
       {/* Header with PFPlaceCard */}
-      <Link href={DashboardRoutes.root}>
-        <div className="flex gap-x-2 align-middle items-center justify-start mb-2 ">
+        <div onClick={router.back} className="flex gap-x-2 align-middle items-center justify-start mb-2 cursor-pointer ">
           <BackArrow className="h-4 w-4" />
           <button className="text-textColor !font-cormorant !font-bold !text-2xl hover:underline">
             Back to pantry
           </button>
         </div>
-      </Link>
       <div className="bg-white rounded-xl shadow-md p-4 mb-6">
         <PFPlaceCard data={vendorDetails} containerClassName="w-full" />
       </div>
