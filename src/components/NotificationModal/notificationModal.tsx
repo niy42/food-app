@@ -25,12 +25,12 @@ const NotificationModal: FC<NotificationModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       className={`w-[327px] rounded-lg ${
-        !allNotifications.length
-          ? `md:!top-[38%] ${notificationClassName}`
-          : allNotifications.length > 2
+        !allNotifications?.length
+          ? `md:!top-[30%] ${notificationClassName}`
+          : allNotifications?.length > 2
           ? "md:!top-[44%]"
           : "md:!top-[30%]"
-      } md:!left-[75%]`}
+      } !left-auto !-right-[4%]`}
     >
       <Box className="flex flex-col gap-y-4">
         <Box className="flex flex-row items-center justify-between">
@@ -59,7 +59,7 @@ const NotificationModal: FC<NotificationModalProps> = ({
             ) : null}
           </Box>
         </Box>
-        {!!allNotifications.length ? (
+        {!!allNotifications?.length ? (
           <Box className="flex flex-col gap-y-4 w-full">
             {allNotifications?.map((item: any, index) => (
               <button

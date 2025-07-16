@@ -32,13 +32,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { DietaryNeeds } from "@/components/DietaryNeeds";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 
-const DashboardMenu = ({
-  setUserTabPantry,
-  setUserTabCheckout,
-}: {
-  setUserTabPantry: Dispatch<number | null>;
-  setUserTabCheckout: Dispatch<number | null>;
-}) => {
+const DashboardMenu = () => {
   const {
     business,
     isAdmin,
@@ -54,9 +48,8 @@ const DashboardMenu = ({
     navigateToSettings,
     isPantryLoading,
     isEmployee,
-  } = useDashboardMenu({
-    setUserTabPantry,
-  });
+    updateDashboardCheckout,
+  } = useDashboardMenu();
 
   const router = useRouter();
   const handleNavigateToPantryPage = () => {
@@ -239,13 +232,12 @@ const DashboardMenu = ({
                 ) : !!pantry?.length ? (
                   <>
                     {/* Desktop view */}
-                    <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-full auto-rows-fr xl:min-w-[900px] mx-auto ">
+                    <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-full auto-rows-fr xl:min-w-[900px] mx-auto">
                       {pantry.map((item: any, index: number) => (
                         <div className="h-full" key={index}>
                           <PFMealDetailsCard
                             containerClassName="h-full"
                             data={item}
-                            setUserTabCheckout={setUserTabCheckout}
                           />
                         </div>
                       ))}
@@ -258,7 +250,6 @@ const DashboardMenu = ({
                           <PFMealDetailsCard
                             containerClassName="h-auto w-full flex flex-col"
                             data={item}
-                            setUserTabCheckout={setUserTabCheckout}
                             sx={{
                               backgroundImage: "none",
                               backgroundColor: "transparent",
@@ -565,15 +556,17 @@ const DashboardMenu = ({
                   </div>
 
                   {userPantry && !!userPantry.length ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 w-full h-full overflow-y-auto hide-scrollbar">
-                      {userPantry.map((item: any, index: number) => (
-                        <PFMealDetailsCard
-                          containerClassName="h-[200px] w-full"
-                          data={item}
-                          key={index}
-                          setUserTabCheckout={setUserTabCheckout}
-                        />
-                      ))}
+                    <div className="h-[calc(100vh-200px)] overflow-y-auto hide-scrollbar">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 w-full">
+                        {userPantry.map((item: any, index: number) => (
+                          <PFMealDetailsCard
+                            containerClassName="h-fit"
+                            data={item}
+                            key={index}
+                            mealCardContainerClassName="!min-w-fit"
+                          />
+                        ))}
+                      </div>
                     </div>
                   ) : (
                     <div className="flex-1 w-full h-full bg-white flex flex-col items-center justify-center text-center">

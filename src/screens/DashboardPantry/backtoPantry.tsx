@@ -1,9 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React, { useState } from "react";
-import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard";
-import Box from "@/assets/svg/box-icon.svg";
+import EmptyState from "@/assets/svg/orders-empty.svg";
 import Calendar from "@/assets/svg/calendar-icon.svg";
 import BackArrow from "@/assets/svg/back-arrow.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
@@ -12,18 +12,19 @@ import { DataRenderer } from "@/components/DataRenderer";
 import { useBackToPantry } from "./hooks/useBackToPantry";
 import CustomPagination from "@/components/CustomPagination/CustomPagination";
 import { useRouter } from "next/navigation";
+import { Typography } from "@mui/material";
+import CustomMealCard from "@/components/CustomMealCard/customMealCard";
 
 interface BacktoPantryPageProps {
-  setUserTabPantry: React.Dispatch<React.SetStateAction<number>>;
   id: string;
 }
 
 const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
-  setUserTabPantry,
   id,
 }) => {
-  const { vendorDetails, vendorPantry } = useBackToPantry({ id });
   const router = useRouter()
+  const { vendorDetails, vendorPantry, handleAddOrRemoveVendorPantry } =
+    useBackToPantry({ id });
 
   // Pagination state
   const [currentPage, setPage] = useState(0);
@@ -51,12 +52,12 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
       {/* Main Content */}
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Meals Section */}
-        <div className="w-full bg-white rounded-xl shadow p-4">
+        <div className="basis-[70%] bg-white rounded-xl shadow p-4">
           <h3 className="!font-cormorant !text-xl !font-semibold mb-2">
             Meals from this Vendor
           </h3>
           <PFTextField
-            placeholder="Search Vendors"
+            placeholder="Search vendor meals"
             className="w-full"
             inputClasses="px-3 py-2 text-sm border border-gray-300 rounded-md"
             endIcon={<SearchIcon className="text-textColorGray500" />}
@@ -65,19 +66,26 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
           <DataRenderer isLoading={displayedItems.length ? false : true}>
             {() => (
               <>
-                <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-fit auto-rows-fr !min-w-[1000px]">
-                  {displayedItems.map((item: string, index: number) => (
-                    <div className="h-fit w-full" key={index}>
-                      <PFMealDetailsCard
-                        containerClassName="h-fit w-auto"
+                <div className="sm:hidden grid grid-cols-3 gap-3 w-full auto-rows-fr">
+                  {displayedItems.map((item: any, index: number) => (
+                    <div className="w-full" key={index}>
+                      <CustomMealCard
+                        containerClassName="flex-1"
+                        key={index}
                         data={item}
-                        setUserTabCheckout={setUserTabPantry}
+                        isSelected={item?.isSelected}
+                        onClickButton={() => {
+                          handleAddOrRemoveVendorPantry(
+                            item?.id,
+                            item?.isSelected
+                          );
+                        }}
                       />
                     </div>
                   ))}
                 </div>
-                <div className="mt-6 flex justify-between items-center w-full">
-                  <div className="mt-6 w-full">
+                <div className="flex justify-between items-center w-full">
+                  <div className="mt-2 w-full">
                     <CustomPagination
                       count={Math.max(1, Math.ceil(totalItems / rowsPerPage))}
                       page={currentPage + 1}
@@ -92,7 +100,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
         </div>
 
         {/* Sidebar */}
-        <div className="w-full flex flex-col gap-6">
+        <div className="basis-[30%] flex flex-col gap-6">
           <div className="bg-white flex flex-col gap-y-3 rounded-xl shadow p-3 !font-cormorant">
             <h4 className="text-sm font-semibold mb-2">Vendor Information</h4>
             <div className="text-sm flex flex-col gap-y-2">
@@ -102,15 +110,15 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
               </div>
               {/* <span>Mon - Fri: 8am - 6pm</span> */}
             </div>
-            <p className="text-sm flex flex-col gap-y-2">
+            {/* <p className="text-sm flex flex-col gap-y-2">
               <div className="flex items-center justify-start space-x-1">
                 <Box className="h-3 w-3" />
                 <span className="font-semibold">Packaging:</span>
               </div>
-              {/* <span>Eco-friendly, biodegradable containers</span> */}
-            </p>
+              <span>Eco-friendly, biodegradable containers</span>
+            </p> */}
           </div>
-          <div className="bg-white rounded-xl shadow p-4">
+          <div className="bg-white rounded-xl shadow p-4 flex-1">
             <h4 className="text-sm font-semibold mb-2">Customer Reviews</h4>
             <div className="flex items-center justify-start gap-x-2 !font-cormorant text-lg mb-5">
               {/* {Array.from({ length: 4 }).map((_, index) => (
@@ -128,9 +136,15 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
                 </div>
               ))} */}
             </div>
-            <button className="relative left-1/2 -translate-x-1/2 text-orange text-center text-sm hover:underline">
+            <div className="flex flex-col items-center justify-center gap-y-4">
+              <EmptyState className="w-40 h-40" />
+              <Typography className="text-xs font-medium">
+                No Reviews from customers
+              </Typography>
+            </div>
+            {/* <button className="relative left-1/2 -translate-x-1/2 text-orange text-center text-sm hover:underline">
               See more reviews
-            </button>
+            </button> */}
           </div>
         </div>
       </div>

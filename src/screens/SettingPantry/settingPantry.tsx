@@ -44,8 +44,6 @@ const SettingPantry = () => {
     isPantryLoading,
   } = useSettingPantry();
   const { isAdmin, business, isEmployee } = useUser();
-  console.log(selectedBusinessPantry);
-  console.log(pantry);
 
   return (
     <>

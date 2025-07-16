@@ -19,8 +19,6 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
   const { infoToast } = useToast();
   const { handleNavigation } = usePush();
 
-  console.log(value);
-
   let title;
   let description;
 

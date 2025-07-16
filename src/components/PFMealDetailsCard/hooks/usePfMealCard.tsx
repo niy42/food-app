@@ -1,19 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { addToCheckout } from "@/service/order.service";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 import { useToast } from "@/utils/useToast";
 import { useState } from "react";
 
-const usePfMealCard = ({
-  meal,
-  setUserTabCheckout,
-}: {
-  meal: any;
-  setUserTabCheckout: any;
-}) => {
+const usePfMealCard = ({ meal }: { meal: any }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [value, setValue] = useState(1);
   const { successToast } = useToast();
+  const { updateDashboardCheckout, reduxDashboardCount } = useDashboardCounts();
 
   const openModal = () => {
     if (!meal?.isActive) {
@@ -32,7 +28,9 @@ const usePfMealCard = ({
     try {
       await addToCheckout(reqData);
       setIsOpen(false);
-      setUserTabCheckout((prev: number) => prev + 1);
+      updateDashboardCheckout(
+        reduxDashboardCount?.checkout ? reduxDashboardCount?.checkout + 1 : 0
+      );
       successToast("Meal added to checkout!");
     } catch (error) {
       console.log(error);
@@ -53,7 +51,6 @@ const usePfMealCard = ({
     isSpicy: meal?.isSpicy || false,
     isHalal: meal?.isHalal || false,
   };
-
 
   return {
     isOpen,

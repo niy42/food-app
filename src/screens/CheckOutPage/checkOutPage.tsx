@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { Dispatch, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { PFTable } from "@/components/PFTable";
 import { TIME_PERIODS } from "@/constants";
@@ -23,17 +23,14 @@ import { PFDropdown } from "@/components/PFDropdown";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
-import PaymentMethodModal from "@/components/PaymentMethodModal/paymentMethodModal";
+import PaymentMethodModal, {
+  paymentMethodsEnum,
+} from "@/components/PaymentMethodModal/paymentMethodModal";
 import MobileProfileCard from "./components/mobileProfileCard";
 import Filter from "@/assets/svg/filter-empty.svg";
 import PaystackCheckout from "@/components/PaystackCheckout/paystackCheckout";
 
-const CheckOutPage = ({
-  setUserTabCheckout,
-}: {
-  setUserTabCheckout: Dispatch<number>;
-}) => {
-  const { isAdmin } = useUser();
+const CheckOutPage = () => {
   const {
     headers,
     employeeHeaders,
@@ -58,9 +55,7 @@ const CheckOutPage = ({
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,
     scheduledWindow,
-  } = useCheckOutPageUtils({
-    setUserTabCheckout,
-  });
+  } = useCheckOutPageUtils();
 
   const [isOpenPayment, setIsOpenPayment] = useState(false);
   const [currentDate, setCurrentDate] = useState("");
@@ -98,7 +93,7 @@ const CheckOutPage = ({
     setCheckoutData(pageData);
   };
 
-  const { business } = useUser();
+  const { business, isAdmin } = useUser();
 
   const dayOrder = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
@@ -423,7 +418,11 @@ const CheckOutPage = ({
                   loading={isLoadingPayment}
                   disabled={!checkoutData?.length}
                   onClick={() => {
-                    setIsOpenPayment(true);
+                    if (isAdmin) {
+                      setIsOpenPayment(true);
+                    } else {
+                      initializeTransaction(paymentMethodsEnum.card);
+                    }
                   }}
                 >
                   Pay now

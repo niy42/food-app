@@ -7,21 +7,22 @@ import { removeUserSession, setDashboardTab } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
-import { Dispatch, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getUserPantry } from "@/service/user.profile.service";
+import { useDashboardCounts } from "@/utils/useDashboardCounts";
 
-const useDashboardMenu = ({
-  setUserTabPantry,
-}: {
-  setUserTabPantry: Dispatch<any>;
-}) => {
+const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, resetUserReduxData } = useUser();
+  const { updateDashboardPantry, updateDashboardCheckout } =
+    useDashboardCounts();
+
   const [teamMembers, setTeamMembers] = useState<TeamMemberProps[]>([]);
   const [businessPantry, setBusinessPantry] = useState<any | null>(null);
   const [userPantry, setUserPantry] = useState<any | null>(null);
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
   const [isPantryLoading, setIsPantryLoading] = useState(false);
+  const hasFetched = useRef(false);
 
   const handleFetchTeamMembers = async () => {
     try {
@@ -66,12 +67,12 @@ const useDashboardMenu = ({
     try {
       const { data } = await getBusinessPantry();
       setBusinessPantry(data);
-      setUserTabPantry(data.length);
+      updateDashboardPantry(data.length);
     } catch (error) {
       console.log(error);
     }
     setIsPantryLoading(false);
-  }, [setUserTabPantry]);
+  }, [updateDashboardPantry]);
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -90,22 +91,31 @@ const useDashboardMenu = ({
     try {
       const { data } = await getUserPantry();
       setUserPantry(data);
-      setUserTabPantry(data.length);
+      updateDashboardPantry(data.length);
     } catch (error) {
       console.log(error);
     }
     setIsPantryLoading(false);
-  }, [setUserTabPantry]);
+  }, [updateDashboardPantry]);
 
   useEffect(() => {
+    if (hasFetched.current) return;
     if (isAdmin && !teamMembers?.length) {
       handleFetchTeamMembers();
       fetchPantry();
     }
-    if (isEmployee) {
+    if (isEmployee && !userPantry?.length) {
       fetchUserPantry();
     }
-  }, [fetchPantry, fetchUserPantry, isAdmin, isEmployee, teamMembers?.length]);
+    hasFetched.current = true;
+  }, [
+    fetchPantry,
+    fetchUserPantry,
+    isAdmin,
+    isEmployee,
+    teamMembers?.length,
+    userPantry?.length,
+  ]);
 
   return {
     business,
@@ -124,6 +134,7 @@ const useDashboardMenu = ({
     userPantry,
     navigateToSettings,
     isPantryLoading,
+    updateDashboardCheckout,
   };
 };
 

@@ -33,11 +33,7 @@ import { DataRenderer } from "@/components/DataRenderer";
 import { Pagination } from "@/components/Pagination";
 import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 
-const OrderPage = ({
-  setUserTabOrder,
-}: {
-  setUserTabOrder?: Dispatch<any>;
-}) => {
+const OrderPage = () => {
   const {
     headers,
     filterDropdownOptions,
@@ -66,9 +62,7 @@ const OrderPage = ({
     setActiveFilters,
     setPreselectedFilters,
     handleFetchOrders,
-  } = useOrdersPage({
-    setUserTabOrder,
-  });
+  } = useOrdersPage();
   const { top, left, right, bottom } = anchorPosition;
   const { business } = useUser();
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
