@@ -275,10 +275,10 @@ const DashboardPantry = () => {
               </DataRenderer>
 
               {/* My Pantry Button for Mobile */}
-              <div className="hidden sm:fixed sm:bottom-36 sm:right-2 sm:p-1 !z-10 rounded-full bg-white sm:flex sm:justify-center">
+              <div className="hidden sm:fixed sm:bottom-[134px] sm:right-4 sm:p-1 !z-10 rounded-full bg-white sm:flex sm:justify-center">
                 <button
                   onClick={handleOpenPantryModal}
-                  className="bg-orange text-white font-semibold py-1 px-6 rounded-full flex items-center gap-2"
+                  className="bg-orange text-white font-semibold py-2 px-6 rounded-full flex items-center gap-2"
                 >
                   My Pantry ({selectedMeal.length})
                 </button>
