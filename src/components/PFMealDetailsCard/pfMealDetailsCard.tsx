@@ -138,7 +138,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       </Box>
     );
   };
-  
+
   // Modal Content for Desktop
   const DesktopModalContent = () => (
     <Box className="flex flex-row px-4 py-3 gap-x-6 h-[530px]">
@@ -202,6 +202,12 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                     optionTextField?.placeholder || "Choose an option",
                   labelOnTop: false,
                   className: "border border-gray-300 rounded-md text-sm",
+                  disabled: ![]?.length,
+                  inputProps: {
+                    className: ![]?.length
+                      ? "!grayscale !cursor-not-allowed"
+                      : "",
+                  },
                 }}
                 isForm
                 disabled={![]?.length}
