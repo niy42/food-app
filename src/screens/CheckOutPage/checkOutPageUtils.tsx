@@ -261,7 +261,6 @@ const useCheckOutPageUtils = () => {
         ),
         3: (
           <CashViewer
-          x={console.log(item, "<=====>", managementAmount)}
             className="text-xs"
             amount={
               isEmployee
