@@ -108,7 +108,7 @@ export const useDashboardLayout = () => {
     } catch (error) {
       console.error(error);
     }
-  }, []);
+  }, [isAdmin]);
 
   const handleFetchCheckout = useCallback(async () => {
     try {
@@ -217,20 +217,13 @@ export const useDashboardLayout = () => {
   }, [search]);
 
   useEffect(() => {
-    if (!reduxDashboardCount?.pantry) {
-      handleFetchUserPantry();
-      handleFetchTeamMember();
-      handleFetchTeamGroups();
-      handleFetchUserOrders();
-      handleFetchCheckout();
-    }
-  }, [
-    handleFetchUserPantry,
-    handleFetchCheckout,
-    handleFetchTeamGroups,
-    handleFetchTeamMember,
-    handleFetchUserOrders,
-  ]);
+    handleFetchUserPantry();
+    handleFetchUserOrders();
+    handleFetchCheckout();
+    handleFetchTeamMember();
+    handleFetchTeamGroups();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (search !== "") {

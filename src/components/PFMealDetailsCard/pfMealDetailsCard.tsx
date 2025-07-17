@@ -138,7 +138,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       </Box>
     );
   };
-
+  
   // Modal Content for Desktop
   const DesktopModalContent = () => (
     <Box className="flex flex-row px-4 py-3 gap-x-6 h-[530px]">
@@ -249,8 +249,15 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 label: sidesTextField?.label || "Choose side",
                 placeholder: sidesTextField?.placeholder || "Choose side",
                 labelOnTop: false,
-                className: "border border-gray-300 rounded-md text-sm",
+                className: `border border-gray-300 rounded-md text-sm ${
+                  !meal?.sides?.length && "!grayscale !cursor-not-allowed"
+                }`,
                 disabled: !meal?.sides?.length,
+                inputProps: {
+                  className: !meal?.sides?.length
+                    ? "!grayscale !cursor-not-allowed"
+                    : "",
+                },
               }}
               disabled={!meal?.sides?.length}
               isForm
@@ -271,8 +278,16 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 placeholder:
                   ingredientTextField?.placeholder || "Choose ingredients",
                 labelOnTop: false,
-                className: "border border-gray-300 rounded-md text-sm",
+                className: `border border-gray-300 rounded-md text-sm ${
+                  !meal?.optionalIngredients?.length &&
+                  "!grayscale !cursor-not-allowed"
+                }`,
                 disabled: !meal?.optionalIngredients?.length,
+                inputProps: {
+                  className: !meal?.optionalIngredients?.length
+                    ? "!grayscale !cursor-not-allowed"
+                    : "",
+                },
               }}
               disabled={!meal?.optionalIngredients?.length}
               isMultipleSelect

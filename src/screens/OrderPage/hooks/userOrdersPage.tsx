@@ -294,7 +294,7 @@ const useOrdersPage = () => {
 
   const triggerComponent = useMemo(
     () => (
-      <button className="h-5 w-5 flex items-center justify-center">...</button>
+      <button className="flex items-center justify-center">...</button>
     ),
     []
   );
@@ -408,7 +408,7 @@ const useOrdersPage = () => {
           </div>
         ),
         7: (
-          <div className="!h-5 !w-5py-3">
+          <div className="h-full w-full">
             <PFDropdown
               options={options as DropdownOptionProps<string>}
               triggerComponent={triggerComponent}
@@ -492,7 +492,7 @@ const useOrdersPage = () => {
             </div>
           ),
           7: (
-            <div className="!h-5 !w-5 py-3">
+            <div className="h-full w-full">
               <PFDropdown
                 options={options as DropdownOptionProps<string>}
                 triggerComponent={triggerComponent}

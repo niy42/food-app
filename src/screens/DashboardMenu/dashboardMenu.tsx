@@ -53,10 +53,10 @@ const DashboardMenu = () => {
 
   const router = useRouter();
   const handleNavigateToPantryPage = () => {
+    setDashboardTab("pantry");
     router.push(
       appendQueryParams(DashboardRoutes.root, { section: btoa("pantry") })
     );
-    setDashboardTab("pantry");
   };
 
   const onSelect = (value: any) => {
