@@ -183,7 +183,7 @@ const useDashboardTeam = () => {
     if (!teamGroups) {
       handleFetchTeamGroup();
     }
-  }, [handleFetchTeamGroup, teamGroups]);
+  }, []);
 
   return {
     business,
