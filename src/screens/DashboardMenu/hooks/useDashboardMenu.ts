@@ -58,7 +58,9 @@ const useDashboardMenu = () => {
 
   const navigateToTeam = () => {
     setDashboardTab("teams");
-    handleNavigation(DashboardRoutes.root);
+    handleNavigation(
+      appendQueryParams(DashboardRoutes.root, { section: btoa("teams") })
+    );
   };
 
   const fetchPantry = useCallback(async () => {

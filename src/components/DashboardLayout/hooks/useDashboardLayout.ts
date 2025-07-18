@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   appendQueryParams,
   getDashboardTab,
@@ -34,6 +34,9 @@ export const useDashboardLayout = () => {
     updateDashboardCheckout,
     reduxDashboardCount,
   } = useDashboardCounts();
+  const searchParams = useSearchParams();
+  const routeSection = atob(searchParams.get("section") || "");
+
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const { handleNavigation } = usePush();
@@ -121,7 +124,7 @@ export const useDashboardLayout = () => {
   }, []);
   const [value, setValue] = useState<number | boolean>(0);
 
-  const section = getDashboardTab();
+  const section = routeSection || getDashboardTab();
   const openSearch = () => {
     setIsSearchOpen(true);
   };
@@ -143,7 +146,7 @@ export const useDashboardLayout = () => {
     event: React.SyntheticEvent | null,
     newValue: number
   ) => {
-    if (pathname !== DashboardRoutes.root)
+    if (pathname !== DashboardRoutes.root || !!section)
       handleNavigation(DashboardRoutes.root);
     const sections = ["menu", "orders", "team", "pantry", "checkout"];
     const result =
@@ -222,7 +225,7 @@ export const useDashboardLayout = () => {
     handleFetchCheckout();
     handleFetchTeamMember();
     handleFetchTeamGroups();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
