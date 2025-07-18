@@ -264,7 +264,7 @@ const useCheckOutPageUtils = () => {
             className="text-xs"
             amount={
               isEmployee
-                ? Number(item.checkout.total_cost) - managementAmount
+                ? (item.pantryItem.price * item.quantity || 0) - managementAmount
                 : Number(item.checkout.management_percentage) === 100
                 ? item.pantryItem.price * item.quantity
                 : item?.checkout?.processed
