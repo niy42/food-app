@@ -9,7 +9,6 @@ import React, { Dispatch } from "react";
 import DP from "@/assets/image/user-default.png";
 import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
-import CancelIcon from "@/assets/svg/cancel-light.svg";
 import Settings from "@/assets/svg/settings.svg";
 import Chef from "@/assets/image/chef.png";
 import AddIcon from "@mui/icons-material/Add";
@@ -31,6 +30,8 @@ import { appendQueryParams, setDashboardTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { DietaryNeeds } from "@/components/DietaryNeeds";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
+import CancelIcon from "@/assets/svg/x-cancel.svg";
+import { BDTextField } from "@/components/FormFields/BDTextField";
 
 const DashboardMenu = () => {
   const {
@@ -49,6 +50,11 @@ const DashboardMenu = () => {
     isPantryLoading,
     isEmployee,
     updateDashboardCheckout,
+    formInstance,
+    searchResults,
+    search,
+    handleSearchNavigate,
+    setSearchValue,
   } = useDashboardMenu();
 
   const router = useRouter();
@@ -67,6 +73,8 @@ const DashboardMenu = () => {
 
   const formatText = (text = "") =>
     text.length > 8 ? `${text.slice(0, 8)}...` : text;
+
+  const { control } = formInstance;
 
   return (
     <div className="flex flex-row sm:flex-col gap-x-6 h-full">
@@ -107,23 +115,85 @@ const DashboardMenu = () => {
                   </div>
                 </div>
               </div>
-              <div className="flex flex-row gap-x-3 items-center">
-                <PFTextField
+              <div className="flex flex-row gap-x-3 items-center relative">
+                <BDTextField
+                  name="search"
+                  control={control}
+                  inputClasses="z-[9999] h-11"
                   isSearch
-                  placeholder="Search pantry ot team members"
+                  placeholder="Search pantry of team members"
                   className="rounded-full"
+                  endIcon={
+                    <CancelIcon
+                      className="font-light"
+                      onClick={() => {
+                        setSearchValue("search", "");
+                      }}
+                    />
+                  }
                   sx={{
                     "& .MuiOutlinedInput-root": {
                       borderRadius: "80px !important",
                     },
                   }}
                 />
-                <PFIconButton shape={ButtonShapes.rounded}>
+                <PFIconButton
+                  shape={ButtonShapes.rounded}
+                  onClick={handleNavigateToPantryPage}
+                >
                   <AddIcon />
                 </PFIconButton>
+                {!!search && (
+                  <Box className="absolute top-11 left-0 bg-white z-[99999] w-full rounded">
+                    <Box className="flex flex-col gap-y-3 overflow-y-auto max-h-[250px] p-3">
+                      {!!searchResults?.length ? (
+                        searchResults?.map((item: any, index: number) => (
+                          <PFMenuItem
+                            onClick={() =>
+                              handleSearchNavigate(item.type, item.id)
+                            }
+                            className="p-0"
+                            menuItemClassName=" p-0 flex flex-row items-center justify-between"
+                            key={index}
+                            startItem={
+                              <div className="flex flex-row items-center gap-x-3">
+                                <Image
+                                  src={item.image || DP}
+                                  alt="dp"
+                                  className="w-9 h-9 rounded-full"
+                                  width={100}
+                                  height={100}
+                                />
+                                <Typography className="font-medium">
+                                  {item.name}
+                                </Typography>
+                              </div>
+                            }
+                            centerItem={
+                              <CancelIcon className="text-textColorGray500" />
+                            }
+                          />
+                        ))
+                      ) : (
+                        <div className="flex flex-col gap-y-3 items-center justify-center">
+                          <EmptyState className="w-[150px] h-[150px]" />
+                          <Typography className="mt-1 text-lg !font-cormorant font-bold">
+                            {search ? "Search not found" : "Search"}
+                          </Typography>
+                          <Typography className="text-xs font-medium">
+                            {search
+                              ? "Try entering a different input for search"
+                              : "Try entering search value"}
+                          </Typography>
+                        </div>
+                      )}
+                    </Box>
+                  </Box>
+                )}
               </div>
             </div>
           </div>
+          
           <div className="basis-[80%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
             <div className="h-full flex flex-col gap-y-[18px]">
               {/* MOBILE VIEW BLOCK */}
