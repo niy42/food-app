@@ -7,6 +7,7 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import { GroupType } from "../dashboardTeams";
 
 interface Invitee {
   id: number;
@@ -71,6 +72,8 @@ const useDashboardTeam = () => {
   const [teamMembers, setTeamMembers] = useState<TeamMember[] | null>(null);
   const [isCreateTeamModalOpen, setIsCreateTeamModalOpen] = useState(false);
   const [isInviteTeamModalOpen, setIsInviteTeamModalOpen] = useState(false);
+  const [group, setGroup] = useState<GroupType | null>(null);
+
   const [isGroupLoading, setIsGroupLoading] = useState(false);
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
   const { handleNavigation } = usePush();
@@ -201,6 +204,8 @@ const useDashboardTeam = () => {
     handleFetchTeamGroup,
     navigateToSettings,
     logoutUser,
+    group,
+    setGroup,
   };
 };
 

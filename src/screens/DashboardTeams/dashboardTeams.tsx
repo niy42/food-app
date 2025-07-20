@@ -48,7 +48,7 @@ import { Group } from "./hooks/useDashboardTeam";
 import DeleteGroupModal from "./TeamModals/DeleteGroupModal/deleteGroupModal";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 
-type GroupType = {
+export interface GroupType {
   orderStatus?: string;
   status?: string;
   teamMemberId?: number;
@@ -58,7 +58,7 @@ type GroupType = {
   email?: string;
   name?: string;
   role?: string;
-};
+}
 
 interface MemberInviteProps {
   email: string;
@@ -125,7 +125,7 @@ const DashboardTeams = () => {
   const openDeleteTeamModal = () => setIsDeleteTeamModal(true);
 
   const closeGroupOptionsModal = () => {
-    setGroup(null);
+    // setGroup(null);
     setIsGroupOptionsModalOpen(false);
   };
 
@@ -420,6 +420,8 @@ const DashboardTeams = () => {
           <Typography className="sm:hidden text-lg !font-cormorant font-bold">
             Team members
           </Typography>
+
+          {/* MOBILE CONTENT  =============================*/}
           <div className="hidden sm:flex items-center justify-between">
             <div>
               <Typography className="text-lg !font-cormorant font-bold">
@@ -456,10 +458,14 @@ const DashboardTeams = () => {
               </div>
             </div>
           </div>
+          {/* MOBILE CONTENT  ==============================*/}
+
           <Typography className="hidden sm:flex -mt-2 font-medium text-xs text-textColorGray500">
             Manage team members
           </Typography>
         </div>
+
+        {/* MOBILE CONTENT  ==============================*/}
         <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
           <PFTextField
             isSearch
@@ -475,6 +481,7 @@ const DashboardTeams = () => {
             <Filter className="text-textColor text-sm" />
           </PFIconButton>
         </div>
+
         <Box className="flex gap-3 sm:hidden">
           <PFDropdown
             offset={{ vertical: 8, horizontal: -40 }}
@@ -512,7 +519,8 @@ const DashboardTeams = () => {
           </button>
         </Box>
       </Box>
-      {/* Mobile view */}
+      {/* MOBILE CONTENT  ==============================*/}
+
       <Box>
         <div className="hidden sm:block border-0 border-none sm:bg-transparent sm:h-[calc(100vh-260px)] sm:overflow-y-auto">
           {teamGroups && Array.isArray(teamGroups) && !!teamGroups?.length ? (
@@ -732,6 +740,8 @@ const DashboardTeams = () => {
           )}
         </div>
       </Box>
+      {/* MOBILE CONTENT  ==============================*/}
+
       {/* Desktop view */}
       <Box className="block sm:hidden">
         <PFCustomTable
@@ -799,6 +809,7 @@ const DashboardTeams = () => {
           handleClose={() => setIsEditTeamModal(false)}
           handleFetchTeamGroup={handleFetchTeamGroup}
           teamMembers={teamMembers ?? []}
+          selectedGroup={group || null}
         />
       </PFModal>
       <PFModal
