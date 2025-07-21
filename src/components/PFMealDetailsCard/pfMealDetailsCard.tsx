@@ -542,7 +542,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           children({ openModal, mealData })
         ) : (
           <Box
-            className={classNames("min-w-[300px]", mealCardContainerClassName)}
+            className={classNames("", mealCardContainerClassName)}
           >
             <CardContent className="flex flex-col p-3">
               <Box

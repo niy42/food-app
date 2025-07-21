@@ -622,7 +622,7 @@ const DashboardMenu = () => {
                     </Typography>
                     <button
                       className="flex flex-row gap-x-1 items-center justify-center !bg-pfOrange h-6 text-textColor py-[5px] px-3 rounded-full text-xs"
-                      onClick={navigateToPantrySettings}
+                      onClick={handleNavigateToPantryPage}
                     >
                       <AddIcon className="text-xs" /> Add to menu
                     </button>
@@ -630,13 +630,13 @@ const DashboardMenu = () => {
 
                   {userPantry && !!userPantry.length ? (
                     <div className="h-[calc(100vh-200px)] overflow-y-auto hide-scrollbar">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 w-full">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4 w-full">
                         {userPantry.map((item: any, index: number) => (
                           <PFMealDetailsCard
                             containerClassName="h-fit"
                             data={item}
                             key={index}
-                            mealCardContainerClassName="!min-w-fit"
+                            // mealCardContainerClassName="!min-w-fit"
                           />
                         ))}
                       </div>
