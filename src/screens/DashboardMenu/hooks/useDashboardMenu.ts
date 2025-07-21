@@ -112,6 +112,7 @@ const useDashboardMenu = () => {
     setIsPantryLoading(false);
   }, [updateDashboardPantry]);
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleSearchNavigate = (type: string, id: number) => {
     if (type === "user") {
       setDashboardTab("teams");
