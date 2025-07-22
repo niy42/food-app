@@ -76,7 +76,7 @@ const OrderPage = () => {
         No orders
       </Typography>
       <Typography className=" text-center text-xs font-medium text-textColor">
-        You don’t have any orders yet.
+        You don&apos;t have any orders yet.
       </Typography>
     </div>
   );

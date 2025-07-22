@@ -76,22 +76,44 @@ const OrderDetails = () => {
             <Typography className="font-bold !font-cormorant text-base sm:text-lg">
               Order {isAdmin ? `#${orderDetailsData?.order_no}` : "details"}
             </Typography>
+            {!isAdmin && (
+              <PFBadge
+                className={`${
+                  orderStatusColors(
+                    orderDetailsData?.processed ? "COMPLETED" : "ONGOING"
+                  )?.badge
+                } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium !text-xs`}
+              >
+                <span
+                  className={`${
+                    orderStatusColors(
+                      orderDetailsData?.processed ? "COMPLETED" : "ONGOING"
+                    )?.dot
+                  } h-[6px] w-[6px] rounded-full !text-xs`}
+                />
+                {capitalizeFirstLetter(
+                  orderDetailsData?.processed ? "COMPLETED" : "ONGOING"
+                )}
+              </PFBadge>
+            )}
           </div>
 
-          <div className="flex items-center justify-end">
-            <PFBadge
-              className={`${
-                orderStatusColors(orderDetailsData?.status)?.badge
-              } px-[10px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
-            >
-              <span
+          {isAdmin && (
+            <div className="flex items-center justify-end">
+              <PFBadge
                 className={`${
-                  orderStatusColors(orderDetailsData?.status)?.dot
-                } h-[6px] w-[6px] rounded-full`}
-              />
-              {capitalizeFirstLetter(orderDetailsData?.status || "")}
-            </PFBadge>
-          </div>
+                  orderStatusColors(orderDetailsData?.status)?.badge
+                } px-[10px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+              >
+                <span
+                  className={`${
+                    orderStatusColors(orderDetailsData?.status)?.dot
+                  } h-[6px] w-[6px] rounded-full`}
+                />
+                {capitalizeFirstLetter(orderDetailsData?.status || "")}
+              </PFBadge>
+            </div>
+          )}
         </div>
 
         {/* Mobile Layout for Small Screens (≤768px) */}
