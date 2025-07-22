@@ -30,7 +30,7 @@ const MobileProfileCard = ({ checkout }: { checkout: any }) => {
         <Typography className="flex flex-row items-center gap-x-2 text-sm">
           <BowlFood />
           <span className="text-textColorGray500">
-            {`${checkout.pantryItem.name} (${checkout.quantity})`}
+            {`${checkout.pantryItem?.name} (${checkout.quantity})`}
           </span>
         </Typography>
         <Typography className="flex flex-row items-center gap-x-2 text-sm">
