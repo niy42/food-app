@@ -4,6 +4,7 @@ import CancelIcon from "@/assets/svg/cancelIcon.svg";
 import { PFDropdown } from "../PFDropdown";
 import { DAYS_OF_WEEK, TIME_PERIODS } from "@/constants";
 import { FC } from "react";
+import useUser from "@/utils/useUser";
 
 interface DeliveryOptionCardProps {
   onRemoveRow?: () => void;
@@ -22,21 +23,25 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
   selectedDeliveries,
   onSelectDeliverySchedule,
 }) => {
+  const { isEmployee } = useUser();
   return (
     <Box className="flex items-center gap-4">
       <Box className="flex-1">
         <PFDropdown
           isForm
           value={selectedWeekDay}
-          options={DAYS_OF_WEEK.filter(
-            (item) =>
-           selectedWeekDay || !selectedDeliveries
-                ?.map((item) => item?.weekDay)
-                .includes(item?.value)
-          )}
+          options={
+            isEmployee
+              ? DAYS_OF_WEEK.filter((item) =>
+                  selectedDeliveries
+                    ?.map((item) => item?.weekDay)
+                    .includes(item?.value)
+                )
+              : DAYS_OF_WEEK
+          }
           dialogWidth={200}
           textFieldProps={{
-            placeholder: 'Select Day'
+            placeholder: "Select Day",
           }}
           itemClassName="!py-1"
           onSelect={onSelectDay}
@@ -49,7 +54,7 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
           options={TIME_PERIODS}
           dialogWidth={250}
           textFieldProps={{
-            placeholder: 'Select Delivery Time'
+            placeholder: "Select Delivery Time",
           }}
           itemClassName="!py-1"
           value={deliverySchedules}
