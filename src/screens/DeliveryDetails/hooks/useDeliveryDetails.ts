@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
-import { setRole } from "@/utils/utils";
+import { setDashboardTab, setRole } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { useState } from "react";
@@ -91,6 +91,7 @@ export const useDeliveryDetails = () => {
       const { data } = await deliverySettings(reqData);
       await setReduxUserBusiness(data);
       setRole("admin");
+      setDashboardTab("menu");
       handleNavigation(DashboardRoutes.root);
     } catch (error) {
       console.log(error);
@@ -107,6 +108,7 @@ export const useDeliveryDetails = () => {
   };
 
   const handleSkip = () => {
+    setDashboardTab("menu");
     handleNavigation(DashboardRoutes.root);
   };
 

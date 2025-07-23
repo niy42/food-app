@@ -132,7 +132,7 @@ const CheckOutPage = () => {
 
   const periodData = TIME_PERIODS.filter((item) =>
     business?.delivery_window?.includes(item.value)
-  ).map((item) => item.name);
+  ).map((item) => item?.name);
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">

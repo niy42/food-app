@@ -36,6 +36,7 @@ interface TeamMember {
   accepted?: boolean;
   name?: string;
   image?: string;
+  email?: string;
 }
 
 interface CreateTeamModalProps {
