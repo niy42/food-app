@@ -102,16 +102,39 @@ const useLoginPage = () => {
       const result = await signInWithPopup(googleAuth, provider);
       const idToken = await result?.user?.getIdToken();
 
-      console.log(idToken)
-
-      const response = await socialLogin({
+      const { data: response } = await socialLogin({
         idToken: idToken,
         type: "google",
       });
 
-      console.log(response)
+      const { ownedBusiness, joinedBusiness, token, ...rest } = response;
 
+      if (ownedBusiness && !!ownedBusiness.id) {
+        setRole("admin");
+      } else {
+        setRole("employee");
+      }
+      await setToken(token);
+      await setUserSession(token, rest);
+      await setUser(rest);
+      await setReduxUser(rest);
+      await setReduxUserBusiness(ownedBusiness || joinedBusiness);
       successToast("Successfully logged in with Google! 🎉");
+      if (ownedBusiness) {
+        handleAdminRedirect(ownedBusiness);
+      }
+      if (!rest.first_name && !joinedBusiness) {
+        return handleNavigation(AuthRoutes.profileSetup);
+      }
+      if (!rest.first_name) {
+        return handleNavigation(DashboardRoutes.settings);
+      }
+      if (redirect) {
+        return handleNavigation(atob(redirect));
+      } else {
+        return handleNavigation(DashboardRoutes.root);
+      }
+
     } catch {
       errorToast("Unable to complete your Google sign in");
     }

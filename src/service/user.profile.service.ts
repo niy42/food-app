@@ -15,6 +15,7 @@ const url = {
   schedulePantry: `${pantry}/schedule`,
   ServerSentEventUrl: `${user}/subscribe-events`,
   storeCreditHistory: `${apiUrl}/meal-credit/history`,
+  storeCreditRequest: `${apiUrl}/meal-credit/request`,
 };
 
 export interface CreateBusinessProps {
@@ -119,4 +120,11 @@ export const openAssetsEvent = (email: string) => {
 
 export const getStoreCreditHistory = () => {
   return request(url.storeCreditHistory, {}, apiMethod.GET);
+};
+export const requestStoreCredit = (data: {
+  senderEmail: string;
+  amount: number;
+  reason: string;
+}) => {
+  return request(url.storeCreditRequest, data, apiMethod.POST);
 };
