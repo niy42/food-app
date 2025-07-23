@@ -6,12 +6,12 @@ const useNotificationModal = () => {
 
   const { data: newNotification } = useServerEvent("notificationList");
 
-  console.log('newNotification:', newNotification, '<====')
+  console.log("newNotification:", newNotification, "<====");
 
-  useEffect(()=> {
-    if(!newNotification?.length) return;
+  useEffect(() => {
+    if (!newNotification?.length) return;
     setAllNotifications(newNotification?.slice(0, 2));
-  }, [newNotification])
+  }, [newNotification]);
 
   const toggleShowMore = () => {
     if (newNotification.length > 2) {

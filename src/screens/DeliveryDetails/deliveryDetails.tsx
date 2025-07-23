@@ -84,7 +84,7 @@ const DeliveryDetails = () => {
           />
         </div>
       </div>
-      <div className="mt-8 border border-solid border-otpBorder rounded py-3 px-4 w-[380px] sm:w-full">
+      <div className="mt-2 border border-solid border-otpBorder rounded py-3 px-4 w-full sm:w-full">
         <Typography className="text-xs md:text-sm text-textColorGray500">
           Manage Delivery Schedule & Time Frequency
         </Typography>
@@ -168,7 +168,7 @@ const DeliveryDetails = () => {
         loading={isLoading}
         disabled={selectedDeliveries.length < 1 || address === ""}
       >
-        Proceed to Dashboard
+        Save & Proceed to Dashboard
       </PFButton>
       {/* Button container for mobile screens */}
       <Box

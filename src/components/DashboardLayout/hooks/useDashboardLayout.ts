@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   appendQueryParams,
   getDashboardTab,
@@ -33,6 +34,9 @@ export const useDashboardLayout = () => {
     updateDashboardCheckout,
     reduxDashboardCount,
   } = useDashboardCounts();
+  const searchParams = useSearchParams();
+  const routeSection = atob(searchParams.get("section") || "");
+
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const { handleNavigation } = usePush();
@@ -107,7 +111,7 @@ export const useDashboardLayout = () => {
     } catch (error) {
       console.error(error);
     }
-  }, []);
+  }, [isAdmin]);
 
   const handleFetchCheckout = useCallback(async () => {
     try {
@@ -120,7 +124,7 @@ export const useDashboardLayout = () => {
   }, []);
   const [value, setValue] = useState<number | boolean>(0);
 
-  const section = getDashboardTab();
+  const section = routeSection || getDashboardTab();
   const openSearch = () => {
     setIsSearchOpen(true);
   };
@@ -142,7 +146,7 @@ export const useDashboardLayout = () => {
     event: React.SyntheticEvent | null,
     newValue: number
   ) => {
-    if (pathname !== DashboardRoutes.root)
+    if (pathname !== DashboardRoutes.root || !!section)
       handleNavigation(DashboardRoutes.root);
     const sections = ["menu", "orders", "team", "pantry", "checkout"];
     const result =
@@ -163,27 +167,22 @@ export const useDashboardLayout = () => {
     if (section) {
       switch (section) {
         case "menu":
-          setValue(0);
+          setValue((prev) => 0);
           break;
         case "orders":
-          setValue(1);
+          setValue((prev) => 1);
           break;
         case "teams":
-          setValue(2);
+          setValue((prev) => 2);
           break;
         case "pantry":
-          if (isEmployee) {
-            setValue(2);
-          } else {
-            setValue(3);
-          }
-
+          setValue((prev) => 3);
           break;
         case "checkout":
           if (isEmployee) {
-            setValue(3);
+            setValue((prev) => 2);
           } else {
-            setValue(4);
+            setValue((prev) => 4);
           }
           break;
         default:
@@ -221,20 +220,13 @@ export const useDashboardLayout = () => {
   }, [search]);
 
   useEffect(() => {
-    if (!reduxDashboardCount?.pantry) {
-      handleFetchUserPantry();
-      handleFetchTeamMember();
-      handleFetchTeamGroups();
-      handleFetchUserOrders();
-      handleFetchCheckout();
-    }
-  }, [
-    handleFetchUserPantry,
-    handleFetchCheckout,
-    handleFetchTeamGroups,
-    handleFetchTeamMember,
-    handleFetchUserOrders,
-  ]);
+    handleFetchUserPantry();
+    handleFetchUserOrders();
+    handleFetchCheckout();
+    handleFetchTeamMember();
+    handleFetchTeamGroups();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (search !== "") {

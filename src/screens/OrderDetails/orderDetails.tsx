@@ -62,39 +62,58 @@ const OrderDetails = () => {
   return (
     <>
       <div className="flex flex-col gap-y-4 px-4 sm:px-0 lg:px-8 w-full max-w-full overflow-x-hidden">
-        {/* Arrow Row with top spacing */}
-        <div className="mt-6 sm:mt-10">
-          <IconButton
-            onClick={() => {
-              setDashboardTab("orders");
-              handleNavigation(DashboardRoutes.root);
-            }}
-            className="cursor-pointer !h-8 !w-8 !min-w-8 rounded-full !bg-white"
-          >
-            <ArrowLeft />
-          </IconButton>
-        </div>
-
-        {/* Order Title & Status Row */}
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-y-3">
-          <Typography className="font-bold !font-cormorant text-base sm:text-lg">
-            Order {isAdmin ? `#${orderDetailsData?.order_no}` : "details"}
-          </Typography>
-
-          <div className="flex items-center justify-end">
-            <PFBadge
-              className={`${
-                orderStatusColors(orderDetailsData?.status)?.badge
-              } px-[10px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+        <div className="mt-6 sm:mt-10 flex flex-row sm:flex-row justify-between sm:justify-between sm:items-center gap-y-3">
+          <div className="flex flex-row gap-x-4 items-center">
+            <IconButton
+              onClick={() => {
+                setDashboardTab("orders");
+                handleNavigation(DashboardRoutes.root);
+              }}
+              className="cursor-pointer !h-8 !w-8 !min-w-8 rounded-full !bg-white"
             >
-              <span
+              <ArrowLeft />
+            </IconButton>
+            <Typography className="font-bold !font-cormorant text-base sm:text-lg">
+              Order {isAdmin ? `#${orderDetailsData?.order_no}` : "details"}
+            </Typography>
+            {!isAdmin && (
+              <PFBadge
                 className={`${
-                  orderStatusColors(orderDetailsData?.status)?.dot
-                } h-[6px] w-[6px] rounded-full`}
-              />
-              {capitalizeFirstLetter(orderDetailsData?.status || "")}
-            </PFBadge>
+                  orderStatusColors(
+                    orderDetailsData?.processed ? "COMPLETED" : "ONGOING"
+                  )?.badge
+                } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium !text-xs`}
+              >
+                <span
+                  className={`${
+                    orderStatusColors(
+                      orderDetailsData?.processed ? "COMPLETED" : "ONGOING"
+                    )?.dot
+                  } h-[6px] w-[6px] rounded-full !text-xs`}
+                />
+                {capitalizeFirstLetter(
+                  orderDetailsData?.processed ? "COMPLETED" : "ONGOING"
+                )}
+              </PFBadge>
+            )}
           </div>
+
+          {isAdmin && (
+            <div className="flex items-center justify-end">
+              <PFBadge
+                className={`${
+                  orderStatusColors(orderDetailsData?.status)?.badge
+                } px-[10px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+              >
+                <span
+                  className={`${
+                    orderStatusColors(orderDetailsData?.status)?.dot
+                  } h-[6px] w-[6px] rounded-full`}
+                />
+                {capitalizeFirstLetter(orderDetailsData?.status || "")}
+              </PFBadge>
+            </div>
+          )}
         </div>
 
         {/* Mobile Layout for Small Screens (≤768px) */}
@@ -195,12 +214,15 @@ const OrderDetails = () => {
         onKeepOrder={onCloseModal}
       />
       <ReviewModal
-        mealName={(selectedItem?.checkoutItems || [])?.reduce((sum: string, item: any) => `${sum} ${item?.pantryItem?.name}` , '')}
-        imageUrl={selectedItem?.checkoutItems?.[0]?.pantryItem?.imageUrl || ''}
+        mealName={(selectedItem?.checkoutItems || [])?.reduce(
+          (sum: string, item: any) => `${sum} ${item?.pantryItem?.name}`,
+          ""
+        )}
+        imageUrl={selectedItem?.checkoutItems?.[0]?.pantryItem?.imageUrl || ""}
         pantryItemId={selectedItem?.checkoutItems?.[0]?.pantryItem?.id}
         isOpen={!!selectedItem}
         onClose={() => {
-          setSelectedItem(null)
+          setSelectedItem(null);
         }}
       />
     </>

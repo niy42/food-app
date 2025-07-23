@@ -16,6 +16,8 @@ import { PFDropdown } from "@/components/PFDropdown";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import CircularProgress from "@mui/material/CircularProgress";
 import DP from "@/assets/image/user-default.png";
+import { Controller } from "react-hook-form";
+import PhoneInput from "react-phone-input-2";
 
 export interface CountryProps {
   name: string;
@@ -30,7 +32,6 @@ export const ProfileSetup = () => {
     handleUploadClick,
     alignDialog,
     offset,
-    textFieldProps,
     onSelect,
     fileInputRef,
     formInstance,
@@ -172,26 +173,40 @@ export const ProfileSetup = () => {
               className="rounded-full"
               placeholder="Company name"
             />
-            <BDTextField
+
+            <Controller
               name="phone_no"
-              type="number"
               control={control}
-              className="rounded-full"
-              placeholder="Company phone number"
-              startAdornmentComponent={
-                <CountryListModal
-                  isForm
-                  showDial
-                  showFlag
-                  alignDialog={alignDialog}
-                  searchPlaceholder="Search by country name"
-                  textFieldProps={textFieldProps}
-                  onSelect={onSelect}
-                  value={selectedCountry}
-                  offset={offset}
-                  dialogBodyClassName="!h-[300px]"
-                />
-              }
+              render={({
+                field: { onChange, value },
+                fieldState: { error },
+              }) => (
+                <Box>
+                  <PhoneInput
+                    country="ng"
+                    value={value}
+                    placeholder="Company phone number"
+                    onChange={(e) => {
+                      onChange("+" + e);
+                    }}
+                    onlyCountries={["ng"]}
+                    containerStyle={{ height: "35px" }}
+                    inputStyle={{ flex: 1, width: "100%", height: "35px" }}
+                    inputProps={{
+                      name: "phone",
+                      required: true,
+                    }}
+                    enableAreaCodes
+                    countryCodeEditable={false}
+                    defaultErrorMessage={error?.message}
+                  />
+                  {error?.message && (
+                    <div className="text-[12px] text-[#dd1717]">
+                      {error?.message}
+                    </div>
+                  )}
+                </Box>
+              )}
             />
           </>
         )}

@@ -46,16 +46,20 @@ const useOrderDetails = () => {
       ),
       endIcon: <span />,
     },
-    ...(item?.checkoutItems?.hasRated ? [] : [{
-      name: "Rate meal",
-      value: "Rate meal",
-      component: (
-        <button className="w-full flex flex-row items-center justify-start text-xs font-medium text-textSecondaryGrey gap-x-2">
-          Rate meal
-        </button>
-      ),
-      endIcon: <span />,
-    }]),
+    ...(item?.checkoutItems?.hasRated
+      ? []
+      : [
+          {
+            name: "Rate meal",
+            value: "Rate meal",
+            component: (
+              <button className="w-full flex flex-row items-center justify-start text-xs font-medium text-textSecondaryGrey gap-x-2">
+                Rate meal
+              </button>
+            ),
+            endIcon: <span />,
+          },
+        ]),
   ];
 
   const alignDialog: {
@@ -84,7 +88,9 @@ const useOrderDetails = () => {
     }
   }
 
-  const tableData = orderDetailsData?.checkouts?.map((item: any) => ({
+  const tableData = (
+    isEmployee ? orderDetailsData?.checkoutItems : orderDetailsData?.checkouts
+  )?.map((item: any) => ({
     0: (
       <>
         {isEmployee ? (
@@ -106,6 +112,23 @@ const useOrderDetails = () => {
       </>
     ),
     1: (
+      <>
+        {isEmployee ? (
+          <Typography className="!text-xs !text-textColor">
+            {`${item?.pantryItem?.name} (${item?.quantity})`}
+          </Typography>
+        ) : (
+          <div className="flex flex-col gap-y-[3px] ">
+            {item?.business?.name || ""}
+          </div>
+        )}
+      </>
+    ),
+    2: isEmployee ? (
+      <Typography className="text-xs text-textColor font-medium">
+        {orderDetailsData?.delivery_window[0]}
+      </Typography>
+    ) : (
       <div className="flex flex-col gap-y-[3px] ">
         {item?.checkoutItems?.map((meal: any, index: number) => (
           <Typography className="text-xs text-textColor" key={index}>
@@ -114,29 +137,24 @@ const useOrderDetails = () => {
         ))}
       </div>
     ),
-    2: (
-      <CashViewer
-        amount={item?.total_amount_paid}
-        valueClassName="text-textColor text-xs"
-        symbolClassName="text-textColor text-xs"
-      />
-    ),
     3: (
       <>
-        {isEmployee ? (
-          <Typography className="text-xs text-textColor font-medium">
-            12pm - 4pm
-          </Typography>
+        {!isEmployee ? (
+          <CashViewer
+            amount={item?.total_amount_paid}
+            valueClassName="text-textColor text-xs"
+            symbolClassName="text-textColor text-xs"
+          />
         ) : (
           <CashViewer
-            amount={item?.total_cost}
+            amount={item?.pantryItem?.price}
             valueClassName="text-textColor text-xs"
             symbolClassName="text-textColor text-xs"
           />
         )}
       </>
     ),
-    4: (
+    4: isEmployee ? (
       <div className="!h-5 !w-5">
         <PFDropdown
           options={dropdownOptions(item)}
@@ -150,15 +168,42 @@ const useOrderDetails = () => {
           offset={offset}
         />
       </div>
+    ) : (
+      <CashViewer
+        amount={item?.total_cost}
+        valueClassName="text-textColor text-xs"
+        symbolClassName="text-textColor text-xs"
+      />
+    ),
+    5: !isEmployee && (
+      <PFDropdown
+        options={dropdownOptions(item)}
+        triggerComponent={triggerComponent}
+        onSelect={(event) => {
+          onSelectOption(event, item);
+        }}
+        itemClassName="!px-0 !py-0"
+        itemTextClassName="!px-3 !py-[5px] w-full !justify-start"
+        alignDialog={alignDialog}
+        offset={offset}
+      />
     ),
   }));
 
-  const headers = ["Name.", "Meal selected", "Amount paid", "Amount", ""];
+  const headers = [
+    "Name",
+    "Vendor",
+    "Meal selected",
+    "Amount paid",
+    "Amount",
+    "",
+  ];
   const employeeHeaders = [
     "Date.",
     "Meal ordered (Qty)",
     "Delivery window",
     "Amount",
+    "",
     "",
   ];
 

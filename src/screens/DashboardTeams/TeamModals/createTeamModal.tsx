@@ -24,6 +24,7 @@ import useCreateTeamModal from "./hooks/useCreateTeamModal";
 import { PFButton } from "@/components/PFButton";
 import DP from "@/assets/image/user-default.png";
 import { Group } from "@/components/PFCustomTable/useCustomTableActions";
+import { GroupType } from "../dashboardTeams";
 
 interface TeamMember {
   id: number;
@@ -35,6 +36,7 @@ interface TeamMember {
   accepted?: boolean;
   name?: string;
   image?: string;
+  email?: string;
 }
 
 interface CreateTeamModalProps {
@@ -44,7 +46,7 @@ interface CreateTeamModalProps {
   handleClose: () => void;
   handleFetchTeamGroup: () => void;
   handleSelectedGroup?: () => void;
-  selectedGroup?: Group | null;
+  selectedGroup?: GroupType | null;
 }
 
 export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
@@ -53,6 +55,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   teamMembers,
   handleClose,
   handleFetchTeamGroup,
+  selectedGroup,
   ...props
 }) => {
   const { handleSelectedGroup } = props;
@@ -86,8 +89,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     handleClose,
     handleFetchTeamGroup,
     teamMembers,
+    selectedGroup,
   });
-
   if (handleSelectedGroup) {
     handleSelectedGroup();
   }
@@ -128,7 +131,9 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     <div
       className={`${
         styles.noScrollBar
-      } border border-solid border-slate-400 p-2 h-auto justify-start items-start rounded-xl flex flex-wrap gap-x-2 gap-y-2 overflow-y-scroll ${selectedTeamMembers?.length ? ' w-full' : ' w-auto'}`}
+      } border border-solid border-slate-400 p-2 h-auto justify-start items-start rounded-xl flex flex-wrap gap-x-2 gap-y-2 overflow-y-scroll ${
+        selectedTeamMembers?.length ? " w-full" : " w-auto"
+      }`}
     >
       {selectedTeamMembers?.length ? (
         selectedTeamMembers.map((item: TeamMember, index: number) => (
@@ -141,7 +146,9 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               size={15}
               imageLink={item?.image || DP}
             />
-            <Typography className="!text-xs !font-light !text-textColor">{item?.name}</Typography>
+            <Typography className="!text-xs !font-light !text-textColor">
+              {item?.name}
+            </Typography>
             <input
               type="checkbox"
               id={`member-${item.id}`}
@@ -168,12 +175,14 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
         teamMembers?.filter((item: TeamMember) => item?.accepted === true) || []
       );
     return (
-      teamMembers?.filter(
-        (item: TeamMember) =>
-          item?.invitee !== null &&
-          `${item.invitee?.first_name || ""} ${item.invitee?.last_name || ""}`
-            .toLowerCase()
-            .includes(searchQuery.toLowerCase())
+      teamMembers?.filter((item: TeamMember) =>
+        item?.invitee === null
+          ? `${item?.email || ""}`
+              .toLowerCase()
+              .includes(searchQuery.toLowerCase())
+          : `${item.invitee?.first_name || ""} ${item.invitee?.last_name || ""}`
+              .toLowerCase()
+              .includes(searchQuery.toLowerCase())
       ) || []
     );
   }, [teamMembers, searchQuery]);
@@ -307,7 +316,10 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
         {removeInputField ? (
           isMobile ? (
             <>
-              <Box className="cursor-pointer w-full" onClick={() => setKeepOpen(true)}>
+              <Box
+                className="cursor-pointer w-full"
+                onClick={() => setKeepOpen(true)}
+              >
                 {renderTriggerContent()}
               </Box>
               <PFModal

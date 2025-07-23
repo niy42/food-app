@@ -9,8 +9,9 @@ import { PFDropdown } from "@/components/PFDropdown";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import PlusIcon from "@/assets/svg/plus.svg";
 import CloseIcon from "@/assets/svg/closeIcon.svg";
-import useMealSchedule from "./hooks/useMealSchedule";
 import { TIME_PERIODS } from "@/constants";
+import classNames from "classnames";
+import useMealSchedule from "./hooks/useMealSchedules";
 
 const MealSchedule = () => {
   const {
@@ -25,6 +26,7 @@ const MealSchedule = () => {
     customMealSchedule,
     handleAddSchedule,
     handleRemoveScheduleDropdown,
+    businessSchedule,
   } = useMealSchedule();
 
   return (
@@ -66,17 +68,21 @@ const MealSchedule = () => {
                       <PFDropdown
                         options={dayOptions}
                         isForm
-                        textFieldProps={dayTextfieldProps}
+                        textFieldProps={{
+                          ...dayTextfieldProps,
+                          value: itemSchedule?.day?.name,
+                        }}
                         onSelect={(value) =>
                           onDaySelect(value, item, itemSchedule)
                         }
-                        itemTextClassName="text-xs"
-                        value={itemSchedule.day}
                       />
                       <PFDropdown
                         options={TIME_PERIODS}
                         isForm
-                        textFieldProps={timeTextfieldProps}
+                        textFieldProps={{
+                          ...timeTextfieldProps,
+                          value: itemSchedule?.time?.name,
+                        }}
                         onSelect={(value) =>
                           onTimeSelect(value, item, itemSchedule)
                         }

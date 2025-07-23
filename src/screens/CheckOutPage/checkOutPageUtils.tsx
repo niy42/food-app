@@ -18,7 +18,7 @@ import PaystackPop from "@paystack/inline-js";
 import { useToast } from "@/utils/useToast";
 import DP from "@/assets/image/user-default.png";
 import useUser from "@/utils/useUser";
-import { appendQueryParams, removeUserSession } from "@/utils/utils";
+import { appendQueryParams, removeUserSession, setDashboardTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
@@ -30,7 +30,6 @@ const useCheckOutPageUtils = () => {
   const { isEmployee, user, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
   const { updateDashboardCheckout } = useDashboardCounts();
-
 
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
@@ -142,13 +141,10 @@ const useCheckOutPageUtils = () => {
 
   const formatTableData = ({
     dataItems,
-    status,
   }: {
     dataItems: any;
-    status?: "paid" | "pending";
   }) => {
-    return dataItems.map((item: any) => {
-      const dataStatus = status ? status : "";
+    return dataItems?.map((item: any) => {
       const managementAmount =
         (item?.pantryItem?.price *
           (item?.quantity * Number(item?.checkout?.management_percentage))) /
@@ -157,12 +153,12 @@ const useCheckOutPageUtils = () => {
         (item?.pantryItem?.price *
           (item?.quantity * Number(item?.checkout?.member_percentage))) /
         100;
-      const balanceDue = Number(item.checkout.total_cost) - memberAmount;
+      const balanceDue = Number(item?.checkout?.total_cost) - memberAmount;
       const options = dropdownOptions();
       return {
         0: (
           <div key={item.id} className="flex gap-2 items-center">
-              {/* <input
+            {/* <input
                 className={`sm:hidden ${
                   isEmployee && allChecked && "sm:block"
                 }`}
@@ -189,7 +185,7 @@ const useCheckOutPageUtils = () => {
                     imageLink={item.checkout.user.avatarUrl || DP}
                   />
                   <Typography className="text-sm !text-textColor sm:truncate sm:w-[50px]">
-                    {`${item.checkout.user.first_name} ${item.checkout.user.last_name}`}
+                    {`${item?.checkout?.user?.first_name} ${item?.checkout?.user?.last_name}`}
                   </Typography>
                 </>
               )}
@@ -199,13 +195,13 @@ const useCheckOutPageUtils = () => {
         1: isEmployee ? (
           <CashViewer
             className="text-xs"
-            amount={item.pantryItem.price * item.quantity || 0}
+            amount={(item?.pantryItem?.price || 0) * item.quantity || 0}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
         ) : (
           <Typography className="text-xs !text-textColor">
-            {`${item.pantryItem.name || ""} (${item.quantity})`}
+            {`${item?.pantryItem?.name || ""} (${item.quantity})`}
           </Typography>
         ),
         2: (
@@ -265,12 +261,12 @@ const useCheckOutPageUtils = () => {
             className="text-xs"
             amount={
               isEmployee
-                ? Number(item.checkout.total_cost) - managementAmount
+                ? (item?.pantryItem?.price * item.quantity || 0) - managementAmount
                 : Number(item.checkout.management_percentage) === 100
-                ? item.pantryItem.price * item.quantity
+                ? item?.pantryItem?.price * item.quantity
                 : item?.checkout?.processed
                 ? item?.checkout?.total_amount_by_management
-                : Number(item.pantryItem.price * item.quantity) -
+                : Number(item?.pantryItem?.price * item.quantity) -
                   Number(item?.checkout?.total_amount_by_employee)
             }
             valueClassName="!text-textColor"
@@ -311,13 +307,13 @@ const useCheckOutPageUtils = () => {
       const { data } = await fetchCheckout();
       updateDashboardCheckout(data.length);
       const totalAmount = await data.reduce((total: any, item: any) => {
-        const subTotal = item.pantryItem.price * item.quantity;
+        const subTotal = item?.pantryItem?.price * item.quantity;
         return total + subTotal;
       }, 0);
       const totalAmount1 = data.map((item: any) => ({
-        amount: !item.checkout.processed
+        amount: !item?.checkout?.processed
           ? 0
-          : item.pantryItem.price * item.quantity,
+          : item?.pantryItem?.price * item.quantity,
       }));
       const totalAmount2 = totalAmount1.reduce((total: any, item: any) => {
         return total + item.amount;
@@ -341,10 +337,11 @@ const useCheckOutPageUtils = () => {
       setCheckoutTotalAdminPayment(
         (totalAmount * data[0].checkout.management_percentage) / 100
       );
-      const checkedFormatData = data.map((item: any) => ({
+      const checkedFormatData = data?.map((item: any) => ({
         ...item,
         checked: false,
       }));
+
       const filteredData = formatTableData({
         dataItems: checkedFormatData,
       });
@@ -371,7 +368,8 @@ const useCheckOutPageUtils = () => {
           status: "success",
           message: message,
         });
-        return openToastModal();
+        openToastModal();
+        return setIsLoadingPayment(false);
       }
 
       const { access_code, payment_link } = data;
@@ -382,6 +380,8 @@ const useCheckOutPageUtils = () => {
         //  popup.resumeTransaction(access_code);
       } else {
         successToast("Order placed successfully");
+        setDashboardTab('orders');
+        handleNavigation(DashboardRoutes.root)
       }
     } catch (error: any) {
       setResponseMessage({
@@ -424,6 +424,8 @@ const useCheckOutPageUtils = () => {
 
   function onPaymentSuccessful() {
     setCheckoutUrl("");
+    setDashboardTab('orders');
+    handleNavigation(DashboardRoutes.root)
     successToast("Order placed successfully");
     fetchBusinessCheckout();
   }

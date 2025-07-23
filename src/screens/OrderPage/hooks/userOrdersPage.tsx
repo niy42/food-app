@@ -293,9 +293,7 @@ const useOrdersPage = () => {
   ];
 
   const triggerComponent = useMemo(
-    () => (
-      <button className="h-5 w-5 flex items-center justify-center">...</button>
-    ),
+    () => <button className="flex items-center justify-center">...</button>,
     []
   );
 
@@ -332,7 +330,7 @@ const useOrdersPage = () => {
   ];
 
   const employeeHeaders = [
-    "Delivery date",
+    "Date",
     "Meal ordered (Qty)",
     "Delivery window",
     "Amount",
@@ -346,69 +344,51 @@ const useOrdersPage = () => {
       return {
         0: (
           <Typography className="text-xs !text-textColorGray900 py-3">
-            #{item?.order_no}
-          </Typography>
-        ),
-        1: (
-          <Typography className="text-xs !text-textColorGray900 py-3">
             {item?.date}
           </Typography>
         ),
+        1: (
+          <>
+            {item?.checkoutItems?.map((checkout: any, index: number) => (
+              <Typography className="!text-xs !text-textColor" key={index}>
+                {`${checkout?.pantryItem?.name} (${checkout?.quantity})`}
+              </Typography>
+            ))}
+          </>
+        ),
         2: (
           <Typography className="text-xs !text-textColor py-3">
-            {item?.checkouts?.[0]?.delivery_window?.[0] || "--"}
+            {item?.delivery_window?.[0] || "--"}
           </Typography>
         ),
         3: (
-          <Typography className="text-xs !text-textColor py-3">
-            {item.total_meals}
-          </Typography>
-        ),
-        4: (
           <CashViewer
             className="text-xs"
-            amount={item.amount}
+            amount={item?.total_amount_by_employee}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
         ),
-        5: (
+        4: (
           <div className="flex">
             <PFBadge
               className={`${
-                orderStatusColors(item.status)?.badge
+                orderStatusColors(item?.processed ? "COMPLETED" : "ONGOING")
+                  ?.badge
               } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
             >
               <span
                 className={`${
-                  orderStatusColors(item.status)?.dot
+                  orderStatusColors(item?.processed ? "COMPLETED" : "ONGOING")
+                    ?.dot
                 } h-[6px] w-[6px] rounded-full`}
               />
-              {capitalizeFirstLetter(item.status)}
+              {capitalizeFirstLetter(item?.processed ? "COMPLETED" : "ONGOING")}
             </PFBadge>
           </div>
         ),
-        6: (
-          <div className="flex flex-row gap-x-2 items-center justify-center py-3">
-            <div className="flex flex-row">
-              {item?.checkouts?.slice(0, 3).map((checkout: any, i: number) => (
-                <PFAvatarVisual
-                  key={i}
-                  identityString={checkout?.user?.id}
-                  imageLink={checkout?.user?.avatarUrl}
-                  className="w-5 min-w-5 h-5 rounded-full -ml-1 border border-solid border-textColor"
-                />
-              ))}
-            </div>
-            {item?.checkouts?.length - 3 > 3 && (
-              <Typography className="text-xs">
-                +{item?.checkouts?.length - 3} others
-              </Typography>
-            )}
-          </div>
-        ),
-        7: (
-          <div className="!h-5 !w-5py-3">
+        5: (
+          <div className="h-full w-full">
             <PFDropdown
               options={options as DropdownOptionProps<string>}
               triggerComponent={triggerComponent}
@@ -492,7 +472,7 @@ const useOrdersPage = () => {
             </div>
           ),
           7: (
-            <div className="!h-5 !w-5 py-3">
+            <div className="h-full w-full">
               <PFDropdown
                 options={options as DropdownOptionProps<string>}
                 triggerComponent={triggerComponent}

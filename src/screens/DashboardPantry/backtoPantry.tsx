@@ -2,10 +2,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard";
 import EmptyState from "@/assets/svg/orders-empty.svg";
+import EmptyPantryState from "@/assets/svg/myPantry-empty.svg";
 import Calendar from "@/assets/svg/calendar-icon.svg";
 import BackArrow from "@/assets/svg/back-arrow.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
@@ -13,18 +12,27 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { DataRenderer } from "@/components/DataRenderer";
 import { useBackToPantry } from "./hooks/useBackToPantry";
 import CustomPagination from "@/components/CustomPagination/CustomPagination";
+import { useRouter } from "next/navigation";
 import { Typography } from "@mui/material";
 import CustomMealCard from "@/components/CustomMealCard/customMealCard";
+import { formatDateWithString } from "@/utils/helpers";
 
 interface BacktoPantryPageProps {
   id: string;
 }
 
-const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
-  id,
-}) => {
-  const { vendorDetails, vendorPantry, handleAddOrRemoveVendorPantry } =
-    useBackToPantry({ id });
+const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({ id }) => {
+  const router = useRouter();
+  const {
+    vendorDetails: vendorData,
+    vendorPantry,
+    handleAddOrRemoveVendorPantry,
+    isFetchingVendorData,
+    isFetchingVendorMeals,
+  } = useBackToPantry({ id });
+  const vendorDetails = vendorData?.vendorDetails;
+
+  console.log(vendorDetails);
 
   // Pagination state
   const [currentPage, setPage] = useState(0);
@@ -39,14 +47,15 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
   return (
     <div className="relative min-h-screen bg-bgColor p-2">
       {/* Header with PFPlaceCard */}
-      <Link href={DashboardRoutes.root}>
-        <div className="flex gap-x-2 align-middle items-center justify-start mb-2 ">
-          <BackArrow className="h-4 w-4" />
-          <button className="text-textColor !font-cormorant !font-bold !text-2xl hover:underline">
-            Back to pantry
-          </button>
-        </div>
-      </Link>
+      <div
+        onClick={router.back}
+        className="flex gap-x-2 align-middle items-center justify-start mb-2 cursor-pointer "
+      >
+        <BackArrow className="h-4 w-4" />
+        <button className="text-textColor !font-cormorant !font-bold !text-2xl hover:underline">
+          Back to pantry
+        </button>
+      </div>
       <div className="bg-white rounded-xl shadow-md p-4 mb-6">
         <PFPlaceCard data={vendorDetails} containerClassName="w-full" />
       </div>
@@ -65,7 +74,18 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
             endIcon={<SearchIcon className="text-textColorGray500" />}
           />
 
-          <DataRenderer isLoading={displayedItems.length ? false : true}>
+          <DataRenderer
+            isLoading={isFetchingVendorMeals}
+            isEmpty={!displayedItems.length}
+            renderEmpty={
+              <div className="w-full h-full flex flex-col items-center justify-center gap-y-4">
+                <EmptyPantryState className="w-40 h-40" />
+                <Typography className="text-xs font-medium">
+                  No Meal from this vendor
+                </Typography>
+              </div>
+            }
+          >
             {() => (
               <>
                 <div className="sm:hidden grid grid-cols-3 gap-3 w-full auto-rows-fr">
@@ -110,43 +130,51 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({
                 <Calendar className="h-3 w-3" />
                 <span className="font-semibold">Operational Days:</span>
               </div>
-              {/* <span>Mon - Fri: 8am - 6pm</span> */}
+              <span>{vendorData?.operating_hours}</span>
             </div>
-            {/* <p className="text-sm flex flex-col gap-y-2">
-              <div className="flex items-center justify-start space-x-1">
-                <Box className="h-3 w-3" />
-                <span className="font-semibold">Packaging:</span>
-              </div>
-              <span>Eco-friendly, biodegradable containers</span>
-            </p> */}
           </div>
-          <div className="bg-white rounded-xl shadow p-4 flex-1">
+          <div className="bg-white rounded-xl shadow p-4 flex-1 flex flex-col">
             <h4 className="text-sm font-semibold mb-2">Customer Reviews</h4>
-            <div className="flex items-center justify-start gap-x-2 !font-cormorant text-lg mb-5">
+            <div className="flex-1 flex items-start justify-start gap-x-2 !font-cormorant text-lg mb-5">
+              <DataRenderer
+                isEmpty={!vendorData?.ratings?.length}
+                isLoading={isFetchingVendorData}
+                renderEmpty={
+                  <div className="w-full flex flex-col items-center justify-center gap-y-4">
+                    <EmptyState className="w-40 h-40" />
+                    <Typography className="text-xs font-medium">
+                      No Reviews from customers
+                    </Typography>
+                  </div>
+                }
+              >
+                {() => (
+                  <>
+                    <div className="flex flex-col space-y-2 mb-6">
+                      {vendorData?.ratings?.map((item: any) => (
+                        <div key={item} className="mb-3">
+                          <p className="text-sm">“{item?.comment}”</p>
+                          <p className="text-xs text-gray-400">
+                            - {item?.user?.first_name} ·{" "}
+                            {formatDateWithString(item?.date)}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </DataRenderer>
               {/* {Array.from({ length: 4 }).map((_, index) => (
                 <Image key={index} src={Star} alt="star" className="h-4 w-4" />
               ))} */}
               {/* <span className="text-sm">4.5 out of 5</span> */}
             </div>
-            <div className="flex flex-col space-y-2 mb-6">
-              {/* {[1, 2].map((review) => (
-                <div key={review} className="mb-3">
-                  <p className="text-sm">“Delicious and filling!”</p>
-                  <p className="text-xs text-gray-400">
-                    - Cowrywise · #0001 · 06 April, 2025
-                  </p>
-                </div>
-              ))} */}
-            </div>
-            <div className="flex flex-col items-center justify-center gap-y-4">
-              <EmptyState className="w-40 h-40" />
-              <Typography className="text-xs font-medium">
-                No Reviews from customers
-              </Typography>
-            </div>
-            {/* <button className="relative left-1/2 -translate-x-1/2 text-orange text-center text-sm hover:underline">
-              See more reviews
-            </button> */}
+
+            {!!vendorData?.ratings?.length && (
+              <button className="text-orange text-center text-sm hover:underline">
+                See more reviews
+              </button>
+            )}
           </div>
         </div>
       </div>

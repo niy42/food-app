@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { getBusinessPantry } from "@/service/business.service";
+import { getBusinessPantry, searchBusiness } from "@/service/business.service";
 import { FetchTeamMembers, TeamMemberProps } from "@/service/team.service";
 import { removeUserSession, setDashboardTab } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
@@ -10,6 +10,11 @@ import { appendQueryParams } from "@/utils/utils";
 import { useCallback, useEffect, useState } from "react";
 import { getUserPantry } from "@/service/user.profile.service";
 import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import { useFormValidator } from "@/utils/useFormValidator";
+
+interface SearchProps {
+  search: string;
+}
 
 const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
@@ -22,8 +27,9 @@ const useDashboardMenu = () => {
   const [userPantry, setUserPantry] = useState<any | null>(null);
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
   const [isPantryLoading, setIsPantryLoading] = useState(false);
+  const [searchResults, setSearchResults] = useState<any[] | null>(null);
 
-  const handleFetchTeamMembers = async () => {
+  const handleFetchTeamMembers = useCallback(async () => {
     try {
       const { data } = await FetchTeamMembers({});
       const { teamMembers } = data;
@@ -32,7 +38,14 @@ const useDashboardMenu = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, []);
+
+  const formInstance = useFormValidator<SearchProps>({
+    defaultValues: { search: "" },
+    reValidateMode: "onChange",
+  });
+  const { watch, setValue: setSearchValue } = formInstance;
+  const search = watch("search");
 
   const navigateToPantrySettings = () => {
     setDashboardTab("pantry");
@@ -58,7 +71,9 @@ const useDashboardMenu = () => {
 
   const navigateToTeam = () => {
     setDashboardTab("teams");
-    handleNavigation(DashboardRoutes.root);
+    handleNavigation(
+      appendQueryParams(DashboardRoutes.root, { section: btoa("teams") })
+    );
   };
 
   const fetchPantry = useCallback(async () => {
@@ -97,15 +112,71 @@ const useDashboardMenu = () => {
     setIsPantryLoading(false);
   }, [updateDashboardPantry]);
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const handleSearchNavigate = (type: string, id: number) => {
+    if (type === "user") {
+      setDashboardTab("teams");
+    } else {
+      setDashboardTab("pantry");
+    }
+    setSearchValue("search", "");
+    handleNavigation(DashboardRoutes.root);
+  };
+
   useEffect(() => {
     if (isAdmin && !teamMembers?.length) {
       handleFetchTeamMembers();
       fetchPantry();
     }
-    if (isEmployee) {
+    if (isEmployee && !userPantry?.length) {
       fetchUserPantry();
     }
-  }, [fetchPantry, fetchUserPantry, isAdmin, isEmployee, teamMembers?.length]);
+  }, [
+    fetchPantry,
+    fetchUserPantry,
+    isAdmin,
+    isEmployee,
+    teamMembers?.length,
+    userPantry?.length,
+    handleFetchTeamMembers,
+  ]);
+
+  const handleSearchFunc = useCallback(async () => {
+    try {
+      const { data } = await searchBusiness({ keyword: search });
+      const { businessPantry, teamMembers } = data;
+      const filteredData = [
+        ...businessPantry.map((businessPantryItem: any) => ({
+          name: businessPantryItem.pantryItem.name || "",
+          id: businessPantryItem.pantryItem.id,
+          image: encodeURI(businessPantryItem.pantryItem.imageUrl || ""),
+          type: "pantry",
+        })),
+        ...teamMembers.map((member: any) => ({
+          name:
+            member.first_name && member.last_name
+              ? `${member.first_name || ""} ${member.last_name || ""}`
+              : member.email,
+          image: encodeURI(member.avatarUrl || ""),
+          type: "user",
+          id: member.id,
+        })),
+      ];
+      setSearchResults(filteredData);
+    } catch (error) {
+      console.error(error);
+    }
+  }, [search]);
+
+  useEffect(() => {
+    if (search !== "") {
+      setTimeout(() => {
+        handleSearchFunc();
+      }, 3000);
+    } else {
+      setSearchResults(null);
+    }
+  }, [search, handleSearchFunc]);
 
   return {
     business,
@@ -125,6 +196,11 @@ const useDashboardMenu = () => {
     navigateToSettings,
     isPantryLoading,
     updateDashboardCheckout,
+    formInstance,
+    searchResults,
+    search,
+    handleSearchNavigate,
+    setSearchValue,
   };
 };
 

@@ -10,30 +10,57 @@ import {
   scheduleUserPantry,
 } from "@/service/user.profile.service";
 import { useToast } from "@/utils/useToast";
+import useUser from "@/utils/useUser";
+import { Typography } from "@mui/material";
 
 const useMealSchedule = () => {
   const [customMealSchedule, setCustomMealSchedule] = useState<[] | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { successToast, errorToast } = useToast();
+  const { business } = useUser();
+  const businessSchedule = Object.entries(
+    business?.delivery_schedule as any
+  ).flatMap(([weekDay, deliveryTimes]: [any, any]) =>
+    deliveryTimes.map((deliveryTime: string) => ({
+      weekDay,
+      deliveryTime,
+    }))
+  );
 
-  const daysValue = [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
-  const timesValue = ["Breakfast", "Lunch", "Dinner"];
+  const dayOptions = DAYS_OF_WEEK.map((item) => {
+    return {
+      ...item,
+      component: (
+        <Typography
+          className={`!text-xs ${
+            !businessSchedule?.find(
+              (schedule) => schedule?.weekDay === item?.value
+            )
+              ? "!text-textColorGray500 !blur-sm"
+              : ""
+          }`}
+        >
+          {item?.name}
+        </Typography>
+      ),
+    };
+  });
 
-  const dayOptions = daysValue.map((item) => ({
-    value: item,
-    name: item,
-  }));
-
-  const timeOptions = timesValue.map((item) => ({
-    value: item,
-    name: item,
+  const timeOptions = TIME_PERIODS.map((item) => ({
+    ...item,
+    component: (
+      <Typography
+        className={`!text-xs ${
+          !businessSchedule?.find(
+            (schedule) => schedule?.deliveryTime === item?.value
+          )
+            ? "!text-textColorGray500"
+            : ""
+        }`}
+      >
+        {item?.name}
+      </Typography>
+    ),
   }));
 
   const dayTextfieldProps: PFTextFieldProps = {
@@ -62,21 +89,23 @@ const useMealSchedule = () => {
                   const foundDay: any = DAYS_OF_WEEK.find(
                     (val) =>
                       val.value.toLowerCase() ===
-                      itemSchedule.delivery_frequency.toLowerCase()
+                        itemSchedule.delivery_frequency.toLowerCase() ||
+                      val.name.toLowerCase() ===
+                        itemSchedule.delivery_frequency.toLowerCase()
                   );
                   const foundTime: any = TIME_PERIODS.find(
                     (val) =>
                       val.value.toLowerCase() ===
                       itemSchedule.delivery_window.toLowerCase()
                   );
-
                   return {
                     id: index + 1,
-                    time: foundTime?.value || "",
-                    day: foundDay?.name || "",
+                    time: foundTime || "",
+                    day: foundDay || "",
+                    isActive: index === 0,
                   };
                 })
-              : [{ id: 1, time: "", day: "" }],
+              : [{ id: 1, time: "", day: "", isActive: true }],
         }))
       );
     } catch (error) {
@@ -85,7 +114,16 @@ const useMealSchedule = () => {
   };
 
   const onDaySelect = (value: any, meal: any, mealSchedule: any) => {
-    const foundDay = DAYS_OF_WEEK.find((val) => val.name === value);
+    const isAvailable = !!businessSchedule?.find(
+      (schedule) => schedule?.weekDay === value
+    );
+    if (!isAvailable) {
+      errorToast("This delivery time is not available");
+      return;
+    }
+    const foundDay = DAYS_OF_WEEK.find(
+      (val) => val.value.toLowerCase() === value.toLowerCase()
+    );
     setCustomMealSchedule((prevMealSchedule: any) =>
       prevMealSchedule.map((item: any) =>
         item.id === meal.id
@@ -93,8 +131,8 @@ const useMealSchedule = () => {
               ...item,
               schedule: item.schedule.map((itemSchedule: any) =>
                 itemSchedule.id === mealSchedule.id
-                  ? { ...itemSchedule, day: foundDay?.value }
-                  : itemSchedule
+                  ? { ...itemSchedule, day: foundDay, isActive: true }
+                  : { ...itemSchedule, isActive: false }
               ),
             }
           : item
@@ -103,6 +141,12 @@ const useMealSchedule = () => {
   };
 
   const onTimeSelect = (value: any, meal: any, mealSchedule: any) => {
+    const isAvailable = !!businessSchedule?.find(
+      (schedule) => schedule?.deliveryTime === value
+    );
+    if (!isAvailable) {
+      return errorToast("This delivery time is not available");
+    }
     const foundTime = TIME_PERIODS.find(
       (val) => val.value.toLowerCase() === value.toLowerCase()
     );
@@ -113,8 +157,8 @@ const useMealSchedule = () => {
               ...item,
               schedule: item.schedule.map((itemSchedule: any) =>
                 itemSchedule.id === mealSchedule.id
-                  ? { ...itemSchedule, time: foundTime?.value }
-                  : itemSchedule
+                  ? { ...itemSchedule, time: foundTime, isActive: true }
+                  : { ...itemSchedule, isActive: false }
               ),
             }
           : item
@@ -130,9 +174,9 @@ const useMealSchedule = () => {
           customMealSchedule?.map((item: any) => ({
             id: item.id,
             schedules: item.schedule.map(
-              ({ time, day }: { time: string; day: string }) => ({
-                delivery_window: [time],
-                delivery_frequency: [day],
+              ({ time, day }: { time: any; day: any }) => ({
+                delivery_window: [time?.value],
+                delivery_frequency: [day?.value],
               })
             ),
           })) || [],
@@ -201,6 +245,7 @@ const useMealSchedule = () => {
     customMealSchedule,
     handleAddSchedule,
     handleRemoveScheduleDropdown,
+    businessSchedule,
   };
 };
 

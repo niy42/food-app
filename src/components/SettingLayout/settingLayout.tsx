@@ -67,7 +67,6 @@ const SettingLayout = () => {
 
   const handleChange = async (event: any, newValue: any) => {
     const result = event.target.textContent.toLowerCase();
-    console.log(result);
     if (isEmployee && event.target.textContent === "Meal schedule") {
       const { data } = await getUserPantry();
       if (data.length < 1) {
@@ -76,13 +75,11 @@ const SettingLayout = () => {
       }
     }
     if (isEmployee) {
-      if (newValue === 4) {
+      if (newValue === 5) {
         const link = "https://pocketfood.io/#faqs";
         window.open(link, "_blank");
         return;
-      } else if (newValue === 5) {
-        // const link = "https://wa.me/c/2349074549181";
-        // window.open(link, "_blank");
+      } else if (newValue === 6) {
         handleOpenChat();
         return;
       }
@@ -92,8 +89,6 @@ const SettingLayout = () => {
         window.open(link, "_blank");
         return;
       } else if (newValue === 6) {
-        // const link = "https://wa.me/c/2349074549181";
-        // window.open(link, "_blank");
         handleOpenChat();
         return;
       }
@@ -240,7 +235,7 @@ const SettingLayout = () => {
             </div>
           </div>
           <Typography className="text-xs mt-4 text-textSecondaryGrey w-[266px] sm:w-[150px] font-medium flex items-end">
-            &copy; Copyright 2024.{" "}
+            &copy; Copyright 2025.{" "}
             <span className="inline sm:hidden">Pocketfood Inc.</span>
           </Typography>
         </div>
