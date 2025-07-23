@@ -15,6 +15,8 @@ export const useBackToPantry = ({ id }: { id: string }) => {
   const [vendorDetails, setVendorDetails] = useState<any>(null);
   const [vendorPantry, setVendorPantry] = useState<any>(null);
   const [isSelectingVendor, setIsSelectingVendor] = useState<boolean>(false);
+  const [isFetchingVendorMeals, setIsFetchingVendorMeals] =
+    useState<boolean>(false);
   const [isFetchingVendorData, setIsFetchingVendorData] =
     useState<boolean>(false);
   const { successToast, errorToast } = useToast();
@@ -34,6 +36,7 @@ export const useBackToPantry = ({ id }: { id: string }) => {
   };
 
   const fetchVendorPantry = async () => {
+    setIsFetchingVendorMeals(true);
     try {
       const { data } = await getPantries({ vendorBusinessId: id });
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -51,6 +54,7 @@ export const useBackToPantry = ({ id }: { id: string }) => {
     } catch (error) {
       console.log(error);
     }
+    setIsFetchingVendorMeals(false);
   };
 
   const handleAddOrRemoveVendorPantry = async (
@@ -94,5 +98,6 @@ export const useBackToPantry = ({ id }: { id: string }) => {
     vendorPantry,
     handleAddOrRemoveVendorPantry,
     isFetchingVendorData,
+    isFetchingVendorMeals,
   };
 };
