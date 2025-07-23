@@ -18,6 +18,9 @@ import Image from "next/image";
 import { storeCreditStatusMobile } from "./storeCreditTransactions.constants";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import { CashViewer } from "@/components/CashViewer";
+import { PFButton } from "@/components/PFButton";
+import { RequestMealCreditModal } from "@/components/RequestMealCreditModal";
+import { useState } from "react";
 export const StoreCreditTransaction = () => {
   const {
     headers,
@@ -33,6 +36,9 @@ export const StoreCreditTransaction = () => {
     // const pageData = [].slice(startIndex, startIndex + rowsPerPage);
     // setTableData(pageData);
   };
+  const [isRequestCredit, setIsRequestCredit] = useState(false);
+  const [isCreditRequestSuccessful, setIsCreditRequestSuccessful] =
+    useState(false);
   const getRowValues = (
     row: any
   ): {
@@ -68,7 +74,7 @@ export const StoreCreditTransaction = () => {
         styles.storeCreditRoot
       )}
     >
-      <div className="flex items-center justify-between space-y-4 mb-6">
+      <div className="flex items-start justify-between space-y-4 mb-6">
         {/* Header Section */}
         <div className="mb-4 sm:hidden flex flex-col">
           <Typography className="font-bold !font-cormorant text-lg sm:text-xl text-textColor">
@@ -80,7 +86,7 @@ export const StoreCreditTransaction = () => {
         </div>
 
         {/* Search Bar */}
-        <div className="mb-4 flex items-center gap-2 sm:w-full sm:-mt-2">
+        <div className="mb-4 flex items-center gap-2 sm:w-full ">
           <BDTextField
             name="search"
             className={classNames(
@@ -88,7 +94,7 @@ export const StoreCreditTransaction = () => {
             )}
             control={formInstance?.control}
             placeholder="Search"
-            inputClasses="z-[9999] h-8 text-xs"
+            inputClasses="z-[0] h-8 text-xs"
             isSearch
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -99,6 +105,12 @@ export const StoreCreditTransaction = () => {
           <div className="sm:hidden block min-w-40">
             <PFDatePicker />
           </div>
+          <PFButton
+            className="w-[250px]"
+            onClick={() => setIsRequestCredit(true)}
+          >
+            Request credits
+          </PFButton>
         </div>
       </div>
 
@@ -249,6 +261,15 @@ export const StoreCreditTransaction = () => {
       </div> */}
         </div>
       </div>
+
+      <RequestMealCreditModal
+        isOpen={isRequestCredit}
+        onClose={() => setIsRequestCredit(false)}
+        onSuccess={() => {
+          setIsRequestCredit(false);
+          setIsCreditRequestSuccessful(true);
+        }}
+      />
     </div>
   );
 };
