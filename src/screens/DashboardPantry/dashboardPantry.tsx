@@ -25,6 +25,7 @@ import { PFModal } from "@/components/PFModal";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { PFDropdown } from "@/components/PFDropdown";
+import { getUserProfile } from "@/service/user.profile.service";
 
 const DashboardPantry = () => {
   const {
@@ -53,6 +54,13 @@ const DashboardPantry = () => {
   const handleClosePantryModal = () => setIsPantryModalOpen(false);
   const handleOpenVendorModal = () => setIsVendorModalOpen(true);
   const handleCloseVendorModal = () => setIsVendorModalOpen(false);
+
+  const test = async () => {
+    const { data } = await getUserProfile();
+    console.log("Data from user profile: " + JSON.stringify(data, null, 2));
+  };
+
+  test();
 
   // Shared vendor list rendering logic (Mobile and Desktop)
   const renderVendorList = () => (
