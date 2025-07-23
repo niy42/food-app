@@ -117,7 +117,7 @@ const useDashboardPantry = (): DashboardPantryHook => {
     const id = vendorDetails.id;
     const ifExist = selectedVendor.includes(id);
     if (!ifExist) {
-      if (selectedVendor.length === 3) {
+      if (selectedVendor.length >= 3) {
         errorToast("Maximum number of vendors selected")
         return;
       }

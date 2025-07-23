@@ -31,19 +31,20 @@ export const PFToast = () => {
   };
   return (
     <>
-      {" "}
-      <Toast
-        open={!!message}
-        message={message}
-        duration={duration}
-        onClose={handleDismiss}
-        showDismissButton={showDismissButton}
-        ContentProps={{
-          classes: { root: toastContentClassNameMap[type as ToastType] },
-        }}
-        anchorOrigin={{ vertical: "top", horizontal: "center" }}
-        dismissBtnClassName="text-textColor opacity-50"
-      />
+      {!!message && (
+        <Toast
+          open={!!message}
+          message={message}
+          duration={duration}
+          onClose={handleDismiss}
+          showDismissButton={showDismissButton}
+          ContentProps={{
+            classes: { root: toastContentClassNameMap[type as ToastType] },
+          }}
+          anchorOrigin={{ vertical: "top", horizontal: "center" }}
+          dismissBtnClassName="text-textColor opacity-50"
+        />
+      )}
     </>
   );
 };
