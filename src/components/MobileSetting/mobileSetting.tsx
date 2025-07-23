@@ -19,6 +19,12 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
   const { infoToast } = useToast();
   const { handleNavigation } = usePush();
 
+  const handleOpenChat = () => {
+    if ((window as any)?.BrevoConversations) {
+      (window as any).BrevoConversations("openChat", true);
+    }
+  };
+
   let title;
   let description;
 
@@ -62,6 +68,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
   }
 
   const handleChange = async (newValue: number) => {
+    console.log(newValue);
     if (isEmployee && newValue === 2) {
       const { data } = await getUserPantry();
       if (data.length < 1) {
@@ -70,13 +77,12 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
       }
     }
     if (isEmployee) {
-      if (newValue === 4) {
+      if (newValue === 5) {
         const link = "https://pocketfood.io/#faqs";
         window.open(link, "_blank");
         return;
-      } else if (newValue === 5) {
-        const link = "https://wa.me/c/2349074549181";
-        window.open(link, "_blank");
+      } else if (newValue === 6) {
+        handleOpenChat();
         return;
       }
     } else {
@@ -85,8 +91,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
         window.open(link, "_blank");
         return;
       } else if (newValue === 6) {
-        const link = "https://wa.me/c/2349074549181";
-        window.open(link, "_blank");
+        handleOpenChat();
         return;
       }
     }
