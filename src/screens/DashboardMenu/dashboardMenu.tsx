@@ -5,12 +5,11 @@
 import { PFMealDetailsCard } from "@/components/PFMealDetailsCard/pfMealDetailsCard";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Box, Skeleton, Typography } from "@mui/material";
-import React, { Dispatch } from "react";
 import DP from "@/assets/image/user-default.png";
 import Cutlery from "@/assets/svg/cutlery.svg";
 import Calendar from "@/assets/svg/calendar.svg";
 import Settings from "@/assets/svg/settings.svg";
-import Chef from "@/assets/image/chef.png";
+import Chef from "@/assets/svg/chef-hat-golden.svg";
 import AddIcon from "@mui/icons-material/Add";
 import useDashboardMenu from "./hooks/useDashboardMenu";
 import { PFModal } from "@/components/PFModal";
@@ -193,7 +192,7 @@ const DashboardMenu = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="basis-[80%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
             <div className="h-full flex flex-col gap-y-[18px]">
               {/* MOBILE VIEW BLOCK */}
@@ -281,9 +280,10 @@ const DashboardMenu = () => {
                   </div>
                 </div>
               </div>
+
               {/* DESKTOP VIEW BLOCK */}
-              <div className="flex flex-col gap-y-3">
-                <div className="flex flex-row items-center justify-between">
+              <div className="flex flex-col gap-y-3 overflow-hidden">
+                <div className="flex flex-row items-center justify-between shrink-0">
                   <Typography className="text-xl !font-cormorant font-bold">
                     {`${capitalizeFirstLetter(business?.name) || ""}'s pantry`}
                   </Typography>
@@ -294,136 +294,135 @@ const DashboardMenu = () => {
                     <AddIcon className="text-xs" /> Add to menu
                   </button>
                 </div>
-                {isPantryLoading ? (
-                  <div className="flex flex-row flex-wrap gap-4">
-                    {[...Array(3)].map((_, j) => (
-                      <Box key={j} className="w-[30%] sm:w-[45%]">
-                        <Skeleton variant="rounded" height={250} />
-                      </Box>
-                    ))}
-                  </div>
-                ) : !!pantry?.length ? (
-                  <>
-                    {/* Desktop view */}
-                    <div className="sm:hidden grid grid-cols-3 gap-3 w-full h-full auto-rows-fr xl:min-w-[900px] mx-auto">
-                      {pantry.map((item: any, index: number) => (
-                        <div className="h-full" key={index}>
-                          <PFMealDetailsCard
-                            containerClassName="h-full"
-                            data={item}
-                          />
-                        </div>
+                <div className="overflow-y-auto px-1 hide-scrollbar mt-1 h-[calc(100vh-100px)]">
+                  {isPantryLoading ? (
+                    <div className="flex flex-row flex-wrap gap-4">
+                      {[...Array(3)].map((_, j) => (
+                        <Box key={j} className="w-[30%] sm:w-[45%]">
+                          <Skeleton variant="rounded" height={250} />
+                        </Box>
                       ))}
                     </div>
+                  ) : !!pantry?.length ? (
+                    <>
+                      {/* Desktop view */}
+                      <div className="sm:hidden grid grid-cols-3 gap-3 w-full auto-rows-fr xl:min-w-[900px] mx-auto">
+                        {pantry.map((item: any, index: number) => (
+                          <div className="h-full" key={index}>
+                            <PFMealDetailsCard
+                              containerClassName="h-full"
+                              data={item}
+                            />
+                          </div>
+                        ))}
+                      </div>
 
-                    {/* Mobile View */}
-                    <div className="hidden sm:grid grid-cols-2 gap-3 sm:w-full h-full overflow-y-auto pb-24">
-                      {pantry.map((item: any, index: number) => (
-                        <div key={index} className="bg-white p-2 rounded-lg">
-                          <PFMealDetailsCard
-                            containerClassName="h-auto w-full flex flex-col"
-                            data={item}
-                            sx={{
-                              backgroundImage: "none",
-                              backgroundColor: "transparent",
-                              boxShadow: "none",
-                              borderRadius: "8px",
-                              height: "100%",
-                              position: "relative",
-                            }}
-                          >
-                            {({ openModal, mealData }) => (
-                              <>
-                                <div className="relative w-full h-[140px]">
-                                  <Image
-                                    src={
-                                      item?.pantryItem?.imageUrl ||
-                                      mealData?.imageUrl ||
-                                      DP
-                                    }
-                                    alt="meal-image"
-                                    className="rounded-lg object-cover w-full h-full"
-                                    width={100}
-                                    height={100}
-                                  />
-                                  <button
-                                    className="absolute top-2 right-2 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      openModal();
-                                    }}
-                                  >
-                                    <AddIcon className="text-gray-800 w-5 h-5" />
-                                  </button>
-                                </div>
-                                <div className="flex flex-col gap-y-2 mt-2">
-                                  <Typography
-                                    className="font-semibold text-sm text-textColor leading-tight truncate"
-                                    style={{
-                                      letterSpacing: "-0.1px",
-                                    }}
-                                  >
-                                    {item?.pantryItem?.name || mealData.name}
-                                  </Typography>
-                                  <div className="flex items-center gap-x-1 w-full">
+                      {/* Mobile View */}
+                      <div className="hidden sm:grid grid-cols-2 gap-2 h-[calc(100vh-360px)] overflow-y-auto pb-24">
+                        {pantry.map((item: any, index: number) => (
+                          <div key={index} className="bg-white p-2 rounded-lg">
+                            <PFMealDetailsCard
+                              containerClassName="h-auto w-full flex flex-col"
+                              data={item}
+                              sx={{
+                                backgroundImage: "none",
+                                backgroundColor: "transparent",
+                                boxShadow: "none",
+                                borderRadius: "8px",
+                                height: "100%",
+                                position: "relative",
+                              }}
+                            >
+                              {({ openModal, mealData }) => (
+                                <>
+                                  <div className="relative w-full h-[140px]">
                                     <Image
-                                      src={Chef}
-                                      alt="chef-cap"
-                                      className="h-3 w-3"
-                                    />
-                                    <Typography className="text-xs text-orange">
-                                      {item?.pantryItem?.business?.name ||
-                                        mealData.vendor ||
-                                        ""}
-                                    </Typography>
-                                  </div>
-                                  <Typography
-                                    className="text-xs text-textColorGray500 line-clamp-1 truncate"
-                                    style={{
-                                      fontFamily: "Inter, sans-serif",
-                                      letterSpacing: "-0.1px",
-                                    }}
-                                  >
-                                    {mealData.description || ""}{" "}
-                                  </Typography>
-                                  <div className="">
-                                    <CashViewer
-                                      amount={
-                                        item?.pantryItem?.price ||
-                                        mealData.price ||
-                                        0
+                                      src={
+                                        item?.pantryItem?.imageUrl ||
+                                        mealData?.imageUrl ||
+                                        DP
                                       }
-                                      className="bg-white rounded-full py-0.5 inline-flex items-center"
-                                      valueClassName="font-semibold text-xs text-textColorGray500"
-                                      symbolClassName="font-semibold text-xs text-textColorGray500"
-                                      decimal={0}
+                                      alt="meal-image"
+                                      className="rounded-lg object-cover w-full h-full"
+                                      width={100}
+                                      height={100}
+                                    />
+                                    <button
+                                      className="absolute top-2 right-2 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        openModal();
+                                      }}
+                                    >
+                                      <AddIcon className="text-gray-800 w-5 h-5" />
+                                    </button>
+                                  </div>
+                                  <div className="flex flex-col gap-y-2 mt-2">
+                                    <Typography
+                                      className="font-semibold text-sm text-textColor leading-tight truncate"
+                                      style={{
+                                        letterSpacing: "-0.1px",
+                                      }}
+                                    >
+                                      {item?.pantryItem?.name || mealData.name}
+                                    </Typography>
+                                    <div className="flex !items-center gap-x-1 w-full">
+                                      <Chef />
+                                      <Typography className="text-xs text-orange">
+                                        {item?.pantryItem?.business?.name ||
+                                          mealData.vendor ||
+                                          ""}
+                                      </Typography>
+                                    </div>
+                                    <Typography
+                                      className="text-xs text-textColorGray500 line-clamp-1 truncate"
+                                      style={{
+                                        fontFamily: "Inter, sans-serif",
+                                        letterSpacing: "-0.1px",
+                                      }}
+                                    >
+                                      {mealData.description || ""}{" "}
+                                    </Typography>
+                                    <div className="">
+                                      <CashViewer
+                                        amount={
+                                          item?.pantryItem?.price ||
+                                          mealData.price ||
+                                          0
+                                        }
+                                        className="bg-white rounded-full py-0.5 inline-flex items-center"
+                                        valueClassName="font-semibold text-xs text-textColorGray500"
+                                        symbolClassName="font-semibold text-xs text-textColorGray500"
+                                        decimal={0}
+                                      />
+                                    </div>
+                                    <DietaryNeeds
+                                      meal={item?.pantryItem || mealData}
+                                      maxNumberShown={1}
                                     />
                                   </div>
-                                  <DietaryNeeds
-                                    meal={item?.pantryItem || mealData}
-                                    maxNumberShown={1}
-                                  />
-                                </div>
-                              </>
-                            )}
-                          </PFMealDetailsCard>
-                        </div>
-                      ))}
+                                </>
+                              )}
+                            </PFMealDetailsCard>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <div className="bg-white w-full h-[calc(100vh-200px)] sm:h-[calc(100vh-450px)] rounded-lg flex items-center justify-center">
+                      <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
+                        <EmptyState className="h-[100px] w-[100px]" />
+                        <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
+                          No Pantry yet.
+                        </Typography>
+                        <Typography className=" text-center text-xs text-textColorGray500">
+                          Go to your business profile to add items to your
+                          pantry.
+                        </Typography>
+                      </div>
                     </div>
-                  </>
-                ) : (
-                  <div className="bg-white w-full h-[calc(100vh-200px)] sm:h-[calc(100vh-450px)] rounded-lg flex items-center justify-center">
-                    <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-                      <EmptyState className="h-[100px] w-[100px]" />
-                      <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                        No Pantry yet.
-                      </Typography>
-                      <Typography className=" text-center text-xs text-textColorGray500">
-                        Go to your business profile to add items to your pantry.
-                      </Typography>
-                    </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </div>
           </div>
