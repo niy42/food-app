@@ -21,6 +21,8 @@ import { CashViewer } from "@/components/CashViewer";
 import { PFButton } from "@/components/PFButton";
 import { RequestMealCreditModal } from "@/components/RequestMealCreditModal";
 import { useState } from "react";
+import SuccessModal from "@/components/SucessModal/successModal";
+import successImage from '@/assets/json/successImage.gif'
 export const StoreCreditTransaction = () => {
   const {
     headers,
@@ -270,6 +272,7 @@ export const StoreCreditTransaction = () => {
           setIsCreditRequestSuccessful(true);
         }}
       />
+      <SuccessModal image={successImage} buttonText="Close" title="Request submitted successfully!" isOpen={isCreditRequestSuccessful} onClose={() => {setIsCreditRequestSuccessful(false);}} />
     </div>
   );
 };
