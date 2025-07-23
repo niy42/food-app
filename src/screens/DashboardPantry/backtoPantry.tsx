@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import { PFPlaceCard } from "@/components/PFPlaceCard/pfPlaceCard";
 import EmptyState from "@/assets/svg/orders-empty.svg";
+import EmptyPantryState from "@/assets/svg/myPantry-empty.svg";
 import Calendar from "@/assets/svg/calendar-icon.svg";
 import BackArrow from "@/assets/svg/back-arrow.svg";
 import SearchIcon from "@/assets/svg/searchIcon.svg";
@@ -27,6 +28,7 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({ id }) => {
     vendorPantry,
     handleAddOrRemoveVendorPantry,
     isFetchingVendorData,
+    isFetchingVendorMeals,
   } = useBackToPantry({ id });
   const vendorDetails = vendorData?.vendorDetails;
 
@@ -72,7 +74,18 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({ id }) => {
             endIcon={<SearchIcon className="text-textColorGray500" />}
           />
 
-          <DataRenderer isLoading={displayedItems.length ? false : true}>
+          <DataRenderer
+            isLoading={isFetchingVendorMeals}
+            isEmpty={!displayedItems.length}
+            renderEmpty={
+              <div className="w-full h-full flex flex-col items-center justify-center gap-y-4">
+                <EmptyPantryState className="w-40 h-40" />
+                <Typography className="text-xs font-medium">
+                  No Meal from this vendor
+                </Typography>
+              </div>
+            }
+          >
             {() => (
               <>
                 <div className="sm:hidden grid grid-cols-3 gap-3 w-full auto-rows-fr">
@@ -124,9 +137,10 @@ const BacktoPantryPage: React.FC<BacktoPantryPageProps> = ({ id }) => {
             <h4 className="text-sm font-semibold mb-2">Customer Reviews</h4>
             <div className="flex-1 flex items-start justify-start gap-x-2 !font-cormorant text-lg mb-5">
               <DataRenderer
+                isEmpty={!vendorData?.ratings?.length}
                 isLoading={isFetchingVendorData}
                 renderEmpty={
-                  <div className="flex flex-col items-center justify-center gap-y-4">
+                  <div className="w-full flex flex-col items-center justify-center gap-y-4">
                     <EmptyState className="w-40 h-40" />
                     <Typography className="text-xs font-medium">
                       No Reviews from customers

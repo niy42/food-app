@@ -247,12 +247,12 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
                   <Typography className="!font-cormorant !text-lg !font-semibold text-textColor">
                     {vendorData.name}
                   </Typography>
-                  <div className="flex gap-x-1 items-center justify-start">
+                 {vendorDa <div className="flex gap-x-1 items-center justify-start">
                     <Place className="h-4 w-4 cursor-pointer" />
                     <Typography className="text-sm text-textColorGray600">
                       {vendorData?.location}
                     </Typography>
-                  </div>
+                  </div>}
                   <Typography className="mt-2 text-sm text-textColorGray600">
                     {vendorData.description}
                   </Typography>
