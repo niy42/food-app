@@ -66,6 +66,7 @@ const config: Config = {
         textOrange500: "#C96D10",
       },
       screens: {
+        xs: { max: "370px" },
         sm: { max: "768px" }, // Define sm as max-width: 640px
       },
     },
