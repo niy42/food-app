@@ -3,12 +3,14 @@ import { CashViewer } from "@/components/CashViewer";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { PFOptionPicker } from "@/components/PFOptionPicker";
 import { Box, Typography } from "@mui/material";
-import React from "react";
 import DefaultProfile from "@/assets/image/dp.jpg";
 import BowlFood from "@/assets/svg/bowl-food.svg";
 import MoneyIcon from "@/assets/svg/money-2.svg";
+import useCheckOutPageUtils from "../checkOutPageUtils";
 
 const MobileProfileCard = ({ checkout }: { checkout: any }) => {
+  const { handleRemoveFromCheckout } = useCheckOutPageUtils();
+
   const balance =
     checkout.checkout.total_cost - checkout.checkout.total_amount_paid;
   return (
@@ -20,8 +22,11 @@ const MobileProfileCard = ({ checkout }: { checkout: any }) => {
             className="w-10 h-10 rounded-full"
           />
           <PFOptionPicker
-            isOptionOpen={false}
             buttonClassName="text-textColorGray500 items-start"
+            options={[{ renderOption: "Remove Item", value: checkout.id }]}
+            onSelect={() => {
+              handleRemoveFromCheckout(checkout);
+            }}
           />
         </Box>
         <Typography className="font-medium">{`${checkout.checkout.user.first_name} ${checkout.checkout.user.last_name}`}</Typography>
