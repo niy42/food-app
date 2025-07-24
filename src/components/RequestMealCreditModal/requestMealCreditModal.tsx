@@ -41,9 +41,9 @@ export const RequestMealCreditModal: FC<RequestMealCreditModalProps> = ({
   onSuccess,
 }) => {
   const [isLoading, setIsLoading] = useState(false);
-  const { errorToast, successToast } = useToast();
+  const { errorToast } = useToast();
 
-  const { control, handleSubmit } = useFormValidator({
+  const { control, reset, handleSubmit } = useFormValidator({
     defaultValues: {
       senderEmail: "",
       amount: "",
@@ -67,18 +67,23 @@ export const RequestMealCreditModal: FC<RequestMealCreditModalProps> = ({
         senderEmail: value?.senderEmail,
         amount: +value?.amount,
       });
-      onSuccess?.()
-      successToast("Request submitted successfully!")
+      onSuccess?.();
+      reset();
     } catch (error: any) {
       errorToast(error.message);
     }
     setIsLoading(false);
   }
 
+  function handleClose() {
+    onClose?.();
+    reset();
+  }
+
   return (
     <PFModal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={handleClose}
       className="p-4 rounded-lg w-full max-w-[440px]"
     >
       <Box>
@@ -86,7 +91,7 @@ export const RequestMealCreditModal: FC<RequestMealCreditModalProps> = ({
           <Typography className="text-xl font-cormorant font-bold text-textColor mb-2">
             Meal Credit Request
           </Typography>
-          <CloseIcon onClick={onClose} />
+          <CloseIcon onClick={handleClose} />
         </Box>
 
         <form
