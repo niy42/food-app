@@ -31,7 +31,7 @@ const AllCheckoutDataToggle = ({
 
   return (
     <Box
-      className={classNames("sm:block hidden w-full relative", {
+      className={classNames("sm:block hidden w-full relative -z-[999px]", {
         "mb-3": isCheckoutExpanded,
       })}
     >
