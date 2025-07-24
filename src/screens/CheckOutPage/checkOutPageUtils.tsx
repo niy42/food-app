@@ -2,9 +2,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import React, { useEffect, useState, Dispatch } from "react";
+import React, { useEffect, useState } from "react";
 import { CashViewer } from "@/components/CashViewer";
-import { Box, Checkbox, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { ITEMS_PER_PAGE } from "@/constants";
 import { PFDropdown } from "@/components/PFDropdown";
 import { DropdownOptionProps } from "@/utils/interfaces";
@@ -18,7 +18,11 @@ import PaystackPop from "@paystack/inline-js";
 import { useToast } from "@/utils/useToast";
 import DP from "@/assets/image/user-default.png";
 import useUser from "@/utils/useUser";
-import { appendQueryParams, removeUserSession, setDashboardTab } from "@/utils/utils";
+import {
+  appendQueryParams,
+  removeUserSession,
+  setDashboardTab,
+} from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
@@ -139,11 +143,7 @@ const useCheckOutPageUtils = () => {
     "",
   ];
 
-  const formatTableData = ({
-    dataItems,
-  }: {
-    dataItems: any;
-  }) => {
+  const formatTableData = ({ dataItems }: { dataItems: any }) => {
     return dataItems?.map((item: any) => {
       const managementAmount =
         (item?.pantryItem?.price *
@@ -261,7 +261,8 @@ const useCheckOutPageUtils = () => {
             className="text-xs"
             amount={
               isEmployee
-                ? (item?.pantryItem?.price * item.quantity || 0) - managementAmount
+                ? (item?.pantryItem?.price * item.quantity || 0) -
+                  managementAmount
                 : Number(item.checkout.management_percentage) === 100
                 ? item?.pantryItem?.price * item.quantity
                 : item?.checkout?.processed
@@ -348,7 +349,7 @@ const useCheckOutPageUtils = () => {
       setAllCheckoutData(checkedFormatData);
       await setCheckoutData(filteredData.slice(0, itemsPage));
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
     setIsCheckoutLoading(false);
   };
@@ -380,8 +381,8 @@ const useCheckOutPageUtils = () => {
         //  popup.resumeTransaction(access_code);
       } else {
         successToast("Order placed successfully");
-        setDashboardTab('orders');
-        handleNavigation(DashboardRoutes.root)
+        setDashboardTab("orders");
+        handleNavigation(DashboardRoutes.root);
       }
     } catch (error: any) {
       setResponseMessage({
@@ -417,15 +418,15 @@ const useCheckOutPageUtils = () => {
       successToast("Item removed from Cart");
       await fetchBusinessCheckout();
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
   };
 
   function onPaymentSuccessful() {
     setCheckoutUrl("");
-    setDashboardTab('orders');
-    handleNavigation(DashboardRoutes.root)
+    setDashboardTab("orders");
+    handleNavigation(DashboardRoutes.root);
     successToast("Order placed successfully");
     fetchBusinessCheckout();
   }
@@ -459,6 +460,7 @@ const useCheckOutPageUtils = () => {
     checkoutTotalPaidAmount,
     scheduledWindow,
     onScheduleDelivery,
+    handleRemoveFromCheckout,
   };
 };
 
