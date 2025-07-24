@@ -251,10 +251,10 @@ const CheckOutPage = () => {
                   </PFIconButton>
                 </Box>
               </Box>
-              <Box className="mt-2 sm:overflow-y-auto sm:h-[calc(100vh-250px)] hide-scrollbar">
+              <Box className="mt-2 sm:overflow-y-auto sm:h-[calc(100vh-250px)] xs:max-h-screen hide-scrollbar">
                 <AllCheckoutDataToggle allCheckoutData={allCheckoutData} />
                 <Box className="xs:overflow-hidden">
-                  <div className="h-full overflow-hidden">
+                  <div className="h-full overflow-hidden sm:pb-3 xs:pb-12">
                     <PaymentCard
                       handlePay={() => {
                         setIsOpenPayment(true);
