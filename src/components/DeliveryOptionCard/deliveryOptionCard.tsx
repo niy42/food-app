@@ -29,6 +29,7 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
       <Box className="flex-1">
         <PFDropdown
           isForm
+          keepOpen
           value={selectedWeekDay}
           options={
             isEmployee
