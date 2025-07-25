@@ -55,6 +55,7 @@ function a11yProps(index: number) {
 
 const handleOpenChat = () => {
   if ((window as any)?.BrevoConversations) {
+    (window as any).BrevoConversations("show");
     (window as any).BrevoConversations("openChat", true);
   }
 };
@@ -127,6 +128,15 @@ const SettingLayout = () => {
       }
     }
   }, [tab, isEmployee]);
+
+  useEffect(() => {
+    return () => {
+      // Hide chat when leaving the page
+      if ((window as any)?.BrevoConversations) {
+        (window as any).BrevoConversations("hide");
+      }
+    };
+  }, []);
 
   const filterSettingsFields = (fields: any) => {
     return fields

@@ -15,13 +15,15 @@ import useUser from "@/utils/useUser";
 import { deliverySettings } from "@/service/business.service";
 import { useToast } from "@/utils/useToast";
 import AddIcon from "@/assets/svg/Add-icon.svg";
-// import ChevronDown from "@/assets/svg/dropdown-chevron-down.svg";
-// import CalendarIcon from "@/assets/svg/calendar.svg";
-// import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-// import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-// import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-// import ChevronUp from "@/assets/svg/chevron-up.svg";
 import { DeliveryOptionCard } from "@/components/DeliveryOptionCard";
+import { PFModal } from "@/components/PFModal";
+
+interface DropdownOption {
+  value: number | string;
+  name: string;
+  component: React.ReactNode;
+  endIcon: React.ReactNode;
+}
 
 const ManageDelivery = () => {
   const { isAdmin, business, setReduxUserBusiness } = useUser();
@@ -36,9 +38,18 @@ const ManageDelivery = () => {
   const [selectedDeliveries, setSelectedDeliveries] = useState<
     { weekDay: string; deliveryTime: string }[]
   >([]);
+  const [modalState, setModalState] = useState<{
+    isOpen: boolean;
+    dropdownIndex: number | null | undefined;
+    options: DropdownOption[];
+  }>({ isOpen: false, dropdownIndex: null, options: [] });
 
   const handleSelect = (i: number, option: any) => {
     i === 0 ? setState(option.name) : setCountry(option.name);
+    setSelectedValue((prevState) => ({
+      ...prevState,
+      [i]: option.name,
+    }));
   };
 
   function addNewLine() {
@@ -46,13 +57,11 @@ const ManageDelivery = () => {
       ...selectedDeliveries,
       { weekDay: "", deliveryTime: "" },
     ];
-
     setSelectedDeliveries(schedules);
   }
 
   function handleRemoveRow(rowIndex: number) {
     const allSchedule = [...selectedDeliveries];
-
     delete allSchedule[rowIndex];
     setSelectedDeliveries(allSchedule.filter((item) => item));
   }
@@ -89,7 +98,7 @@ const ManageDelivery = () => {
       setReduxUserBusiness(data);
       successToast("Delivery details changed successfully!");
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
     setIsLoading(false);
@@ -99,9 +108,11 @@ const ManageDelivery = () => {
     const deliveryScheduleRes = Object.entries(
       business?.delivery_schedule || {}
     )?.flatMap(([weekDay, deliveryTimes]) =>
-      deliveryTimes.map((deliveryTime) => ({ weekDay, deliveryTime }))
+      (deliveryTimes as string[]).map((deliveryTime) => ({
+        weekDay,
+        deliveryTime,
+      }))
     );
-
     setSelectedDeliveries(deliveryScheduleRes);
     setAddress(business?.address || "");
     setCountry(business?.country || "");
@@ -113,103 +124,106 @@ const ManageDelivery = () => {
     business?.state,
   ]);
 
+  const getOptions = (i: number): DropdownOption[] => {
+    if (i === 0) {
+      return states
+        .filter(
+          (item) =>
+            item.name === "Lagos" ||
+            item.name === "Abuja" ||
+            item.name === "Ibadan"
+        )
+        .map((arrayValue, index) => ({
+          value: index,
+          name: arrayValue.name,
+          component: (
+            <div key={index}>
+              <span>{arrayValue.name}</span>
+            </div>
+          ),
+          endIcon:
+            selectedValue[i] === arrayValue.name ? (
+              <DoneIcon className="text-sm" />
+            ) : (
+              <span />
+            ),
+        }));
+    } else {
+      return countries
+        .filter((item) => item.dial === "+234")
+        .map((country, index) => ({
+          value: Number(country?.code),
+          name: country.name,
+          component: (
+            <Box
+              key={index}
+              className={`${styles.noScrollBar} flex gap-3 py-1`}
+            >
+              <CountryFlag
+                className="rounded-full object-cover"
+                countryCode={country.code}
+                svg
+                style={{
+                  width: "1.5em",
+                  height: "1.5em",
+                }}
+              />
+              <Typography>{country.name}</Typography>
+            </Box>
+          ),
+          endIcon:
+            selectedValue[i] === country.name ? (
+              <DoneIcon className="text-sm" />
+            ) : (
+              <span />
+            ),
+        }));
+    }
+  };
+
   const DoubleDropDown = () => {
     const dropdowns = [];
-    let horizontalNum;
-    let options;
     for (let i = 0; i < 2; i++) {
-      i === 0 ? (horizontalNum = 100) : (horizontalNum = -100);
-
-      i === 0
-        ? (options = [
-            ...states
-              .filter(
-                (item) =>
-                  item.name === "Lagos" ||
-                  item.name === "Abuja" ||
-                  item.name === "Ibadan"
-              )
-              .map((arrayValue, index) => ({
-                value: index,
-                name: arrayValue.name,
-                component: (
-                  <div
-                    key={index}
-                    onClick={() => {
-                      setSelectedValue((prevState) => ({
-                        ...prevState,
-                        [i]: arrayValue.name,
-                      }));
-                    }}
-                  >
-                    <span>{arrayValue.name}</span>
-                  </div>
-                ),
-                endIcon:
-                  selectedValue[i] === arrayValue.name ? (
-                    <DoneIcon className="text-sm" />
-                  ) : (
-                    <span />
-                  ),
-              })),
-          ])
-        : (options = countries
-            .filter((item) => item.dial === "+234")
-            .map((country, index) => ({
-              value: Number(country?.code),
-              name: country.name,
-              component: (
-                <Box
-                  key={index}
-                  onClick={() => {
-                    setSelectedValue((prevState) => ({
-                      ...prevState,
-                      [i]: country.name,
-                    }));
-                  }}
-                  className={`${styles.noScrollBar} flex gap-3 py-1 `}
-                >
-                  <CountryFlag
-                    className="rounded-full object-cover"
-                    countryCode={country.code}
-                    svg
-                    style={{
-                      width: "1.5em",
-                      height: "1.5em",
-                    }}
-                  />
-
-                  <Typography>{country.name}</Typography>
-                </Box>
-              ),
-              endIcon:
-                selectedValue[i] === country?.name ? (
-                  <DoneIcon className="text-sm" />
-                ) : (
-                  <span />
-                ),
-            })));
+      const horizontalNum = i === 0 ? 100 : -100;
+      const options = getOptions(i);
 
       dropdowns.push(
-        <PFDropdown
-          key={i}
-          isForm
-          textFieldProps={{
-            value: i === 0 ? state : country || selectedValue[i],
-            inputClasses: "text-base text-textColor",
-          }}
-          maxHeight={330}
-          autoSearchFocus={true}
-          dialogWidth={380}
-          offset={{ vertical: -10, horizontal: horizontalNum }}
-          itemClassName={`${styles.removePaddingSec}`}
-          dialogBodyClassName={`${styles.noScrollBar}`}
-          hasSearch
-          options={options}
-          onSelect={(value: any, option: any) => handleSelect(i, option)}
-          value={i === 0 ? state : country}
-          itemTextClassName="text-sm font-[400]"
-        />
+        <div key={i} className="w-full">
+          {/* Desktop: PFDropdown */}
+          <div className="sm:hidden">
+            <PFDropdown
+              isForm
+              textFieldProps={{
+                value: i === 0 ? state : country || selectedValue[i],
+                inputClasses: "text-base text-textColor",
+              }}
+              maxHeight={330}
+              autoSearchFocus={true}
+              dialogWidth={380}
+              offset={{ vertical: -10, horizontal: horizontalNum }}
+              itemClassName={`${styles.removePaddingSec}`}
+              dialogBodyClassName={`${styles.noScrollBar}`}
+              hasSearch
+              options={options}
+              onSelect={(value: any, option: any) => handleSelect(i, option)}
+              value={i === 0 ? state : country}
+              itemTextClassName="text-sm font-[400]"
+            />
+          </div>
+          {/* Mobile: PFTextField + PFModal */}
+          <div className="hidden sm:block">
+            <PFTextField
+              value={i === 0 ? state : country}
+              readOnly
+              inputClasses="!text-base !text-textColor"
+              className="w-full"
+              placeholder={i === 0 ? "Select State" : "Select Country"}
+              onClick={() => {
+                setModalState({ isOpen: true, dropdownIndex: i, options });
+              }}
+            />
+          </div>
+        </div>
       );
     }
 
@@ -219,6 +233,42 @@ const ManageDelivery = () => {
       </div>
     );
   };
+
+  const renderModalContent = () => (
+    <div className="flex flex-col gap-2 p-4">
+      <Typography className="!text-sm !font-bold !font-cormorant mb-2">
+        {(modalState.dropdownIndex === 0 && "Select State") ||
+          (modalState.dropdownIndex === 1 && "Select Country")}
+      </Typography>
+      {modalState.options.length ? (
+        modalState.options.map((item, index) => (
+          <button
+            key={`${String(item.value)}-${index}`}
+            className="text-start text-textColorGray900 text-sm font-medium p-2 hover:bg-gray-100 flex items-center justify-between"
+            onClick={() => {
+              handleSelect(modalState.dropdownIndex!, item);
+              setModalState({
+                isOpen: false,
+                dropdownIndex: null,
+                options: [],
+              });
+            }}
+            role="option"
+            aria-selected={
+              modalState.dropdownIndex === 0
+                ? state === item.name
+                : country === item.name
+            }
+          >
+            {item.component}
+            {item.endIcon}
+          </button>
+        ))
+      ) : (
+        <div />
+      )}
+    </div>
+  );
 
   return (
     <div className="bg-white h-[calc(100vh-188px)] sm:h-full overflow-y-auto w-full hide-scrollbar rounded-2xl p-4">
@@ -316,6 +366,23 @@ const ManageDelivery = () => {
           </PFButton>
         </form>
       </div>
+
+      <PFModal
+        isOpen={modalState.isOpen}
+        onClose={() =>
+          setModalState({
+            isOpen: false,
+            dropdownIndex: undefined,
+            options: [],
+          })
+        }
+        height="30vh"
+        width="100%"
+        radius="16px 16px 0 0"
+        modalStyle={{ padding: 0 }}
+      >
+        {renderModalContent()}
+      </PFModal>
     </div>
   );
 };
