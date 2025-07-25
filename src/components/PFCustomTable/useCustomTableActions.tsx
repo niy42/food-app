@@ -1,6 +1,7 @@
 /* hooks/useCustomTableActions.tsx */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -176,7 +177,16 @@ const useCustomTableActions = () => {
   async function onReInviteMember(member: TeamMember) {
     setLoadingMemberId(member.groupMemberId);
     try {
-      successToast("Team Members Invited!");
+      const reqData: any = {
+        invitees: [
+          {
+            email: member.email ?? "",
+            role: member.role || undefined,
+          },
+        ],
+      };
+      await inviteMembers(reqData);
+      successToast(`Re-invitation sent to ${member.name || "member"}`);
     } catch (error: any) {
       console.error("onReInviteMember error:", error.message);
       errorToast(error.message);
