@@ -40,12 +40,11 @@ const ManageDelivery = () => {
   >([]);
   const [modalState, setModalState] = useState<{
     isOpen: boolean;
-    dropdownIndex: number | null;
+    dropdownIndex: number | null | undefined;
     options: DropdownOption[];
   }>({ isOpen: false, dropdownIndex: null, options: [] });
 
   const handleSelect = (i: number, option: any) => {
-    console.log(`Selected option for dropdown ${i}:`, option.name);
     i === 0 ? setState(option.name) : setCountry(option.name);
     setSelectedValue((prevState) => ({
       ...prevState,
@@ -99,7 +98,7 @@ const ManageDelivery = () => {
       setReduxUserBusiness(data);
       successToast("Delivery details changed successfully!");
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       errorToast(error.message);
     }
     setIsLoading(false);
@@ -220,10 +219,6 @@ const ManageDelivery = () => {
               className="w-full"
               placeholder={i === 0 ? "Select State" : "Select Country"}
               onClick={() => {
-                console.log(
-                  `Opening modal for dropdown ${i}, options:`,
-                  options
-                );
                 setModalState({ isOpen: true, dropdownIndex: i, options });
               }}
             />
@@ -242,7 +237,8 @@ const ManageDelivery = () => {
   const renderModalContent = () => (
     <div className="flex flex-col gap-2 p-4">
       <Typography className="!text-sm !font-bold !font-cormorant mb-2">
-        {modalState.dropdownIndex === 0 ? "Select State" : "Select Country"}
+        {(modalState.dropdownIndex === 0 && "Select State") ||
+          (modalState.dropdownIndex === 1 && "Select Country")}
       </Typography>
       {modalState.options.length ? (
         modalState.options.map((item, index) => (
@@ -250,9 +246,6 @@ const ManageDelivery = () => {
             key={`${String(item.value)}-${index}`}
             className="text-start text-textColorGray900 text-sm font-medium p-2 hover:bg-gray-100 flex items-center justify-between"
             onClick={() => {
-              console.log(
-                `Selected option for dropdown ${modalState.dropdownIndex}: ${item.name}`
-              );
               handleSelect(modalState.dropdownIndex!, item);
               setModalState({
                 isOpen: false,
@@ -272,7 +265,7 @@ const ManageDelivery = () => {
           </button>
         ))
       ) : (
-        <div>No options available</div>
+        <div />
       )}
     </div>
   );
@@ -377,14 +370,18 @@ const ManageDelivery = () => {
       <PFModal
         isOpen={modalState.isOpen}
         onClose={() =>
-          setModalState({ isOpen: false, dropdownIndex: null, options: [] })
+          setModalState({
+            isOpen: false,
+            dropdownIndex: undefined,
+            options: [],
+          })
         }
         height="30vh"
         width="100%"
         radius="16px 16px 0 0"
         modalStyle={{ padding: 0 }}
       >
-        {modalState.isOpen && renderModalContent()}
+        {renderModalContent()}
       </PFModal>
     </div>
   );
