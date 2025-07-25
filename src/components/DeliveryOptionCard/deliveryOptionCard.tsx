@@ -50,7 +50,7 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
     <div className="flex flex-col gap-2 p-4">
       <Typography className="!text-sm !font-bold !font-cormorant mb-2">
         {(modalState.dropdownType === "day" && "Select Day") ||
-          (modalState.dropdownType !== "day" && "Select Delivery Time")}
+          (modalState.dropdownType === "time" && "Select Delivery Time")}
       </Typography>
       {modalState.options.length ? (
         modalState.options.map((item, index) => (
