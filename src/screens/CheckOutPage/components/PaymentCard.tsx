@@ -82,7 +82,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
   }, []);
 
   return (
-    <div className="container mx-auto flex flex-col gap-3 max-h-[70vh]">
+    <div className="container mx-auto flex flex-col gap-3 max-h-[70vh] md:overflow-y-auto hide-scrollbar">
       <div className="bg-white rounded-lg shadow-md p-4">
         <div className="flex justify-between items-center mb-1">
           <h2 className="text-xs text-textColorGray500 font-normal">
