@@ -76,15 +76,16 @@ const PaymentMethodModal: FC<{
         <Typography className="text-2xl font-bold !font-cormorant m-0">
           Place order
         </Typography>
-        <Typography className="mt-2 text-base text-[#667085]">
+        <Typography className="mt-2 text-base xs:text-sm text-[#667085]">
           You can review your team’s order before you proceed to order. Note,
           this is an irreversible action once an order is placed
         </Typography>
-        <Typography className="mt-2 flex gap-2 text-[#667085]">
-          <span>Are you sure you want to place</span> <b>{`Order ${orderId}?`}</b>
+        <Typography className="mt-2 flex xs:text-sm gap-2 text-[#667085]">
+          <span>Are you sure you want to place</span>{" "}
+          <b>{`Order ${orderId}?`}</b>
         </Typography>
-        <div className="flex items-center gap-3 mt-2 text-[#667085]">
-          <Typography>Total Order:</Typography>
+        <div className="flex xs:text-sm items-center gap-3 mt-2 text-[#667085]">
+          <Typography className="!xs:text-sm">Total Order:</Typography>
           <CashViewer valueClassName="font-bold" amount={amount} />
         </div>
         <div className="flex flex-col gap-y-3">
@@ -93,7 +94,7 @@ const PaymentMethodModal: FC<{
             menuItemClassName="flex flex-row items-start gap-x-4 h-full bg-[#F9FAFB] rounded-lg justify-between"
             centerItem={
               <div className="flex flex-col gap-y-2">
-                <Typography className="text-sm text-textColorGray500 font-medium">
+                <Typography className="text-sm xs:!text-xs text-textColorGray500 font-medium">
                   {`Pay with Store Credit ${
                     isLoading
                       ? "--"
@@ -128,12 +129,12 @@ const PaymentMethodModal: FC<{
               menuItemClassName="flex flex-row items-start gap-x-4 h-full bg-[#F9FAFB] rounded-lg justify-between"
               centerItem={
                 <div className="flex flex-col gap-y-2">
-                  <Typography className="text-sm text-[#099b59] font-medium">
+                  <Typography className="text-sm xs:!text-xs text-[#099b59] font-medium">
                     {`Store Credit: ${NAIRA}${formatAmount(
                       calcAmount().storeCredit
                     )} used`}
                   </Typography>
-                  <Typography className="text-sm text-[#1973ef] font-medium">
+                  <Typography className="text-sm xs:!text-xs text-[#1973ef] font-medium">
                     {`Balance payment: ${NAIRA}${formatAmount(
                       calcAmount().balancePayment
                     )}`}
@@ -145,15 +146,15 @@ const PaymentMethodModal: FC<{
           <PFMenuItem
             className="!p-0"
             onClick={() => {
-              setPayWithCard(!payWithCard)
-              if(!payWithCard){
-                setPaWithStoreCredit(!!payWithCard)
+              setPayWithCard(!payWithCard);
+              if (!payWithCard) {
+                setPaWithStoreCredit(!!payWithCard);
               }
             }}
             menuItemClassName="flex flex-row items-start gap-x-4 h-full bg-[#F9FAFB] rounded-lg justify-between"
             centerItem={
               <div className="flex flex-col gap-y-2">
-                <Typography className="text-sm text-textColorGray500 font-medium">
+                <Typography className="text-sm xs:!text-xs text-textColorGray500 font-medium">
                   {payWithStoreCredit
                     ? `Pay ${NAIRA}${formatAmount(
                         amount
@@ -173,13 +174,13 @@ const PaymentMethodModal: FC<{
           />
           <div className="mt-5 flex items-center gap-3">
             <PFButton
-              className="flex-1 bg-white text-black border border-solid border-otpBorder"
+              className="flex-1 bg-white xs:text-xs w-max text-black border border-solid border-otpBorder"
               onClick={onClose}
             >
               No, review order
             </PFButton>
             <PFButton
-              className="flex-1"
+              className="flex-1 w-max xs:text-xs"
               onClick={() => {
                 if (!paymentType()) return;
                 onsubmit?.(paymentType());
