@@ -152,7 +152,7 @@ const SettingsProfile = () => {
               <BDTextField
                 name="business_name"
                 control={control}
-                className="rounded-full text-sm"
+                className="rounded-full text-sm sm:text-base"
                 placeholder="Company Name"
               />
             ) : (
@@ -160,13 +160,13 @@ const SettingsProfile = () => {
                 <BDTextField
                   name="last_name"
                   control={control}
-                  className="rounded-full text-sm"
+                  className="rounded-full text-sm sm:text-base"
                   placeholder="Last Name"
                 />
                 <BDTextField
                   name="first_name"
                   control={control}
-                  className="rounded-full text-sm"
+                  className="rounded-full text-sm sm:text-base"
                   placeholder="First Name"
                 />
               </div>
@@ -174,7 +174,7 @@ const SettingsProfile = () => {
             <BDTextField
               name="email"
               control={control}
-              className="rounded-full text-sm"
+              className="rounded-full text-sm sm:text-base"
               placeholder={isAdmin ? "Company email address" : "Email address"}
             />
             <BDTextField
@@ -202,7 +202,7 @@ const SettingsProfile = () => {
             <BDTextField
               name="address"
               control={control}
-              className="rounded-full text-sm"
+              className="rounded-full text-sm sm:text-base"
               placeholder={isAdmin ? "Company address" : "Address"}
             />
             {isAdmin && (
@@ -210,13 +210,13 @@ const SettingsProfile = () => {
                 <BDTextField
                   name="first_name"
                   control={control}
-                  className="rounded-full text-sm"
+                  className="rounded-full text-sm sm:text-base"
                   placeholder="First Name"
                 />
                 <BDTextField
                   name="last_name"
                   control={control}
-                  className="rounded-full text-sm"
+                  className="rounded-full text-sm sm:text-base"
                   placeholder="Last Name"
                 />
               </div>

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Box, Typography } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Left from "@/assets/svg/chevron-left.svg";
 import Facebook from "@/assets/svg/social-fb.svg";
 import Linkedin from "@/assets/svg/social-in.svg";
@@ -21,6 +21,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
 
   const handleOpenChat = () => {
     if ((window as any)?.BrevoConversations) {
+      (window as any).BrevoConversations("show", true);
       (window as any).BrevoConversations("openChat", true);
     }
   };
@@ -105,6 +106,51 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
       handleNavigation(DashboardRoutes.root);
     }
   };
+
+  useEffect(() => {
+    return () => {
+      // Hide chat when leaving the page
+      if ((window as any)?.BrevoConversations) {
+        (window as any).BrevoConversations("hide");
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      const widget = document.querySelector(
+        "[data-testid='conversation-widget']"
+      );
+      const isHidden = widget?.classList.contains("hidden"); // Or check style/display if needed
+
+      if (isHidden) {
+        console.log("Chat widget was closed");
+        // You can call hide here or update state
+        (window as any)?.BrevoConversations?.("hide");
+      }
+    });
+
+    // Start observing once the widget is available
+    const interval = setInterval(() => {
+      const widget = document.querySelector(
+        "[data-testid='conversation-widget']"
+      );
+      if (widget) {
+        observer.observe(widget, {
+          attributes: true,
+          childList: false,
+          subtree: false,
+        });
+        clearInterval(interval);
+      }
+    }, 500);
+
+    return () => {
+      observer.disconnect();
+      clearInterval(interval);
+    };
+  }, []);
+
 
   return (
     <Box className={`flex flex-col ${value !== null ? "gap-y-1" : "gap-y-6"}`}>
