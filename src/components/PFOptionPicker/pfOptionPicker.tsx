@@ -11,7 +11,7 @@ import { PFModal } from "../PFModal";
 
 export interface PFOptionPickerProps {
   hasRadio?: boolean;
-  isOptionOpen: boolean;
+  isOptionOpen?: boolean;
   className?: string;
   buttonClassName?: string;
   orientation?: "horizontal" | "vertical";
@@ -64,8 +64,6 @@ export const PFOptionPicker: FC<PFOptionPickerProps> = ({
       transform: "translateX(-50%)",
     };
   };
-
-  console.log(isOpen);
 
   return (
     <>

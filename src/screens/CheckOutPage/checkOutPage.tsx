@@ -10,25 +10,22 @@ import useUser from "@/utils/useUser";
 import { CashViewer } from "@/components/CashViewer";
 import { PFButton } from "@/components/PFButton";
 import EmptyState from "@/assets/svg/orders-empty.svg";
-//import { capitalizeFirstLetter } from "@/utils/helpers";
 import Image from "next/image";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
-//import PFLogo from "@/assets/svg/pf-logo.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import AddIcon from "@mui/icons-material/Add";
 import { PFDropdown } from "@/components/PFDropdown";
-//import BizLogo from "@/assets/svg/companyLogo.svg";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/cancel-light.svg";
 import PaymentMethodModal, {
   paymentMethodsEnum,
 } from "@/components/PaymentMethodModal/paymentMethodModal";
-import MobileProfileCard from "./components/mobileProfileCard";
 import Filter from "@/assets/svg/filter-empty.svg";
 import PaystackCheckout from "@/components/PaystackCheckout/paystackCheckout";
+import AllCheckoutDataToggle from "./components/allCheckoutDataToggle";
 
 const CheckOutPage = () => {
   const {
@@ -160,7 +157,7 @@ const CheckOutPage = () => {
             Order checkout
           </Typography>
           <div
-            className={`flex flex-row gap-x-6 sm:flex-col sm:gap-y-6 sm:overflow-y-auto hide-scrollbar ${
+            className={`flex flex-row gap-x-6 sm:flex-col sm:gap-y-[-4px] sm:overflow-y-auto hide-scrollbar ${
               checkoutTotalAmount || checkoutTotalPaidAmount
                 ? "sm:min-h-[900px]"
                 : "sm:h-full"
@@ -254,13 +251,26 @@ const CheckOutPage = () => {
                   </PFIconButton>
                 </Box>
               </Box>
-              <Box className="mt-2">
-                {allCheckoutData.map((item: any, index: number) => (
-                  <MobileProfileCard key={index} checkout={item} />
-                ))}
+              <Box className="mt-2 sm:overflow-y-auto sm:h-[calc(100vh-250px)] xs:max-h-screen hide-scrollbar">
+                <AllCheckoutDataToggle allCheckoutData={allCheckoutData} />
+                <Box className="xs:overflow-hidden">
+                  <div className="h-full overflow-hidden sm:pb-3 xs:pb-12">
+                    <PaymentCard
+                      handlePay={() => {
+                        setIsOpenPayment(true);
+                      }}
+                      onScheduleDelivery={onScheduleDelivery}
+                      scheduledWindow={scheduledWindow}
+                      isLoadingPayment={isLoadingPayment}
+                      totalAmount={checkoutTotalAmount}
+                      checkoutTotalPaidAmount={checkoutTotalPaidAmount}
+                      isDisablePayment={!checkoutData?.length}
+                    />
+                  </div>
+                </Box>
               </Box>
             </Box>
-            <Box className="basis-[25%] h-[70vh] sm:h-full sm:basis-full">
+            <Box className="basis-[25%] h-[70vh] sm:hidden block sm:basis-full">
               <div className="h-full">
                 <PaymentCard
                   handlePay={() => {

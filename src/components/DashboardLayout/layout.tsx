@@ -350,6 +350,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
               showLabels
               value={value}
               onChange={handleChange}
+              sx={{
+                minWidth: 0,
+                paddingRight: { xs: 4 },
+                paddingLeft: { xs: 3 },
+              }}
             >
               {tabOptions.map((item, index) => (
                 <BottomNavigationAction
@@ -359,14 +364,17 @@ const Layout = ({ children }: { children: ReactNode }) => {
                   sx={{
                     "& svg": {
                       height: "20px !important",
-                      width: "48px !important",
+                      width: { xs: "46px !important", sm: "48px !important" },
                     },
                     "span.MuiBottomNavigationAction-label": {
-                      fontSize: "16px",
+                      fontSize: {
+                        xs: "12px !important",
+                        sm: "16px !important",
+                      },
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      gap: "4px",
+                      gap: { xs: "1px !important", sm: "4px !important" },
                     },
                     "&.Mui-selected": {
                       color: "#2e0352",
