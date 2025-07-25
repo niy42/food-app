@@ -7,12 +7,25 @@ import DefaultProfile from "@/assets/image/dp.jpg";
 import BowlFood from "@/assets/svg/bowl-food.svg";
 import MoneyIcon from "@/assets/svg/money-2.svg";
 import useCheckOutPageUtils from "../checkOutPageUtils";
-
-const MobileProfileCard = ({ checkout }: { checkout: any }) => {
+type CheckoutItem = {
+  id: number;
+  quantity: number;
+  pantryItem: { price: number; name: string };
+  checkout: {
+    total_amount_paid: string;
+    user: { first_name: string; last_name: string; avatarUrl: string | null };
+  };
+};
+const MobileProfileCard = ({ checkout }: { checkout: CheckoutItem }) => {
   const { handleRemoveFromCheckout } = useCheckOutPageUtils();
 
-  const balance =
-    checkout.checkout.total_cost - checkout.checkout.total_amount_paid;
+  const unitPrice = checkout.pantryItem?.price ?? 0;
+  const qty = checkout.quantity ?? 0;
+  const lineTotal = unitPrice * qty;
+
+  const totalPaid = Number(checkout.checkout.total_amount_paid ?? 0);
+  const balance = Math.max(lineTotal - totalPaid, 0);
+
   return (
     <Box className="flex flex-col gap-y-3 bg-white p-4 rounded-lg">
       <Box className="flex flex-col gap-y-1">
@@ -47,7 +60,12 @@ const MobileProfileCard = ({ checkout }: { checkout: any }) => {
               symbolClassName="!text-sm"
               amount={checkout.checkout.total_amount_paid || 0}
             />{" "}
-            Balance: <CashViewer amount={balance} />
+            Balance:{" "}
+            <CashViewer
+              valueClassName="!text-sm"
+              symbolClassName="!text-sm"
+              amount={balance}
+            />
           </span>
         </Typography>
       </Box>

@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { CashViewer } from "@/components/CashViewer";
 import { Box, Typography } from "@mui/material";
 import { ITEMS_PER_PAGE } from "@/constants";
