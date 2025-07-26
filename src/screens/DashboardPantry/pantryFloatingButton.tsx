@@ -1,3 +1,4 @@
+import { ApiResponse } from "@/types/local";
 import { motion, useMotionValue } from "framer-motion";
 import { useEffect, useRef } from "react";
 
@@ -6,7 +7,7 @@ const PAD = 12;
 
 type Props = {
   handleOpenPantryModal: () => void;
-  selectedMeal: any[];
+  selectedMeal: ApiResponse[];
 };
 
 export function PantryFloatingButton({
