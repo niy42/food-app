@@ -65,6 +65,7 @@ const SettingLayout = () => {
   const { isAdmin, isEmployee } = useUser();
   const { infoToast } = useToast();
   const tab = getSettingTab();
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   const handleChange = async (event: any, newValue: any) => {
     const result = event.target.textContent.toLowerCase();
@@ -130,12 +131,41 @@ const SettingLayout = () => {
   }, [tab, isEmployee]);
 
   useEffect(() => {
-    return () => {
-      // Hide chat when leaving the page
+    if (!isChatOpen) {
       if ((window as any)?.BrevoConversations) {
         (window as any).BrevoConversations("hide");
       }
+    }
+  }, [isChatOpen]);
+
+  useEffect(() => {
+    const checkChatState = () => {
+      const chatDiv = document.querySelector("#brevo-conversations");
+      if (!chatDiv) return;
+
+      setIsChatOpen(
+        chatDiv.classList.contains("brevo-conversations--expanded")
+      );
+
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach(() => {
+          setIsChatOpen(
+            chatDiv.classList.contains("brevo-conversations--expanded")
+          );
+        });
+      });
+
+      observer.observe(chatDiv, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+
+      return () => observer.disconnect();
     };
+
+    const timeout = setTimeout(checkChatState, 1000);
+
+    return () => clearTimeout(timeout);
   }, []);
 
   const filterSettingsFields = (fields: any) => {
