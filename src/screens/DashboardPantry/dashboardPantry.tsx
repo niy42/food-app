@@ -25,7 +25,6 @@ import { PFModal } from "@/components/PFModal";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { PFDropdown } from "@/components/PFDropdown";
-import { getUserProfile } from "@/service/user.profile.service";
 
 const DashboardPantry = () => {
   const {
