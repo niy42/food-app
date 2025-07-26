@@ -28,7 +28,7 @@ export function PantryFloatingButton({
       h = window.innerHeight;
     const init = saved ?? {
       x: w - rect.width - PAD,
-      y: h - rect.height - PAD - 250,
+      y: h - rect.height - PAD - 200,
     };
     x.set(init.x);
     y.set(init.y);
