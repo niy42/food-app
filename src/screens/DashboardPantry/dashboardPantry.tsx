@@ -25,6 +25,7 @@ import { PFModal } from "@/components/PFModal";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import Settings from "@/assets/svg/settings.svg";
 import { PFDropdown } from "@/components/PFDropdown";
+import { PantryFloatingButton } from "./pantryFloatingButton";
 
 const DashboardPantry = () => {
   const {
@@ -249,7 +250,7 @@ const DashboardPantry = () => {
                 }
               >
                 {() => (
-                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] 2xl:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full md:h-[calc(100vh-150px)] sm:h-[calc(100vh-280px)] overflow-y-auto hide-scrollbar sm:pb-4">
+                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] 2xl:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full md:h-[calc(100vh-150px)] sm:h-[calc(100vh-360px)] overflow-y-auto hide-scrollbar">
                     {vendorMeals.map((meal: any, index: number) => (
                       <div
                         key={index}
@@ -273,16 +274,11 @@ const DashboardPantry = () => {
                   </div>
                 )}
               </DataRenderer>
-
               {/* My Pantry Button for Mobile */}
-              <div className="hidden sm:fixed bottom-[148px] sm:right-4 sm:p-1 !z-10 rounded-full bg-white sm:flex sm:justify-center">
-                <button
-                  onClick={handleOpenPantryModal}
-                  className="bg-orange text-white font-semibold py-2 px-6 rounded-full flex items-center gap-2"
-                >
-                  My Pantry ({selectedMeal.length})
-                </button>
-              </div>
+              <PantryFloatingButton
+                handleOpenPantryModal={handleOpenPantryModal}
+                selectedMeal={selectedMeal}
+              />
             </div>
           </div>
 
