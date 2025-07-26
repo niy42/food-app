@@ -13,6 +13,9 @@ const BrevoChatWidget = () => {
         function () {
           (w[c].q = w[c].q || []).push(arguments);
         };
+      w.BrevoConversationsSetup = {
+        buttonPosition: "br",
+      };
       const s = d.createElement("script");
       s.id = "brevo-conversations-script";
       s.async = true;
