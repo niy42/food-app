@@ -129,6 +129,7 @@ const OrderPage = () => {
           <div className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
             <PFTextField
               isSearch
+              placeholder="Search an order"
               className="rounded-full"
               sx={{
                 "& .MuiOutlinedInput-root": {
@@ -168,7 +169,7 @@ const OrderPage = () => {
           />
         </div>
         {/* sm:w-[calc(100vw-32px)] */}
-        <div className="flex flex-row items-start gap-x-3 text-xs sm:w-[calc(100vw-32px)] sm:overflow-x-auto whitespace-nowrap">
+        <div className="flex flex-row items-start gap-x-3 text-xs sm:w-full whitespace-nowrap">
           {tabValue.map((item, index) => (
             <button
               className={`rounded-3xl flex-shrink-0 flex flex-row ${
