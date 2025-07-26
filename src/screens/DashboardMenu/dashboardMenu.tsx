@@ -121,7 +121,7 @@ const DashboardMenu = () => {
                   inputClasses="z-[9999] h-11"
                   isSearch
                   placeholder="Search pantry of team members"
-                  className="rounded-full"
+                  className="rounded-full -z-[999]"
                   endIcon={
                     <CancelIcon
                       className="font-light"

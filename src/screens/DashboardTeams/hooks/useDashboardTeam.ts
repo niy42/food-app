@@ -75,7 +75,7 @@ const useDashboardTeam = () => {
   const [group, setGroup] = useState<GroupType | null>(null);
 
   const [isGroupLoading, setIsGroupLoading] = useState(false);
-  const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(0);
+  const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(null);
   const { handleNavigation } = usePush();
   const { business, resetUserReduxData } = useUser();
   const { updateDashboardTeamMembers } = useDashboardCounts();

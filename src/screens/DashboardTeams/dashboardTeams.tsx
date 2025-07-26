@@ -276,8 +276,6 @@ const DashboardTeams = () => {
               if (option.name === "Edit group" && group?.groupId) {
                 openEditTeamModal();
               } else if (option.name === "Delete group" && group?.groupId) {
-                console.log("Group: " + JSON.stringify(group, null, 2));
-                console.log("Group: ", group);
                 handleClickGroup(group as Group);
                 openDeleteTeamModal();
               }
