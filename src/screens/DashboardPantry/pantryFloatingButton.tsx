@@ -18,7 +18,6 @@ export function PantryFloatingButton({
   const y = useMotionValue(0);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Initialize position
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -54,7 +53,7 @@ export function PantryFloatingButton({
       dragMomentum={false}
       onDragEnd={snap}
       style={{ x, y, position: "fixed", top: 0, left: 0 }}
-      className="flex rounded-full bg-white p-1 shadow-lg cursor-grab active:cursor-grabbing"
+      className="hidden sm:flex rounded-full z-10 bg-white p-1 shadow-lg cursor-grab active:cursor-grabbing"
     >
       <button
         onClick={handleOpenPantryModal}
