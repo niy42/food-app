@@ -348,13 +348,14 @@ const DashboardPantry = () => {
           </div>
         </div>
 
-        {/* My Pantry Modal */}
+        {/* My Pantry Modal - Mobile */}
         <PFModal
           isOpen={isPantryModalOpen}
           onClose={handleClosePantryModal}
           height="80vh"
           width="90%"
           radius="16px"
+          className="z-50"
         >
           <div className="p-4 overflow-y-auto hide-scrollbar">
             <Typography className="!font-cormorant font-bold mb-4">
