@@ -174,7 +174,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
 
       <>
         {value === null ? (
-          <Box className="flex flex-col gap-y-6 xs:gap-y-3 xs:pb-5">
+          <Box className="flex flex-col gap-y-6 xs:gap-y-3 xs:pb-5 pb-3">
             <Box className="bg-white rounded-lg p-3 flex flex-col gap-y-4 xs:gap-y-2">
               {filteredFields.map((item: any, index: number) => (
                 <button
