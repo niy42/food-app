@@ -151,7 +151,6 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
     };
   }, []);
 
-
   return (
     <Box className={`flex flex-col ${value !== null ? "gap-y-1" : "gap-y-6"}`}>
       <Box className="flex flex-col gap-y-2">
@@ -175,8 +174,8 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
 
       <>
         {value === null ? (
-          <Box className="flex flex-col gap-y-6">
-            <Box className="bg-white rounded-lg p-3 flex flex-col gap-y-4">
+          <Box className="flex flex-col gap-y-6 xs:gap-y-3 xs:pb-5">
+            <Box className="bg-white rounded-lg p-3 flex flex-col gap-y-4 xs:gap-y-2">
               {filteredFields.map((item: any, index: number) => (
                 <button
                   key={index}
@@ -188,7 +187,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
                 </button>
               ))}
             </Box>
-            <Box className="flex flex-col gap-y-4 bg-white rounded-lg px-[14px] pt-[10px] pb-5">
+            <Box className="flex flex-col gap-y-4 p-3 bg-white rounded-lg">
               <Typography className="text-lg font-medium text-textSecondaryGrey">
                 Connect with us on socials
               </Typography>
@@ -207,7 +206,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
                 </Link>
               </Box>
             </Box>
-            <Typography className="text-lg font-medium text-textSecondaryGrey">
+            <Typography className="text-lg font-medium text-textSecondaryGrey pb-5">
               &copy; Copyright 2025. Pocketfood Inc.
             </Typography>
           </Box>
