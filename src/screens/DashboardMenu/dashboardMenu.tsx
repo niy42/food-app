@@ -193,7 +193,13 @@ const DashboardMenu = () => {
             </div>
           </div>
 
-          <div className="basis-[80%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar">
+          <div
+            className="basis-[80%] sm:basis-[100%] flex flex-col justify-start gap-y-3 h-[calc(100vh-160px)] sm:h-[calc(100vh-200px)] overflow-y-auto overflow-x-hidden hide-scrollbar"
+            style={{
+              overscrollBehaviorY: "none",
+              WebkitOverflowScrolling: "auto",
+            }}
+          >
             <div className="h-full flex flex-col gap-y-[18px]">
               {/* MOBILE VIEW BLOCK */}
               <div className="hidden sm:block mt-3">
@@ -297,7 +303,7 @@ const DashboardMenu = () => {
                 <div className="overflow-y-auto px-1 hide-scrollbar mt-1 h-[calc(100vh-100px)]">
                   {isPantryLoading ? (
                     <div className="flex flex-row flex-wrap gap-4">
-                      {[...Array(3)].map((_, j) => (
+                      {[...Array(4)].map((_, j) => (
                         <Box key={j} className="w-[30%] sm:w-[45%]">
                           <Skeleton variant="rounded" height={250} />
                         </Box>
@@ -318,7 +324,14 @@ const DashboardMenu = () => {
                       </div>
 
                       {/* Mobile View */}
-                      <div className="hidden sm:grid grid-cols-2 gap-2 h-[calc(100vh-360px)] overflow-y-auto pb-24">
+
+                      <div
+                        className="hidden sm:grid grid-cols-2 gap-2 h-[calc(100vh-360px)] overflow-y-auto pb-24 hide-scrollbar"
+                        style={{
+                          overscrollBehaviorY: "none",
+                          WebkitOverflowScrolling: "auto",
+                        }}
+                      >
                         {pantry.map((item: any, index: number) => (
                           <div key={index} className="bg-white p-2 rounded-lg">
                             <PFMealDetailsCard

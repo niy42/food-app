@@ -28,7 +28,7 @@ import Filter from "@/assets/svg/filter-empty.svg";
 import useDashboardTeam from "./hooks/useDashboardTeam";
 import KeyboardArrowUpIcon from "@/assets/svg/chevron-up.svg";
 import KeyboardArrowDownIcon from "@/assets/svg/dropdown-chevron-down.svg";
-import OptionsIcon from "@/assets/svg/optionsIcon.svg";
+import OptionsIcon from "@/assets/svg/more-Options.svg";
 import Image from "next/image";
 import DP from "@/assets/image/user-default.png";
 import useCustomTableActions from "@/components/PFCustomTable/useCustomTableActions";
@@ -517,10 +517,16 @@ const DashboardTeams = () => {
           </button>
         </Box>
       </Box>
-      {/* MOBILE CONTENT  ==============================*/}
 
+      {/* MOBILE CONTENT  ==============================*/}
       <Box>
-        <div className="hidden sm:block border-0 border-none sm:bg-transparent sm:h-[calc(100vh-260px)] sm:overflow-y-auto">
+        <div
+          className="hidden sm:block border-0 border-none sm:bg-transparent sm:h-[calc(100vh-260px)] sm:overflow-y-auto hide-scrollbar"
+          style={{
+            overscrollBehaviorY: "none",
+            WebkitOverflowScrolling: "auto",
+          }}
+        >
           {teamGroups && Array.isArray(teamGroups) && !!teamGroups?.length ? (
             <div className="flex flex-col gap-y-3">
               {teamGroups.map((item, index: number) => (

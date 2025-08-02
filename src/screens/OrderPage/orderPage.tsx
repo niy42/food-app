@@ -169,7 +169,13 @@ const OrderPage = () => {
           />
         </div>
         {/* sm:w-[calc(100vw-32px)] */}
-        <div className="flex flex-row items-start gap-x-3 text-xs sm:w-full xs:w-[calc(100vw-32px)] xs:overflow-y-auto whitespace-nowrap">
+        <div
+          className="flex flex-row items-start gap-x-3 text-xs sm:w-full xs:w-[calc(100vw-32px)] xs:overflow-x-auto whitespace-nowrap hide-scrollbar"
+          style={{
+            overscrollBehaviorX: "none",
+            WebkitOverflowScrolling: "auto",
+          }}
+        >
           {tabValue.map((item, index) => (
             <button
               className={`rounded-3xl flex-shrink-0 flex flex-row ${
@@ -231,7 +237,13 @@ const OrderPage = () => {
             }
           >
             {() => (
-              <Box className="flex flex-col overflow-y-auto gap-2 flex-1">
+              <Box
+                className="flex flex-col overflow-y-auto gap-3 pb-6 flex-1 hide-scrollbar"
+                style={{
+                  overscrollBehaviorY: "none",
+                  WebkitOverflowScrolling: "auto",
+                }}
+              >
                 {allOrders.map((item: any, index) => (
                   <OrderCardMobile
                     orderId={item?.order_no}

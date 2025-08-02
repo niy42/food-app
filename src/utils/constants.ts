@@ -26,6 +26,10 @@ export const orderStatusColors = (
       return { badge: "bg-success50 text-success700", dot: "bg-success500" };
     case "completed":
       return { badge: "bg-success50 text-success700", dot: "bg-success500" };
+      case "ACCEPTED":
+      return { badge: "bg-success50 text-success700", dot: "bg-success500" };
+    case "Accepted":
+      return { badge: "bg-success50 text-success700", dot: "bg-success500" };
     case "ONGOING":
       return { badge: "bg-[#F4F3FF] text-[#5925DC]", dot: "bg-[#7A5AF8]" };
     case "ongoing":
