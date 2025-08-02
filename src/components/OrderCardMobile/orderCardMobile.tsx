@@ -69,9 +69,9 @@ export const OrderCardMobile: FC<OrderCardMobileProps> = ({
   const options = dropdownOptions(id as number, status);
 
   return (
-    <Box className="w-full px-4 py-4 bg-white rounded-md">
+    <Box className="w-full px-4 p-4 bg-white rounded-md shadow-lg">
       <Box className="flex items-center justify-between">
-        <Typography>{`Order #${orderId}`}</Typography>
+        <Typography className="sm:!text-sm">{`Order #${orderId}`}</Typography>
 
         <PFDropdown
           options={options as DropdownOptionProps<string>}
@@ -95,17 +95,17 @@ export const OrderCardMobile: FC<OrderCardMobileProps> = ({
         <CashViewer
           amount={amount}
           currencySymbol={NAIRA}
-          symbolClassName="!text-lg !font-[500]"
-          valueClassName="!text-lg !font-[500]"
+          symbolClassName="!text-lg sm:!text-sm !font-[500]"
+          valueClassName="!text-lg sm:!text-sm !font-[500]"
         />
       </Box>
       <Box className="flex justify-between min-h-10 items-center mt-4">
-      <Typography className="!opacity-50">{dateFormatter(date)}</Typography>
+      <Typography className="!opacity-50 sm:!text-sm">{dateFormatter(date)}</Typography>
 
         <PFBadge
           className={`${
             orderStatusColors(status)?.badge
-          } px-[6px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+          } px-[6px] sm:!text-sm flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
         >
           <span
             className={`${
