@@ -5,35 +5,15 @@ import { Box, Typography } from "@mui/material";
 import styles from "./profileCard.module.css";
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
 import DP from "@/assets/image/user-default.png";
+import { TeamMember } from "@/types/local.types";
 
-interface Invitee {
-  avatarUrl?: string;
-  first_name?: string;
-  last_name?: string;
-  phone_no?: string;
-}
-
-interface TeamMember {
-  invitee?: Invitee;
-  email?: string;
-  role?: {
-    isActive?: boolean;
-    name?: string;
-    orderPausedTill?: string;
-  };
-  unverified?: boolean;
-  name?: string;
-}
-
-const ProfileCard = ({ teamMember }: { teamMember: TeamMember | null }) => {
+const ProfileCard = ({ teamMember }: { teamMember: TeamMember }) => {
   const orderRecord: any = [];
 
   const displayName =
-    teamMember?.name ||
     `${teamMember?.invitee?.first_name || ""} ${
       teamMember?.invitee?.last_name || ""
-    }`.trim() ||
-    "";
+    }`.trim() || "";
   const displayEmail = teamMember?.email || "";
 
   return (
@@ -43,7 +23,7 @@ const ProfileCard = ({ teamMember }: { teamMember: TeamMember | null }) => {
       <div className="flex gap-2 items-center mb-4">
         <PFAvatarVisual
           className={`rounded-full border border-solid border-textColor ${
-            teamMember?.unverified && "blur-[6px]"
+            teamMember?.accepted === false && "blur-[6px]"
           }`}
           size={30}
           imageLink={teamMember?.invitee?.avatarUrl || DP}
@@ -63,7 +43,7 @@ const ProfileCard = ({ teamMember }: { teamMember: TeamMember | null }) => {
               Phone number
             </span>
             <span className="text-textColor text-sm font-medium">
-              {teamMember?.invitee?.phone_no || ""}
+              {teamMember?.invitee?.phone_no || "N/A"}
             </span>
           </div>
           <div className="flex flex-col">
@@ -71,7 +51,7 @@ const ProfileCard = ({ teamMember }: { teamMember: TeamMember | null }) => {
               Status
             </span>
             <span className="text-textColor text-sm font-medium">
-              {teamMember?.role?.isActive ? "Active" : "Inactive"}
+              {teamMember?.invitee?.isActive ? "Active" : "Inactive"}
             </span>
           </div>
         </Box>
@@ -86,7 +66,7 @@ const ProfileCard = ({ teamMember }: { teamMember: TeamMember | null }) => {
           <div className="flex flex-col">
             <span className="text-xs text-textColorGray500">Order status</span>
             <span className="text-textColor text-sm font-medium">
-              {teamMember?.role?.orderPausedTill ? "On" : "Paused"}
+              {teamMember?.invitee?.orderPausedTill === null ? "On" : "Paused"}
             </span>
           </div>
         </Box>

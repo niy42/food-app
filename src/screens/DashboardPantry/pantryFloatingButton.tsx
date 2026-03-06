@@ -1,4 +1,4 @@
-import { ApiResponse } from "@/types/local";
+import { ApiResponse } from "@/types/local.types";
 import { motion, useMotionValue } from "framer-motion";
 import { useEffect, useRef } from "react";
 
@@ -59,7 +59,7 @@ export function PantryFloatingButton({
         onClick={handleOpenPantryModal}
         className="bg-orange text-white font-semibold py-2 px-6 rounded-full flex items-center gap-2"
       >
-        My Pantry ({selectedMeal.length})
+        My Pantry ({selectedMeal?.length})
       </button>
     </motion.div>
   );

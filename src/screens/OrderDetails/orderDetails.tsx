@@ -3,7 +3,7 @@
 
 import React from "react";
 import ArrowLeft from "@/assets/svg/arrow-left.svg";
-import { IconButton, Typography } from "@mui/material";
+import { Box, IconButton, Typography } from "@mui/material";
 import { PFBadge } from "@/components/PFBadge/pfBadge";
 import { PFTable } from "@/components/PFTable";
 import useOrderDetails from "./hooks/useOrderDetails";
@@ -14,7 +14,7 @@ import { setDashboardTab } from "@/utils/utils";
 import { CashViewer } from "@/components/CashViewer";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
-import { orderStatusColors } from "@/utils/constants";
+import { NAIRA, orderStatusColors } from "@/utils/constants";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import { ReviewModal } from "@/components/ReviewModal";
 
@@ -32,6 +32,8 @@ const OrderDetails = () => {
   } = useOrderDetails();
 
   const { isAdmin } = useUser();
+
+  const deliveryFee = orderDetailsData?.checkouts?.[0]?.delivery_fee
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -67,7 +69,7 @@ const OrderDetails = () => {
             <IconButton
               onClick={() => {
                 setDashboardTab("orders");
-                handleNavigation(DashboardRoutes.root);
+                handleNavigation(DashboardRoutes.orders);
               }}
               className="cursor-pointer !h-8 !w-8 !min-w-8 rounded-full !bg-white"
             >
@@ -202,6 +204,12 @@ const OrderDetails = () => {
             tableData={tableData}
             headers={isAdmin ? headers : employeeHeaders}
             bodyCellClassName="text-start border-b border-solid border-badgeBg text-xs px-4 !py-2"
+            tableFooter={
+              !!deliveryFee && <Box className="bg-white px-10 py-2 flex justify-center gap-5">
+                <Typography className="!font-medium">Delivery fee:</Typography>
+                <CashViewer amount={+deliveryFee} currencySymbol={NAIRA} />
+              </Box>
+            }
           />
         </div>
       </div>

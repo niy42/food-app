@@ -56,6 +56,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
   disabled?: boolean;
   hasClose?: boolean;
   triggerIconRequired?: boolean;
+  dialogPropsHeight?: number | string;
 
   itemClassName?: string;
   itemTextClassName?: string;
@@ -157,6 +158,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogPosition,
     autoSearchFocus = true,
     triggerIconRequired = true,
+    dialogPropsHeight,
   } = props;
 
   const {
@@ -179,9 +181,8 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
     dialogWidth,
     dialogHeight,
   } = useDropdown<T>(props);
-
-  const multipleSelectionData = multipleSelection.map((item) =>
-    JSON.parse(item)
+  const multipleSelectionData = multipleSelection?.map((item) =>
+    JSON?.parse?.(item)
   );
 
   const dropdownButton = () => {
@@ -224,7 +225,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
         />
       ) : triggerComponent ? (
         <MuiButton
-          className={`!rounded-full !p-0 !min-w-0 flex relative !z-50 !cursor-pointer 
+          className={`!rounded-full !p-0 !min-w-0 flex relative !cursor-pointer
              transition duration-150 ease-in-out hover:scale-105 active:scale-95 ${triggerComponentClass}`}
           onClick={handleClickOpen}
           role="button"
@@ -252,7 +253,8 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
             bottom: dialogPosition?.bottom ?? anchorPosition.bottom,
             minWidth: dialogWidth2 ?? dialogWidth,
             maxWidth: triggerWidth,
-            maxHeight: dialogHeight,
+            height: dialogHeight || dialogPropsHeight,
+            maxHeight: dialogHeight ?? dialogPropsHeight,
             margin: 0,
           },
         }}
@@ -311,7 +313,7 @@ export const PFDropdown = <T extends DropdownValue = DropdownValue>(
                   <MenuItem
                     key={index}
                     onClick={(event) => handleSelect(option, event)}
-                    className={classNames("p-3", itemClassName)}
+                    className={classNames("p-2", itemClassName)}
                   >
                     <div
                       className={classNames(

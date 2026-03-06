@@ -200,7 +200,7 @@ const useCustomTableActions = () => {
     group?: Group
   ): { name: string; value: string; component: React.JSX.Element }[] => {
     const actions = actionsFunc(data);
-    if (data.unverified) {
+    if (data?.unverified) {
       return [
         {
           name: "View details",

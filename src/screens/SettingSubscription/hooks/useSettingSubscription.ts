@@ -4,11 +4,8 @@
 import { PFTextFieldProps } from "@/components/PFTextField/pfTextField";
 import { options } from "@/screens/CreatePantry/create-pantry.constant";
 import { paymentSettings } from "@/service/payment.service";
-import {
-  FetchTeamMembers,
-  getTeamGroups,
-  updateTeamGroup,
-} from "@/service/team.service";
+import { getTeamGroups, updateTeamGroup } from "@/service/team.service";
+import { useDashboardData } from "@/utils/useDashboardData";
 import { useToast } from "@/utils/useToast";
 import useUser from "@/utils/useUser";
 import { useCallback, useEffect, useState } from "react";
@@ -80,6 +77,8 @@ export interface Group {
 
 const useSettingSubscription = () => {
   const { business } = useUser();
+  const { reduxDashboardData, updateDashboardGroup } = useDashboardData();
+
   const [selectedPlan, setSelectedPlan] = useState(options[0]);
   const { successToast, errorToast } = useToast();
   const { setReduxUserBusiness } = useUser();
@@ -96,6 +95,16 @@ const useSettingSubscription = () => {
     null
   );
   const [groups, setGroups] = useState<GroupProps[] | null>(null);
+
+    const handleFetchTeamGroups = useCallback(async () => {
+      try {
+        const { data } = await getTeamGroups();
+        updateDashboardGroup(data);
+        return data;
+      } catch (error) {
+        console.error(error);
+      }
+    }, []);
 
   const openPaymentModal = () => {
     setSelectedGroupPlan(null);
@@ -198,6 +207,7 @@ const useSettingSubscription = () => {
       const { data: responseData } = await paymentSettings(reqData);
       setReduxUserBusiness(responseData);
       closePaymentModal();
+      handleFetchTeamGroups()
       successToast("Payment Setup Successful!");
     } catch (error: any) {
       console.error(error);
@@ -208,11 +218,10 @@ const useSettingSubscription = () => {
 
   const fetchGroups = useCallback(async () => {
     try {
-      const { data } = await getTeamGroups();
+      const data = reduxDashboardData?.teamGroup;
       const groupArray = data?.groups || [];
       const resData = groupArray
-        ?.filter((item: any) => item.name !== "Others")
-        .map((item: any) => ({
+      ?.map((item: any) => ({
           name: item.name || "",
           member_percentage: parseInt(item.member_percentage),
           management_percentage: parseInt(item.management_percentage),
@@ -304,6 +313,7 @@ const useSettingSubscription = () => {
       //await handleFetchTeamGroup();
       closePaymentModal();
       successToast("Update Group Successful!");
+      handleFetchTeamGroups()
     } catch (error: any) {
       console.error("Error updating group:", error);
       setGroups(prevGroups);
@@ -316,27 +326,17 @@ const useSettingSubscription = () => {
   const handleFetchTeamGroup = useCallback(async () => {
     setIsGroupLoading(true);
     try {
-      const [groupResponse, membersResponse] = await Promise.all([
-        getTeamGroups(),
-        FetchTeamMembers({}),
-      ]);
-
-      const groups = Array.isArray(groupResponse.data.groups)
-        ? groupResponse.data.groups
-        : [];
-      const unverified = Array.isArray(groupResponse.data.unverified)
-        ? groupResponse.data.unverified
-        : [];
-      const teamMembers = Array.isArray(membersResponse.data.teamMembers)
-        ? membersResponse.data.teamMembers
-        : [];
+      const groupResponse = reduxDashboardData?.teamGroup;
+      const teamMembers = reduxDashboardData?.teamMember?.teamMembers || [];
+      const groups = groupResponse?.groups || [];
+      const unverified = groupResponse?.unverified || [];
 
       const getTeamMemberId = (email: string): number | undefined => {
         const member = teamMembers.find((m: TeamMember) => m.email === email);
         return member?.id;
       };
 
-      const filteredUnverified = unverified.map((item: GroupMember) => ({
+      const filteredUnverified = unverified?.map((item: GroupMember) => ({
         ...item,
         first_name: item.email,
         last_name: "",
@@ -375,7 +375,7 @@ const useSettingSubscription = () => {
                     image: item.avatarUrl,
                     teamMemberId: teamMemberId || item.id,
                     groupMemberId: item.id,
-                    unverified: !!item.unverified,
+                    unverified: !!item?.unverified,
                   };
                 })
               : [],
@@ -392,7 +392,7 @@ const useSettingSubscription = () => {
 
   useEffect(() => {
     handleFetchTeamGroup();
-  }, [handleFetchTeamGroup]);
+  }, [reduxDashboardData]);
 
   return {
     selectedPlan,

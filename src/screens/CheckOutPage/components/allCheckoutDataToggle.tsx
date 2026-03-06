@@ -4,7 +4,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import MobileProfileCard from "./mobileProfileCard";
 import EmptyState from "@/assets/svg/orders-empty.svg";
 import classNames from "classnames";
-import { AllCheckoutData } from "@/types/local";
+import { AllCheckoutData } from "@/types/local.types";
 
 const cardEmptyState = (
   <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">

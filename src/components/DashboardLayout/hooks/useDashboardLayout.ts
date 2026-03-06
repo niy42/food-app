@@ -19,7 +19,7 @@ import { getUserPantry } from "@/service/user.profile.service";
 import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { fetchCheckout, getBusinessOrders } from "@/service/order.service";
 import { useFormValidator } from "@/utils/useFormValidator";
-import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import { useDashboardData } from "@/utils/useDashboardData";
 
 interface SearchProps {
   search: string;
@@ -28,12 +28,15 @@ interface SearchProps {
 export const useDashboardLayout = () => {
   const { resetUserReduxData } = useUser();
   const {
-    updateDashboardPantry,
+    updateUserDashboardPantry,
     updateDashboardOrders,
     updateDashboardTeamMembers,
     updateDashboardCheckout,
-    reduxDashboardCount,
-  } = useDashboardCounts();
+    reduxDashboardData,
+    updateDashboardGroup,
+    resetReduxDashboardData,
+    updateBusinessDashboardPantry,
+  } = useDashboardData();
   const searchParams = useSearchParams();
   const routeSection = atob(searchParams.get("section") || "");
 
@@ -64,7 +67,7 @@ export const useDashboardLayout = () => {
     try {
       if (isEmployee) {
         const { data } = await getUserPantry({});
-        updateDashboardPantry(data.length);
+        updateUserDashboardPantry(data);
         return data;
       }
     } catch (error) {
@@ -75,9 +78,7 @@ export const useDashboardLayout = () => {
   const handleFetchBusinessPantry = useCallback(async () => {
     try {
       const { data } = await getBusinessPantry();
-      if (isAdmin) {
-        updateDashboardPantry(data.length);
-      }
+      updateBusinessDashboardPantry(data);
       return data;
     } catch (error) {
       console.error(error);
@@ -87,7 +88,7 @@ export const useDashboardLayout = () => {
   const handleFetchTeamMember = useCallback(async () => {
     try {
       const { data } = await FetchTeamMembers({});
-      updateDashboardTeamMembers(data.teamMembers?.length);
+      updateDashboardTeamMembers(data);
       return data;
     } catch (error) {
       console.error(error);
@@ -97,6 +98,7 @@ export const useDashboardLayout = () => {
   const handleFetchTeamGroups = useCallback(async () => {
     try {
       const { data } = await getTeamGroups();
+      updateDashboardGroup(data);
       return data;
     } catch (error) {
       console.error(error);
@@ -106,7 +108,7 @@ export const useDashboardLayout = () => {
   const handleFetchUserOrders = useCallback(async () => {
     try {
       const { data } = await getBusinessOrders({});
-      updateDashboardOrders(data?.pagination?.total || 0);
+      updateDashboardOrders(data || {});
       return data;
     } catch (error) {
       console.error(error);
@@ -116,7 +118,7 @@ export const useDashboardLayout = () => {
   const handleFetchCheckout = useCallback(async () => {
     try {
       const { data } = await fetchCheckout();
-      updateDashboardCheckout(data.length);
+      updateDashboardCheckout(data);
       return data;
     } catch (error) {
       console.error(error);
@@ -142,55 +144,41 @@ export const useDashboardLayout = () => {
     }
   };
 
-  const handleChange = (
-    event: React.SyntheticEvent | null,
-    newValue: number
-  ) => {
-    if (pathname !== DashboardRoutes.root || !!section)
-      handleNavigation(DashboardRoutes.root);
-    const sections = ["menu", "orders", "team", "pantry", "checkout"];
-    const result =
-      (event?.target &&
-        (event.target as Element).textContent?.split(" ")[0].toLowerCase()) ||
-      sections[newValue] ||
-      "menu";
-    setDashboardTab(result);
-    setValue(newValue);
-  };
-
   const gotoSettings = () => {
     setValue(false);
-    handleNavigation(DashboardRoutes.settings);
+    handleNavigation(DashboardRoutes.settingProfile);
   };
 
   useEffect(() => {
-    if (section) {
-      switch (section) {
-        case "menu":
-          setValue((prev) => 0);
-          break;
-        case "orders":
-          setValue((prev) => 1);
-          break;
-        case "teams":
-          setValue((prev) => 2);
-          break;
-        case "pantry":
-          setValue((prev) => 3);
-          break;
-        case "checkout":
-          if (isEmployee) {
-            setValue((prev) => 2);
-          } else {
-            setValue((prev) => 4);
-          }
-          break;
-        default:
-          break;
-      }
+    if (pathname.includes(DashboardRoutes.settings)) {
+      setValue(false);
+      return;
     }
-    if (pathname.includes(DashboardRoutes.settings)) setValue(false);
-  }, [pathname, section, isEmployee]);
+
+    if (pathname === DashboardRoutes.menu) {
+      setValue(0);
+    } else if (pathname === DashboardRoutes.orders) {
+      setValue(1);
+    } else if (pathname.startsWith(DashboardRoutes.orders)) {
+      setValue(1);
+    } else if (pathname === DashboardRoutes.teams) {
+      if (isAdmin) setValue(2);
+    } else if (pathname.startsWith(DashboardRoutes.teams)) {
+      setValue(2);
+    } else if (pathname === DashboardRoutes.dashboardPantry) {
+      if (isAdmin) setValue(3);
+    } else if (pathname.startsWith(DashboardRoutes.vendor)) {
+      if (isAdmin) setValue(3);
+    } else if (pathname === DashboardRoutes.checkout) {
+      if (isAdmin) {
+        setValue(4);
+      } else {
+        setValue(2);
+      }
+    } else {
+      setValue(false);
+    }
+  }, [pathname, isEmployee]);
 
   const handleSearchFunc = useCallback(async () => {
     try {
@@ -221,6 +209,7 @@ export const useDashboardLayout = () => {
 
   useEffect(() => {
     handleFetchUserPantry();
+    handleFetchBusinessPantry();
     handleFetchUserOrders();
     handleFetchCheckout();
     handleFetchTeamMember();
@@ -241,6 +230,7 @@ export const useDashboardLayout = () => {
   const logoutUser = async (data?: string) => {
     await removeUserSession();
     await resetUserReduxData();
+    await resetReduxDashboardData();
     let link: string = AuthRoutes.login;
     if (data) {
       link = appendQueryParams(AuthRoutes.login, { role: 1 });
@@ -254,15 +244,10 @@ export const useDashboardLayout = () => {
     closeSearch,
     value,
     handleNavigation,
-    handleChange,
     toggleSearch,
     pathname,
     gotoSettings,
     logoutUser,
-    userPantry: reduxDashboardCount?.pantry,
-    teamMember: reduxDashboardCount?.teamMember,
-    userOrder: reduxDashboardCount?.orders,
-    userCheckout: reduxDashboardCount?.checkout,
     setValue,
     handleFetchUserPantry,
     handleFetchBusinessPantry,
@@ -272,5 +257,6 @@ export const useDashboardLayout = () => {
     isNotificationOpen,
     openNotification,
     closeNotification,
+    reduxDashboardData,
   };
 };

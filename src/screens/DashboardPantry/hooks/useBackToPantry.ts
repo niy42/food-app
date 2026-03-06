@@ -1,17 +1,26 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import useFetchAppData from "@/components/DashboardLayout/hooks/useFetchAppData";
 import {
   addToBusinessPantries,
   getPantries,
   getUserPantries,
   removeFromBusinessPantries,
 } from "@/service/pantry.service";
-import { getVendorDetails } from "@/service/vendor.service";
-import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import {
+  getVendorDetails,
+  getVendorOperationHours,
+} from "@/service/vendor.service";
+import { useDashboardData } from "@/utils/useDashboardData";
 import { useToast } from "@/utils/useToast";
-import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { useRef } from "react";
+import useUser from "@/utils/useUser";
+import { getVendors } from "@/service/pantry.service";
 
-export const useBackToPantry = ({ id }: { id: string }) => {
+export const useBackToPantry = () => {
+  const hasFetched = useRef(false);
   const [vendorDetails, setVendorDetails] = useState<any>(null);
   const [vendorPantry, setVendorPantry] = useState<any>(null);
   const [isSelectingVendor, setIsSelectingVendor] = useState<boolean>(false);
@@ -19,28 +28,74 @@ export const useBackToPantry = ({ id }: { id: string }) => {
     useState<boolean>(false);
   const [isFetchingVendorData, setIsFetchingVendorData] =
     useState<boolean>(false);
+  const [deliverySchedule, setDeliverySchedule] = useState<any[]>([]);
   const { successToast, errorToast } = useToast();
-  const { updateDashboardPantry, reduxDashboardCount } = useDashboardCounts();
+  const { handleFetchBusinessPantry } = useFetchAppData();
+  const [vendors, setVendors] = useState([]);
+  const [isLoadingVendors, setIsLoadingVendors] = useState(false);
+  const { reduxDashboardData } = useDashboardData();
+  const { id }: { id: string } = useParams();
+  const paramsId = id;
+  const { business, user, isAdmin } = useUser();
 
-  const fetchVendorDetails = async () => {
+  const [bizLogo, setBizLogo] = useState(
+    isAdmin ? business?.logoUrl : user.avatarUrl
+  );
+
+  async function fetchVendors() {
+    setIsLoadingVendors(true);
+    const { data } = await getVendors();
+    setVendors(data || [{ name: "Test", value: "view" }]);
+    setIsLoadingVendors(false);
+  }
+
+  useEffect(() => {
+    fetchVendors();
+  }, []);
+
+  const fetchVendorDetails = useCallback(async () => {
     setIsFetchingVendorData(true);
     try {
       const { data } = await getVendorDetails(id);
-      await fetchVendorPantry();
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       setVendorDetails((prev: any) => data);
     } catch (error) {
       console.log(error);
     }
     setIsFetchingVendorData(false);
-  };
+  }, [id]);
 
-  const fetchVendorPantry = async () => {
+  const vendorOperationHours = useCallback(async () => {
+    setIsFetchingVendorData(true);
+    try {
+      const { data } = await getVendorOperationHours(id);
+      const uniqueByDay = Object.values(
+        data.reduce((acc: any, item: any) => {
+          const existing = acc[item.day];
+
+          // Keep the one with the latest updatedAt
+          if (
+            !existing ||
+            new Date(item.updatedAt) > new Date(existing.updatedAt)
+          ) {
+            acc[item.day] = item;
+          }
+          return acc;
+        }, {})
+      );
+      setDeliverySchedule(uniqueByDay);
+    } catch (error) {
+      console.log(error);
+    }
+    setIsFetchingVendorData(false);
+  }, [id]);
+
+  const fetchVendorPantry = useCallback(async () => {
     setIsFetchingVendorMeals(true);
     try {
       const { data } = await getPantries({ vendorBusinessId: id });
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { data: pantriesResponse } = await getUserPantries();
+      const pantriesResponse = reduxDashboardData?.businessPantry;
       const userPantryIds = pantriesResponse
         ?.filter((item: any) => item?.business?.id.toString() === id)
         ?.map((item: any) => item?.id);
@@ -55,7 +110,7 @@ export const useBackToPantry = ({ id }: { id: string }) => {
       console.log(error);
     }
     setIsFetchingVendorMeals(false);
-  };
+  }, [id, reduxDashboardData]);
 
   const handleAddOrRemoveVendorPantry = async (
     id: number,
@@ -71,15 +126,10 @@ export const useBackToPantry = ({ id }: { id: string }) => {
       );
       if (isSelected) {
         await removeFromBusinessPantries({ pantryItemIds: [id] });
-        updateDashboardPantry(
-          reduxDashboardCount?.pantry ? reduxDashboardCount?.pantry - 1 : 0
-        );
       } else {
         await addToBusinessPantries({ pantryItemIds: [id] });
-        updateDashboardPantry(
-          reduxDashboardCount?.pantry ? reduxDashboardCount?.pantry + 1 : 0
-        );
       }
+      handleFetchBusinessPantry();
       successToast("Changes saved successfully");
     } catch (err) {
       console.log(err);
@@ -90,14 +140,23 @@ export const useBackToPantry = ({ id }: { id: string }) => {
   };
 
   useEffect(() => {
-    fetchVendorDetails();
+    vendorOperationHours();
+    if (!vendorDetails) {
+      fetchVendorDetails();
+      fetchVendorPantry();
+      hasFetched.current = true;
+    }
   }, []);
 
   return {
+    bizLogo,
+    vendors,
     vendorDetails,
     vendorPantry,
+    deliverySchedule,
     handleAddOrRemoveVendorPantry,
     isFetchingVendorData,
     isFetchingVendorMeals,
+    paramsId,
   };
 };

@@ -11,7 +11,6 @@ import {
 } from "@mui/material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-//import styles from "./pfMediaDetailsCard.module.css";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
 import { CashViewer } from "../CashViewer";
@@ -34,7 +33,9 @@ import { DietaryNeeds } from "../DietaryNeeds";
 import { PFTextArea } from "../PFTextArea/pfTextArea";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import classNames from "classnames";
-import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import { useDashboardData } from "@/utils/useDashboardData";
+import useFetchAppData from "../DashboardLayout/hooks/useFetchAppData";
+import { NAIRA } from "@/utils/constants";
 
 export interface PFMealDetailsCardProps {
   containerClassName?: string;
@@ -73,8 +74,10 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [value, setValue] = useState(1);
+  const [selectedAllergens, setSelectedAllergens] = useState<string[]>([]);
+  const [selectedSides, setSelectedSides] = useState([])
   const { successToast, errorToast } = useToast();
-  const { updateDashboardCheckout, reduxDashboardCount } = useDashboardCounts();
+  const { handleFetchCheckout } = useFetchAppData();
 
   const openModal = () => {
     if (!meal?.isActive) {
@@ -91,13 +94,13 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     const reqData = {
       pantryItemId: meal?.id,
       quantity: value,
+      ...(selectedAllergens?.length ? {allergens: selectedAllergens} : {}),
+      ...(selectedSides?.length ? {sides: selectedSides?.map((item: any) => item?.id)} : {})
     };
     try {
       await addToCheckout(reqData);
+      await handleFetchCheckout();
       setIsOpen(false);
-      updateDashboardCheckout(
-        reduxDashboardCount?.checkout ? reduxDashboardCount?.checkout + 1 : 0
-      );
       successToast("Meal added to checkout!");
     } catch (error: any) {
       errorToast(error?.message);
@@ -105,6 +108,8 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     }
     setIsLoading(false);
   };
+
+  const totalSidesAmount = selectedSides?.reduce((price, item: any) => +price + +item?.price, 0)
 
   const mealData = {
     name: meal?.name || "",
@@ -122,7 +127,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
     isSpicy: meal?.isSpicy || false,
     isHalal: meal?.isHalal || false,
   };
-
+console.log(meal)
   const renderStars = (rating: number | null) => {
     if (rating == null) return <span>{""}</span>;
     const maxStars = 5;
@@ -141,7 +146,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
 
   // Modal Content for Desktop
   const DesktopModalContent = () => (
-    <Box className="flex flex-row px-4 py-3 gap-x-6 h-[530px]">
+    <Box className="flex flex-row px-4 py-3 gap-x-6 h-[500px]">
       {/* Left Section - Image and Description */}
       <Box className="flex flex-col gap-y-2 basis-[45%]">
         <Box className="w-full h-[250px] overflow-hidden rounded-lg">
@@ -180,7 +185,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
       </Box>
 
       {/* Right Section - Options and Checkout */}
-      <Box className="flex flex-col justify-between basis-[55%]">
+      <Box className="flex flex-col justify-between h-full basis-[55%] overflow-y-auto">
         <Box className="flex flex-col gap-y-6">
           <Box className="w-full flex justify-end">
             <CloseIcon
@@ -190,8 +195,42 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           </Box>
 
           <Box className="flex flex-row gap-x-4 items-center">
-            {/* Select Option */}
-            <Box className="flex-1">
+          {/* SIDE OPTIONS */}
+          <Box className="flex-1">
+            <Typography className="text-xs text-textColorGray500 mb-1">
+              {sidesTextField?.label || "Choose side"}
+            </Typography>
+            <PFDropdown
+              textFieldProps={{
+                label: sidesTextField?.label || "Choose side",
+                placeholder: sidesTextField?.placeholder || "Choose side",
+                labelOnTop: false,
+                className: `border border-gray-300 rounded-md text-sm ${
+                  !meal?.sides?.length && "!grayscale !cursor-not-allowed"
+                }`,
+                disabled: !meal?.sides?.length,
+                inputProps: {
+                  className: !meal?.sides?.length
+                    ? "!grayscale !cursor-not-allowed"
+                    : "",
+                },
+              }}
+              selectedValues={selectedSides}
+              disabled={!meal?.sides?.length}
+              isForm
+               onSelectedValues={(event) => {
+                setSelectedSides(event)
+            }}
+            keepOpen
+              hasCheck
+              isMultipleSelect
+              options={(meal?.sides ?? [])?.map((item: any) => ({...item, value: item, name: `${item?.name} - ${NAIRA}${item?.price}`}))}
+              itemTextClassName="text-sm text-textColorGray600"
+              itemClassName="bg-white !py-2"
+            />
+          </Box>
+
+            {/* <Box className="flex-1">
               <Typography className="text-xs text-textColorGray500 mb-1">
                 Select Option
               </Typography>
@@ -216,9 +255,8 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 itemClassName="bg-white !py-2"
                 dialogWidth={300}
               />
-            </Box>
+            </Box> */}
 
-            {/* Quantity */}
             <Box>
               <Typography className="text-xs text-textColorGray500 mb-1">
                 Quantity
@@ -245,31 +283,37 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             </Box>
           </Box>
 
-          {/* Select Side */}
-          <Box>
+          <Box className="flex-1">
             <Typography className="text-xs text-textColorGray500 mb-1">
-              {sidesTextField?.label || "Choose side"}
+              Select Allergens
             </Typography>
             <PFDropdown
               textFieldProps={{
-                label: sidesTextField?.label || "Choose side",
-                placeholder: sidesTextField?.placeholder || "Choose side",
+                label: "Choose allergens",
+                placeholder: "Choose allergens",
                 labelOnTop: false,
-                className: `border border-gray-300 rounded-md text-sm ${
-                  !meal?.sides?.length && "!grayscale !cursor-not-allowed"
-                }`,
-                disabled: !meal?.sides?.length,
+                className: "border border-gray-300 rounded-md text-sm",
+                disabled: !meal?.allergens?.length,
                 inputProps: {
-                  className: !meal?.sides?.length
+                  className: !meal?.allergens?.length
                     ? "!grayscale !cursor-not-allowed"
                     : "",
                 },
               }}
-              disabled={!meal?.sides?.length}
+
+              selectedValues={selectedAllergens}
+              disabled={!meal?.allergens?.length}
+              options={meal?.allergens || []}
+              onSelectedValues={(event) => {
+                setSelectedAllergens(event);
+              }}
+              hasCheck
               isForm
-              options={meal?.sides ?? []}
+              keepOpen
+              isMultipleSelect
               itemTextClassName="text-sm text-textColorGray600"
               itemClassName="bg-white !py-2"
+              dialogWidth={300}
             />
           </Box>
 
@@ -298,6 +342,8 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               disabled={!meal?.optionalIngredients?.length}
               isMultipleSelect
               isForm
+              keepOpen
+              hasCheck
               options={
                 meal?.optionalIngredients?.map((ingredient: any) => ({
                   value: ingredient.id,
@@ -308,22 +354,18 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               itemClassName="bg-white !py-2"
             />
           </Box>
-          <PFTextArea
-            className="w-full text-xs"
-            placeholder="Enter allergy note"
-          />
         </Box>
 
         {/* Note Allergy */}
         <Box className="flex flex-col gap-y-4">
-          <Box className="w-full text-textColorGray500">
+          {/* <Box className="w-full text-textColorGray500">
             <Typography className="text-sm mb-1 !font-medium">
               Note Allergy
             </Typography>
             <Typography className="text-xs">
               {meal?.allergy_note || "No notes from vendor"}
             </Typography>
-          </Box>
+          </Box> */}
           {/* Add to Checkout Button */}
           <Box>
             <button
@@ -334,7 +376,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               {isLoading ? (
                 <CircularProgress className="text-white" size={24} />
               ) : (
-                `Add to Checkout - ₦${formatAmount(meal?.price * value || 0)}`
+                `Add to Checkout - ₦${formatAmount((meal?.price * value || 0) + totalSidesAmount)}`
               )}
             </button>
           </Box>
@@ -377,8 +419,29 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           {meal?.description || ""}
         </Typography>
 
-        {/* Select Option */}
+
         <Box className="w-full">
+          <Typography className="text-xs text-textColorGray500 mb-1">
+            {sidesTextField?.label || "Choose side"}
+          </Typography>
+          <PFDropdown
+            textFieldProps={{
+              label: sidesTextField?.label || "Choose side",
+              labelOnTop: false,
+              className: "border border-gray-300 rounded-md text-sm",
+            }}
+            isForm
+            keepOpen
+            onSelect={(e) => {
+
+            }}
+            disabled={meal?.sides?.length > 0 ? false : true}
+            options={(meal?.sides ?? [])?.map((item: any) => ({...item, name: `${item?.name} - ${NAIRA}${item?.price}`}))}
+            itemTextClassName="text-sm text-textColorGray600"
+            itemClassName="bg-white !py-2"
+          />
+        </Box>
+        {/* <Box className="w-full">
           <Typography className="text-xs text-textColorGray500 mb-1">
             Select Option
           </Typography>
@@ -395,7 +458,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             itemClassName="bg-white !py-2"
             dialogWidth={100}
           />
-        </Box>
+        </Box> */}
 
         {/* Quantity */}
         <Box>
@@ -423,24 +486,6 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
           </Box>
         </Box>
 
-        {/* Select Side */}
-        <Box>
-          <Typography className="text-xs text-textColorGray500 mb-1">
-            {sidesTextField?.label || "Choose side"}
-          </Typography>
-          <PFDropdown
-            textFieldProps={{
-              label: sidesTextField?.label || "Choose side",
-              labelOnTop: false,
-              className: "border border-gray-300 rounded-md text-sm",
-            }}
-            isForm
-            disabled={meal?.sides?.length > 0 ? false : true}
-            options={meal?.sides ?? []}
-            itemTextClassName="text-sm text-textColorGray600"
-            itemClassName="bg-white !py-2"
-          />
-        </Box>
 
         {/* Remove Ingredients */}
         <Box>
@@ -454,6 +499,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
               className: "border border-gray-300 rounded-md text-sm",
             }}
             isMultipleSelect
+            keepOpen
             isForm
             options={
               meal?.optionalIngredients?.map((ingredient: any) => ({
@@ -502,7 +548,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
             {isLoading ? (
               <CircularProgress className="text-white" size={24} />
             ) : (
-              `Add to Checkout - ₦${formatAmount(meal?.price * value || 0)}`
+              `Add to Checkout - ₦${formatAmount((meal?.price * value || 0) + totalSidesAmount)}`
             )}
           </button>
         </Box>
@@ -541,9 +587,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
         {children ? (
           children({ openModal, mealData })
         ) : (
-          <Box
-            className={classNames("", mealCardContainerClassName)}
-          >
+          <Box className={classNames("", mealCardContainerClassName)}>
             <CardContent className="flex flex-col p-3">
               <Box
                 className={classNames(
@@ -580,17 +624,16 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                 <Typography className="font-bold text-textColor text-[16px] leading-[22px] truncate">
                   {meal?.name || ""}
                 </Typography>
+                <Typography className="text-textColor font-light text-[12px] leading-[16px] truncate">
+                  {meal?.description || ""}
+                </Typography>
+                <DietaryNeeds meal={meal} />
                 <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
                   <ChefImage className="h-4 w-4" theme="primary" />
                   <Typography className="text-[12px]">
                     {capitalizeFirstLetter(meal?.business?.name) || ""}
                   </Typography>
                 </Box>
-                <Typography className="text-textColor font-light text-[12px] leading-[16px] truncate">
-                  {meal?.description || ""}
-                </Typography>
-
-                <DietaryNeeds meal={meal} />
 
                 {/* Footer Actions */}
                 <Box className="flex items-center text-textColor justify-between pt-2">
@@ -602,7 +645,7 @@ export const PFMealDetailsCard: FC<PFMealDetailsCardProps> = ({
                           theme="primary"
                         />
                         <span className="!text-textColorGray500">
-                          Prep time: {meal?.preparation_time || ""} mins
+                          Prep time: {meal?.preparation_time || "0:00"} mins
                         </span>
                       </>
                     )}

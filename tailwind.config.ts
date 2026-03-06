@@ -67,7 +67,7 @@ const config: Config = {
       },
       screens: {
         xs: { max: "370px" },
-        sm: { max: "768px" }, // Define sm as max-width: 640px
+        sm: { max: "768px" },
       },
     },
   },

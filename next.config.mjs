@@ -33,6 +33,11 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        port: "",
+      },
+      {
+        protocol: "https",
         hostname: "branddrive-assets.s3.us-east-2.amazonaws.com.Pocketfood",
         port: "",
         pathname: "/product-images/**",
@@ -69,11 +74,12 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_FIREBASE_API_KEY: "AIzaSyCsSc_v89tPwVvBPJeJBhgIkRxB3yvTBu8",
     NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "pocketfood-v2-web.firebaseapp.com",
-   NEXT_PUBLIC_FIREBASE_PROJECTID: "pocketfood-v2-web",
-   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: "pocketfood-v2-web.firebasestorage.app",
+    NEXT_PUBLIC_FIREBASE_PROJECTID: "pocketfood-v2-web",
+    NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET:
+      "pocketfood-v2-web.firebasestorage.app",
     NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: "433972307596",
     NEXT_PUBLIC_FIREBASE_APP_ID: "1:433972307596:web:337cd98543a0bf7181fda9",
-   NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: "G-NM7BBJCXRQ",
+    NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: "G-NM7BBJCXRQ",
   },
 };
 

@@ -160,7 +160,7 @@ const useProfileSetup = () => {
       successToast("Profile Setup Successful!");
       const link =
         role && role === "employee"
-          ? DashboardRoutes.root
+          ? DashboardRoutes.menu
           : AuthRoutes.inviteMembers;
       if (role && role === "employee") {
         setRole("employee");

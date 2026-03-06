@@ -7,8 +7,13 @@ const vendorUrl = `${apiUrl}/vendor`;
 
 const url = {
   vendorDetails: `${vendorUrl}/details`,
+  vendorOperationHours: `${apiUrl}/operating-hours`
 };
 
 export const getVendorDetails = (id: string) => {
   return request(`${url.vendorDetails}/${id}`, {}, apiMethod.GET);
+};
+
+export const getVendorOperationHours = (id: string | number) => {
+  return request(`${url.vendorOperationHours}/${id}`, {}, apiMethod.GET);
 };

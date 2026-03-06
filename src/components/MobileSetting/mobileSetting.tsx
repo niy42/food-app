@@ -103,7 +103,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
     if (value !== null) {
       setValue(null);
     } else {
-      handleNavigation(DashboardRoutes.root);
+      handleNavigation(DashboardRoutes.menu);
     }
   };
 
@@ -162,7 +162,7 @@ const MobileSetting = ({ filteredFields }: { filteredFields: any }) => {
             Back
           </Typography>
         </button>
-        <Box className="flex flex-col space-y-1">
+        <Box className="!ml-4 flex flex-col space-y-1">
           <Typography className="text-xl !font-cormorant font-bold">
             {title}
           </Typography>

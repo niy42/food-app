@@ -16,6 +16,7 @@ const url = {
   ServerSentEventUrl: `${user}/subscribe-events`,
   storeCreditHistory: `${apiUrl}/meal-credit/history`,
   storeCreditRequest: `${apiUrl}/meal-credit/request`,
+  getNotification: `${user}/notifications`
 };
 
 export interface CreateBusinessProps {
@@ -128,3 +129,27 @@ export const requestStoreCredit = (data: {
 }) => {
   return request(url.storeCreditRequest, data, apiMethod.POST);
 };
+export const getNotification = () => {
+  return request(url.getNotification, {}, apiMethod.GET);
+};
+
+export const fetchGooglePlacesService = async (data: { input: string; includedRegionCodes?: string[] }) => {
+  const response = await fetch("https://places.googleapis.com/v1/places:autocomplete", {
+    method: "POST",
+    headers: {
+      "X-Goog-Api-Key": process.env.NEXT_PUBLIC_GOOGLE_API_KEY ?? "",
+      Authorization: "",
+      "Content-Type": "application/json",
+    } as Record<string, string>,
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) {
+    // Throw an error so caller can handle it
+    throw new Error(`Google Places API error: ${response.status} ${response.statusText}`);
+  }
+
+  const result = await response.json();
+  return result; // 👈 parsed JSON
+};
+

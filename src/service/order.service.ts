@@ -52,12 +52,12 @@ export const fetchCheckout = () => {
   return request(cart, {}, apiMethod.GET);
 };
 
-export const initializeOrderPayment = ({
-  applyMealCredit,
-}: {
+export const initializeOrderPayment = (data: {
   applyMealCredit: boolean;
+  delivery_frequency?: string;
+  delivery_window?: string;
 }) => {
-  return request(url.initializePayment, { applyMealCredit }, apiMethod.POST);
+  return request(url.initializePayment, data, apiMethod.POST);
 };
 
 export const verifyOrderPayment = (data: VerifyOrderProps) => {
@@ -67,6 +67,10 @@ export const verifyOrderPayment = (data: VerifyOrderProps) => {
 export const getSingleOrder = (data: { orderId: number }) => {
   return request(url.order, data, apiMethod.GET);
 };
-export const rateMeal = (data: { value: number; comment: string; pantryItemId: number }) => {
+export const rateMeal = (data: {
+  value: number;
+  comment: string;
+  pantryItemId: number;
+}) => {
   return request(url.rateMeal, data, apiMethod.POST);
 };

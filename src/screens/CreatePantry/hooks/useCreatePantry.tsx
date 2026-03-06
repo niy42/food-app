@@ -44,6 +44,8 @@ const useCreatePantry = () => {
   const [isLoadingVendor, setIsLoadingVendor] = useState(false);
   const [filters, setFilters] = useState({});
   const [isLoadingVendorPantries, setIsLoadingVendorPantries] = useState(false);
+  const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
+  const handleOpenPantryModal = () => setIsPantryModalOpen(true);
   const [selectedPlan, setSelectedPlan] = useState<any>(
     options.find(({ value }) => value === sub)
   );
@@ -83,9 +85,9 @@ const useCreatePantry = () => {
     (selectedPastries || []).some((item: any) => item.id === id);
 
   const handleClickPastries = (type: {
-    id: number;
+    id: string;
     name: string;
-    amount: number;
+    price: number;
     isActive: boolean;
   }) => {
     if (!type.isActive) return;
@@ -229,6 +231,7 @@ const useCreatePantry = () => {
     isLoadingVendorPantries,
     setFilters,
     openModal,
+    handleOpenPantryModal,
   };
 };
 

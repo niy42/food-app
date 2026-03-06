@@ -3,10 +3,9 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
-import React, { Dispatch } from "react";
+import React, { useMemo, useState } from "react";
 import { PFTable } from "@/components/PFTable";
 import { ITEMS_PER_PAGE } from "@/constants";
-//import useOrderUtils from "./hooks/userOrdersPage";
 import { PFDropdown } from "@/components/PFDropdown";
 import FilterCalendar from "@/components/FilterCalendar/filterCalendar";
 import { PFModal } from "@/components/PFModal";
@@ -17,21 +16,17 @@ import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { ButtonShapes, PFIconButton } from "@/components/PFIconButton";
 import Settings from "@/assets/svg/settings.svg";
 import Image from "next/image";
-//import BizLogo from "@/assets/svg/companyLogo.svg";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
 import useUser from "@/utils/useUser";
-// import { appendQueryParams, removeUserSession } from "@/utils/utils";
-// import { AuthRoutes } from "@/routes/auth.routes";
-// import { usePush } from "@/utils/usePush";
 import useOrdersPage from "./hooks/userOrdersPage";
-// import { FilterOption } from "@/components/FilterOption";
-// import useFetchData from "./hooks/useFetchData";
 import { PFButton } from "@/components/PFButton";
 import { OrderCardMobile } from "@/components/OrderCardMobile";
 import { DataRenderer } from "@/components/DataRenderer";
-// import { Pagination } from "@/components/Pagination";
 import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
+import { useSwipeable } from "react-swipeable";
+import { motion, AnimatePresence } from "framer-motion";
+import { formatDateWithString } from "@/utils/helpers";
 
 const OrderPage = () => {
   const {
@@ -39,39 +34,68 @@ const OrderPage = () => {
     filterDropdownOptions,
     isDateOpen,
     onDateClose,
-    //openDateModal,
     anchorPosition,
     onCloseCancelOrder,
     isCancelOrderOpen,
     navigateToSettings,
     tabValue,
-    //isTeamFilterOpen,
-    //setIsTeamFilterOpen,
     onClickFilter,
-    //isGroupFilterOpen,
-    //setIsGroupFilterOpen,
     preselectedFilters,
     activeTab,
     allOrders,
     isAdmin,
     isLoading,
     count,
-    // currentPage,
     formatTableData,
     employeeFormatTableData,
     setActiveFilters,
     setPreselectedFilters,
     handleFetchOrders,
+    currentPage,
   } = useOrdersPage();
+
   const { top, left, right, bottom } = anchorPosition;
+  const [searchQuery, setSearchQuery] = useState("");
   const { business } = useUser();
+
+  // Calculate total pages
+  const totalPages = Math.ceil(count / ITEMS_PER_PAGE);
+
+  // Swipe handlers for pagination
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: () => {
+      if (currentPage < totalPages) {
+        onPageChange({ page: currentPage + 1, rowsPerPage: ITEMS_PER_PAGE });
+      }
+    },
+    onSwipedRight: () => {
+      if (currentPage > 1) {
+        onPageChange({ page: currentPage - 1, rowsPerPage: ITEMS_PER_PAGE });
+      }
+    },
+    preventScrollOnSwipe: true,
+    trackTouch: true,
+  });
+
   const onPageChange = (data: { page: number; rowsPerPage: number }) => {
-    handleFetchOrders(data?.page);
+    handleFetchOrders(data.page);
   };
+
+  const filteredOrders = useMemo(() => {
+    const cleanedSearchQuery = searchQuery.startsWith("#")
+      ? searchQuery?.slice(1)?.toLowerCase?.()
+      : searchQuery?.toLowerCase?.();
+    return allOrders.filter(
+      (item: any) =>
+        item.order_no?.toLowerCase?.()?.includes(cleanedSearchQuery) ||
+        item?.status?.toLowerCase?.()?.includes(cleanedSearchQuery) ||
+        formatDateWithString(item.createdAt)?.toLowerCase?.()?.includes(cleanedSearchQuery)
+    );
+  }, [allOrders, searchQuery]);
 
   const tableEmptyState = (
     <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2">
-      <EmptyState className="h-[100px] w-[100px]" />
+      <EmptyState className="w-40 h-40" />
       <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
         No orders
       </Typography>
@@ -87,8 +111,8 @@ const OrderPage = () => {
         <div className="flex flex-row sm:flex-col sm:gap-y-3 sm:items-start items-center justify-between">
           <div className="w-full sm:mb-2">
             <div className="sm:flex justify-between items-center w-full">
-              <div className="sm:flex flex-col hidden">
-                <Typography className="hidden sm:flex text-lg !font-cormorant font-bold">
+              <div className="sm:flex sm:!ml-2 flex-col hidden">
+                <Typography className="text-lg !font-cormorant font-bold">
                   Orders
                 </Typography>
               </div>
@@ -102,7 +126,6 @@ const OrderPage = () => {
                     triggerComponent={
                       business?.logoUrl ? (
                         <div className="h-10 w-10 rounded-full border border-gray-100 border-solid">
-                          {" "}
                           <Image
                             src={business?.logoUrl || ""}
                             className="h-full w-full rounded-full block object-cover"
@@ -122,7 +145,7 @@ const OrderPage = () => {
                 </div>
               </div>
             </div>
-            <Typography className="hidden sm:block -mt-2 font-medium text-xs text-textColorGray500">
+            <Typography className="hidden sm:block sm:!ml-2 -mt-2 font-medium text-xs text-textColorGray500">
               Manage all your orders
             </Typography>
           </div>
@@ -136,7 +159,9 @@ const OrderPage = () => {
                   borderRadius: "80px !important",
                 },
               }}
-            />{" "}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
             <PFIconButton shape={ButtonShapes.rounded} className="bg-pfOrange">
               <Filter className="text-textColor text-sm" />
             </PFIconButton>
@@ -168,7 +193,6 @@ const OrderPage = () => {
             }
           />
         </div>
-        {/* sm:w-[calc(100vw-32px)] */}
         <div
           className="flex flex-row items-start gap-x-3 text-xs sm:w-full xs:w-[calc(100vw-32px)] xs:overflow-x-auto whitespace-nowrap hide-scrollbar"
           style={{
@@ -197,10 +221,9 @@ const OrderPage = () => {
             </button>
           ))}
         </div>
-
         <PFTable
           isLoading={isLoading}
-          className=" h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
+          className="h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto sm:hidden"
           tableData={
             isAdmin
               ? employeeFormatTableData(allOrders)
@@ -214,56 +237,59 @@ const OrderPage = () => {
           headerRowClassName="!h-6"
           headerCellClassName="py-[6px] text-start px-4 text-xs"
           bodyCellClassName="text-start border-b border-solid border-badgeBg !py-2 !px-4 text-xs"
-          // hasMore={tableData?.length > ITEMS_PER_PAGE}
           initRowsPagePage={ITEMS_PER_PAGE}
           onPageChange={onPageChange}
           totalItems={count}
           customCellClassName="text-end"
         />
-        <div className="hidden sm:flex h-[calc(100vh-200px)] sm:h-[calc(100vh-240px)] flex-col">
+        <div className="hidden sm:flex flex-col">
           <DataRenderer
             isLoading={isLoading}
             isEmpty={!allOrders?.length}
             renderEmpty={
-              <div className="h-full w-full flex flex-col items-center justify-center text-center gap-y-2 bg-white">
-                <EmptyState className="h-[100px] w-[100px]" />
-                <Typography className="text-lg font-bold text-textColor !font-cormorant mt-1">
-                  No orders
-                </Typography>
-                <Typography className=" text-center text-xs text-textColor">
-                  You don’t have any orders yet.
-                </Typography>
+              <div className="flex items-center justify-center h-[calc(100vh-320px)] w-full">
+                <div className="">{tableEmptyState}</div>
               </div>
             }
           >
             {() => (
               <Box
-                className="flex flex-col overflow-y-auto gap-3 pb-6 flex-1 hide-scrollbar"
+                {...swipeHandlers}
+                className="flex flex-col h-[calc(100vh-240px)] overflow-y-auto gap-3 px-2 py-4 hide-scrollbar"
                 style={{
                   overscrollBehaviorY: "none",
                   WebkitOverflowScrolling: "auto",
                 }}
               >
-                {allOrders.map((item: any, index) => (
-                  <OrderCardMobile
-                    orderId={item?.order_no}
-                    id={item?.id}
-                    status={item?.status}
-                    amount={item?.amount}
-                    date={item?.createdAt}
-                    key={index}
-                  />
-                ))}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentPage}
+                    initial={{ x: 100, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    exit={{ x: -100, opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="flex flex-col gap-3"
+                  >
+                    {filteredOrders.map((item: any, index) => (
+                      <OrderCardMobile
+                        orderId={item?.order_no}
+                        id={item?.id}
+                        status={item?.status}
+                        amount={item?.amount}
+                        date={item?.createdAt}
+                        key={index}
+                      />
+                    ))}
+                  </motion.div>
+                </AnimatePresence>
+                {filteredOrders.length > 0 && (
+                  <div className="text-center text-xs text-gray-400 mt-3">
+                    Page {currentPage} of {totalPages}
+                  </div>
+                )}
               </Box>
             )}
           </DataRenderer>
-          {/* <Pagination
-            activePage={+currentPage}
-            totalCount={count}
-            onChange={(event) => {
-              onPageChange({ page: event?.page, rowsPerPage: event?.limit });
-            }}
-          /> */}
         </div>
       </div>
       <PFModal
@@ -282,29 +308,6 @@ const OrderPage = () => {
           endDateRequired={true}
         />
       </PFModal>
-
-      {/* <FilterOption
-        isOpen={isTeamFilterOpen}
-        onClose={() => setIsTeamFilterOpen(false)}
-        isLoading={isLoadingTeamMembers}
-        title="Select team member"
-        value=""
-        options={teamMembers?.map((item: any) => ({
-          ...item,
-          value: item?.id,
-          name: item?.email,
-        }))}
-        onSelect={() => {}}
-      />
-
-      <FilterOption
-        isOpen={isGroupFilterOpen}
-        onClose={() => setIsGroupFilterOpen(false)}
-        title="Select group"
-        value=""
-        options={[]}
-        onSelect={() => {}}
-      /> */}
       <CancelOrderModal
         isOpen={isCancelOrderOpen}
         onClose={onCloseCancelOrder}

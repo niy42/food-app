@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState, useEffect, Fragment, ChangeEvent } from "react";
+import React, { useState, useEffect, ChangeEvent } from "react";
 import IconButton from "@mui/material/IconButton";
 import Checkbox from "@mui/material/Checkbox";
 import Table from "@mui/material/Table";
@@ -140,7 +140,7 @@ function GroupRow({
   } = useCustomTableActions();
   const router = useRouter();
   return (
-    <Fragment>
+    <>
       <TableRow
         className="bg-white border-0 border-none !rounded-full"
         sx={{ borderRadius: "20% !important" }}
@@ -349,10 +349,11 @@ function GroupRow({
       <PFModal
         isOpen={isEditTeamModal}
         onClose={() => setIsEditTeamModal(false)}
-        className="p-4 rounded-lg w-[440px] "
+        className="p-4 rounded-lg w-[440px]"
+        maxHeight={"150vh"}
       >
         <CreateTeamModal
-          headerText="Edit group"
+          headerText="Edit groupx"
           buttonActionText="Save changes"
           handleClose={() => setIsEditTeamModal(false)}
           handleFetchTeamGroup={handleFetchTeamGroup}
@@ -410,7 +411,7 @@ function GroupRow({
         member={selectedMember}
         handleFetchTeamGroup={handleFetchTeamGroup}
       />
-    </Fragment>
+    </>
   );
 }
 

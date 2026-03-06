@@ -78,6 +78,8 @@ const useSettingsNotifications = () => {
     handleNotification({ email: emailValue, push: pushValue });
   };
 
+  console.log(business)
+
   useEffect(() => {
     setPushValue(!!business?.allowPushNotification);
     setEmailValue(!!business?.allowEmailNotification);

@@ -2,9 +2,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { CashViewer } from "@/components/CashViewer";
-import { Box, Typography } from "@mui/material";
+import { Box, ButtonBase, Typography } from "@mui/material";
 import { ITEMS_PER_PAGE } from "@/constants";
 import { PFDropdown } from "@/components/PFDropdown";
 import { DropdownOptionProps } from "@/utils/interfaces";
@@ -14,7 +14,6 @@ import {
   initializeOrderPayment,
   removeFromCheckout,
 } from "@/service/order.service";
-import PaystackPop from "@paystack/inline-js";
 import { useToast } from "@/utils/useToast";
 import DP from "@/assets/image/user-default.png";
 import useUser from "@/utils/useUser";
@@ -27,13 +26,15 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { paymentMethodsEnum } from "@/components/PaymentMethodModal";
-import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import { useDashboardData } from "@/utils/useDashboardData";
+import { getNearestISODate } from "@/utils/helpers";
+import { NAIRA } from "@/utils/constants";
 
 const useCheckOutPageUtils = () => {
   const { successToast, errorToast } = useToast();
   const { isEmployee, user, resetUserReduxData } = useUser();
   const { handleNavigation } = usePush();
-  const { updateDashboardCheckout } = useDashboardCounts();
+  const { reduxDashboardData, updateDashboardCheckout } = useDashboardData();
 
   const [checkoutData, setCheckoutData] = useState([]);
   const [allCheckoutData, setAllCheckoutData] = useState<any>([]);
@@ -109,7 +110,9 @@ const useCheckOutPageUtils = () => {
     const filteredData = formatTableData({
       dataItems: checkedCheckoutData,
     });
-    setCheckoutData(filteredData.slice(0, itemsPage));
+    setCheckoutData(
+      checkedCheckoutData?.length ? filteredData.slice(0, itemsPage) : []
+    );
   };
 
   // Handle individual checkbox change
@@ -126,6 +129,16 @@ const useCheckOutPageUtils = () => {
       )
     );
   };
+
+  const handleFetchCheckout = useCallback(async () => {
+    try {
+      const { data } = await fetchCheckout();
+      updateDashboardCheckout(data);
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
 
   const headers = [
     <Box className="flex gap-1 items-center" key={0}>
@@ -145,6 +158,7 @@ const useCheckOutPageUtils = () => {
 
   const formatTableData = ({ dataItems }: { dataItems: any }) => {
     return dataItems?.map((item: any) => {
+      const sideAmount = item?.sides?.reduce((price: number, sideItem: any) => price + (+sideItem?.price || 0), 0)
       const managementAmount =
         (item?.pantryItem?.price *
           (item?.quantity * Number(item?.checkout?.management_percentage))) /
@@ -176,6 +190,14 @@ const useCheckOutPageUtils = () => {
                     </span>
                     <span>({item?.quantity})</span>
                   </Typography>
+                  <Box className="flex flex-wrap gap-1 max-w-[200px]">
+                    {item?.sides?.map((side: any, i: number) => (
+                      <ButtonBase
+                        className="!text-[10px] !font-light !rounded-full !bg-[#feb82b50] !px-2"
+                        key={i}
+                      >{`${side?.name}-${NAIRA}${side?.price}`}</ButtonBase>
+                    ))}
+                  </Box>
                 </div>
               ) : (
                 <>
@@ -195,14 +217,24 @@ const useCheckOutPageUtils = () => {
         1: isEmployee ? (
           <CashViewer
             className="text-xs"
-            amount={(item?.pantryItem?.price || 0) * item.quantity || 0}
+            amount={((item?.pantryItem?.price || 0) * item.quantity || 0) + sideAmount}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
         ) : (
-          <Typography className="text-xs !text-textColor">
-            {`${item?.pantryItem?.name || ""} (${item.quantity})`}
-          </Typography>
+          <Box>
+            <Typography className="text-xs !text-textColor">
+              {`${item?.pantryItem?.name || ""} (${item.quantity})`}
+            </Typography>
+            <Box className="flex flex-wrap gap-1 max-w-[200px]">
+              {item?.sides?.map((side: any, i: number) => (
+                <ButtonBase
+                  className="!text-[10px] !font-light !rounded-full !bg-[#feb82b50] !px-2"
+                  key={i}
+                >{`${side?.name}-${NAIRA}${side?.price}`}</ButtonBase>
+              ))}
+            </Box>
+          </Box>
         ),
         2: (
           <>
@@ -261,13 +293,13 @@ const useCheckOutPageUtils = () => {
             className="text-xs"
             amount={
               isEmployee
-                ? (item?.pantryItem?.price * item.quantity || 0) -
+                ?( (item?.pantryItem?.price * item.quantity || 0) + sideAmount) -
                   managementAmount
                 : Number(item.checkout.management_percentage) === 100
-                ? item?.pantryItem?.price * item.quantity
+                ? (item?.pantryItem?.price * item.quantity) + sideAmount
                 : item?.checkout?.processed
                 ? item?.checkout?.total_amount_by_management
-                : Number(item?.pantryItem?.price * item.quantity) -
+                : (Number(item?.pantryItem?.price * item.quantity) + sideAmount) -
                   Number(item?.checkout?.total_amount_by_employee)
             }
             valueClassName="!text-textColor"
@@ -305,8 +337,7 @@ const useCheckOutPageUtils = () => {
   const fetchBusinessCheckout = async () => {
     setIsCheckoutLoading(true);
     try {
-      const { data } = await fetchCheckout();
-      updateDashboardCheckout(data.length);
+      const data = reduxDashboardData?.checkout;
       const totalAmount = await data.reduce((total: any, item: any) => {
         const subTotal = item?.pantryItem?.price * item.quantity;
         return total + subTotal;
@@ -347,8 +378,9 @@ const useCheckOutPageUtils = () => {
         dataItems: checkedFormatData,
       });
       setAllCheckoutData(checkedFormatData);
-      await setCheckoutData(filteredData.slice(0, itemsPage));
+      setCheckoutData(filteredData?.slice(0, itemsPage));
     } catch (error) {
+      setCheckoutData([]);
       console.error(error);
     }
     setIsCheckoutLoading(false);
@@ -356,13 +388,35 @@ const useCheckOutPageUtils = () => {
 
   useEffect(() => {
     fetchBusinessCheckout();
-  }, []);
+  }, [reduxDashboardData?.checkout]);
+
+  const delivery = reduxDashboardData?.checkout?.find(
+    (item: any) => item.checkout?.delivery_fee
+  );
+  const totalDeliveryFee = isEmployee
+    ? 0
+    : +delivery?.checkout?.delivery_fee || 0;
+
+  const allSides = reduxDashboardData?.checkout?.flatMap(
+    (item: any) => item?.sides
+  );
+
+  // Calculate the total price
+  const totalSidesPrice = allSides?.reduce((total: number, side: any) => {
+    return total + parseFloat(side.price);
+  }, 0);
 
   const initializeTransaction = async (paymentType: paymentMethodsEnum) => {
     setIsLoadingPayment(true);
     try {
       const { data, message } = await initializeOrderPayment({
         applyMealCredit: paymentType === paymentMethodsEnum.storeCredit,
+        ...(scheduledWindow?.date
+          ? { delivery_frequency: getNearestISODate(scheduledWindow?.date) }
+          : {}),
+        ...(scheduledWindow?.deliveryWindow
+          ? { delivery_window: scheduledWindow?.deliveryWindow }
+          : {}),
       });
       if (message === "Checkout completed") {
         setResponseMessage({
@@ -373,16 +427,12 @@ const useCheckOutPageUtils = () => {
         return setIsLoadingPayment(false);
       }
 
-      const { access_code, payment_link } = data;
-
-      if (payment_link) {
-        setCheckoutUrl(payment_link);
-
-        //  popup.resumeTransaction(access_code);
+      if (data?.payment_link) {
+        setCheckoutUrl(data?.payment_link);
       } else {
         successToast("Order placed successfully");
         setDashboardTab("orders");
-        handleNavigation(DashboardRoutes.root);
+        handleNavigation(DashboardRoutes.menu);
       }
     } catch (error: any) {
       setResponseMessage({
@@ -416,7 +466,9 @@ const useCheckOutPageUtils = () => {
       };
       await removeFromCheckout(reqData);
       successToast("Item removed from Cart");
-      await fetchBusinessCheckout();
+      setTimeout(() => {
+        handleFetchCheckout();
+      }, 500);
     } catch (error: any) {
       console.error(error);
       errorToast(error.message);
@@ -426,9 +478,9 @@ const useCheckOutPageUtils = () => {
   function onPaymentSuccessful() {
     setCheckoutUrl("");
     setDashboardTab("orders");
-    handleNavigation(DashboardRoutes.root);
+    handleNavigation(DashboardRoutes.orders);
     successToast("Order placed successfully");
-    fetchBusinessCheckout();
+    handleFetchCheckout();
   }
 
   function onScheduleDelivery(event: { date: string; deliveryWindow: string }) {
@@ -442,7 +494,8 @@ const useCheckOutPageUtils = () => {
     initializeTransaction,
     checkoutData,
     setCheckoutData,
-    checkoutTotalAmount,
+    checkoutTotalAmount:
+      checkoutTotalAmount + totalSidesPrice,
     logoutUser,
     navigateToSettings,
     itemsPage,
@@ -459,6 +512,7 @@ const useCheckOutPageUtils = () => {
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,
     scheduledWindow,
+    totalDeliveryFee,
     onScheduleDelivery,
     handleRemoveFromCheckout,
   };

@@ -117,6 +117,7 @@ const DeliveryDateModal = ({
           <FilterCalendar
             onConfirm={({ startDate }) => {
               const formatted = dayjs(startDate).format("MMMM D, YYYY");
+              console.log(formatted)
               setSelectedDate(formatted);
               onDateClose();
             }}

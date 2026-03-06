@@ -3,16 +3,13 @@
 "use client";
 
 import { FC, useState } from "react";
-import { Box, CardActionArea, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Image from "next/image";
 import Place from "@/assets/svg/place.svg";
 import pantry from "@/assets/image/pantry.jpg";
 import Star from "@/assets/image/star.png";
-import Halal from "@/assets/svg/waiterlogo.svg";
-import VegetarianIcon from "@/assets/svg/vegetarian.svg";
-import VeganIcon from "@/assets/svg/vegan.svg";
 import { PFModal } from "../PFModal";
 import { DietaryNeeds } from "../DietaryNeeds";
 import { capitalizeFirstLetter } from "@/utils/helpers";
@@ -43,9 +40,16 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
   sx,
   children,
 }) => {
-  const vendor = data;
+  const vendor = data?.vendorDetails;
+  const { paramsId } = data;
+  console.log("paramsId", paramsId);
+  console.log("Vendors: ", data?.vendors);
+  const selectedVendor = data.vendors?.find(
+    (vendor: any) => vendor?.id === Number(paramsId)
+  );
+  console.log("Vendor Detail: ", vendor);
+  console.log("Selected vendor: ", selectedVendor);
   const [isOpen, setIsOpen] = useState(false);
-
   const vendorData = {
     name: capitalizeFirstLetter(vendor?.name),
     location: vendor?.address,
@@ -233,15 +237,26 @@ export const PFPlaceCard: FC<PFPlaceCardProps> = ({
         ) : (
           <CardContent className="p-4">
             <Box className="relative flex flex-col md:flex-row gap-12">
-              <Box className="w-1/4 h-40 bg-gray-300 rounded-xl overflow-hidden">
-                <Image
-                  src={vendorData.imageUrl}
-                  alt="vendor-image"
-                  className="w-full h-full object-cover"
-                  width={300}
-                  height={144}
-                />
+              <Box className="relative h-auto w-auto bg-gray-300 rounded-xl overflow-hidden">
+                {selectedVendor ? (
+                  <Image
+                    src={selectedVendor.logoUrl ?? vendorData.imageUrl}
+                    alt="vendor-image"
+                    height={350}
+                    width={400}
+                    className="object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={vendorData.imageUrl}
+                    alt="vendor-image"
+                    height={350}
+                    width={400}
+                    className="object-cover"
+                  />
+                )}
               </Box>
+
               <Box className="w-full md:w-2/3 flex justify-between">
                 <Box className="flex flex-col gap-y-3">
                   <Typography className="!font-cormorant !text-lg !font-semibold text-textColor">

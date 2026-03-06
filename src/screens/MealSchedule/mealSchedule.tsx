@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
+
+"use client";
 import { PFButton } from "@/components/PFButton";
 import { Typography } from "@mui/material";
 import Image from "next/image";
@@ -10,13 +12,12 @@ import EmptyState from "@/assets/svg/orders-empty.svg";
 import PlusIcon from "@/assets/svg/plus.svg";
 import CloseIcon from "@/assets/svg/closeIcon.svg";
 import { TIME_PERIODS } from "@/constants";
-import classNames from "classnames";
 import useMealSchedule from "./hooks/useMealSchedules";
 
 const MealSchedule = () => {
   const {
     dayOptions,
-    timeOptions,
+    // timeOptions,
     dayTextfieldProps,
     timeTextfieldProps,
     onDaySelect,
@@ -59,23 +60,26 @@ const MealSchedule = () => {
                     {item?.name || ""}
                   </Typography>
                 </div>
-                {item.schedule.map((itemSchedule: any) => (
+                {item.schedule?.map((itemSchedule: any) => (
                   <div
                     key={`${item.id}-${itemSchedule.id}`}
                     className="flex flex-row gap-x-2 items-center justify-start"
                   >
                     <div className="flex-1 flex flex-row gap-x-2">
-                      <PFDropdown
-                        options={dayOptions}
-                        isForm
-                        textFieldProps={{
-                          ...dayTextfieldProps,
-                          value: itemSchedule?.day?.name,
-                        }}
-                        onSelect={(value) =>
-                          onDaySelect(value, item, itemSchedule)
-                        }
-                      />
+                      {dayOptions && (
+                        <PFDropdown
+                          options={dayOptions}
+                          disabled={dayOptions.length === 0}
+                          isForm
+                          textFieldProps={{
+                            ...dayTextfieldProps,
+                            value: itemSchedule?.day?.name,
+                          }}
+                          onSelect={(value) =>
+                            onDaySelect(value, item, itemSchedule)
+                          }
+                        />
+                      )}
                       <PFDropdown
                         options={TIME_PERIODS}
                         isForm

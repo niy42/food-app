@@ -63,11 +63,11 @@ const NotificationModal: FC<NotificationModalProps> = ({
           <Box className="flex flex-col gap-y-4 w-full">
             {allNotifications?.map((item: any, index) => (
               <button
-                className="flex flex-row gap-x-3 items-center text-left rounded-lg py-3 px-4 text-xs text-textSecondaryGrey bg-textInitialGrey w-full"
+                className="flex gap-1 flex-col items-start text-left rounded-lg py-3 px-4 text-xs text-textSecondaryGrey bg-textInitialGrey w-full"
                 key={index}
               >
-                {item?.icon}
-                {item?.text}
+                <b>{item?.title}</b>
+                {item?.content}
               </button>
             ))}
           </Box>

@@ -63,8 +63,11 @@ const useCreateTeamModal = ({
 
       if (selectedGroup) {
         reqData.groupId = selectedGroup.id || 0;
-        await updateTeamGroup(reqData as UpdateTeamGroup);
+        console.log("Updating team group with data:", reqData);
+        const response = await updateTeamGroup(reqData as UpdateTeamGroup);
+        console.log("updateTeamGroup response:", response);
       } else {
+        console.log("Creating new team group with data:", reqData);
         await createTeamGroup(reqData as TeamGroup);
       }
       successToast("Group created successfully!");

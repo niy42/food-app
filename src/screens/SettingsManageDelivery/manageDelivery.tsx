@@ -105,14 +105,25 @@ const ManageDelivery = () => {
   };
 
   useEffect(() => {
-    const deliveryScheduleRes = Object.entries(
-      business?.delivery_schedule || {}
-    )?.flatMap(([weekDay, deliveryTimes]) =>
-      (deliveryTimes as string[]).map((deliveryTime) => ({
-        weekDay,
-        deliveryTime,
-      }))
-    );
+    // const deliveryScheduleRes: { weekDay: string; deliveryTime: string }[] =
+    //   Object.entries(business?.delivery_schedule || {})?.flatMap(
+    //     ([weekDay, deliveryTimes]) =>
+    //       (deliveryTimes as string[]).map((deliveryTime) => ({
+    //         weekDay,
+    //         deliveryTime,
+    //       }))
+    //   );
+
+    const deliveryScheduleRes: { weekDay: string; deliveryTime: string }[] =
+      Array.from(
+        {
+          length: Object.values(business?.delivery_schedule || {}).flat()
+            .length,
+        },
+        () => ({ weekDay: "", deliveryTime: "" })
+      );
+
+    // console.log("Delivery schedules: ", deliveryScheduleRes);
     setSelectedDeliveries(deliveryScheduleRes);
     setAddress(business?.address || "");
     setCountry(business?.country || "");
@@ -304,39 +315,49 @@ const ManageDelivery = () => {
             </Typography>
 
             <div className="my-4 flex flex-col gap-4">
-              {selectedDeliveries.map((selectedDelivery, index) => (
-                <DeliveryOptionCard
-                  selectedDeliveries={selectedDeliveries}
-                  selectedWeekDay={selectedDelivery?.weekDay}
-                  deliverySchedules={selectedDelivery?.deliveryTime}
-                  onSelectDay={(selected) => {
-                    const filterItems = selectedDeliveries?.filter(
-                      (item) => item?.weekDay && item?.weekDay !== selected
-                    );
-                    setSelectedDeliveries([
-                      ...filterItems,
-                      {
-                        weekDay: selected,
-                        deliveryTime: "",
-                      },
-                    ]);
-                  }}
-                  onSelectDeliverySchedule={(selected) => {
-                    const filterItems = selectedDeliveries?.filter(
-                      (item) => item?.weekDay !== selectedDelivery?.weekDay
-                    );
-                    setSelectedDeliveries([
-                      ...filterItems,
-                      {
-                        weekDay: selectedDelivery?.weekDay,
-                        deliveryTime: selected,
-                      },
-                    ]);
-                  }}
-                  key={index}
-                  onRemoveRow={() => handleRemoveRow(index)}
-                />
-              ))}
+              {selectedDeliveries?.map((selectedDelivery, index) => {
+                const selectedDeliveryWeekDay =
+                  selectedDelivery?.weekDay.toLowerCase() === "mon"
+                    ? "Monday"
+                    : selectedDelivery?.weekDay?.toLowerCase() === "tue"
+                    ? "Tuesday"
+                    : selectedDelivery?.weekDay?.toLowerCase() === "wed"
+                    ? "Wednesday"
+                    : selectedDelivery?.weekDay?.toLowerCase() === "thur"
+                    ? "Thursday"
+                    : selectedDelivery?.weekDay?.toLowerCase() === "fri"
+                    ? "Friday"
+                    : selectedDelivery?.weekDay?.toLowerCase() === "sat"
+                    ? "Saturday"
+                    : selectedDelivery?.weekDay;
+                return (
+                  <DeliveryOptionCard
+                    key={selectedDelivery.weekDay || index}
+                    selectedDeliveries={selectedDeliveries}
+                    selectedWeekDay={selectedDeliveryWeekDay}
+                    deliverySchedules={selectedDelivery?.deliveryTime}
+                    onSelectDay={(selected) => {
+                      setSelectedDeliveries((prev) =>
+                        prev.map((item, i) =>
+                          i === index
+                            ? { ...item, weekDay: selected, deliveryTime: "" }
+                            : item
+                        )
+                      );
+                    }}
+                    onSelectDeliverySchedule={(selected) => {
+                      setSelectedDeliveries((prev) =>
+                        prev.map((item, i) =>
+                          i === index
+                            ? { ...item, deliveryTime: selected }
+                            : item
+                        )
+                      );
+                    }}
+                    onRemoveRow={() => handleRemoveRow(index)}
+                  />
+                );
+              })}
             </div>
             <div className="w-full flex text-sm text-textColorGray500 mt-4">
               <div

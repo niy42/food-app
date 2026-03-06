@@ -10,12 +10,13 @@ import { ITEMS_PER_PAGE } from "@/constants";
 import useMemberDetailsUtils from "./memberDetailsUtils";
 //import { appendQueryParams } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { useRouter } from "next/navigation";
+
 import EmptyState from "@/assets/svg/empty-orders-state.svg";
 
-function MemberDetails({ id }: { id: string }) {
-  const { headers, tableData, teamMember } = useMemberDetailsUtils({
-    id: parseInt(id || ""),
-  });
+function MemberDetails() {
+  const { headers, tableData, teamMember } = useMemberDetailsUtils();
+  const router = useRouter();
 
   // const [customTableData, setTableData] = useState(
   //   tableData.slice(0, ITEMS_PER_PAGE)
@@ -50,7 +51,11 @@ function MemberDetails({ id }: { id: string }) {
       <Box className="basis-[25%] h-[70vh]">
         <Typography className="mb-4">
           <Link
-            href={`${DashboardRoutes.root}`}
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              router.back();
+            }}
             className=" text-textColor flex gap-2 items-center"
           >
             <KeyboardBackspaceIcon className="text-sm" />
@@ -58,7 +63,7 @@ function MemberDetails({ id }: { id: string }) {
           </Link>
         </Typography>
         <div className=" h-full">
-          <ProfileCard teamMember={teamMember} />
+          <ProfileCard teamMember={teamMember!} />
         </div>
       </Box>
       <Box className="basis-[75%] ">

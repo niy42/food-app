@@ -47,38 +47,53 @@ export interface BusinessSummary {
   name?: string;
 }
 
-// export interface PantryItem {
-//   id: number;
-//   bd_product_id: string;
-//   bd_branch_id: string | null;
-//   name: string;
-//   price: number;
-//   imageUrl: string;
-//   category: string;
-//   price_tier: string | null;
-//   isActive: boolean;
-//   description: string;
-//   cuisine_type: string | null;
-//   allergy_note: string;
-//   preparation_time: string;
-//   dietary: string | null;
-//   isLocal: boolean;
-//   isContinental: boolean;
-//   isFitFamMeals: boolean;
-//   isGlutenIntolerantOrSensitive: boolean;
-//   isHalal: boolean;
-//   isKosher: boolean;
-//   isVegetarian: boolean;
-//   isVegan: boolean;
-//   isDiabetic: boolean;
-//   isLactoseIntolerant: boolean;
-//   isSugarFree: boolean;
-//   isPescatarian: boolean;
-//   createdAt: string;
-//   updatedAt: string;
-//   deletedAt: string | null;
-//   business: BusinessSummary;
-// }
+export interface Role {
+  id: number;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+}
+
+export interface Group {
+  id: number;
+  name: string;
+  is_default: boolean;
+  management_percentage: string;
+  member_percentage: string;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+}
+
+export interface Invitee {
+  id: number;
+  first_name: string;
+  last_name: string;
+  address: string | null;
+  email: string;
+  phone_no: string;
+  avatarUrl: string;
+  isActive: boolean;
+  orderPausedTill: string | null;
+  role: Role;
+  group: Group;
+  checkouts: Checkout[];
+}
+
+export interface TeamMember {
+  id: number;
+  email?: string;
+  token?: string;
+  accepted?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+  deletedAt?: string | null;
+  role?: Role;
+  invitee?: Invitee;
+  image?: string;
+  name?: string;
+}
 
 export type AllCheckoutData = AllCheckoutDataItem[];
 

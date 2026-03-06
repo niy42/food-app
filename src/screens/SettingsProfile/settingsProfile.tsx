@@ -12,6 +12,8 @@ import useUser from "@/utils/useUser";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import DP from "@/assets/image/user-default.png";
 import classNames from "classnames";
+import { AddressField } from "@/components/AddressField";
+import { Controller } from "react-hook-form";
 
 const SettingsProfile = () => {
   const {
@@ -128,7 +130,7 @@ const SettingsProfile = () => {
                 </div>
                 <button
                   className={classNames(
-                    "py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid",
+                    "hidden py-1 px-[10px] rounded-full font-semibold text-xs border border-otpBorder border-solid",
                     {
                       "bg-textInitialGrey text-textColorGray500 cursor-not-allowed":
                         !bizLogo,
@@ -199,12 +201,26 @@ const SettingsProfile = () => {
                 />
               }
             />
-            <BDTextField
-              name="address"
-              control={control}
-              className="rounded-full text-sm sm:text-base"
-              placeholder={isAdmin ? "Company address" : "Address"}
+
+      <Controller
+          name="address"
+          control={control}
+          render={({ field: { onChange, value }, fieldState: { error } }) => (
+            <AddressField
+              textFieldProps={{
+                placeholder: isAdmin ? "Company address" : "Address",
+                errorText: error?.message,
+              }}
+              // maxDialogWidth={500}
+              maxHeight={250}
+              value={value}
+              isForm
+              onSelect={(_, event) => {
+                onChange(event?.name);
+              }}
             />
+          )}
+        />
             {isAdmin && (
               <div className="flex flex-row gap-x-3 sm:flex-col sm:gap-y-3">
                 <BDTextField

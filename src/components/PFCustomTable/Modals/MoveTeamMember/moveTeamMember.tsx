@@ -52,6 +52,10 @@ const MoveTeamMember = ({
           hasSearch
           itemTextClassName="!font-medium"
           onSelect={handleGroupSelect}
+          textFieldProps={{ className: "!h-12" }}
+          maxHeight={200}
+          menuListClassName="!gap-y-0"
+          itemClassName="!p-1"
         />
         <div className="flex flex-row gap-x-2">
           <PFButton

@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useEffect, useState } from "react";
+import React, { ReactNode, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -16,9 +16,10 @@ import useUser from "@/utils/useUser";
 import Link from "next/link";
 import { getUserPantry } from "@/service/user.profile.service";
 import { useToast } from "@/utils/useToast";
-import { getSettingTab, setSettingTab } from "@/utils/utils";
 import MobileSetting from "../MobileSetting/mobileSetting";
 import BrevoChatWidget from "../BrevoChatWidget";
+import { usePathname, useRouter } from "next/navigation";
+// import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 function TabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -60,113 +61,73 @@ const handleOpenChat = () => {
   }
 };
 
-const SettingLayout = () => {
+const SettingLayout = ({ children }: { children: ReactNode }) => {
   const [value, setValue] = useState(0);
+  const pathname = usePathname();
+
   const { isAdmin, isEmployee } = useUser();
   const { infoToast } = useToast();
-  const tab = getSettingTab();
-  const [isChatOpen, setIsChatOpen] = useState(false);
+  const router = useRouter();
 
-  const handleChange = async (event: any, newValue: any) => {
-    const result = event.target.textContent.toLowerCase();
-    if (isEmployee && event.target.textContent === "Meal schedule") {
+  // const handleChange = async (event: any, newValue: any) => {
+  //   if (isEmployee && event.target.textContent === "Meal schedule") {
+  //     const { data } = await getUserPantry();
+  //     if (data.length < 1) {
+  //       infoToast("Please add meals to your pantry!");
+  //       return setValue(1);
+  //     }
+  //   }
+  //   if (isEmployee) {
+  //     if (newValue === 5) {
+  //       const link = "https://pocketfood.io/#faqs";
+  //       window.open(link, "_blank");
+  //       return;
+  //     } else if (newValue === 6) {
+  //       handleOpenChat();
+  //       return;
+  //     }
+  //   } else {
+  //     if (newValue === 5) {
+  //       const link = "https://pocketfood.io/#faqs";
+  //       window.open(link, "_blank");
+  //       return;
+  //     } else if (newValue === 6) {
+  //       handleOpenChat();
+  //       return;
+  //     }
+  //   }
+  //   router.push(event.target.href);
+  //   setValue(newValue);
+  // };
+
+  const handleChange = async (_: any, newValue: number) => {
+    const selectedField = filteredFields[newValue];
+    if (!selectedField) return;
+
+    // Employee-only Meal schedule guard
+    if (isEmployee && selectedField.value === "Meal schedule") {
       const { data } = await getUserPantry();
       if (data.length < 1) {
         infoToast("Please add meals to your pantry!");
-        return setValue(1);
+        return setValue(1); // fallback index
       }
     }
-    if (isEmployee) {
-      if (newValue === 5) {
-        const link = "https://pocketfood.io/#faqs";
-        window.open(link, "_blank");
-        return;
-      } else if (newValue === 6) {
-        handleOpenChat();
-        return;
-      }
-    } else {
-      if (newValue === 5) {
-        const link = "https://pocketfood.io/#faqs";
-        window.open(link, "_blank");
-        return;
-      } else if (newValue === 6) {
-        handleOpenChat();
-        return;
-      }
+
+    // External actions
+    if (selectedField.value === "FAQs") {
+      window.open("https://pocketfood.io/#faqs", "_blank");
+      return;
     }
-    setSettingTab(result);
+
+    if (selectedField.value === "Chat") {
+      handleOpenChat();
+      return;
+    }
+
+    // Default: internal route navigation
+    router.push(selectedField.path);
     setValue(newValue);
   };
-
-  useEffect(() => {
-    if (tab) {
-      switch (tab) {
-        case "profile":
-          setValue(0);
-          break;
-        case "pantry":
-          setValue(1);
-          break;
-        case "meal schedule":
-          setValue(2);
-          break;
-        case "notifications":
-          if (isEmployee) {
-            setValue(3);
-          } else {
-            setValue(2);
-          }
-          break;
-        case "manage subscriptions":
-          setValue(3);
-          break;
-        case "manage delivery":
-          setValue(4);
-          break;
-        default:
-          break;
-      }
-    }
-  }, [tab, isEmployee]);
-
-  useEffect(() => {
-    if (!isChatOpen) {
-      if ((window as any)?.BrevoConversations) {
-        (window as any).BrevoConversations("hide");
-      }
-    }
-  }, [isChatOpen]);
-
-  useEffect(() => {
-    const checkChatState = () => {
-      const chatDiv = document.querySelector("#brevo-conversations");
-      if (!chatDiv) return;
-
-      setIsChatOpen(
-        chatDiv.classList.contains("brevo-conversations--expanded")
-      );
-
-      const observer = new MutationObserver((mutations) => {
-        mutations.forEach(() => {
-          setIsChatOpen(
-            chatDiv.classList.contains("brevo-conversations--expanded")
-          );
-        });
-      });
-
-      observer.observe(chatDiv, {
-        attributes: true,
-        attributeFilter: ["class"],
-      });
-
-      return () => observer.disconnect();
-    };
-
-    const timeout = setTimeout(checkChatState, 1000);
-
-    return () => clearTimeout(timeout);
-  }, []);
 
   const filterSettingsFields = (fields: any) => {
     return fields
@@ -176,7 +137,8 @@ const SettingLayout = () => {
         } else {
           return (
             field.value !== "Manage subscriptions" &&
-            field.value !== "Meal Credit"
+            field.value !== "Meal Credit" &&
+            field?.value?.toLowerCase() !== "manage delivery"
           );
         }
       })
@@ -196,10 +158,67 @@ const SettingLayout = () => {
   };
   const filteredFields = filterSettingsFields(SETTINGS_FIELDS);
 
+  // useEffect(() => {
+  //   switch (pathname) {
+  //     case DashboardRoutes.settingProfile:
+  //       setValue(0);
+  //       break;
+  //     case DashboardRoutes.mealCredit:
+  //       if (isAdmin) {
+  //         setValue(1);
+  //       }
+  //       break;
+  //     case DashboardRoutes.pantry:
+  //       if (isEmployee) {
+  //         setValue(2);
+  //       }
+  //       break;
+  //     case DashboardRoutes.mealSchedule:
+  //       if (isEmployee) {
+  //         setValue(3);
+  //       }
+  //       break;
+  //     case DashboardRoutes.notifications:
+  //       if (isEmployee) {
+  //         setValue(4);
+  //       } else {
+  //         setValue(2);
+  //       }
+  //       break;
+  //     case DashboardRoutes.subscriptions:
+  //       if (isAdmin) {
+  //         setValue(3);
+  //       }
+  //       break;
+  //     case DashboardRoutes.delivery:
+  //       if (isAdmin) {
+  //         setValue(4);
+  //       } else {
+  //         setValue(5);
+  //       }
+  //       break;
+  //     default:
+  //       setValue(0);
+  //       break;
+  //   }
+  // }, [pathname, isEmployee]);
+
+  // --- Sync tab selection with pathname ---
+  useEffect(() => {
+    const idx = filteredFields.findIndex(
+      (field: any) => field.path === pathname
+    );
+    if (idx !== -1) {
+      setValue(idx);
+    } else {
+      setValue(0); // default fallback
+    }
+  }, [pathname, filteredFields]);
+
   return (
     <>
       <div className="h-[calc(100vh-156px)] sm:hidden flex flex-row gap-x-6 sm:gap-x-2">
-        <div className="h-full flex flex-col">
+        <div className="h-full flex w-52 flex-col">
           <div className="flex flex-col gap-y-4 justify-between flex-1">
             <Box
               sx={{
@@ -238,6 +257,8 @@ const SettingLayout = () => {
                     icon={item.icon}
                     iconPosition="start"
                     label={item.value}
+                    href={item.path}
+                    component={Link}
                     className="!justify-start min-h-7 !h-9 !py-[6px] !px-3 !normal-case text-sm font-normal rounded-lg"
                     sx={{
                       "&.Mui-selected": {
@@ -254,7 +275,7 @@ const SettingLayout = () => {
                 ))}
               </Tabs>
             </Box>
-            <div className="flex flex-col gap-y-4 bg-white rounded-lg w-[266px] sm:w-full px-[14px] pt-[10px] pb-5">
+            <div className="flex flex-col gap-y-4 bg-white rounded-lg w-52 sm:w-full px-[14px] pt-[10px] pb-5">
               <Typography className="text-xs text-textSecondaryGrey">
                 Connect with us on socials
               </Typography>
@@ -290,9 +311,7 @@ const SettingLayout = () => {
               className="w-full h-full"
             >
               {value === index && (
-                <Box sx={{ width: "100%", height: "100%" }}>
-                  {item.component}
-                </Box>
+                <Box sx={{ width: "100%", height: "100%" }}>{children}</Box>
               )}
             </div>
           ))}

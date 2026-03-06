@@ -18,6 +18,8 @@ import {
   updateUserProfile,
   uploadPhoto,
 } from "@/service/user.profile.service";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
+import { usePush } from "@/utils/usePush";
 
 const useSettingsProfile = () => {
   const { successToast, errorToast } = useToast();
@@ -32,6 +34,14 @@ const useSettingsProfile = () => {
     setReduxUser,
     handleFetchUser,
   } = useUser();
+
+    const { handleNavigation } = usePush();
+  
+    if(!business){
+      errorToast("You need to be a business owner to access this page.");
+      handleNavigation(DashboardRoutes.root);
+    }
+
   const [bizLogo, setBizLogo] = useState(
     isAdmin ? business?.logoUrl : user.avatarUrl
   );

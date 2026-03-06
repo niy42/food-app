@@ -2,16 +2,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { FC, ReactNode, useState, Dispatch } from "react";
+import { FC, ReactNode } from "react";
 import {
   Box,
   CardActionArea,
-  CircularProgress,
+  cardActionAreaClasses,
   Typography,
 } from "@mui/material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-import styles from "./pfMediaDetailsCard.module.css";
 import AddIcon from "@mui/icons-material/Add";
 import CheckOutlined from "@/assets/svg/checkedCirlcleOutlined.svg";
 import { CashViewer } from "../CashViewer";
@@ -19,14 +18,14 @@ import Image from "next/image";
 import ClockIcon from "@/assets/svg/clock.svg";
 import ChefImage from "@/assets/svg/chef-hat.svg";
 import useCustomMealCard from "./hooks/useCustomMealCard";
-import { PFTextArea } from "../PFTextArea/pfTextArea";
 import DefaultImage from "@/assets/image/pf-default.jpg";
 import { MealDetailsModal } from "../MealDetailsModal";
 import { DietaryNeeds } from "../DietaryNeeds";
-import { capitalizeFirstLetter, truncateText } from "@/utils/helpers";
+// import { capitalizeFirstLetter, truncateText } from "@/utils/helpers";
 
 export interface CustomMealCardProps {
   containerClassName?: string;
+  cardActionAreaClasses?: string;
   data: any;
   onClickCard?: () => void;
   onClickButton?: () => void;
@@ -37,10 +36,11 @@ export interface CustomMealCardProps {
 }
 
 export const CustomMealCard: FC<CustomMealCardProps> = ({
+  cardActionAreaClasses = "",
   containerClassName,
   data,
   sx,
-  onClickCard,
+  // onClickCard,
   isSelected,
   onClickButton,
   customActionIcon,
@@ -58,8 +58,9 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
         }`}
         elevation={0}
         sx={{
-          width: "100%",
+          width: "288px",
           height: "100%",
+          flexShrink: 0,
           backgroundColor: "#FFFFFF",
           ...sx,
         }}
@@ -105,7 +106,7 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
 
             {/* Content Section */}
             <Box className="flex flex-col gap-y-2 mt-4 h-[140px] relative">
-              <Typography className="!text-2xl !font-bold sm:!font-medium !capitalize text-textColor text-[16px] leading-[22px] truncate">
+              <Typography className="!text-xs !font-bold sm:!font-medium !capitalize text-textColor leading-[22px] truncate">
                 {meal?.name || ""}
               </Typography>
               <Box className="flex gap-x-1 items-start justify-start text-textOrange500">
@@ -125,30 +126,28 @@ export const CustomMealCard: FC<CustomMealCardProps> = ({
 
               {/* Footer Actions */}
               <Box className="flex items-center text-textColorGray500 justify-between h-6 pt-2">
-                <Typography className="flex items-center gap-x-2 text-[12px] leading-[16px]">
+                <Typography className="flex items-center gap-x-2 !text-xs leading-[16px]">
                   {meal?.preparation_time && (
                     <>
                       <ClockIcon
                         className="h-4 w-4 flex-shrink-0"
                         theme="primary"
                       />
-                      <span>Prep time: {meal?.preparation_time} mins</span>
+                      <span className="text-[10px]">
+                        Prep time: {meal?.preparation_time} mins
+                      </span>
                     </>
                   )}
-                  {/* <Typography className="flex items-center gap-x-2 text-[12px]">
-                      <StarIcon className="h-4 w-4" theme="primary" />
-                      <span>4.5</span>
-                    </Typography> */}
                 </Typography>
 
-                <Box className="absolute right-0 bottom-3 flex items-center gap-x-2">
+                <Box className="absolute right-0 bottom-0 flex items-center gap-x-2">
                   {meal?.isActive && (
                     <CardActionArea
                       onClick={(e: React.MouseEvent) => {
                         e.stopPropagation();
                         onClickButton?.();
                       }}
-                      className="bg-orange rounded-full h-12 w-12 flex items-center justify-center"
+                      className={`bg-orange rounded-full h-12 w-12 flex items-center justify-center ${cardActionAreaClasses}`}
                       aria-label="Open meal details"
                     >
                       {customActionIcon ? (

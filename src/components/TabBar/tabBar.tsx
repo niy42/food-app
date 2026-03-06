@@ -7,12 +7,14 @@ import Tab from "@mui/material/Tab";
 import Box from "@mui/material/Box";
 
 import { styled } from "@mui/material/styles";
+import Link from "next/link";
 
 export interface TabValueProps {
   name: string;
   value: React.ReactNode;
   icon: React.ReactNode;
   component?: React.ReactNode;
+  link?: string;
 }
 
 function a11yProps(index: number) {
@@ -25,10 +27,7 @@ function a11yProps(index: number) {
 export interface TabBarProps {
   tabOptions: TabValueProps[];
   value: number | boolean;
-  handleChange: (
-    event: React.SyntheticEvent,
-    newValue: number
-  ) => void;
+  handleChange: (event: React.SyntheticEvent, newValue: number) => void;
 }
 
 export const TabBar: React.FC<TabBarProps> = ({
@@ -87,6 +86,7 @@ export const TabBar: React.FC<TabBarProps> = ({
         <StyledTabs
           value={value}
           onChange={handleChange}
+          role="navigation"
           aria-label="basic tabs example"
           className="flex flex-row gap-x-3 rounded-full h-11 !min-h-11 py-[6px]"
         >
@@ -96,6 +96,8 @@ export const TabBar: React.FC<TabBarProps> = ({
               icon={item.icon}
               iconPosition="start"
               label={item.value}
+              component={Link}
+              href={item.link}
               className={`normal-case text-textColorGray500 h-8 min-h-8 px-4 py-2 flex flex-row items-center justify-center`}
               {...a11yProps(index)}
             />

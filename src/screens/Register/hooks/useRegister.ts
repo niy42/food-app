@@ -159,7 +159,7 @@ const useRegister = () => {
       if (!rest.first_name) {
         return handleNavigation(DashboardRoutes.settings);
       }
-      handleNavigation(DashboardRoutes.root)
+      handleNavigation(DashboardRoutes.menu)
     } catch {
       errorToast("Unable to complete your Google sign in");
     }

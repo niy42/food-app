@@ -119,7 +119,7 @@ export const removeMemberFromBusiness = (data: RemoveMemberFromBusiness) => {
   return request(url.removeMemberFromBusiness, data, apiMethod.DELETE);
 };
 
-export const FetchTeamMembersById = (data: { teamMemberId: number }) => {
+export const FetchTeamMembersById = (data: { teamMemberId: number|string }) => {
   return request(url.teamMember, data, apiMethod.GET);
 };
 

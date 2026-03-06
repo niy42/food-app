@@ -1,13 +1,13 @@
 /* hooks/useDashboardTeam.tsx */
 import { useEffect, useState, useCallback } from "react";
-import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
-import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import { useDashboardData } from "@/utils/useDashboardData";
 import { GroupType } from "../dashboardTeams";
+import { FetchTeamMembers, getTeamGroups } from "@/service/team.service";
 
 interface Invitee {
   id: number;
@@ -78,7 +78,11 @@ const useDashboardTeam = () => {
   const [mobileOpenValue, setMobileOpenValue] = useState<number | null>(null);
   const { handleNavigation } = usePush();
   const { business, resetUserReduxData } = useUser();
-  const { updateDashboardTeamMembers } = useDashboardCounts();
+  const {
+    updateDashboardTeamMembers,
+    updateDashboardGroup,
+    reduxDashboardData,
+  } = useDashboardData();
 
   const toggleOpenValue = (num: number) => {
     setMobileOpenValue(num === mobileOpenValue ? null : num);
@@ -87,19 +91,16 @@ const useDashboardTeam = () => {
   const handleFetchTeamGroup = useCallback(async () => {
     setIsGroupLoading(true);
     try {
-      const [groupResponse, membersResponse] = await Promise.all([
-        getTeamGroups(),
-        FetchTeamMembers({}),
-      ]);
-      const { groups, unverified } = groupResponse.data;
-      const teamMembers = membersResponse.data.teamMembers || [];
+      const groupResponse = reduxDashboardData?.teamGroup;
+      const teamMembers = reduxDashboardData?.teamMember?.teamMembers;
+      const { groups, unverified } = groupResponse;
 
       const getTeamMemberId = (email: string): number | undefined => {
         const member = teamMembers.find((m: TeamMember) => m.email === email);
         return member?.id;
       };
 
-      const filteredUnverified = unverified.map((item: GroupMember) => ({
+      const filteredUnverified = unverified?.map((item: GroupMember) => ({
         ...item,
         first_name: item.email,
         last_name: "",
@@ -116,41 +117,52 @@ const useDashboardTeam = () => {
       }));
 
       const updatedGroup: Group[] = newGroup?.length
-        ? newGroup.map((group) => ({
-            groupName: group.name,
-            isChecked: false,
-            id: group.id,
-            management_percentage: group.management_percentage,
-            member_percentage: group.member_percentage,
-            members: (group.members as GroupMember[]).map(
-              (item: GroupMember) => {
-                const teamMemberId = getTeamMemberId(item.email);
-                return {
-                  isChecked: false,
-                  name:
-                    `${item.first_name} ${item.last_name}`.trim() || item.email,
-                  status: item.isActive ? "Active" : "Inactive",
-                  orderStatus: item.orderPausedTill ? "Off" : "On",
-                  role: item.role.name,
-                  email: item.email,
-                  image: item.avatarUrl,
-                  teamMemberId: teamMemberId || item.id,
-                  groupMemberId: item.id,
-                  unverified: !!item.unverified,
-                };
-              }
-            ),
-          }))
+        ? newGroup?.map((group) => ({
+              groupName: group.name,
+              isChecked: false,
+              id: group.id,
+              management_percentage: group.management_percentage,
+              member_percentage: group.member_percentage,
+              members: (group.members as GroupMember[]).map(
+                (item: GroupMember) => {
+                  const teamMemberId = getTeamMemberId(item.email);
+                  return {
+                    isChecked: false,
+                    name:
+                      `${item.first_name} ${item.last_name}`.trim() ||
+                      item.email,
+                    status: item.isActive ? "Active" : "Inactive",
+                    orderStatus: item.orderPausedTill ? "Off" : "On",
+                    role: item.role.name,
+                    email: item.email,
+                    image: item.avatarUrl,
+                    teamMemberId: teamMemberId || item.id,
+                    groupMemberId: item.id,
+                    unverified: !!item?.unverified,
+                  };
+                }
+              ),
+            }))
         : [];
 
       setTeamGroups(updatedGroup);
       setTeamMembers(teamMembers);
-      updateDashboardTeamMembers(groups?.length);
     } catch (error) {
       console.error("Error fetching team groups:", error);
     }
     setIsGroupLoading(false);
-  }, [updateDashboardTeamMembers]);
+  }, []);
+
+  async function refetchData() {
+    try {
+      const { data } = await FetchTeamMembers({});
+      updateDashboardTeamMembers(data);
+      const { data: groupData } = await getTeamGroups();
+      updateDashboardGroup(groupData);
+    } catch (error) {
+      console.error(error);
+    }
+  }
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -183,10 +195,11 @@ const useDashboardTeam = () => {
   };
 
   useEffect(() => {
-    if (!teamGroups) {
-      handleFetchTeamGroup();
-    }
-  }, []);
+    handleFetchTeamGroup();
+  }, [
+    reduxDashboardData?.teamGroup,
+    reduxDashboardData?.teamMember?.teamMembers,
+  ]);
 
   return {
     business,
@@ -201,11 +214,11 @@ const useDashboardTeam = () => {
     mobileOpenValue,
     toggleOpenValue,
     isGroupLoading,
-    handleFetchTeamGroup,
     navigateToSettings,
     logoutUser,
     group,
     setGroup,
+    refetchData,
   };
 };
 

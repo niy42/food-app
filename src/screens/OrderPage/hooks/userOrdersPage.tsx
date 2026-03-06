@@ -23,7 +23,11 @@ import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { getBusinessOrders } from "@/service/order.service";
-import { capitalizeFirstLetter, formatDateWithString } from "@/utils/helpers";
+import {
+  capitalizeFirstLetter,
+  dateFormatter,
+  formatDateWithString,
+} from "@/utils/helpers";
 import { orderStatusColors } from "@/utils/constants";
 import useFetchData from "./useFetchData";
 import { teamGroups } from "../orderPage.constant";
@@ -31,12 +35,12 @@ import { PFButton } from "@/components/PFButton";
 import CloseIcon from "@/assets/svg/x-cancel.svg";
 import dayjs from "dayjs";
 import { ITEMS_PER_PAGE } from "@/constants";
-import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import { useDashboardData } from "@/utils/useDashboardData";
 
 const useOrdersPage = () => {
   const { handleNavigation } = usePush();
   const { isAdmin } = useUser();
-  const { updateDashboardOrders } = useDashboardCounts();
+  const { updateDashboardOrders } = useDashboardData();
 
   const [isDateOpen, setIsDateOpen] = useState(false);
   const [isTeamFilterOpen, setIsTeamFilterOpen] = useState(false);
@@ -358,7 +362,9 @@ const useOrdersPage = () => {
         ),
         2: (
           <Typography className="text-xs !text-textColor py-3">
-            {item?.delivery_window?.[0] || "--"}
+            {Array.isArray(item?.checkouts?.[0]?.delivery_window)
+              ? item?.checkouts?.[0]?.delivery_window[0] ?? "N/A"
+              : item?.checkouts?.[0]?.delivery_window?.replace(/ - \d+$/, "") ?? "N/A"}
           </Typography>
         ),
         3: (
@@ -414,13 +420,19 @@ const useOrdersPage = () => {
           ),
           1: (
             <Typography className="text-xs !text-textColor py-3">
-              {item?.date}
+              {dateFormatter(
+                Array.isArray(item?.checkouts?.[0]?.delivery_frequency)
+                  ? item?.checkouts?.[0]?.delivery_frequency[0] ?? ""
+                  : item?.checkouts?.[0]?.delivery_frequency ?? ""
+              )}
             </Typography>
           ),
 
           2: (
             <Typography className="text-xs !text-textColor py-3 flex ">
-              {item?.checkouts?.[0]?.delivery_window?.[0] || "--"}
+              {Array.isArray(item?.checkouts?.[0]?.delivery_window)
+                ? item?.checkouts?.[0]?.delivery_window[0] ?? "N/A"
+                : item?.checkouts?.[0]?.delivery_window?.replace(/ - \d+$/, "") ?? "N/A"}
             </Typography>
           ),
           3: <div className="">{item?.total_meals}</div>,
@@ -450,8 +462,8 @@ const useOrdersPage = () => {
           ),
           6: (
             <div className="">
-              <div className="flex flex-row gap-x-2 items-center justify-center py-3">
-                <div className="flex flex-row">
+              <div className="flex flex-row gap-x-2 items-center justify-start py-3">
+                <div className="flex flex-row ml-5">
                   {item?.checkouts
                     ?.slice(0, 3)
                     .map((checkout: any, i: number) => (

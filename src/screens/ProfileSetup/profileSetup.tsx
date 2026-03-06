@@ -99,7 +99,7 @@ export const ProfileSetup = () => {
                 onClick={handleUploadClick}
                 className="px-[10px] py-1 border border-gray-300 rounded-full text-gray-700 text-xs font-semibold shadow-sm bg-white hover:bg-gray-100 focus:outline-none"
               >
-                Upload profile picture
+                {bizLogo ? "Change profile picture" : "Upload profile picture"}
               </button>
               <input
                 type="file"
@@ -189,7 +189,7 @@ export const ProfileSetup = () => {
                     onChange={(e) => {
                       onChange("+" + e);
                     }}
-                    onlyCountries={["ng"]}
+                    // onlyCountries={["ng"]}
                     containerStyle={{ height: "35px" }}
                     inputStyle={{ flex: 1, width: "100%", height: "35px" }}
                     inputProps={{

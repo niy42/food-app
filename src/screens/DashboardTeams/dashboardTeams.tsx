@@ -47,6 +47,7 @@ import { useToast } from "@/utils/useToast";
 import { Group } from "./hooks/useDashboardTeam";
 import DeleteGroupModal from "./TeamModals/DeleteGroupModal/deleteGroupModal";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
+import { TeamMember } from "@/types/local.types";
 
 export interface GroupType {
   orderStatus?: string;
@@ -83,8 +84,8 @@ const DashboardTeams = () => {
     mobileOpenValue,
     toggleOpenValue,
     isGroupLoading,
-    handleFetchTeamGroup,
     navigateToSettings,
+    refetchData,
   } = useDashboardTeam();
 
   const {
@@ -157,7 +158,7 @@ const DashboardTeams = () => {
       };
       await inviteMembers(reqData);
       successToast(`Re-invitation sent to ${member.name || "member"}`);
-      await handleFetchTeamGroup();
+      refetchData();
     } catch (error: unknown) {
       const errorMsg =
         error instanceof Error
@@ -422,7 +423,7 @@ const DashboardTeams = () => {
           {/* MOBILE CONTENT  =============================*/}
           <div className="hidden sm:flex items-center justify-between">
             <div>
-              <Typography className="text-lg !font-cormorant font-bold">
+              <Typography className="text-lg sm:!ml-2 !font-cormorant font-bold">
                 Team
               </Typography>
             </div>
@@ -458,7 +459,7 @@ const DashboardTeams = () => {
           </div>
           {/* MOBILE CONTENT  ==============================*/}
 
-          <Typography className="hidden sm:flex -mt-2 font-medium text-xs text-textColorGray500">
+          <Typography className="hidden sm:flex sm:ml-2 -mt-2 font-medium text-xs text-textColorGray500">
             Manage team members
           </Typography>
         </div>
@@ -517,7 +518,6 @@ const DashboardTeams = () => {
           </button>
         </Box>
       </Box>
-
       {/* MOBILE CONTENT  ==============================*/}
       <Box>
         <div
@@ -756,7 +756,7 @@ const DashboardTeams = () => {
           closeInviteTeamModal={closeInviteTeamModal}
           isInviteTeamModalOpen={isInviteTeamModalOpen}
           isGroupLoading={isGroupLoading}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          handleFetchTeamGroup={refetchData}
           teamMembers={teamMembers ?? undefined}
         />
       </Box>
@@ -797,22 +797,22 @@ const DashboardTeams = () => {
         <CreateTeamModal
           headerText="Create group"
           buttonActionText="Create group"
-          teamMembers={teamMembers ?? []}
+          teamMembers={(teamMembers as TeamMember[]) ?? []}
           handleClose={closeTeamModal}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          handleFetchTeamGroup={refetchData}
         />
       </PFModal>
       <PFModal
         isOpen={isEditTeamModal}
         onClose={() => setIsEditTeamModal(false)}
-        className="p-4 rounded-lg w-[440px] "
+        className="p-4 h-auto rounded-lg w-[440px] "
       >
         <CreateTeamModal
           headerText="Edit group"
           buttonActionText="Save changes"
           handleClose={() => setIsEditTeamModal(false)}
-          handleFetchTeamGroup={handleFetchTeamGroup}
-          teamMembers={teamMembers ?? []}
+          handleFetchTeamGroup={refetchData}
+          teamMembers={(teamMembers as TeamMember[]) ?? []}
           selectedGroup={group || null}
         />
       </PFModal>
@@ -824,7 +824,8 @@ const DashboardTeams = () => {
         <InviteTeamModal
           teamMembers={teamMembers}
           handleClose={closeInviteTeamModal}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          onSuccess={refetchData}
+          handleFetchTeamGroup={refetchData}
         />
       </PFModal>
       <PFModal
@@ -836,7 +837,7 @@ const DashboardTeams = () => {
           isOpen={isPauseModalOpen}
           handleClose={() => setIsPauseModalOpen(false)}
           member={group}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          handleFetchTeamGroup={refetchData}
         />
       </PFModal>
       <PFModal
@@ -848,14 +849,14 @@ const DashboardTeams = () => {
           isOpen={isActivateModalOpen}
           handleClose={() => setIsActivateModalOpen(false)}
           member={group}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          handleFetchTeamGroup={refetchData}
         />
       </PFModal>
       <DeleteGroupModal
         isOpen={isDeleteTeamModal}
         handleClose={() => setIsDeleteTeamModal(false)}
         group={selectedGroup}
-        handleFetchTeamGroup={handleFetchTeamGroup}
+        handleFetchTeamGroup={refetchData}
       />
       <PFModal
         isOpen={isToggleActiveModalOpen}
@@ -866,7 +867,7 @@ const DashboardTeams = () => {
           isOpen={isToggleActiveModalOpen}
           handleClose={() => setIsToggleActiveModalOpen(false)}
           member={group}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          handleFetchTeamGroup={refetchData}
           isActive={isActive}
         />
       </PFModal>
@@ -880,7 +881,7 @@ const DashboardTeams = () => {
           handleClose={() => setIsRemoveGroupModalOpen(false)}
           member={group}
           groupId={group?.groupId || 0}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          handleFetchTeamGroup={refetchData}
         />
       </PFModal>
       <PFModal
@@ -892,7 +893,7 @@ const DashboardTeams = () => {
           isOpen={isRemoveMemberModalOpen}
           handleClose={() => setIsRemoveMemberModalOpen(false)}
           member={group}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          handleFetchTeamGroup={refetchData}
         />
       </PFModal>
       <PFModal
@@ -905,7 +906,7 @@ const DashboardTeams = () => {
           handleClose={() => setIsMoveGroupModalOpen(false)}
           member={group}
           currentGroupId={group?.groupId || 0}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          handleFetchTeamGroup={refetchData}
         />
       </PFModal>
       <PFModal
@@ -922,7 +923,7 @@ const DashboardTeams = () => {
               await onReInviteMember(group);
             }
           }}
-          handleFetchTeamGroup={handleFetchTeamGroup}
+          handleFetchTeamGroup={refetchData}
           loading={loadingMemberId === group?.teamMemberId}
         />
       </PFModal>

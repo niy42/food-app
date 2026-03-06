@@ -1,23 +1,32 @@
 import { useEffect, useState } from "react";
 import useServerEvent from "@/utils/useServerEvent";
+import { getNotification } from "@/service/user.profile.service";
 
 const useNotificationModal = () => {
   const [allNotifications, setAllNotifications] = useState([]);
+  const [notifications, setNotifications] = useState([]);
 
   const { data: newNotification } = useServerEvent("notificationList");
 
-  console.log("newNotification:", newNotification, "<====");
+  async function fetchNotifications() {
+    const { data } = await getNotification();
+    setNotifications(data?.notifications || []);
+  }
 
   useEffect(() => {
-    if (!newNotification?.length) return;
-    setAllNotifications(newNotification?.slice(0, 2));
+    fetchNotifications();
   }, [newNotification]);
 
+  useEffect(() => {
+    if (!notifications?.length) return;
+    setAllNotifications(notifications?.slice(0, 2));
+  }, [notifications]);
+
   const toggleShowMore = () => {
-    if (newNotification.length > 2) {
-      setAllNotifications(newNotification?.slice(0, 2));
+    if (notifications.length > 2) {
+      setAllNotifications(notifications?.slice(0, 2));
     } else {
-      setAllNotifications(newNotification);
+      setAllNotifications(notifications);
     }
   };
 

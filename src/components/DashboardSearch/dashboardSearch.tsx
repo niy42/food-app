@@ -38,11 +38,12 @@ const DashboardSearch: FC<DashboardSearchProps> = ({
   const handleNavigate = (type: string, id: number) => {
     onClose();
     if (type === "user") {
+      router.push(`${DashboardRoutes.teams}/${id}`);
       setDashboardTab("teams");
     } else {
+      router.push(DashboardRoutes.dashboardPantry);
       setDashboardTab("pantry");
     }
-    router.push(DashboardRoutes.root);
   };
 
   return (
@@ -88,7 +89,9 @@ const DashboardSearch: FC<DashboardSearchProps> = ({
                 {searchValue ? "Search not found" : "Search"}
               </Typography>
               <Typography className="text-xs font-medium">
-                {searchValue ? "Try entering a different input for search" : "Try entering search value"}
+                {searchValue
+                  ? "Try entering a different input for search"
+                  : "Try entering search value"}
               </Typography>
             </div>
           )}

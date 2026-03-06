@@ -12,39 +12,65 @@ import {
 import { useToast } from "@/utils/useToast";
 import useUser from "@/utils/useUser";
 import { Typography } from "@mui/material";
+import { usePush } from "@/utils/usePush";
+import { DashboardRoutes } from "@/routes/dashboard.routes";
 
 const useMealSchedule = () => {
   const [customMealSchedule, setCustomMealSchedule] = useState<[] | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { successToast, errorToast } = useToast();
   const { business } = useUser();
-  const businessSchedule = Object.entries(
-    business?.delivery_schedule as any
-  ).flatMap(([weekDay, deliveryTimes]: [any, any]) =>
-    deliveryTimes.map((deliveryTime: string) => ({
-      weekDay,
-      deliveryTime,
-    }))
-  );
+  const { handleNavigation } = usePush();
 
-  const dayOptions = DAYS_OF_WEEK.map((item) => {
-    return {
-      ...item,
-      component: (
-        <Typography
-          className={`!text-xs ${
-            !businessSchedule?.find(
-              (schedule) => schedule?.weekDay === item?.value
-            )
-              ? "!text-textColorGray500 !blur-sm"
-              : ""
-          }`}
-        >
-          {item?.name}
-        </Typography>
-      ),
-    };
-  });
+  if (!business) {
+    errorToast("You need to be a business owner to access this page.");
+    handleNavigation(DashboardRoutes.root);
+  }
+
+  const businessSchedule = business?.delivery_schedule
+    ? Object.entries(business?.delivery_schedule as any).flatMap(
+        ([weekDay, deliveryTimes]: [any, any]) =>
+          deliveryTimes.map((deliveryTime: string) => ({
+            weekDay,
+            deliveryTime,
+          }))
+      )
+    : [];
+
+  // const dayOptions = DAYS_OF_WEEK.map((item) => {
+  //   return {
+  //     ...item,
+  //     component: (
+  //       <Typography
+  //         className={`!text-xs ${
+  //           !businessSchedule?.find(
+  //             (schedule) => schedule?.weekDay === item?.value
+  //           )
+  //             ? "!text-textColorGray500 !blur-sm"
+  //             : ""
+  //         }`}
+  //       >
+  //         {item?.name}
+  //       </Typography>
+  //     ),
+  //   };
+  // });
+
+  // const dayOptions = DAYS_OF_WEEK.filter((item) =>
+  //   businessSchedule?.some((schedule) => schedule?.weekDay === item?.value)
+  // ).map((item) => ({
+  //   ...item,
+  //   component: <Typography className="text-xs">{item?.name}</Typography>,
+  // }));
+
+  const scheduledDays = new Set(businessSchedule?.map((s) => s.weekDay) ?? []);
+
+  const dayOptions = DAYS_OF_WEEK.filter((item) =>
+    scheduledDays.has(item.value)
+  ).map((item) => ({
+    ...item,
+    component: <Typography className="text-xs">{item?.name}</Typography>,
+  }));
 
   const timeOptions = TIME_PERIODS.map((item) => ({
     ...item,

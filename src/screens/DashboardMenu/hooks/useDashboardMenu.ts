@@ -1,15 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { AuthRoutes } from "@/routes/auth.routes";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { getBusinessPantry, searchBusiness } from "@/service/business.service";
-import { FetchTeamMembers, TeamMemberProps } from "@/service/team.service";
+import { searchBusiness } from "@/service/business.service";
 import { removeUserSession, setDashboardTab } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { appendQueryParams } from "@/utils/utils";
 import { useCallback, useEffect, useState } from "react";
-import { getUserPantry } from "@/service/user.profile.service";
-import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import { useDashboardData } from "@/utils/useDashboardData";
 import { useFormValidator } from "@/utils/useFormValidator";
 
 interface SearchProps {
@@ -19,26 +17,10 @@ interface SearchProps {
 const useDashboardMenu = () => {
   const { handleNavigation } = usePush();
   const { business, isAdmin, isEmployee, resetUserReduxData } = useUser();
-  const { updateDashboardPantry, updateDashboardCheckout } =
-    useDashboardCounts();
-
-  const [teamMembers, setTeamMembers] = useState<TeamMemberProps[]>([]);
-  const [businessPantry, setBusinessPantry] = useState<any | null>(null);
-  const [userPantry, setUserPantry] = useState<any | null>(null);
+  const { updateDashboardCheckout, reduxDashboardData } = useDashboardData();
   const [isPantryModalOpen, setIsPantryModalOpen] = useState(false);
-  const [isPantryLoading, setIsPantryLoading] = useState(false);
+  const [isPantryLoading] = useState(false);
   const [searchResults, setSearchResults] = useState<any[] | null>(null);
-
-  const handleFetchTeamMembers = useCallback(async () => {
-    try {
-      const { data } = await FetchTeamMembers({});
-      const { teamMembers } = data;
-      // setTeamMembers(teamMembers.filter((item: any) => !!item?.invitee));
-      setTeamMembers(teamMembers);
-    } catch (error) {
-      console.log(error);
-    }
-  }, []);
 
   const formInstance = useFormValidator<SearchProps>({
     defaultValues: { search: "" },
@@ -70,23 +52,8 @@ const useDashboardMenu = () => {
   };
 
   const navigateToTeam = () => {
-    setDashboardTab("teams");
-    handleNavigation(
-      appendQueryParams(DashboardRoutes.root, { section: btoa("teams") })
-    );
+    handleNavigation(DashboardRoutes.teams);
   };
-
-  const fetchPantry = useCallback(async () => {
-    setIsPantryLoading(true);
-    try {
-      const { data } = await getBusinessPantry();
-      setBusinessPantry(data);
-      updateDashboardPantry(data.length);
-    } catch (error) {
-      console.log(error);
-    }
-    setIsPantryLoading(false);
-  }, [updateDashboardPantry]);
 
   const logoutUser = async (data?: string) => {
     await removeUserSession();
@@ -100,18 +67,6 @@ const useDashboardMenu = () => {
     handleNavigation(link);
   };
 
-  const fetchUserPantry = useCallback(async () => {
-    setIsPantryLoading(true);
-    try {
-      const { data } = await getUserPantry();
-      setUserPantry(data);
-      updateDashboardPantry(data.length);
-    } catch (error) {
-      console.log(error);
-    }
-    setIsPantryLoading(false);
-  }, [updateDashboardPantry]);
-
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleSearchNavigate = (type: string, id: number) => {
     if (type === "user") {
@@ -120,26 +75,8 @@ const useDashboardMenu = () => {
       setDashboardTab("pantry");
     }
     setSearchValue("search", "");
-    handleNavigation(DashboardRoutes.root);
+    handleNavigation(DashboardRoutes.menu);
   };
-
-  useEffect(() => {
-    if (isAdmin && !teamMembers?.length) {
-      handleFetchTeamMembers();
-      fetchPantry();
-    }
-    if (isEmployee && !userPantry?.length) {
-      fetchUserPantry();
-    }
-  }, [
-    fetchPantry,
-    fetchUserPantry,
-    isAdmin,
-    isEmployee,
-    teamMembers?.length,
-    userPantry?.length,
-    handleFetchTeamMembers,
-  ]);
 
   const handleSearchFunc = useCallback(async () => {
     try {
@@ -182,17 +119,16 @@ const useDashboardMenu = () => {
     business,
     isAdmin,
     isEmployee,
-    pantry: businessPantry,
+    pantry: reduxDashboardData?.businessPantry,
     navigateToPantrySettings,
     navigateToPantryPage,
     navigateToTeam,
     openPantryModal,
     closePantryModal,
     isPantryModalOpen,
-    teamMembers,
-    setTeamMembers,
+    teamMembers: reduxDashboardData?.teamMember?.teamMembers,
     logoutUser,
-    userPantry,
+    userPantry: reduxDashboardData?.userPantry,
     navigateToSettings,
     isPantryLoading,
     updateDashboardCheckout,

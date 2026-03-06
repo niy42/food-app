@@ -213,7 +213,8 @@ export function capitalizeWord(text: string = ""): string {
   return text.toLowerCase().replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
-export const capitalizeFirstLetter = (str: string = "") => {
+export const capitalizeFirstLetter = (str: string | null = "") => {
+  if (!str) return "";
   return str
     .toLowerCase()
     .split(" ")
@@ -668,3 +669,41 @@ export function getGreeting() {
   }
 }
 
+export function getNearestISODate(input: string) {
+  const daysMap: Record<string, number> = {
+    MON: 1,
+    TUE: 2,
+    WED: 3,
+    THUR: 4,
+    FRI: 5,
+    SAT: 6,
+    SUN: 0,
+  };
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const upperInput = input.toUpperCase();
+
+  // If input is a day abbreviation (MON, TUE, etc.)
+  if (daysMap.hasOwnProperty(upperInput)) {
+    const targetDay = daysMap[upperInput];
+    const currentDay = today.getDay(); // 0 (Sun) - 6 (Sat)
+    let diff = targetDay - currentDay;
+
+    // Adjust to nearest date (past or future)
+    if (diff > 3) diff -= 7;
+    if (diff < -3) diff += 7;
+
+    const nearestDate = new Date(today);
+    nearestDate.setDate(today.getDate() + diff);
+    return nearestDate.toISOString();
+  }
+
+  // Otherwise, try to parse as a normal date
+  const parsedDate = new Date(input);
+  if (!isNaN(parsedDate.getTime())) {
+    parsedDate.setHours(0, 0, 0, 0);
+    return parsedDate.toISOString();
+  }
+}

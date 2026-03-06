@@ -18,6 +18,7 @@ interface RegisterRequestBody {
   email: string;
   password: string;
   inviteToken?: string;
+  isVendor?: boolean;
 }
 
 interface VerifyPasswordProps {

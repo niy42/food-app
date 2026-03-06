@@ -28,7 +28,7 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
 }) => {
   return (
     <PFModal isOpen={isOpen} onClose={onClose}>
-      <Box className="flex flex-row gap-x-6 w-[400px]">
+      <Box className="flex flex-row gap-x-6 w-[400px] sm:w-auto">
         {/* Left Section - Image and Description */}
         <Box className="flex flex-col gap-y-2 w-full">
           <Box className="w-full h-[250px] overflow-hidden rounded-lg">
@@ -41,7 +41,7 @@ export const MealDetailsModal: FC<MealDetailsModalProps> = ({
             />
           </Box>
 
-          <Typography className="text-2xl font-bold text-textColor !font-cormorant">
+          <Typography className="text-2xl sm:!text-lg font-bold text-textColor !font-cormorant">
             {meal?.name || ""}
           </Typography>
           <Box className="flex gap-x-1 items-start justify-start text-textOrange500">

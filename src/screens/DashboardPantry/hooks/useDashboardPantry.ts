@@ -6,7 +6,7 @@ import { options } from "@/screens/CreatePantry/create-pantry.constant";
 import {
   addToBusinessPantries,
   getPantries,
-  getUserPantries,
+  // getUserPantries,
   getVendors,
   removeFromBusinessPantries,
 } from "@/service/pantry.service";
@@ -16,7 +16,8 @@ import { appendQueryParams, removeUserSession } from "@/utils/utils";
 import { usePush } from "@/utils/usePush";
 import useUser from "@/utils/useUser";
 import { AuthRoutes } from "@/routes/auth.routes";
-import { useDashboardCounts } from "@/utils/useDashboardCounts";
+import { useDashboardData } from "@/utils/useDashboardData";
+import { getBusinessPantry } from "@/service/business.service";
 
 type DashboardPantryHook = {
   openModal: () => void;
@@ -67,7 +68,8 @@ const useDashboardPantry = (): DashboardPantryHook => {
   const { successToast, errorToast } = useToast();
   const { handleNavigation } = usePush();
   const { business, resetUserReduxData } = useUser();
-  const { updateDashboardPantry } = useDashboardCounts();
+  const { reduxDashboardData, updateBusinessDashboardPantry } =
+    useDashboardData();
 
   const openModal = () => {
     setIsOpen(true);
@@ -77,9 +79,9 @@ const useDashboardPantry = (): DashboardPantryHook => {
     setIsOpen(false);
   };
 
-  const openSuccessModal = () => {
-    setIsSuccessOpen(true);
-  };
+  // const openSuccessModal = () => {
+  //   setIsSuccessOpen(true);
+  // };
 
   const closeSuccessModal = () => {
     setIsSuccessOpen(false);
@@ -113,12 +115,22 @@ const useDashboardPantry = (): DashboardPantryHook => {
     // });
   };
 
+  const handleFetchBusinessPantry = useCallback(async () => {
+    try {
+      const { data } = await getBusinessPantry();
+      updateBusinessDashboardPantry(data);
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
+
   const handleClickRadio = (vendorDetails: any) => {
     const id = vendorDetails.id;
     const ifExist = selectedVendor.includes(id);
     if (!ifExist) {
       if (selectedVendor.length >= 3) {
-        errorToast("Maximum number of vendors selected")
+        errorToast("Maximum number of vendors selected");
         return;
       }
       setSelectedVendor([...selectedVendor, id]);
@@ -139,7 +151,7 @@ const useDashboardPantry = (): DashboardPantryHook => {
     }
   };
 
-  const handleSelectedMeal = (mealDetails: any) => {
+  const handleSelectedMeal = async (mealDetails: any) => {
     const id = mealDetails.id;
     const ifMealExist = selectedMeal.map((item: any) => item.id).includes(id);
     if (!ifMealExist) {
@@ -148,8 +160,18 @@ const useDashboardPantry = (): DashboardPantryHook => {
       setSelectedMeal((prev) =>
         selectedMeal.filter((item: any) => item.id !== mealDetails.id)
       );
+      await removeFromBusinessPantries({ pantryItemIds: [id] });
     }
   };
+
+  useEffect(() => {
+    const loadMeals = async () => {
+      const response = await getBusinessPantry();
+      // console.log("Response: ", response);
+      setSelectedMeal(response?.data);
+    };
+    loadMeals();
+  }, []);
 
   const fetchPantries = useCallback(async () => {
     if (!selectedVendor?.length) {
@@ -172,10 +194,10 @@ const useDashboardPantry = (): DashboardPantryHook => {
 
   useEffect(() => {
     fetchPantries();
-  }, [selectedVendor, filters, fetchPantries]);
+  }, [selectedVendor, filters]);
 
   async function fetchUserPantries() {
-    const { data: pantriesResponse } = await getUserPantries();
+    const pantriesResponse = reduxDashboardData?.businessPantry || [];
 
     setSelectedMeal(pantriesResponse || []);
     setSaveMeals(pantriesResponse);
@@ -233,14 +255,14 @@ const useDashboardPantry = (): DashboardPantryHook => {
       const idsToAdd = toAdd.map((item) => item.id);
       if (idsToAdd.length > 0) {
         await addToBusinessPantries({ pantryItemIds: idsToAdd });
-        updateDashboardPantry(selectedMeal?.length);
+        handleFetchBusinessPantry();
       }
 
       // Handle removing unselected items - collect all IDs to remove
       const idsToRemove = toRemove.map((item) => item.id);
       if (idsToRemove.length > 0) {
         await removeFromBusinessPantries({ pantryItemIds: idsToRemove });
-        updateDashboardPantry(selectedMeal?.length);
+        // updateDashboardPantry(selectedMeal?.length);
       }
 
       successToast("Changes saved successfully");

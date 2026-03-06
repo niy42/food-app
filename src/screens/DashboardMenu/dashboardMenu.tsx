@@ -25,7 +25,6 @@ import { CashViewer } from "@/components/CashViewer";
 import BizLogo from "@/assets/svg/companyBuilding.svg";
 import { PFDropdown } from "@/components/PFDropdown";
 import { useRouter } from "next/navigation";
-import { appendQueryParams, setDashboardTab } from "@/utils/utils";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
 import { DietaryNeeds } from "@/components/DietaryNeeds";
 import { Users_Logout_Options } from "@/components/DashboardLayout/dashboard.layout.constant";
@@ -48,7 +47,7 @@ const DashboardMenu = () => {
     navigateToSettings,
     isPantryLoading,
     isEmployee,
-    updateDashboardCheckout,
+    // updateDashboardCheckout,
     formInstance,
     searchResults,
     search,
@@ -58,10 +57,7 @@ const DashboardMenu = () => {
 
   const router = useRouter();
   const handleNavigateToPantryPage = () => {
-    setDashboardTab("pantry");
-    router.push(
-      appendQueryParams(DashboardRoutes.root, { section: btoa("pantry") })
-    );
+    router.push(DashboardRoutes.dashboardPantry);
   };
 
   const onSelect = (value: any) => {
@@ -71,7 +67,7 @@ const DashboardMenu = () => {
   };
 
   const formatText = (text = "") =>
-    text.length > 8 ? `${text.slice(0, 8)}...` : text;
+    text?.length > 8 ? `${text.slice(0, 8)}...` : text;
 
   const { control } = formInstance;
 
@@ -205,7 +201,7 @@ const DashboardMenu = () => {
               <div className="hidden sm:block mt-3">
                 <div className="flex flex-col gap-y-4">
                   <div className="flex flex-row items-center justify-between">
-                    <Typography className="text-xl !font-cormorant font-bold">
+                    <Typography className="text-xl sm:!ml-2 !font-cormorant font-bold">
                       Team members (
                       {!!teamMembers?.length ? teamMembers?.length : 0})
                     </Typography>
@@ -217,7 +213,11 @@ const DashboardMenu = () => {
                     </button>
                   </div>
                   <div className="overflow-x-auto hide-scrollbar">
-                    <div className="flex flex-row gap-x-6 w-max">
+                    <div
+                      className={`${
+                        teamMembers?.length >= 1 ? "w-max" : "w-full"
+                      } flex flex-row gap-x-6`}
+                    >
                       {isPantryLoading ? (
                         [...Array(5)].map((_, j) => (
                           <Box key={j}>
@@ -228,7 +228,8 @@ const DashboardMenu = () => {
                             />
                           </Box>
                         ))
-                      ) : Array.isArray(teamMembers) && teamMembers?.length ? (
+                      ) : Array.isArray(teamMembers) &&
+                        teamMembers?.length >= 1 ? (
                         teamMembers
                           .slice()
                           .sort((a, b) => {
@@ -276,8 +277,8 @@ const DashboardMenu = () => {
                             </div>
                           ))
                       ) : (
-                        <div className="w-full py-11 rounded-lg flex items-center justify-center">
-                          <Typography className="text-sm text-center font-medium w-[70%]">
+                        <div className="flex flex-1 items-center justify-center py-11 rounded-lg">
+                          <Typography className="text-sm text-center font-medium">
                             No Team members to display.
                           </Typography>
                         </div>
@@ -290,7 +291,7 @@ const DashboardMenu = () => {
               {/* DESKTOP VIEW BLOCK */}
               <div className="flex flex-col gap-y-3 overflow-hidden">
                 <div className="flex flex-row items-center justify-between shrink-0">
-                  <Typography className="text-xl !font-cormorant font-bold">
+                  <Typography className="text-xl sm:!ml-2 !font-cormorant font-bold">
                     {`${capitalizeFirstLetter(business?.name) || ""}'s pantry`}
                   </Typography>
                   <button
@@ -324,7 +325,6 @@ const DashboardMenu = () => {
                       </div>
 
                       {/* Mobile View */}
-
                       <div
                         className="hidden sm:grid grid-cols-2 gap-2 h-[calc(100vh-360px)] overflow-y-auto pb-24 hide-scrollbar"
                         style={{
@@ -442,7 +442,7 @@ const DashboardMenu = () => {
           {/* DESKTOP VIEW BLOCK */}
           <div className="basis-[20%] flex flex-col justify-start gap-y-4 sm:hidden">
             <div className="flex flex-row items-center justify-between">
-              <Typography className="text-xl !font-cormorant font-bold">
+              <Typography className="text-xl sm:!ml-4 !font-cormorant font-bold">
                 Team members ({teamMembers?.length})
               </Typography>
               <button
@@ -471,7 +471,7 @@ const DashboardMenu = () => {
                         <Image
                           src={member?.invitee?.avatarUrl || DP}
                           alt="dp"
-                          className="w-9 h-9 rounded-full"
+                          className="w-9 min-w-9 h-9 rounded-full"
                           width={100}
                           height={100}
                         />
@@ -640,7 +640,7 @@ const DashboardMenu = () => {
                     </button>
                   </div>
 
-                  {userPantry && !!userPantry.length ? (
+                  {userPantry && !!userPantry?.length ? (
                     <div className="h-[calc(100vh-200px)] overflow-y-auto hide-scrollbar">
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4 w-full">
                         {userPantry.map((item: any, index: number) => (

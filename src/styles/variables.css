@@ -26,9 +26,14 @@ html {
 
 .MuiInputBase-root-MuiFilledInput-root::before {
   border-bottom: none !important;
-  content: "" !important
+  content: "" !important;
 }
 
-.MuiInputBase-root-MuiFilledInput-root{
+.MuiInputBase-root-MuiFilledInput-root {
   background-color: transparent;
+}
+
+.smooth-scroll-x {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
 }

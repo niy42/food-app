@@ -36,11 +36,14 @@ const PaystackCheckout: React.FC<PaystackCheckoutProps> = ({
   return (
     <Modal
       open={!!url}
-      onClose={onCancel}
+      onClose={() => {
+        onCancel()
+        counter.current = 0;
+      }}
       closeAfterTransition
       sx={{ ...defaultModalStyle }}
     >
-      <div style={{ height: "90vh", position: "relative", minWidth: '60vw' }}>
+      <div className="h-[90vh] relative md:min-w-[45vw] min-w-[60vw]">
         {loading && (
           <div
             className="absolute top-[50%] left-[50%] z-20"

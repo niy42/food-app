@@ -45,25 +45,33 @@ const useLoginPage = () => {
       management_percentage,
       delivery_frequency,
       delivery_window,
+      bd_vendor_id
     } = data;
-    if (!preferred_budget) {
-      return handleNavigation(AuthRoutes.subscription);
-    } else if (!member_percentage || !management_percentage) {
-      return handleNavigation(AuthRoutes.paymentType);
-    } else if (!delivery_frequency?.length || !delivery_window?.length) {
-      return handleNavigation(AuthRoutes.deliveryDetails);
+
+    if(bd_vendor_id){
+      setIsLoading(false)
+      return errorToast("Account does not exist")
     }
+    successToast("Login Successful!");
+       if (!member_percentage && !management_percentage) {
+      return handleNavigation(AuthRoutes.paymentType);
+    } else {
+      return handleNavigation(DashboardRoutes.menu);
+    }
+    // else if (!delivery_frequency?.length && !delivery_window?.length) {
+    //   return handleNavigation(AuthRoutes.deliveryDetails);
+    // }
   };
 
   const onSubmit = async (values: LoginFieldProps) => {
     const { email, password } = values;
     setIsLoading(true);
     try {
-      const { data: response } = await login({ email, password });
+      const { data: response } = await login({ email, password, isVendor: false });
 
       const { ownedBusiness, joinedBusiness, token, ...rest } = response;
 
-      if (ownedBusiness && !!ownedBusiness.id) {
+      if (ownedBusiness && !!ownedBusiness?.id) {
         setRole("admin");
       } else {
         setRole("employee");
@@ -73,24 +81,22 @@ const useLoginPage = () => {
       await setUser(rest);
       await setReduxUser(rest);
       await setReduxUserBusiness(ownedBusiness || joinedBusiness);
-      successToast("Login Successful!");
       if (ownedBusiness) {
-        handleAdminRedirect(ownedBusiness);
+       return handleAdminRedirect(ownedBusiness);
       }
-      console.log(!rest.first_name && !joinedBusiness);
-      if (!rest.first_name && !joinedBusiness) {
+      successToast("Login Successful!");
+      if (!rest?.first_name && !joinedBusiness) {
         return handleNavigation(AuthRoutes.profileSetup);
       }
-      if (!rest.first_name) {
-        return handleNavigation(DashboardRoutes.settings);
+      if (!rest?.first_name) {
+        return handleNavigation(DashboardRoutes.settingProfile);
       }
       if (redirect) {
         return handleNavigation(atob(redirect));
       } else {
-        return handleNavigation(DashboardRoutes.root);
+        return handleNavigation(DashboardRoutes.menu);
       }
     } catch (error: any) {
-      console.log(error);
       errorToast(error.message);
     }
     setIsLoading(false);
@@ -119,10 +125,11 @@ const useLoginPage = () => {
       await setUser(rest);
       await setReduxUser(rest);
       await setReduxUserBusiness(ownedBusiness || joinedBusiness);
-      successToast("Successfully logged in with Google! 🎉");
+
       if (ownedBusiness) {
-        handleAdminRedirect(ownedBusiness);
+        return handleAdminRedirect(ownedBusiness);
       }
+      successToast("Successfully logged in with Google! 🎉");
       if (!rest.first_name && !joinedBusiness) {
         return handleNavigation(AuthRoutes.profileSetup);
       }
@@ -132,7 +139,7 @@ const useLoginPage = () => {
       if (redirect) {
         return handleNavigation(atob(redirect));
       } else {
-        return handleNavigation(DashboardRoutes.root);
+        return handleNavigation(DashboardRoutes.menu);
       }
 
     } catch {

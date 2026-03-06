@@ -69,7 +69,7 @@ export const OrderCardMobile: FC<OrderCardMobileProps> = ({
   const options = dropdownOptions(id as number, status);
 
   return (
-    <Box className="w-full px-4 p-4 bg-white rounded-md shadow-lg">
+    <Box className="w-full p-2 bg-white rounded-md shadow-lg">
       <Box className="flex items-center justify-between">
         <Typography className="sm:!text-sm">{`Order #${orderId}`}</Typography>
 
@@ -99,8 +99,10 @@ export const OrderCardMobile: FC<OrderCardMobileProps> = ({
           valueClassName="!text-lg sm:!text-sm !font-[500]"
         />
       </Box>
-      <Box className="flex justify-between min-h-10 items-center mt-4">
-      <Typography className="!opacity-50 sm:!text-sm">{dateFormatter(date)}</Typography>
+      <Box className="flex justify-between min-h-5 items-center mt-2">
+        <Typography className="!opacity-50 sm:!text-sm">
+          {dateFormatter(date)}
+        </Typography>
 
         <PFBadge
           className={`${

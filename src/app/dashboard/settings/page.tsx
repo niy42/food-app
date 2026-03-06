@@ -1,8 +1,8 @@
+import SettingsProfile from "@/screens/SettingsProfile/settingsProfile";
 import React from "react";
-import SettingLayout from "@/components/SettingLayout/settingLayout";
 
-const Layout = () => {
-  return <SettingLayout />;
+const Page = () => {
+  return <SettingsProfile />;
 };
 
-export default Layout;
+export default Page;

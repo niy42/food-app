@@ -53,7 +53,7 @@ export const PFModal: FC<PFModalProps> = ({
         width: { xs: "100%", sm: width || "auto" },
         maxWidth: { xs: "100%", sm: "900px" },
         height: { xs: "auto", sm: height || "auto" },
-        maxHeight: { xs: maxHeight || "80vh", sm: "auto" },
+        maxHeight: { xs: maxHeight || "80vh", sm: maxHeight || "auto" },
         overflowY: { xs: "auto", sm: "visible" },
         scrollbarWidth: { xs: "none", sm: "auto" },
         "&::-webkit-scrollbar": { display: { xs: "none", sm: "block" } },

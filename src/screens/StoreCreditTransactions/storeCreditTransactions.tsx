@@ -22,7 +22,7 @@ import { PFButton } from "@/components/PFButton";
 import { RequestMealCreditModal } from "@/components/RequestMealCreditModal";
 import { useState } from "react";
 import SuccessModal from "@/components/SucessModal/successModal";
-import successImage from '@/assets/json/successImage.gif'
+import successImage from "@/assets/json/successImage.gif";
 export const StoreCreditTransaction = () => {
   const {
     headers,
@@ -50,11 +50,11 @@ export const StoreCreditTransaction = () => {
     amount: any;
     balance: any;
   } => ({
-    source: row[0].props.children,
-    date: row[1].props.children,
-    status: row[2].props.children.props.children,
-    amount: row[3].props.amount,
-    balance: row[4].props.amount,
+    source: row?.[0]?.props?.children,
+    date: row?.[1]?.props?.children,
+    status: row?.[2]?.props?.children?.props?.children,
+    amount: row?.[3]?.props?.amount,
+    balance: row?.[4]?.props?.amount,
   });
 
   const tableEmptyState = (
@@ -72,7 +72,7 @@ export const StoreCreditTransaction = () => {
   return (
     <div
       className={classNames(
-        "h-full w-full rounded-2xl sm:px-4 sm:pt-2 sm:pb-4 p-4 bg-white",
+        "h-full overflow-y-hidden !hide-scrollbar w-full rounded-2xl sm:px-4 sm:pt-2 sm:pb-4 p-4 bg-white",
         styles.storeCreditRoot
       )}
     >
@@ -116,7 +116,7 @@ export const StoreCreditTransaction = () => {
         </div>
       </div>
 
-      <div className="p-4 sm:p-0 sm:w-full">
+      <div className="p-4 flex flex-col sm:p-0 sm:w-full">
         <div className="flex gap-4 sm:hidden">
           <HeaderDetailsCard
             className="bg-textInitialGrey"
@@ -127,7 +127,7 @@ export const StoreCreditTransaction = () => {
           <HeaderDetailsCard
             className="bg-lightPink"
             title="Meal Credit Used"
-            value={totalCreditReceived - totalCreditBalance}
+            value={(+totalCreditReceived || 0) - (+totalCreditBalance || 0)}
             valueClassName="text-lightOrange"
           />
           <HeaderDetailsCard
@@ -156,7 +156,9 @@ export const StoreCreditTransaction = () => {
             </Typography>
             <Typography className="text-[16px] font-semibold text-lightOrange">
               <CashViewer
-                amount={totalCreditReceived - totalCreditBalance}
+                amount={
+                  Number(totalCreditReceived) - Number(totalCreditBalance) || 0
+                }
                 valueClassName={classNames("text-sm")}
                 symbolClassName={classNames("text-sm")}
               />
@@ -178,8 +180,8 @@ export const StoreCreditTransaction = () => {
 
         {/* Transaction List (Card Format - Mobile) */}
         <div className="space-y-1 hidden sm:block bg-gray-200 p-1 rounded-lg">
-          {tableData.length > 0
-            ? tableData.map((row: any, index: number) => {
+          {tableData?.length > 0
+            ? tableData?.map((row: any, index: number) => {
                 const { source, date, status, amount, balance } =
                   getRowValues(row);
                 return (
@@ -230,13 +232,19 @@ export const StoreCreditTransaction = () => {
         </div>
 
         {/* Transaction List (Table Format - Larger Screens Only) */}
-        <div className="mt-4 block sm:hidden">
+        <Box
+          className="mt-4 block sm:hidden !overflow-y-auto md:!h-[calc(100vh-365px)] hide-scrollbar"
+          style={{
+            overscrollBehaviorY: "none",
+            WebkitOverflowScrolling: "auto",
+          }}
+        >
           <PFTable
             isLoading={isLoading}
-            className="h-[calc(100vh-250px)] sm:h-[calc(100vh-350px)] overflow-y-auto"
+            tableContainerClassName="hide-scrollbar md:!h-[calc(100vh-365px)]"
             tableData={tableData}
             emptyState={tableEmptyState}
-            bodyRowClassName="h-full"
+            bodyRowClassName="h-full hide-scrollbar"
             headers={headers}
             isCondense
             isCollapse
@@ -261,7 +269,7 @@ export const StoreCreditTransaction = () => {
           </Typography>
         </div>
       </div> */}
-        </div>
+        </Box>
       </div>
 
       <RequestMealCreditModal
@@ -272,7 +280,15 @@ export const StoreCreditTransaction = () => {
           setIsCreditRequestSuccessful(true);
         }}
       />
-      <SuccessModal image={successImage} buttonText="Close" title="Request submitted successfully!" isOpen={isCreditRequestSuccessful} onClose={() => {setIsCreditRequestSuccessful(false);}} />
+      <SuccessModal
+        image={successImage}
+        buttonText="Close"
+        title="Request submitted successfully. You'll be notified when this is approved"
+        isOpen={isCreditRequestSuccessful}
+        onClose={() => {
+          setIsCreditRequestSuccessful(false);
+        }}
+      />
     </div>
   );
 };

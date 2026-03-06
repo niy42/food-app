@@ -59,7 +59,7 @@ export const useDeliveryDetails = () => {
   };
 
   const goToDashboard = async () => {
-    if (selectedDeliveries.length < 1) {
+    if (selectedDeliveries?.length < 1) {
       return infoToast("Select at least one delivery day or delivery window");
     }
     if (address === "") {
@@ -92,7 +92,7 @@ export const useDeliveryDetails = () => {
       await setReduxUserBusiness(data);
       setRole("admin");
       setDashboardTab("menu");
-      handleNavigation(DashboardRoutes.root);
+      handleNavigation(DashboardRoutes.menu);
     } catch (error) {
       console.log(error);
     }
@@ -109,7 +109,7 @@ export const useDeliveryDetails = () => {
 
   const handleSkip = () => {
     setDashboardTab("menu");
-    handleNavigation(DashboardRoutes.root);
+    handleNavigation(DashboardRoutes.menu);
   };
 
   return {

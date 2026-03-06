@@ -95,7 +95,7 @@ const PaymentMethodModal: FC<{
             centerItem={
               <div className="flex flex-col gap-y-2">
                 <Typography className="text-sm xs:!text-xs text-textColorGray500 font-medium">
-                  {`Pay with Store Credit ${
+                  {`Pay with meal credit ${
                     isLoading
                       ? "--"
                       : `(${NAIRA}${formatAmount(

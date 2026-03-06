@@ -1,10 +1,11 @@
+"use client";
 import { PFDropdown } from "@/components/PFDropdown";
 import { FormControlLabel, FormGroup, Switch, Typography } from "@mui/material";
 import React from "react";
 import { NOTIFICATION_TIMING } from "./settings.notification.constant";
 import Check from "@/assets/svg/check.svg";
-import useSettingsNotifications from "./hooks/useSettingsNotifications";
 import { PFButton } from "@/components/PFButton";
+import useSettingsNotifications from "./hooks/useSettingsNotifications";
 
 const SettingsNotification = () => {
   const {

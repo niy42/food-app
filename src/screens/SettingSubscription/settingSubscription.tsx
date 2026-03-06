@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
+"use client";
 import { PFButton } from "@/components/PFButton";
 import { Box, Radio, RadioGroup, Typography } from "@mui/material";
 import DesktopCardComponent, {
   MobileCardComponent,
-} from "./PaymentCardComponents/PaymentCardComponents";
+} from "./components/PaymentCardComponents";
 import useSettingSubscription from "./hooks/useSettingSubscription";
 import { PFModal } from "@/components/PFModal";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";

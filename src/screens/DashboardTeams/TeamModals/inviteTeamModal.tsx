@@ -20,6 +20,7 @@ import { teamRoles } from "@/constants";
 interface InviteTeamModalProps {
   teamMembers: any;
   handleClose: () => void;
+  onSuccess: () => void;
   handleFetchTeamGroup: () => void;
 }
 
@@ -64,6 +65,7 @@ export const SelectedImg = ({ teamMembers }: { teamMembers: any[] }) => {
 export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
   teamMembers,
   handleClose,
+  onSuccess,
   handleFetchTeamGroup,
 }) => {
   const {
@@ -75,7 +77,7 @@ export const InviteTeamModal: React.FC<InviteTeamModalProps> = ({
     setSelectedValues,
     addItem,
     deleteItem,
-  } = useInviteTeamModal({ handleClose });
+  } = useInviteTeamModal({ onSuccess });
   const { handleSubmit, control } = formInstance;
 
   const ModalItems = () => {

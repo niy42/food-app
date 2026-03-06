@@ -11,4 +11,11 @@ export enum DashboardRoutes {
   backtoPantry = `${DashboardRoutes.root}/vendor`,
   dashboardPantry = `${DashboardRoutes.root}/pantry`,
   dashboardPantryDetails = `${DashboardRoutes.dashboardPantry}/details`,
+  mealCredit = `${DashboardRoutes.settings}/mealCredit`,
+  pantry = `${DashboardRoutes.settings}/pantry`,
+  mealSchedule = `${DashboardRoutes.settings}/mealSchedule`,
+  notifications = `${DashboardRoutes.settings}/notifications`,
+  subscriptions = `${DashboardRoutes.settings}/subscriptions`,
+  delivery = `${DashboardRoutes.settings}/delivery`,
+  vendor = `${DashboardRoutes.root}/vendor`,
 }

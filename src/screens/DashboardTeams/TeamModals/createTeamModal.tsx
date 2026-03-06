@@ -23,21 +23,23 @@ import Plus from "@/assets/svg/plus.svg";
 import useCreateTeamModal from "./hooks/useCreateTeamModal";
 import { PFButton } from "@/components/PFButton";
 import DP from "@/assets/image/user-default.png";
-import { Group } from "@/components/PFCustomTable/useCustomTableActions";
+// import { Group } from "@/components/PFCustomTable/useCustomTableActions";
+import { useToast } from "@/utils/useToast";
 import { GroupType } from "../dashboardTeams";
+import { TeamMember } from "@/types/local.types";
 
-interface TeamMember {
-  id: number;
-  invitee?: {
-    first_name?: string;
-    last_name?: string;
-    avatarUrl?: string;
-  };
-  accepted?: boolean;
-  name?: string;
-  image?: string;
-  email?: string;
-}
+// interface TeamMember {
+//   id: number;
+//   invitee?: {
+//     first_name?: string;
+//     last_name?: string;
+//     avatarUrl?: string;
+//   };
+//   accepted?: boolean;
+//   name?: string;
+//   image?: string;
+//   email?: string;
+// }
 
 interface CreateTeamModalProps {
   headerText: string;
@@ -66,6 +68,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
   const [keepOpen, setKeepOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
+  const { errorToast } = useToast();
 
   const {
     selectedTeamMembers,
@@ -95,7 +98,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
     handleSelectedGroup();
   }
 
-  const SelectedImg = () => (
+  const SelectedImg: () => React.ReactNode = () => (
     <Box component="div" className="flex flex-row px-3">
       {selectedTeamMembers?.length === 1 ? (
         <PFAvatarVisual
@@ -109,7 +112,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             key={index}
             className="rounded-full -ml-3 border border-solid border-textColor w-8 h-8"
             size={44}
-            imageLink={member?.image || DP}
+            imageLink={member?.image || member?.invitee?.avatarUrl || DP}
           />
         ))
       ) : (
@@ -120,7 +123,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               key={index}
               className="rounded-full -ml-3 border border-solid border-textColor"
               size={44}
-              imageLink={member?.image || DP}
+              imageLink={member?.image || member?.invitee?.avatarUrl || DP}
             />
           ))
       )}
@@ -136,7 +139,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
       }`}
     >
       {selectedTeamMembers?.length ? (
-        selectedTeamMembers.map((item: TeamMember, index: number) => (
+        selectedTeamMembers?.map((item: TeamMember, index: number) => (
           <div
             className="flex gap-2 items-center py-1 px-2 bg-badgeBg rounded-full "
             key={item?.id || index}
@@ -144,16 +147,17 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             <PFAvatarVisual
               className="rounded-full border border-solid border-textColor min-w-4 h-4 w-4"
               size={15}
-              imageLink={item?.image || DP}
+              imageLink={item?.image || item?.invitee?.avatarUrl || DP}
             />
             <Typography className="!text-xs !font-light !text-textColor">
-              {item?.name}
+              {`${item?.name}`}
             </Typography>
             <input
               type="checkbox"
               id={`member-${item.id}`}
               checked={isChecked[item.id]}
               className="hidden"
+              disabled
               readOnly
             />
           </div>
@@ -203,6 +207,14 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
             className="flex justify-between items-center p-2 hover:bg-gray-100 cursor-pointer"
             key={item.id}
             onClick={() => {
+              if (
+                !item?.invitee?.group?.is_default &&
+                item?.invitee?.group?.name !== "others"
+              ) {
+                return errorToast(
+                  `Oops! ${item?.invitee?.first_name} ${item?.invitee?.last_name} is already in ${item?.invitee?.group?.name} group`
+                );
+              }
               const newItem: TeamMember = {
                 id: item.id,
                 name: `${item?.invitee?.first_name} ${item?.invitee?.last_name}`,
@@ -239,6 +251,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
               checked={selectedTeamMembers.some(
                 (itemVal: unknown) => (itemVal as TeamMember).id === item.id
               )}
+              disabled={!item?.invitee?.group?.is_default}
               readOnly
             />
           </div>
@@ -375,6 +388,14 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                             id={`member-option-${item.id}`}
                             className="flex justify-between items-center"
                             onClick={() => {
+                              if (
+                                !item?.invitee?.group?.is_default &&
+                                item?.invitee?.group?.name !== "others"
+                              ) {
+                                return errorToast(
+                                  `Oops! ${item?.invitee?.first_name} ${item?.invitee?.last_name} is already in ${item?.invitee?.group?.name} group`
+                                );
+                              }
                               const newItem: TeamMember = {
                                 id: item.id,
                                 name: `${item?.invitee?.first_name} ${item?.invitee?.last_name}`,
@@ -413,8 +434,9 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({
                               id={`member-option-${item.id}`}
                               checked={selectedTeamMembers.some(
                                 (itemVal: unknown) =>
-                                  (itemVal as TeamMember).id === item.id
+                                  (itemVal as TeamMember)?.id === item.id
                               )}
+                              disabled={!item?.invitee?.group?.is_default}
                               readOnly
                             />
                           </div>

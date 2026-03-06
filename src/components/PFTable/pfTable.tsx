@@ -56,6 +56,7 @@ interface TableProps {
   paginationRowClassName?: string;
   arialLabel?: string;
   emptyState?: ReactNode;
+  tableFooter?: ReactNode;
 
   totalItems?: number;
   hasMore?: boolean;
@@ -105,8 +106,8 @@ export const PFTable: React.FC<TableProps> = ({
   hasMore,
   onLoadMore,
   className,
-  //customCellClassName,
   emptyState,
+  tableFooter
 }) => {
   const [currentPage, setPage] = React.useState(initPage);
   const [selectedRow, setSelectedRow] = useState<number>(-1);
@@ -132,16 +133,6 @@ export const PFTable: React.FC<TableProps> = ({
     onRowSelect?.(row, selectedRow !== index, index);
     onRowClick?.(row, index);
   };
-
-  // function getShowingInfo() {
-  //   const total = tableData.length;
-  //   const start = rowsPerPage * currentPage + 1;
-
-  //   let end = rowsPerPage > total ? total : rowsPerPage * (currentPage + 1);
-  //   end = totalItems ? Math.min(totalItems, end) : end;
-
-  //   return `Showing ${start} to ${end} of ${totalItems || total} entries`;
-  // }
 
   const rows = tableData;
 
@@ -343,6 +334,9 @@ export const PFTable: React.FC<TableProps> = ({
                 ))}
             </TableBody>
           </MUITable>
+          {
+            tableFooter
+          }
           {!notPaginated && !!rows.length && (
             <MUITable>
               <TableFooter>
@@ -355,68 +349,12 @@ export const PFTable: React.FC<TableProps> = ({
                     paginationRowClassName
                   )}
                 >
-                  {/* <TableCell
-                    className={classNames("!border-0 !text-dark !font-[350]", {
-                      "rounded-l-2xl": !isCondense && !isCollapse,
-                    })}
-                  >
-                    <Box className="flex items-center space-x-3">
-                      <Typography
-                        variant="body2"
-                        className=" !text-dark !font-[350]"
-                      >
-                        Show
-                      </Typography>
-                      <Select
-                        value={rowsPerPage}
-                        onChange={(event) => {
-                          const selectedRowsCount = Number(
-                            event.target.value || ITEMS_PER_PAGE
-                          );
-
-                          setRowsPerPage(selectedRowsCount);
-                          onPageChange?.({
-                            page: currentPage,
-                            rowsPerPage: selectedRowsCount,
-                          });
-                        }}
-                        variant="filled"
-                        className="table-pagination-select"
-                        IconComponent={ExpandMoreIcon}
-                      >
-                        {rowsPerPageList.map((val) => (
-                          <MenuItem
-                            key={val}
-                            value={val}
-                            className="!text-dark"
-                          >
-                            {val}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                      <Typography
-                        variant="body2"
-                        className=" !text-dark  !font-[350]"
-                      >
-                        per page
-                      </Typography>
-                    </Box>
-                  </TableCell>
-                  <TableCell className="!border-0 !text-dark  !font-[350]">
-                    {getShowingInfo()}
-                  </TableCell> */}
                   <TableCell
                     className={classNames("!border-0 !text-dark !font-[350]", {
                       "rounded-r-2xl": !isCondense && !isCollapse,
                     })}
                   >
                     <div className="flex flex-row items-center justify-between">
-                      {/* <Pagination
-                        page={currentPage + 1}
-                        variant="outlined"
-                        shape="rounded"
-                        classes={{ ul: "space-x-1 " }}
-                        /> */}
                       <button
                         className="px-[10px] py-1 border border-otpBorder border-solid rounded-full flex flex-row gap-x-[6px] items-center justify-start"
                         onClick={() => handlePrevPage(currentPage)}

@@ -22,6 +22,7 @@ export interface PaymentCardProps {
   }) => void;
   totalAmount: number;
   checkoutTotalPaidAmount: number;
+  totalDeliveryFee: number;
   isLoadingPayment?: boolean;
   isDisablePayment?: boolean;
   scheduledWindow: {
@@ -37,9 +38,10 @@ const PaymentCard: FC<PaymentCardProps> = ({
   checkoutTotalPaidAmount,
   isDisablePayment,
   scheduledWindow,
+  totalDeliveryFee,
   onScheduleDelivery,
 }) => {
-  const { business } = useUser();
+  const { business, isAdmin } = useUser();
   const { push } = useRouter();
   const periodData = TIME_PERIODS.filter((item) =>
     business?.delivery_window?.includes(item.value)
@@ -189,17 +191,19 @@ const PaymentCard: FC<PaymentCardProps> = ({
               symbolClassName="!text-textColor"
             />
           </div>
-          <div>
-            <Typography className="text-xs text-textColorGray500 font-normal mb-1">
-              Delivery fees
-            </Typography>
-            <CashViewer
-              className="text-sm font-normal"
-              amount={0}
-              valueClassName="!text-textColor"
-              symbolClassName="!text-textColor"
-            />
-          </div>
+          {isAdmin && (
+            <div>
+              <Typography className="text-xs text-textColorGray500 font-normal mb-1">
+                Delivery fees
+              </Typography>
+              <CashViewer
+                className="text-sm font-normal"
+                amount={totalDeliveryFee || 0}
+                valueClassName="!text-textColor"
+                symbolClassName="!text-textColor"
+              />
+            </div>
+          )}
           <div className="hidden sm:block">
             <Typography className="text-xs text-textColorGray500 font-normal mb-1">
               Amount to be paid
@@ -218,7 +222,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
           </Typography>
           <CashViewer
             className="text-base font-semibold"
-            amount={totalAmount - checkoutTotalPaidAmount}
+            amount={(totalAmount + totalDeliveryFee) - checkoutTotalPaidAmount}
             valueClassName="!text-textColor"
             symbolClassName="!text-textColor"
           />
@@ -231,7 +235,7 @@ const PaymentCard: FC<PaymentCardProps> = ({
           className="bg-orange text-center w-full py-2 rounded-full text-white"
           onClick={() => handlePay()}
         >
-          Pay now
+          {totalAmount ? "Pay now" : "Complete"}
         </PFButton>
       </div>
     </div>

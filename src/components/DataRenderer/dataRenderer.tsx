@@ -1,10 +1,9 @@
-import React from 'react';
+import React from "react";
 
-import { CircularProgress, Typography } from '@mui/material';
+import { CircularProgress, Typography } from "@mui/material";
 
-import classNames from 'classnames';
-import { PFButton } from '../PFButton';
-
+import classNames from "classnames";
+import { PFButton } from "../PFButton";
 
 export interface DataRendererProps<T = string> {
   children?: (args: { data?: T }) => React.ReactNode;
@@ -32,14 +31,11 @@ export interface DataRendererProps<T = string> {
 
 export function DefaultErrorElement({ className }: { className?: string }) {
   return (
-    <div className={classNames('text-center', className)}>
+    <div className={classNames("text-center", className)}>
       <Typography variant="h6">
         <b>Error !!!</b>
       </Typography>
-      <Typography
-        variant="body2"
-        color="textSecondary"
-      >
+      <Typography variant="body2" color="textSecondary">
         There was an error loading data.
       </Typography>
     </div>
@@ -48,14 +44,14 @@ export function DefaultErrorElement({ className }: { className?: string }) {
 
 export function DefaultLoadingElement({ className }: { className?: string }) {
   return (
-      <div
-        className={classNames(
-          'flex justify-center items-center h-full',
-          className,
-        )}
-      >
-        <CircularProgress className='text-[#DC6803]' />
-      </div>
+    <div
+      className={classNames(
+        "flex justify-center items-center h-[calc(100vh-320px)] w-full",
+        className
+      )}
+    >
+      <CircularProgress className="text-[#DC6803]" />
+    </div>
   );
 }
 
@@ -69,16 +65,13 @@ export function DefaultEmptyElement({
   subTitle?: string;
 }) {
   return (
-    <div className={classNames('text-center', className)}>
+    <div className={classNames("text-center", className)}>
       <Typography variant="h6">
-        <b>{title || 'Nothing to display'}</b>
+        <b>{title || "Nothing to display"}</b>
       </Typography>
-      <Typography
-        variant="body2"
-        color="textSecondary"
-      >
+      <Typography variant="body2" color="textSecondary">
         {subTitle ||
-          'There is nothing currently to show here. Check back later.'}
+          "There is nothing currently to show here. Check back later."}
       </Typography>
     </div>
   );
@@ -95,7 +88,7 @@ export const DataRenderer: React.FC<DataRendererProps> = ({
   renderError,
   renderLoading,
   data,
-  renderRetryContent = 'Retry',
+  renderRetryContent = "Retry",
   emptyClassName,
   loadingClassName,
   errorClassName,
@@ -118,7 +111,7 @@ export const DataRenderer: React.FC<DataRendererProps> = ({
         )}
         {showRetry && (
           <div
-            style={{ marginTop: 20, display: 'flex', justifyContent: 'center' }}
+            style={{ marginTop: 20, display: "flex", justifyContent: "center" }}
           >
             <PFButton onClick={onRetry}>{renderRetryContent}</PFButton>
           </div>

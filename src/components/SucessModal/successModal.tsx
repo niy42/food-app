@@ -24,12 +24,14 @@ const SuccessModal = ({
 }) => {
   return (
     <PFModal className="rounded-lg" isOpen={isOpen} onClose={onClose}>
-      <div className="flex flex-col items-center justify-center gap-y-6 max-w-[400px]">
+      <div className="flex flex-col items-center justify-center gap-y-4 max-w-[400px]">
         <Image src={image} alt="" className="h-[100px] w-[100px]" />
-        <Typography className="!text-[22px] !font-cormorant !font-bold">
+        <Typography className="!px-4 !text-[20px] !text-center !font-cormorant !font-bold">
           {title}
         </Typography>
-        <Typography className="text-center !font-light">{description}</Typography>
+        <Typography className="text-center !font-light">
+          {description}
+        </Typography>
         <PFButton onClick={onClose}>{buttonText}</PFButton>
       </div>
     </PFModal>

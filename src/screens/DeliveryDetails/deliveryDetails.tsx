@@ -84,12 +84,12 @@ const DeliveryDetails = () => {
           />
         </div>
       </div>
-      <div className="mt-2 border border-solid border-otpBorder rounded py-3 px-4 w-full sm:w-full">
+      <div className="mt-2 border border-solid overflow-y-auto border-otpBorder rounded py-3 px-4 w-full sm:w-full">
         <Typography className="text-xs md:text-sm text-textColorGray500">
           Manage Delivery Schedule & Time Frequency
         </Typography>
         <div className="my-4 flex flex-col gap-4">
-          {selectedDeliveries.map((selectedDelivery, index) => (
+          {selectedDeliveries?.map((selectedDelivery, index) => (
             <DeliveryOptionCard
               selectedDeliveries={selectedDeliveries}
               selectedWeekDay={selectedDelivery?.weekDay}
@@ -166,7 +166,7 @@ const DeliveryDetails = () => {
         className="mt-4 !bg-orange hidden md:flex !min-h-7 !text-white !text-sm !font-medium !px-4 !py-2 !rounded-full"
         onClick={goToDashboard}
         loading={isLoading}
-        disabled={selectedDeliveries.length < 1 || address === ""}
+        disabled={selectedDeliveries?.length < 1 || address === ""}
       >
         Save & Proceed to Dashboard
       </PFButton>
@@ -196,7 +196,7 @@ const DeliveryDetails = () => {
           className="!min-h-7 !bg-orange !text-white !text-sm !font-medium !px-4 !py-2 !rounded-full ml-auto"
           onClick={goToDashboard}
           loading={isLoading}
-          disabled={selectedDeliveries.length < 1 || address === ""}
+          disabled={selectedDeliveries?.length < 1 || address === ""}
         >
           Go to Dashboard
         </PFButton>

@@ -89,10 +89,10 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
           <PFDropdown
             isForm
             keepOpen
-            value={selectedWeekDay}
-            options={dayOptions}
+            options={dayOptions ?? []}
             dialogWidth={200}
             textFieldProps={{
+              value: selectedWeekDay,
               placeholder: "Select Day",
             }}
             itemClassName="!py-1"
@@ -127,6 +127,7 @@ export const DeliveryOptionCard: FC<DeliveryOptionCardProps> = ({
             dialogWidth={250}
             textFieldProps={{
               placeholder: "Select Delivery Time",
+              className: "!w-44",
             }}
             itemClassName="!py-1"
             value={deliverySchedules}

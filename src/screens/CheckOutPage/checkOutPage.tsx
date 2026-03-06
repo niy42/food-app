@@ -23,7 +23,7 @@ import CancelIcon from "@/assets/svg/cancel-light.svg";
 import PaymentMethodModal, {
   paymentMethodsEnum,
 } from "@/components/PaymentMethodModal/paymentMethodModal";
-import Filter from "@/assets/svg/filter-empty.svg";
+// import Filter from "@/assets/svg/filter-empty.svg";
 import PaystackCheckout from "@/components/PaystackCheckout/paystackCheckout";
 import AllCheckoutDataToggle from "./components/allCheckoutDataToggle";
 
@@ -52,6 +52,7 @@ const CheckOutPage = () => {
     checkoutTotalAdminPayment,
     checkoutTotalPaidAmount,
     scheduledWindow,
+    totalDeliveryFee,
   } = useCheckOutPageUtils();
 
   const [isOpenPayment, setIsOpenPayment] = useState(false);
@@ -93,6 +94,7 @@ const CheckOutPage = () => {
   const { business, isAdmin } = useUser();
 
   const dayOrder = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  const checkoutBalanceDue = checkoutTotalAmount - checkoutTotalAdminPayment;
 
   const getClosestAvailableDay = (today: any, schedule: any) => {
     const todayIndex = dayOrder?.indexOf(today);
@@ -192,7 +194,7 @@ const CheckOutPage = () => {
                 <div className="mb-2">
                   <div className="flex items-center justify-between">
                     <div>
-                      <Typography className=" sm:flex text-lg !font-cormorant font-bold">
+                      <Typography className=" sm:flex sm:!ml-2 text-lg !font-cormorant font-bold">
                         Order checkout
                       </Typography>
                     </div>
@@ -228,11 +230,11 @@ const CheckOutPage = () => {
                       </div>
                     </div>
                   </div>
-                  <Typography className="sm:-mt-2 sm:block font-medium text-xs text-textColorGray500">
+                  <Typography className="sm:!ml-2 sm:-mt-2 sm:block font-medium text-xs text-textColorGray500">
                     Manage meal order checkouts
                   </Typography>
                 </div>
-                <Box className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
+                {/* <Box className="hidden sm:flex flex-row gap-x-3 items-center sm:w-full">
                   <PFTextField
                     isSearch
                     className="rounded-full"
@@ -249,7 +251,7 @@ const CheckOutPage = () => {
                   >
                     <Filter className="text-textColor text-sm" />
                   </PFIconButton>
-                </Box>
+                </Box> */}
               </Box>
               <Box className="mt-2 sm:overflow-y-auto sm:h-[calc(100vh-250px)] xs:max-h-screen hide-scrollbar">
                 <AllCheckoutDataToggle allCheckoutData={allCheckoutData} />
@@ -260,6 +262,7 @@ const CheckOutPage = () => {
                         setIsOpenPayment(true);
                       }}
                       onScheduleDelivery={onScheduleDelivery}
+                      totalDeliveryFee={totalDeliveryFee}
                       scheduledWindow={scheduledWindow}
                       isLoadingPayment={isLoadingPayment}
                       totalAmount={checkoutTotalAmount}
@@ -276,6 +279,7 @@ const CheckOutPage = () => {
                   handlePay={() => {
                     setIsOpenPayment(true);
                   }}
+                  totalDeliveryFee={totalDeliveryFee}
                   onScheduleDelivery={onScheduleDelivery}
                   scheduledWindow={scheduledWindow}
                   isLoadingPayment={isLoadingPayment}
@@ -333,8 +337,7 @@ const CheckOutPage = () => {
             </div>
           </div>
           <Typography className="text-xs p-2 bg-yellowInfo rounded-lg my-3">
-            You have to make a payment for an order before your business admin
-            can checkout
+            Complete order to enable your business admin checkout
           </Typography>
           <div className="flex flex-row gap-x-6 sm:flex-col sm:gap-y-3 sm:h-[calc(100vh-250px)]">
             <Box className="basis-[75%] sm:basis-[50%] h-[calc(100vh-230px)] sm:h-[250px]">
@@ -419,7 +422,7 @@ const CheckOutPage = () => {
                     Balance due
                   </Typography>
                   <CashViewer
-                    amount={checkoutTotalAmount - checkoutTotalAdminPayment}
+                    amount={checkoutBalanceDue}
                     valueClassName="font-medium text-textColor"
                     symbolClassName="font-medium text-textColor"
                   />
@@ -438,7 +441,7 @@ const CheckOutPage = () => {
                     }
                   }}
                 >
-                  Pay now
+                  {checkoutBalanceDue !== 0 ? "Pay now" : "Complete"}
                 </PFButton>
               </div>
             </Box>

@@ -1,18 +1,23 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
+
+"use client";
+
 import { PFButton } from "@/components/PFButton";
 import { PFDropdown } from "@/components/PFDropdown";
 import { PFMenuItem } from "@/components/PFMenuItem/pfMenuItem";
 import { Radio, RadioGroup, Typography } from "@mui/material";
-import React from "react";
+// import React, { useRef } from "react";
 import Checkbox from "@/assets/svg/Checkbox.svg";
 import Review from "@/assets/image/meal-review.jpg";
-import DefaultImage from "@/assets/image/pf-default.jpg";
+// import { motion } from "framer-motion";
 import Image from "next/image";
 import useSettingPantry from "./hooks/useSettingPantry";
 import Check from "@/assets/svg/check.svg";
-import { CashViewer } from "@/components/CashViewer";
-import Pantry from "@/assets/image/defaultPantry.jpg";
+// import { CashViewer } from "@/components/CashViewer";
+// import Pantry from "@/assets/image/defaultPantry.jpg";
+import ArrowLeftIcon from "@mui/icons-material/ArrowLeft";
+import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import DeleteIcon from "@/assets/svg/trash-2.svg";
 import { PFModal } from "@/components/PFModal";
 import CancelIcon from "@/assets/svg/x-cancel.svg";
@@ -21,8 +26,10 @@ import EmptyState from "@/assets/svg/myPantry-empty.svg";
 import OrdersEmptyState from "@/assets/svg/orders-empty.svg";
 import { capitalizeFirstLetter } from "@/utils/helpers";
 import CustomMealCard from "@/components/CustomMealCard/customMealCard";
+import { useDragScroll } from "./hooks/useDragScroll";
 
 const SettingPantry = () => {
+  const { ref, onMouseDown } = useDragScroll();
   const {
     onSelect,
     alignDialog,
@@ -31,7 +38,7 @@ const SettingPantry = () => {
     selectedPlan,
     options,
     isDeleteModalOpen,
-    openModal,
+    // openModal,
     closeModal,
     pantry,
     openPantryModal,
@@ -42,16 +49,17 @@ const SettingPantry = () => {
     selectedBusinessPantry,
     handleAddToUserPantry,
     isPantryLoading,
-  } = useSettingPantry();
-  const { isAdmin, business, isEmployee } = useUser();
+    showRightArrow,
+    showLeftArrow,
+  } = useSettingPantry(ref);
+  const { isAdmin, business } = useUser();
 
   return (
     <>
-      <div className="w-full h-full flex flex-row sm:flex-col gap-x-6 sm:gap-y-3">
-        <div className="flex flex-col gap-y-[18px] basis-[65%] sm:basis-[50%] bg-white rounded-2xl">
-          <div className="p-4 sm:p-2 flex flex-row items-center justify-between sm:items-start sm:gap-y-2">
+      <div className="w-full h-[calc(100vh-156px)] sm:h-[calc(100vh-200px)] sm:overflow-y-auto hide-scrollbar flex flex-row sm:flex-col gap-x-6 sm:gap-y-3">
+        <div className="flex flex-col p-3 md:gap-y-[18px] basis-[65%] sm:basis-[50%] sm:py-3 bg-white rounded-2xl min-w-0 md:w-72">
+          <div className="p-4 flex flex-row items-center justify-between sm:items-start">
             <Typography className="font-bold !font-cormorant">
-              {/* {isAdmin ? "Pocketfood" : "My"} pantry */}
               {isAdmin
                 ? `${capitalizeFirstLetter(business?.name || "")}'s menu`
                 : "My pantry"}
@@ -64,22 +72,55 @@ const SettingPantry = () => {
               Save {isAdmin && "changes"}
             </PFButton>
           </div>
-          <>
-            {userPantry && !!userPantry?.length ? (
-              <div className="px-5 grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[18px] w-[calc(3_*_min(1fr)+_8px*2)_+_8px)] overflow-y-auto h-[calc(100vh-265px)] sm:max-h-[280px] hide-scrollbar">
-                <>
-                  {userPantry.map((item: any, index: number) => (
-                    <CustomMealCard
-                      key={index}
-                      data={item}
-                      onClickButton={() => openPantryModal(item)}
-                      customActionIcon={
-                        <DeleteIcon className="text-white h-5 w-5" />
-                      }
-                      isActionable={false}
-                    />
+
+          <div className="bg-purple-50 flex sm:h-96 sm:flex-col justify-center md:justify-start items-center rounded-lg w-full max-w-full overflow-hidden sm:overflow-y-auto hide-scrollbar scroll-smooth snap-x snap-mandatory p-3 relative">
+            {/* Left Arrow Button */}
+            {userPantry?.length > 1 && showLeftArrow && (
+              <button
+                onClick={() => {
+                  ref.current?.scrollBy({ left: -300, behavior: "smooth" });
+                }}
+                className="absolute sm:hidden left-2 top-1/2 transform -translate-y-1/2 bg-gray-600 text-white rounded-full p-2 hover:bg-gray-700 focus:outline-none animate-pulse z-10"
+                aria-label="Scroll left"
+              >
+                <ArrowLeftIcon style={{ fontSize: "24px" }} />
+              </button>
+            )}
+
+            {/* Right Arrow Button */}
+            {userPantry?.length > 1 && showRightArrow && (
+              <button
+                onClick={() => {
+                  ref.current?.scrollBy({ left: 300, behavior: "smooth" });
+                }}
+                className="absolute sm:hidden right-2 top-1/2 transform -translate-y-1/2 bg-gray-600 text-white rounded-full p-2 hover:bg-gray-700 focus:outline-none animate-pulse z-10"
+                aria-label="Scroll right"
+              >
+                <ArrowRightIcon style={{ fontSize: "24px" }} />
+              </button>
+            )}
+
+            {userPantry && userPantry?.length ? (
+              <div
+                ref={ref}
+                onMouseDown={onMouseDown}
+                className="overflow-x-auto whitespace-nowrap sm:overflow-y-auto hide-scrollbar cursor-grab scroll-smooth snap-x snap-mandatory"
+              >
+                <div className="flex flex-row sm:flex-col gap-[18px]">
+                  {userPantry?.map((item: any, index: number) => (
+                    <div key={index} className="flex-shrink-0 w-[288px]">
+                      <CustomMealCard
+                        data={item}
+                        onClickButton={() => openPantryModal(item)}
+                        cardActionAreaClasses="md:h-8 md:w-8"
+                        customActionIcon={
+                          <DeleteIcon className="text-white h-5 w-5" />
+                        }
+                        isActionable={false}
+                      />
+                    </div>
                   ))}
-                </>
+                </div>
               </div>
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center bg-white">
@@ -89,8 +130,9 @@ const SettingPantry = () => {
                 </Typography>
               </div>
             )}
-          </>
+          </div>
         </div>
+
         <div className="flex flex-col gap-y-2 basis-[35%] sm:basis-[50%] bg-white rounded-2xl py-4 px-3">
           <Typography className="font-bold !font-cormorant">
             {isAdmin
@@ -102,10 +144,10 @@ const SettingPantry = () => {
           </Typography>
           {isAdmin && (
             <PFDropdown
-              options={options.map((item) => ({
+              options={options?.map((item) => ({
                 ...item,
                 endIcon:
-                  selectedPlan.value === item.value ? <Check /> : <span />,
+                  selectedPlan?.value === item?.value ? <Check /> : <span />,
               }))}
               isForm
               alignDialog={alignDialog}
@@ -120,7 +162,7 @@ const SettingPantry = () => {
           <RadioGroup>
             <div className="flex flex-col no-wrap gap-y-2 h-[calc(100vh-292px)] sm:h-[150px] overflow-y-auto hide-scrollbar">
               {pantry && !!pantry?.length ? (
-                pantry.map((item: any, index: number) => (
+                pantry?.map((item: any, index: number) => (
                   <PFMenuItem
                     key={index}
                     className="!p-0"
@@ -144,8 +186,8 @@ const SettingPantry = () => {
                       <Radio
                         checked={
                           !!selectedBusinessPantry
-                            .map((bizPantry: any) => bizPantry.id)
-                            .includes(item.id)
+                            ?.map((bizPantry: any) => bizPantry?.id)
+                            ?.includes(item?.id)
                         }
                         checkedIcon={<Checkbox />}
                         icon={

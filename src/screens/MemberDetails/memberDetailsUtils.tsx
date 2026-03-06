@@ -8,8 +8,10 @@ import { Box, Typography } from "@mui/material";
 import { ITEMS_PER_PAGE, MEMBERS_DETAILS_TABLE_FIELDS } from "@/constants";
 import Checkbox from "@mui/material/Checkbox";
 import { FetchTeamMembersById } from "@/service/team.service";
+import { useParams } from "next/navigation";
 
-const useMemberDetailsUtils = ({ id }: { id: number }) => {
+const useMemberDetailsUtils = () => {
+  const { id }: { id: string } = useParams();
   //   const [isChecked, setIsChecked] = useState<{ [key: number]: boolean }>(
   //     MEMBERS_DETAILS_TABLE_FIELDS.reduce((acc, _, ) => {
   //       acc[_.id] = false; // Initialize all checkboxes to false

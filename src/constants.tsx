@@ -17,11 +17,12 @@ import StoreCreditCoin from "@/assets/svg/coins-light.svg";
 import dynamic from "next/dynamic";
 import { ComponentType } from "react";
 import SettingPantry from "./screens/SettingPantry/settingPantry";
+import { DashboardRoutes } from "./routes/dashboard.routes";
 interface DynamicImport<T = any> {
   (): Promise<{ default: ComponentType<T> }>;
 }
 
-const StoreCreditTransactions: ComponentType = dynamic(
+export const StoreCreditTransactions: ComponentType = dynamic(
   (() =>
     import("./screens/StoreCreditTransactions/storeCreditTransactions").then(
       (mod) => mod.StoreCreditTransaction as ComponentType
@@ -239,46 +240,55 @@ export const SETTINGS_FIELDS = [
     value: "Profile",
     icon: <Profile />,
     component: <SettingsProfile />,
+    path: DashboardRoutes.settingProfile,
   },
   {
     value: "Meal Credit",
     icon: <StoreCreditCoin />,
     component: <StoreCreditTransactions />,
+    path: DashboardRoutes.mealCredit,
   },
   {
     value: "Pantry",
     icon: <Pantry />,
     component: <SettingPantry />,
+    path: DashboardRoutes.pantry,
   },
   {
     value: "Meal schedule",
     icon: <Calendar />,
     component: <MealSchedule />,
+    path: DashboardRoutes.mealSchedule,
   },
   {
     value: "Notifications",
     icon: <Notification />,
     component: <SettingsNotification />,
+    path: DashboardRoutes.notifications,
   },
   {
     value: "Manage subscriptions",
     icon: <Subscription />,
     component: <SettingSubscription />,
+    path: DashboardRoutes.subscriptions,
   },
   {
     value: "Manage delivery",
     icon: <Delivery />,
     component: <ManageDelivery />,
+    path: DashboardRoutes.delivery,
   },
   {
     value: "FAQs",
     icon: <FAQ />,
     component: <div>Faqs</div>,
+    path: ""
   },
   {
     value: "Help & Support",
     icon: <Help />,
     component: <div>Help</div>,
+    path: ""
   },
 ];
 

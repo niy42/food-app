@@ -22,7 +22,7 @@ const useStoreCreditTransaction = () => {
   const [isLoading, setIsLoading] = useState(false)
 
   const totalCreditReceived = allMealCredits?.reduce(
-    (sum, item: any) => sum + (+item?.initialAmount || 0),
+    (sum, item: any) => sum + (+item?.others?.amount || 0),
     0
   );
   const totalCreditBalance = allMealCredits?.reduce(
@@ -33,7 +33,8 @@ const useStoreCreditTransaction = () => {
   async function fetchStoreCreditHistory() {
     setIsLoading(true)
     const { data } = await getStoreCreditHistory();
-    setAllMealCredit(data);
+    console.log(data)
+    setAllMealCredit(data?.data || []);
     setIsLoading(false)
   }
 
@@ -44,10 +45,10 @@ const useStoreCreditTransaction = () => {
   const headers = ["Source", "Date", "Status", "Amount", "Balance After"];
 
   const formatTableData = () => {
-    return allMealCredits.map((item: any) => {
+    return allMealCredits?.map((item: any) => {
       return {
         0: (
-          <div key={item.id} className="flex gap-2 items-center py-2.5">
+          <div key={item?.id} className="flex gap-2 items-center py-2.5">
             {capitalizeFirstLetter(item?.paymentMethod)}
           </div>
         ),

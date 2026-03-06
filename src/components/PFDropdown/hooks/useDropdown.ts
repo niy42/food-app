@@ -99,18 +99,17 @@ export function useDropdown<T extends DropdownValue>(arg: DropdownProps<T>) {
     onChangeValue?.(value, option);
 
     if (isMultipleSelect) {
-      const isSelected = multipleSelection.some((val) => val === stringVal);
+      const isSelected = multipleSelection?.some((val) => val === stringVal);
 
       let newSelections: string[];
 
       if (isSelected) {
-        newSelections = multipleSelection.filter((val) => val !== stringVal);
+        newSelections = multipleSelection?.filter((val) => val !== stringVal);
       } else {
-        newSelections = [...multipleSelection, stringVal];
+        newSelections = [...multipleSelection, ...(stringVal ?  [stringVal] : [])];
       }
-
       setMultipleSelection(newSelections);
-      onSelectedValues?.(newSelections.map((val) => JSON.parse(val)));
+      onSelectedValues?.(newSelections?.map((val) => JSON.parse(val)));
     }
 
     if (!keepOpen) setOpen(false);
@@ -175,12 +174,8 @@ export function useDropdown<T extends DropdownValue>(arg: DropdownProps<T>) {
   ) => {
     const value = event.target.value || "";
     setPage(1);
-    if (onSearch) {
-      onSearch(value);
-
-      return;
-    }
     setSearch(value.toLowerCase());
+     onSearch?.(value);
   };
 
   const filteredDropdownOptions: DropdownOption<T>[] = useMemo(() => {

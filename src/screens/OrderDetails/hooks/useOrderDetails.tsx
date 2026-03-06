@@ -4,13 +4,15 @@
 import { CashViewer } from "@/components/CashViewer";
 import { PFAvatarVisual } from "@/components/PFAvatarVisual";
 import { PFDropdown } from "@/components/PFDropdown";
-import { Typography } from "@mui/material";
+import { Box, ButtonBase, Typography } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
 import { usePush } from "@/utils/usePush";
 import { getSingleOrder } from "@/service/order.service";
 import useUser from "@/utils/useUser";
-import { formatDateWithString } from "@/utils/helpers";
+import { capitalizeFirstLetter, formatDateWithString } from "@/utils/helpers";
 import { useParams } from "next/navigation";
+import { PFBadge } from "@/components/PFBadge/pfBadge";
+import { NAIRA, orderStatusColors } from "@/utils/constants";
 
 const useOrderDetails = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -88,8 +90,9 @@ const useOrderDetails = () => {
     }
   }
 
+  const adminCheckout = orderDetailsData?.checkouts?.[0];
   const tableData = (
-    isEmployee ? orderDetailsData?.checkoutItems : orderDetailsData?.checkouts
+    isEmployee ? orderDetailsData?.checkoutItems : adminCheckout?.checkoutItems
   )?.map((item: any) => ({
     0: (
       <>
@@ -105,43 +108,81 @@ const useOrderDetails = () => {
               className="w-8 min-w-8 h-8 rounded-full"
             />
             <Typography className="text-xs text-textColor font-medium">
-              {`${item?.user?.first_name ?? ""} ${item?.user?.last_name ?? ""}`}
+              {`${
+                item?.user?.first_name ?? adminCheckout?.user?.first_name ?? ""
+              } ${
+                item?.user?.last_name ?? adminCheckout?.user?.last_name ?? ""
+              }`}
             </Typography>
           </div>
         )}
       </>
     ),
     1: (
+      <Box className="flex">
+        <PFBadge
+          className={`${
+            orderStatusColors(item?.vendor_status)?.badge
+          } px-[10px] flex flex-row items-center justify-center gap-x-[6px] rounded-full font-medium`}
+        >
+          <span
+            className={`${
+              orderStatusColors(item?.vendor_status)?.dot
+            } h-[6px] w-[6px] rounded-full`}
+          />
+          {capitalizeFirstLetter(item?.vendor_status || "")}
+        </PFBadge>
+      </Box>
+    ),
+    2: (
       <>
         {isEmployee ? (
-          <Typography className="!text-xs !text-textColor">
-            {`${item?.pantryItem?.name} (${item?.quantity})`}
-          </Typography>
+          <Box>
+            <Typography className="!text-xs !text-textColor">
+              {`${item?.pantryItem?.name} (${item?.quantity})`}
+            </Typography>
+            <Box className="flex flex-wrap gap-1 max-w-[200px]">
+              {item?.sides?.map((side: any, i: number) => (
+                <ButtonBase
+                  className="!text-[10px] !font-light !rounded-full !bg-[#feb82b50] !px-2"
+                  key={i}
+                >{`${side?.name}-${NAIRA}${side?.price}`}</ButtonBase>
+              ))}
+            </Box>
+          </Box>
         ) : (
           <div className="flex flex-col gap-y-[3px] ">
-            {item?.business?.name || ""}
+            <Typography className="text-xs text-textColor">
+              {item?.pantryItem?.business?.name}
+            </Typography>
           </div>
         )}
       </>
     ),
-    2: isEmployee ? (
+    3: isEmployee ? (
       <Typography className="text-xs text-textColor font-medium">
-        {orderDetailsData?.delivery_window[0]}
+        {orderDetailsData?.delivery_window?.[0]}
       </Typography>
     ) : (
       <div className="flex flex-col gap-y-[3px] ">
-        {item?.checkoutItems?.map((meal: any, index: number) => (
-          <Typography className="text-xs text-textColor" key={index}>
-            {meal?.pantryItem?.name}
-          </Typography>
-        ))}
+        <Typography className="text-xs text-textColor">
+          {item?.pantryItem?.name}
+        </Typography>
+        <Box className="flex flex-wrap gap-1 max-w-[200px]">
+          {item?.sides?.map((side: any, i: number) => (
+            <ButtonBase
+              className="!text-[10px] !font-light !rounded-full !bg-[#feb82b50] !px-2"
+              key={i}
+            >{`${side?.name}-${NAIRA}${side?.price}`}</ButtonBase>
+          ))}
+        </Box>
       </div>
     ),
-    3: (
+    4: (
       <>
         {!isEmployee ? (
           <CashViewer
-            amount={item?.total_amount_paid}
+            amount={adminCheckout?.total_amount_paid}
             valueClassName="text-textColor text-xs"
             symbolClassName="text-textColor text-xs"
           />
@@ -154,7 +195,7 @@ const useOrderDetails = () => {
         )}
       </>
     ),
-    4: isEmployee ? (
+    5: isEmployee ? (
       <div className="!h-5 !w-5">
         <PFDropdown
           options={dropdownOptions(item)}
@@ -170,12 +211,12 @@ const useOrderDetails = () => {
       </div>
     ) : (
       <CashViewer
-        amount={item?.total_cost}
+        amount={item?.pantryItem?.price}
         valueClassName="text-textColor text-xs"
         symbolClassName="text-textColor text-xs"
       />
     ),
-    5: !isEmployee && (
+    6: !isEmployee && (
       <PFDropdown
         options={dropdownOptions(item)}
         triggerComponent={triggerComponent}
@@ -192,6 +233,7 @@ const useOrderDetails = () => {
 
   const headers = [
     "Name",
+    "status",
     "Vendor",
     "Meal selected",
     "Amount paid",
@@ -200,6 +242,7 @@ const useOrderDetails = () => {
   ];
   const employeeHeaders = [
     "Date.",
+    "status",
     "Meal ordered (Qty)",
     "Delivery window",
     "Amount",

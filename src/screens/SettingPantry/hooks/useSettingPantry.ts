@@ -16,15 +16,27 @@ import { getSettingPantry } from "@/service/pantry.service";
 import { useDashboardLayout } from "@/components/DashboardLayout/hooks/useDashboardLayout";
 import { usePush } from "@/utils/usePush";
 import { DashboardRoutes } from "@/routes/dashboard.routes";
-import { appendQueryParams } from "@/utils/utils";
+import { RefObject } from "react";
+// import { appendQueryParams } from "@/utils/utils";
 
-const useSettingPantry = () => {
+const useSettingPantry = (ref: RefObject<HTMLDivElement>) => {
   const { business, isAdmin, isEmployee } = useUser();
+
   const { errorToast, successToast } = useToast();
   const { handleNavigation } = usePush();
+
+  if (!business) {
+    errorToast(
+      "You need to be a business owner or employee to access this page."
+    );
+    handleNavigation(DashboardRoutes.root);
+  }
+
   const [selectedPlan, setSelectedPlan] = useState<any>(
-    options.find((item) => item.value === business?.preferred_budget) ||
-      options[0]
+    business
+      ? options.find((item) => item.value === business?.preferred_budget) ||
+          options[0]
+      : []
   );
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [businessPantry, setBusinessPantry] = useState<any | null>(null);
@@ -147,9 +159,9 @@ const useSettingPantry = () => {
       if (isEmployee) {
         await addToUserPantry(reqData);
         await fetchUserPantry();
-        handleNavigation(
-          appendQueryParams(DashboardRoutes.settings, { tab: btoa("schedule") })
-        );
+        // handleNavigation(
+        //   appendQueryParams(DashboardRoutes.settings, { tab: btoa("schedule") })
+        // );
       } else {
         await createBusinessPantry(reqData);
         await fetchPantry();
@@ -224,6 +236,24 @@ const useSettingPantry = () => {
     isEmployee,
   ]);
 
+  const [showLeftArrow, setShowLeftArrow] = useState(false);
+  const [showRightArrow, setShowRightArrow] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (ref.current) {
+        const { scrollLeft, scrollWidth, clientWidth } = ref.current;
+        setShowLeftArrow(scrollLeft > 0);
+        setShowRightArrow(scrollLeft < scrollWidth - clientWidth - 1);
+      }
+    };
+
+    const container = ref.current;
+    container?.addEventListener("scroll", handleScroll);
+    handleScroll(); // Initial check
+    return () => container?.removeEventListener("scroll", handleScroll);
+  }, [userPantry?.length]);
+
   return {
     onSelect,
     alignDialog,
@@ -243,6 +273,8 @@ const useSettingPantry = () => {
     selectedBusinessPantry,
     handleAddToUserPantry,
     isPantryLoading,
+    showLeftArrow,
+    showRightArrow,
   };
 };
 

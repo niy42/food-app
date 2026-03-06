@@ -42,6 +42,7 @@ import { BDTextField } from "../FormFields/BDTextField";
 import DashboardPantry from "@/screens/DashboardPantry/dashboardPantry";
 import NotificationModal from "../NotificationModal/notificationModal";
 import useServerEvent from "@/utils/useServerEvent";
+import { useRouter } from "next/navigation";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -55,33 +56,38 @@ export interface TabValueProps {
   icon: React.ReactNode;
   component?: React.ReactNode;
   isAdminOnly: boolean;
+  link?: string;
 }
 
 const Layout = ({ children }: { children: ReactNode }) => {
   const {
     value,
-    handleChange,
+    setValue,
     toggleSearch,
     pathname,
     gotoSettings,
     isSearchOpen,
     closeSearch,
     logoutUser,
-    userPantry,
-    teamMember,
-    userOrder,
-    userCheckout,
     formInstance,
     searchResults,
     isNotificationOpen,
     openNotification,
     closeNotification,
+    reduxDashboardData,
   } = useDashboardLayout();
   const { control, watch } = formInstance;
 
   const { isAdmin, business } = useUser();
+  const router = useRouter();
 
   const { data: newNotification } = useServerEvent("newNotification");
+
+  const totalTeamMembers =
+    reduxDashboardData?.teamGroup?.groups?.reduce(
+      (sum: number, group: any) => sum + group.members.length,
+      0
+    ) + reduxDashboardData?.teamGroup?.unverified?.length;
 
   const USERS_LOGOUT_OPTIONS = [
     {
@@ -142,12 +148,15 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Menu{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl sm:hidden">
-            {userPantry || 0}
+            {isAdmin
+              ? reduxDashboardData?.businessPantry?.length
+              : reduxDashboardData?.userPantry?.length || 0}
           </PFBadge>
         </Typography>
       ),
       icon: <Menu className="h-3 w-3" />,
       component: <DashboardMenu />,
+      link: DashboardRoutes.menu,
       isAdminOnly: false,
     },
     {
@@ -156,12 +165,13 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Orders{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            {userOrder}
+            {reduxDashboardData?.orders?.pagination?.total || 0}
           </PFBadge>
         </Typography>
       ),
       icon: <Orders className="h-3 w-3" />,
       component: <OrderPage />,
+      link: DashboardRoutes.orders,
       isAdminOnly: false,
     },
     {
@@ -170,12 +180,13 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Teams{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            {teamMember}
+            {totalTeamMembers || 0}
           </PFBadge>
         </Typography>
       ),
       icon: <Team className="h-3 w-3" />,
       component: <DashboardTeams />,
+      link: DashboardRoutes.teams,
       isAdminOnly: true,
     },
     {
@@ -184,12 +195,15 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Pantry{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            {userPantry || 0}
+            {isAdmin
+              ? reduxDashboardData?.businessPantry?.length
+              : reduxDashboardData?.userPantry?.length || 0}
           </PFBadge>
         </Typography>
       ),
       icon: <Pantry className="h-3 w-3 text-textColor" />,
       component: <DashboardPantry />,
+      link: DashboardRoutes.dashboardPantry,
       isAdminOnly: true,
     },
     {
@@ -198,12 +212,13 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <Typography className="text-xs flex flex-row gap-x-2 items-center justify-center">
           Checkout{" "}
           <PFBadge className="bg-badgeBg bg-opacity-70 text-xs py-[2px] px-2 rounded-2xl">
-            {userCheckout}
+            {reduxDashboardData?.checkout?.length || 0}
           </PFBadge>
         </Typography>
       ),
       icon: <Checkout className="h-3 w-3" />,
       component: <DynamicCheckout />,
+      link: DashboardRoutes.checkout,
       isAdminOnly: false,
     },
   ];
@@ -211,6 +226,15 @@ const Layout = ({ children }: { children: ReactNode }) => {
   const tabOptions = isAdmin
     ? defaultTabOptions
     : defaultTabOptions.filter((item) => !item.isAdminOnly);
+
+  const handleChange = (
+    event: React.SyntheticEvent | null,
+    newValue: number
+  ) => {
+    // event?.preventDefault();
+    router.push(tabOptions[newValue].link || DashboardRoutes.menu);
+    setValue(newValue);
+  };
 
   const onSelect = (value: any) => {
     if (value === "logout") {
@@ -223,7 +247,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <div className="py-10 sm:py-4 px-[15px] sm:px-2 h-[calc(100vh-60px)] flex flex-col gap-y-8 md:min-h-screen sm:w-[100vw-32px] overflow-hidden">
         <div className="flex flex-row justify-between sm:hidden">
           <div className="w-[125px] h-10">
-            <Link href={DashboardRoutes.root}>
+            <Link href={DashboardRoutes.menu}>
               <Image
                 src={Logo}
                 alt="dashboard-logo"
@@ -247,7 +271,11 @@ const Layout = ({ children }: { children: ReactNode }) => {
                 placeholder="Search pantry or team members"
                 inputClasses="z-[9999] h-11"
                 isSearch
-                endIcon={<CancelIcon className="font-light" />}
+                endIcon={
+                  <button onClick={closeSearch}>
+                    <CancelIcon className="font-light" />
+                  </button>
+                }
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "100% !important",
@@ -277,9 +305,8 @@ const Layout = ({ children }: { children: ReactNode }) => {
             </button>
             <Badge
               onClick={openNotification}
-              color="primary"
+              color={newNotification?.id ? "primary" : "default"}
               variant="dot"
-              invisible={!!newNotification?.id}
               className="w-11 h-11 rounded-full bg-white flex items-center justify-center"
             >
               <NotificationIcon />
@@ -326,18 +353,12 @@ const Layout = ({ children }: { children: ReactNode }) => {
         <div>
           {pathname.includes("/dashboard") &&
             !pathname.includes(DashboardRoutes.settings) &&
-            !pathname.includes(DashboardRoutes.teams) &&
-            !pathname.includes(DashboardRoutes.orderDetails) &&
-            !pathname.includes(DashboardRoutes.backtoPantry) &&
             tabOptions.map((item, index) => (
               <CustomTabPanel value={value} index={index} key={item.name}>
-                {item.component}
+                {children}
               </CustomTabPanel>
             ))}
-          {pathname.includes(DashboardRoutes.orderDetails) && children}
-          {pathname.includes(DashboardRoutes.teams) && children}
           {pathname.includes(DashboardRoutes.settings) && children}
-          {pathname.includes(DashboardRoutes.backtoPantry) && children}
         </div>
         {pathname !== DashboardRoutes.settings && (
           <Paper

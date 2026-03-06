@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
+"use client";
 import { PFTextField } from "@/components/PFTextField/pfTextField";
 import { Box, Typography } from "@mui/material";
 import React, { useState } from "react";
@@ -54,6 +56,13 @@ const DashboardPantry = () => {
   const handleClosePantryModal = () => setIsPantryModalOpen(false);
   const handleOpenVendorModal = () => setIsVendorModalOpen(true);
   const handleCloseVendorModal = () => setIsVendorModalOpen(false);
+  const [vendorSearchValue, setVendorSearchValue] = useState("");
+
+  console.log("Vendors: ", vendors);
+
+  const filteredVendors = vendors?.filter((cat: any) =>
+    cat?.name?.toLowerCase()?.includes(vendorSearchValue?.toLowerCase())
+  );
 
   // Shared vendor list rendering logic (Mobile and Desktop)
   const renderVendorList = () => (
@@ -61,6 +70,10 @@ const DashboardPantry = () => {
       <PFTextField
         placeholder="Search Vendors"
         endIcon={<SearchIcon className="text-textColorGray500" />}
+        value={vendorSearchValue}
+        onChange={(e) => {
+          setVendorSearchValue(e.target.value);
+        }}
         className="mb-4"
       />
       <DataRenderer
@@ -77,7 +90,7 @@ const DashboardPantry = () => {
       >
         {() => (
           <div className="flex flex-col gap-y-2 sm:gap-y-6 sm:h-auto sm:max-h-max max-h-[50vh] overflow-y-auto hide-scrollbar">
-            {vendors.map((vendorItem: any, index: number) => (
+            {filteredVendors.map((vendorItem: any, index: number) => (
               <PFMenuItem
                 key={index}
                 className="!p-0"
@@ -96,7 +109,7 @@ const DashboardPantry = () => {
                     ) : (
                       <span className="!w-4 !h-4 rounded-full border border-solid border-otpBorder" />
                     )}
-                    <Typography className="font-medium text-sm">
+                    <Typography className="!font-medium !text-xs">
                       {vendorItem?.name || ""}
                     </Typography>
                   </div>
@@ -139,7 +152,7 @@ const DashboardPantry = () => {
     <>
       <div className="sm:bg-white sm:rounded-t-2xl relative flex flex-row sm:flex-col sm:px-3 sm:py-4 gap-0 w-full h-[calc(100vh-150px)] sm:h-full sm:overflow-y-hidden">
         {/* Header Section */}
-        <div className="flex flex-col sm:w-full ">
+        <div className="flex flex-col sm:w-full">
           <div className="sm:flex sm:items-center sm:justify-between hidden">
             <Typography className=" sm:flex !text-sm !font-cormorant font-bold">
               Select Dishes For Your Pantry
@@ -188,7 +201,7 @@ const DashboardPantry = () => {
                   Vendors
                 </Typography>
                 <Typography className="text-xs text-textColorGray500">
-                  Select a max from 3 vendors to your pantry
+                  Select a max of 3 vendors to your pantry
                 </Typography>
               </div>
             </div>
@@ -226,7 +239,11 @@ const DashboardPantry = () => {
           </div>
 
           {/* Desktop and Mobile Meal Selection Section */}
-          <div className="flex-grow sm:px-0 p-2 sm:mt-6 rounded-2xl flex flex-col gap-y-2 bg-white w-full md:min-w-[650px]">
+          <div
+            className={`${
+              vendorMeals?.length > 0 && "sm:h-screen"
+            } flex-grow sm:px-0 p-2 sm:mt-6 rounded-2xl flex flex-col gap-y-2 bg-white w-full md:min-w-[650px]`}
+          >
             <Typography className=" sm:hidden mt-0 px-4 py-2 !font-cormorant !font-bold">
               Select Dishes For Your Pantry
             </Typography>
@@ -237,12 +254,12 @@ const DashboardPantry = () => {
             >
               <DataRenderer
                 isLoading={isLoadingVendorPantries}
-                isEmpty={!vendorMeals.length}
+                isEmpty={!vendorMeals?.length}
                 renderEmpty={
-                  <div className="relative min-w-full h-full flex flex-col gap-y-5 items-center rounded-2xl justify-center bg-white min-h-[300px] sm:min-h-[250px]">
-                    <div className="absolute -translate-y-1/2 top-1/2 left-1/2 -translate-x-1/2">
+                  <div className="flex items-center justify-center h-[calc(100vh-320px)] w-full">
+                    <div className="flex flex-col gap-2 items-center">
                       <EmptyState className="w-40 h-40" />
-                      <Typography className="text-xs font-medium">
+                      <Typography className="sm:!text-xs !text-center font-medium">
                         No Meals Selected
                       </Typography>
                     </div>
@@ -250,14 +267,14 @@ const DashboardPantry = () => {
                 }
               >
                 {() => (
-                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] 2xl:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full md:h-[calc(100vh-150px)] sm:h-[calc(100vh-360px)] overflow-y-auto hide-scrollbar">
+                  <div className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] 2xl:grid-cols-[repeat(3,_minmax(0,_1fr))] sm:flex sm:flex-col gap-[18px] sm:gap-4 w-[calc((2_*_min(1fr)+_16px*2)_+_16px)] lg:w-[calc((3_*_min(1fr)+_16px*3)_+_16px)] sm:w-full md:h-[calc(100vh-150px)] sm:h-[calc(100vh-350px)] sm:pb-4 overflow-y-auto hide-scrollbar">
                     {vendorMeals.map((meal: any, index: number) => (
                       <div
                         key={index}
                         className="relative sm:flex sm:flex-col sm:bg-white sm:rounded-lg sm:shadow-sm"
                       >
                         <CustomMealCard
-                          containerClassName="flex-1"
+                          containerClassName="flex-1 w-full"
                           key={index}
                           data={meal}
                           isSelected={
@@ -288,8 +305,8 @@ const DashboardPantry = () => {
               My Pantry
             </Typography>
             <div className="flex flex-col gap-y-2 h-[calc(100vh-285px)] overflow-y-auto hide-scrollbar">
-              {!!selectedMeal.length ? (
-                selectedMeal.map((item: any, index: number) => (
+              {!!selectedMeal?.length ? (
+                selectedMeal?.map((item: any, index: number) => (
                   <PFMenuItem
                     key={index}
                     className="!p-0"
@@ -306,7 +323,7 @@ const DashboardPantry = () => {
                     }
                     centerItem={
                       <Box className="flex flex-col gap-y-2 z-0">
-                        <Typography className="font-semibold text-sm">
+                        <Typography className="!font-semibold !text-xs">
                           {item?.name || ""}
                         </Typography>
                         <Typography className="flex flex-row gap-x-1 items-center !text-[10px] !text-primary300">
@@ -338,13 +355,15 @@ const DashboardPantry = () => {
                 </div>
               )}
             </div>
-            <PFButton
-              loading={isSaving}
-              className="!h-11"
-              onClick={onSaveChanges}
-            >
-              Save changes
-            </PFButton>
+            {selectedMeal?.length > 0 && (
+              <PFButton
+                loading={isSaving}
+                className="!h-11"
+                onClick={onSaveChanges}
+              >
+                Save changes
+              </PFButton>
+            )}
           </div>
         </div>
 
@@ -362,7 +381,7 @@ const DashboardPantry = () => {
               My Pantry
             </Typography>
             <div className="flex flex-col gap-y-2 overflow-y-auto max-h-[calc(80vh-100px)] w-full hide-scrollbar">
-              {!!selectedMeal.length ? (
+              {!!selectedMeal?.length ? (
                 selectedMeal.map((item: any, index: number) => (
                   <PFMenuItem
                     key={index}
@@ -380,7 +399,7 @@ const DashboardPantry = () => {
                     }
                     centerItem={
                       <Box className="flex flex-col gap-y-2">
-                        <Typography className="font-semibold text-sm">
+                        <Typography className="!font-semibold !text-xs">
                           {item?.name || ""}
                         </Typography>
                         <Typography className="flex flex-row gap-x-1 items-center !text-[10px] !text-primary300">
@@ -411,15 +430,17 @@ const DashboardPantry = () => {
                   </Typography>
                 </div>
               )}
-              <div className="hidden sm:flex w-full mt-2 mx-auto items-center justify-center mb-4">
-                <PFButton
-                  loading={isSaving}
-                  className="!h-11 w-full"
-                  onClick={onSaveChanges}
-                >
-                  Save changes
-                </PFButton>
-              </div>
+              {selectedMeal?.length > 0 && (
+                <div className="hidden sm:flex w-full mt-2 mx-auto items-center justify-center mb-4">
+                  <PFButton
+                    loading={isSaving}
+                    className="!h-11 w-full"
+                    onClick={onSaveChanges}
+                  >
+                    Save changes
+                  </PFButton>
+                </div>
+              )}
             </div>
           </div>
         </PFModal>
@@ -444,7 +465,7 @@ const DashboardPantry = () => {
             Vendors
           </Typography>
           <Typography className="text-xs text-textColorGray500">
-            Select a max from 3 vendors to your pantry
+            Select a max of 3 vendors to your pantry
           </Typography>
         </div>
         {renderVendorList()}

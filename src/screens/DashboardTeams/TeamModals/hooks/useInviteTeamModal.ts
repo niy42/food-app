@@ -6,7 +6,7 @@ import { InviteTeamFieldProps } from "../team.constant";
 import { inviteMembers } from "@/service/team.service";
 import { useToast } from "@/utils/useToast";
 
-const useInviteTeamModal = ({ handleClose }: { handleClose: () => void }) => {
+const useInviteTeamModal = ({ onSuccess }: { onSuccess: () => void }) => {
   const formInstance = useFormValidator<InviteTeamFieldProps>({
     reValidateMode: "onChange",
   });
@@ -37,9 +37,10 @@ const useInviteTeamModal = ({ handleClose }: { handleClose: () => void }) => {
     }));
     setIsLoading(true);
     try {
+      console.log("Invitees: " + JSON.stringify(invitees, null, 2))
       await inviteMembers({ invitees });
       successToast("Team Members Invited!");
-      handleClose();
+      onSuccess();
     } catch (error: any) {
       console.log(error);
       errorToast(error.message);
